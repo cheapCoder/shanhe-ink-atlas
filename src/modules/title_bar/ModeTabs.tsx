@@ -7,6 +7,7 @@ const MODES: { mode: Mode; key: LocaleKey; hint: LocaleKey }[] = [
   { mode: 'overview', key: 'mode_overview', hint: 'mode_hint_overview' },
   { mode: 'territory', key: 'mode_territory', hint: 'mode_hint_territory' },
   { mode: 'figure', key: 'mode_figure', hint: 'mode_hint_figure' },
+  { mode: 'battle', key: 'mode_battle', hint: 'mode_hint_battle' },
   { mode: 'events', key: 'mode_events', hint: 'mode_hint_events' },
 ];
 

@@ -3,27 +3,38 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
+import { BATTLE_BY_ID } from '@/data/battles';
+import BattleCard from '@/modules/battle_map/BattleCard';
 import ScrollPanel from '@/modules/common/ScrollPanel';
 import CountryCard from '@/modules/territory/CountryCard';
 import EventCard from './EventCard';
 import FigureCard from './FigureCard';
 
-// 右侧挂轴：按模式展示大事、人物或疆域详情
+// 右侧挂轴：按模式展示大事、人物、战役或疆域详情
 export default function DetailPanel() {
   const mode = useAtlas((s) => s.mode);
   const eventId = useAtlas((s) => s.eventId);
   const figureId = useAtlas((s) => s.figureId);
   const lineageId = useAtlas((s) => s.lineageId);
-  const { openEvent, openFigure, openLineage } = useAtlas.getState();
+  const battleId = useAtlas((s) => s.battleId);
+  const { openEvent, openFigure, openLineage, openBattle } = useAtlas.getState();
 
   const figure = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
   const lineage = mode === 'territory' && lineageId ? LINEAGE_BY_ID.get(lineageId) : null;
-  const event = !figure && !lineage && eventId ? EVENT_BY_ID.get(eventId) : null;
+  const battle = mode === 'battle' && battleId ? BATTLE_BY_ID.get(battleId) : null;
+  const event = !figure && !lineage && !battle && eventId ? EVENT_BY_ID.get(eventId) : null;
 
   if (figure) {
     return (
       <ScrollPanel key={figure.id} side="right" label={tx(figure.name)} onClose={() => openFigure(null)} holdWhileReading>
         <FigureCard figure={figure} />
+      </ScrollPanel>
+    );
+  }
+  if (battle) {
+    return (
+      <ScrollPanel key={battle.id} side="right" label={tx(battle.name)} onClose={() => openBattle(null)} holdWhileReading>
+        <BattleCard battle={battle} />
       </ScrollPanel>
     );
   }
@@ -41,9 +52,10 @@ export default function DetailPanel() {
       </ScrollPanel>
     );
   }
-  return mode === 'figure' || mode === 'territory' ? (
+  const hint = mode === 'figure' ? t('panel_hint_figure') : mode === 'territory' ? t('panel_hint_country') : mode === 'battle' ? t('panel_hint_battle') : null;
+  return hint ? (
     <ScrollPanel side="right" label={t('panel_close')}>
-      <p className="detail-hint">{mode === 'figure' ? t('panel_hint_figure') : t('panel_hint_country')}</p>
+      <p className="detail-hint">{hint}</p>
     </ScrollPanel>
   ) : null;
 }

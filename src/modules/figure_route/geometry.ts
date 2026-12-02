@@ -49,7 +49,7 @@ function geodesicParts(lonlats: LonLat[]): Pt[][] {
 const bowOf = (chord: number) => (chord < 12 ? 0.2 : chord < 120 ? 0.16 : chord < 400 ? 0.12 : 0.08);
 
 // 向心 Catmull–Rom 样条：穿过全部控制点，不出现尖角与回环
-function spline(ctrl: Pt[]): Pt[] {
+export function spline(ctrl: Pt[]): Pt[] {
   const pts = [ctrl[0], ...ctrl, ctrl[ctrl.length - 1]];
   const out: Pt[] = [ctrl[0]];
   const knot = (a: Pt, b: Pt) => Math.max(1e-6, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));

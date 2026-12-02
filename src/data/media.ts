@@ -1,6 +1,6 @@
 // 维基素材（由 scripts/fetch_wiki.mjs 生成）：配图、署名、许可与条目链接
 import raw from './generated/media.json';
-import type { HistoryEvent, MediaInfo, Waypoint, WikiRef } from '@/types';
+import type { Battle, BattlePhase, HistoryEvent, MediaInfo, Waypoint, WikiRef } from '@/types';
 import { EVENT_BY_ID } from './events';
 
 // topics：行迹站点的配图，以英文维基条目名为键，多位人物到过同一处时共用
@@ -34,4 +34,22 @@ export function waypointMedia(w: Waypoint): { media?: MediaInfo; event?: History
   const own = topicMedia(w.wiki);
   if (own?.image) return { media: own, event };
   return { media: event ? eventMedia(event.id) : undefined, event };
+}
+
+// 战役的题图：取战役条目的配图，没有时沿用所关联大事的配图
+export function battleMedia(b: Battle): MediaInfo | undefined {
+  const own = topicMedia(b.wiki);
+  if (own?.image) return own;
+  return (b.event ? eventMedia(b.event) : undefined) ?? own;
+}
+
+// 战局阶段的配图：阶段条目的配图，否则取这一阶段纪事所关联大事的配图
+export function phaseMedia(p: BattlePhase): MediaInfo | undefined {
+  const own = topicMedia(p.wiki);
+  if (own?.image) return own;
+  for (const s of p.sites ?? []) {
+    const m = s.event ? eventMedia(s.event) : undefined;
+    if (m?.image) return m;
+  }
+  return undefined;
 }
