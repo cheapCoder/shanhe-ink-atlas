@@ -1,5 +1,5 @@
 // 内容数据的离线检查：结构、双语齐备、年代与坐标的合理性、相互引用。不联网。
-// 用法：node scripts/check_data.mjs            检查全部大事与人物（引用关系从严）
+// 用法：node scripts/check_data.mjs            检查全部大事、人物与战役（引用关系从严）
 //       node scripts/check_data.mjs <文件…>    只检查指定数据文件（引用不到的条目只给警告）
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -7,6 +7,7 @@ import { geoDistance } from 'd3-geo';
 
 const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath']);
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
+const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'treaty']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
 const LINEAGES = new Set(['china', 'rome', 'persia', 'mongol', 'russia', 'ottoman', 'arab', 'britain', 'france', 'spain', 'usa', 'japan', 'india', 'egypt', 'germany']);
 const YEAR_MIN = -3200;
@@ -52,6 +53,15 @@ function wiki(where, v, required) {
   }
   if (typeof v.zh !== 'string' || typeof v.en !== 'string' || !v.zh.trim() || !v.en.trim()) err(where, 'wiki 应为 { zh, en } 两个条目名');
   else if (CJK.test(v.en)) err(where, `wiki.en 含中文：${v.en}`);
+}
+
+// 日期：YYYY-MM 或 YYYY-MM-DD，年份须与所属条目一致
+function date(where, field, d, year) {
+  if (d === undefined) return;
+  const m = String(d).match(/^(-?\d+)-(\d{2})(?:-(\d{2}))?$/);
+  if (!m) return err(where, `${field} 格式应为 YYYY-MM 或 YYYY-MM-DD：${d}`);
+  if (year !== undefined && Number(m[1]) !== year) err(where, `${field} 的年份与 year 不一致：${d} / ${year}`);
+  if (Number(m[2]) < 1 || Number(m[2]) > 12 || (m[3] && (Number(m[3]) < 1 || Number(m[3]) > 31))) err(where, `${field} 月日无效：${d}`);
 }
 
 const kebab = (id) => typeof id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id);
@@ -120,36 +130,109 @@ function checkFigure(f, known) {
   });
 }
 
+function checkBattle(b, known) {
+  const where = `战役 ${b.id ?? '?'}`;
+  if (!kebab(b.id)) err(where, 'id 应为小写连字符形式');
+  text(where, 'name', b.name);
+  text(where, 'place', b.place);
+  text(where, 'summary', b.summary, { zh: [70, 230], en: [45, 135] });
+  text(where, 'basis', b.basis, { zh: [30, 200], en: [20, 120] });
+  if (!Number.isInteger(b.from) || !Number.isInteger(b.to) || b.from > b.to || b.from === 0 || b.to === 0 || b.from < YEAR_MIN || b.to > YEAR_MAX) err(where, `起讫年份无效：${b.from}—${b.to}`);
+  if (!REGIONS.has(b.region)) err(where, `region 无效：${b.region}`);
+  if (b.lineage !== undefined && !LINEAGES.has(b.lineage)) err(where, `lineage 无效：${b.lineage}`);
+  if (!SPRITES.has(b.sprite)) err(where, `sprite 无效：${b.sprite}`);
+  if (!Array.isArray(b.sides) || b.sides.length !== 2) err(where, 'sides 应为交战双方两项');
+  else b.sides.forEach((s, i) => text(`${where} 交战方#${i + 1}`, 'name', s?.name));
+  if (b.event !== undefined && !known.events.has(b.event)) (partial ? warn : err)(where, `event 引用了不存在的大事 ${b.event}`);
+  wiki(where, b.wiki, true);
+  if (!Array.isArray(b.phases) || b.phases.length < 3) return err(where, `phases 至少 3 个阶段（现有 ${b.phases?.length ?? 0}）`);
+  const line = (at, field, pts, min) => {
+    if (!Array.isArray(pts) || pts.length < min) return err(at, `${field} 至少 ${min} 个点`);
+    pts.forEach((c) => coord(at, field, c));
+  };
+  b.phases.forEach((p, i) => {
+    const at = `${where} 阶段#${i + 1}(${p.year})`;
+    if (!Number.isInteger(p.year) || p.year === 0) err(at, `year 无效：${p.year}`);
+    if (p.year < b.from || p.year > b.to) err(at, `年份不在战役起讫（${b.from}—${b.to}）之内`);
+    if (i > 0 && p.year < b.phases[i - 1].year) err(at, `年份早于上一阶段（${b.phases[i - 1].year}）`);
+    if (i > 0 && p.date && b.phases[i - 1].date && p.date < b.phases[i - 1].date && p.year === b.phases[i - 1].year) err(at, `日期早于上一阶段（${b.phases[i - 1].date}）`);
+    date(at, 'date', p.date, p.year);
+    text(at, 'title', p.title);
+    if (p.title && zhLen(p.title.zh ?? '') > 18) warn(at, `title.zh 宜为一句话标题（现 ${zhLen(p.title.zh)} 字）`);
+    if (p.title && words(p.title.en ?? '') > 10) warn(at, `title.en 宜为一句话标题（现 ${words(p.title.en)} 词）`);
+    text(at, 'detail', p.detail, { zh: [45, 170], en: [25, 100] });
+    for (const f of p.front ?? []) line(at, 'front', f, 2);
+    for (const t of p.thrusts ?? []) {
+      if (t.side !== 0 && t.side !== 1) err(at, `thrust.side 应为 0 或 1`);
+      line(at, 'thrust.path', t.path, 2);
+      if (t.sea !== undefined && typeof t.sea !== 'boolean') err(at, 'thrust.sea 应为布尔值');
+    }
+    (p.sites ?? []).forEach((s, j) => {
+      const st = `${at} 纪事#${j + 1}`;
+      if (!SITE_KINDS.has(s.kind)) err(st, `kind 无效：${s.kind}`);
+      if (s.side !== undefined && s.side !== 0 && s.side !== 1) err(st, 'side 应为 0、1 或省略');
+      coord(st, 'coord', s.coord);
+      text(st, 'name', s.name);
+      text(st, 'note', s.note, { zh: [8, 70], en: [5, 45] });
+      date(st, 'date', s.date);
+      if (s.date) {
+        const y = parseInt(s.date, 10);
+        if (y < b.from || y > b.to) err(st, `日期不在战役起讫（${b.from}—${b.to}）之内：${s.date}`);
+      }
+      if (s.event !== undefined && !known.events.has(s.event)) (partial ? warn : err)(st, `event 引用了不存在的大事 ${s.event}`);
+      wiki(st, s.wiki, false);
+    });
+    wiki(at, p.wiki, false);
+    if (!p.front?.length && !p.thrusts?.length && !p.sites?.length) warn(at, '这一阶段在地图上没有任何标绘（战线、攻势或纪事）');
+  });
+  // 段数相同的相邻战线会逐点推移，记录方向须一致（甲方始终在左），否则推移时会翻转
+  for (let i = 1; i < b.phases.length; i++) {
+    const [a, c] = [b.phases[i - 1].front ?? [], b.phases[i].front ?? []];
+    if (!a.length || a.length !== c.length) continue;
+    a.forEach((seg, k) => {
+      const [p0, p1, q0, q1] = [seg[0], seg[seg.length - 1], c[k][0], c[k][c[k].length - 1]];
+      if (!p0 || !q0) return;
+      if (km(p0, q1) + km(p1, q0) < km(p0, q0) + km(p1, q1) - 50) warn(`${where} 阶段#${i + 1}`, `第 ${k + 1} 段战线与上一阶段记录方向相反，推移时会翻转`);
+    });
+  }
+}
+
 const isEvent = (x) => x && typeof x === 'object' && 'category' in x && 'importance' in x;
 const isFigure = (x) => x && typeof x === 'object' && 'route' in x && 'birth' in x;
+const isBattle = (x) => x && typeof x === 'object' && 'phases' in x && 'sides' in x;
 
 async function load(file) {
   const mod = await import(pathToFileURL(path.resolve(file)).href);
   const events = [];
   const figures = [];
+  const battles = [];
   for (const v of Object.values(mod)) {
     if (!Array.isArray(v)) continue;
     for (const item of v) {
       if (isEvent(item)) events.push(item);
       else if (isFigure(item)) figures.push(item);
+      else if (isBattle(item)) battles.push(item);
     }
   }
-  return { events, figures };
+  return { events, figures, battles };
 }
 
-const targets = partial ? files : ['src/data/events/index.ts', 'src/data/figures/index.ts'];
+const INDEXES = ['src/data/events/index.ts', 'src/data/figures/index.ts', 'src/data/battles/index.ts'];
+const targets = partial ? files : INDEXES;
 const events = [];
 const figures = [];
+const battles = [];
 for (const file of targets) {
   const got = await load(file);
   events.push(...got.events);
   figures.push(...got.figures);
+  battles.push(...got.battles);
 }
 
 // 引用检查的已知集合：全量检查时即数据本身；局部检查时再并入已有的全量数据（读不到则略过）
 const known = { events: new Set(events.map((e) => e.id)), figures: new Set(figures.map((f) => f.id)) };
 if (partial) {
-  for (const file of ['src/data/events/index.ts', 'src/data/figures/index.ts']) {
+  for (const file of INDEXES) {
     try {
       const got = await load(file);
       got.events.forEach((e) => known.events.add(e.id));
@@ -169,11 +252,14 @@ const dup = (items, kind) => {
 };
 dup(events, '大事');
 dup(figures, '人物');
+dup(battles, '战役');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
+battles.forEach((b) => checkBattle(b, known));
 
 const stations = figures.reduce((n, f) => n + (f.route?.length ?? 0), 0);
-console.log(`检查 ${events.length} 则大事、${figures.length} 位人物、${stations} 个站点`);
+const phases = battles.reduce((n, b) => n + (b.phases?.length ?? 0), 0);
+console.log(`检查 ${events.length} 则大事、${figures.length} 位人物、${stations} 个站点、${battles.length} 场战役、${phases} 个战局阶段`);
 if (events.length) {
   const by = (k) => Object.entries(events.reduce((m, e) => ((m[e[k]] = (m[e[k]] ?? 0) + 1), m), {})).map(([a, b]) => `${a}:${b}`).join(' ');
   console.log(`  重要度 ${by('importance')}；类别 ${by('category')}`);

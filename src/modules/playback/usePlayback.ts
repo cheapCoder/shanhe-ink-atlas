@@ -1,15 +1,17 @@
-// 播放驱动：纵览按卷面匀速推进并在大事处停驻；人物沿路线逐段行进；疆域逐代切换
+// 播放驱动：纵览按卷面匀速推进并在大事处停驻；人物沿路线逐段行进；战役逐阶段推移战线；疆域逐代切换
 import { useEffect } from 'react';
 import { useAtlas, type Speed, type TourDepth } from '@/store/useAtlas';
 import { getLang, tx } from '@/locale';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
-import type { HistoryEvent, Text, Waypoint } from '@/types';
+import { BATTLE_BY_ID } from '@/data/battles';
+import type { BattlePhase, HistoryEvent, Text, Waypoint } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { FULL_RUN_SECONDS, tToYear, yearToT } from '@/modules/time_line/timeScale';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { haversineKm, legLonLats } from '@/modules/figure_route/geometry';
+import { framePhase } from '@/modules/battle_map/framing';
 import { playChime } from '@/modules/sound/useAmbience';
 
 type State = ReturnType<typeof useAtlas.getState>;
@@ -38,6 +40,11 @@ export function dwellMs(e: HistoryEvent, speed: Speed): number {
 // 行迹站点的停留时长：同样随讲解篇幅伸缩
 function stationMs(w: Waypoint, speed: Speed): number {
   return Math.min(14, Math.max(2.2, (1.6 + readSeconds(w.detail)) * paceOf(speed))) * 1000;
+}
+
+// 战局阶段的停留时长：讲解多一些，停得也久一些
+function phaseMs(p: BattlePhase, speed: Speed): number {
+  return Math.min(24, Math.max(5, (2.5 + readSeconds(p.detail)) * paceOf(speed))) * 1000;
 }
 
 // 某一档导览会停驻多少则大事、走完全卷大约多少分钟
@@ -114,6 +121,22 @@ function stepRoute(s: State, dt: number, now: number) {
   }
 }
 
+// 战线由一个阶段推移到下一阶段约需 2.6 秒；起步时镜头先框住前后两个阶段
+const MORPH_SECONDS = 2.6;
+
+function stepBattle(s: State, dt: number, now: number) {
+  const b = s.battleId ? BATTLE_BY_ID.get(s.battleId) : null;
+  if (!b) return s.setPlaying(false);
+  const i = Math.floor(s.battleStep + 1e-6);
+  if (i >= b.phases.length - 1) return s.setPlaying(false);
+  if (s.battleStep - i < 1e-6) framePhase(b, i + 1, 1300);
+  const next = Math.min(i + 1, s.battleStep + (dt * s.speed) / MORPH_SECONDS);
+  const [p, q] = [b.phases[i], b.phases[i + 1]];
+  s.setBattleStep(next);
+  s.setYear(p.year + (q.year - p.year) * (next - i));
+  if (next >= i + 1) s.setHold(now + phaseMs(q, s.speed));
+}
+
 function stepPeriod(s: State, now: number) {
   const lineage = s.lineageId ? LINEAGE_BY_ID.get(s.lineageId) : null;
   const years = getMapEngine()?.store.list.map((m) => m.year) ?? [];
@@ -153,6 +176,7 @@ export function usePlayback() {
         return;
       }
       if (s.mode === 'figure') stepRoute(s, dt, now);
+      else if (s.mode === 'battle') stepBattle(s, dt, now);
       else if (s.mode === 'territory') stepPeriod(s, now);
       else stepOverview(s, dt);
     };

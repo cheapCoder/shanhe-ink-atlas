@@ -3,6 +3,7 @@ import { t, tf } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURES } from '@/data/figures';
+import { BATTLES } from '@/data/battles';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { LangToggle, SoundToggle } from '@/modules/title_bar/ModeTabs';
 import { hasDeepLink } from '@/modules/share/urlState';
@@ -29,7 +30,7 @@ export default function IntroScreen() {
     }, 900);
   };
 
-  const stats = tf('app_stats', { s: engine?.store.list.length ?? '—', e: EVENTS.length, f: FIGURES.length, w: STOPS });
+  const stats = tf('app_stats', { s: engine?.store.list.length ?? '—', e: EVENTS.length, f: FIGURES.length, w: STOPS, b: BATTLES.length });
 
   return (
     <div className={`intro${leaving ? ' is-leaving' : ''}`}>

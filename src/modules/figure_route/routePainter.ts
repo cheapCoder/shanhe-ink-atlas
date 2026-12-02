@@ -43,7 +43,7 @@ function partialParts(leg: Leg, frac: number, v: View): { pts: Pt[]; u: number[]
   return out;
 }
 
-function tracePath(ctx: CanvasRenderingContext2D, pts: Pt[]) {
+export function tracePath(ctx: CanvasRenderingContext2D, pts: Pt[]) {
   ctx.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
 }
@@ -98,7 +98,7 @@ const overlaps = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] &
 
 const widths = new Map<string, number>();
 
-function textWidth(ctx: CanvasRenderingContext2D, text: string, font: string): number {
+export function textWidth(ctx: CanvasRenderingContext2D, text: string, font: string): number {
   const key = `${font}|${text}`;
   let w = widths.get(key);
   if (w === undefined) {

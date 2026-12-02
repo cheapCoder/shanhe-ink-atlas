@@ -43,12 +43,16 @@ interface AtlasState extends Prefs {
   eventId: string | null;
   figureId: string | null;
   lineageId: string | null;
+  battleId: string | null;
   // 停驻：截止时刻、总时长（供进度线使用）与是否因读者正在阅读而暂停
   holdUntil: number | null;
   holdSpan: number;
   holdPaused: boolean;
   routeStep: number;
   periodStep: number;
+  // 战役进度：整数为停在某一阶段，小数为两阶段之间的推移；siteFocus 为地图上点开的一处战地纪事
+  battleStep: number;
+  siteFocus: number | null;
   started: boolean;
   ready: boolean;
   notesOpen: boolean;
@@ -65,11 +69,14 @@ interface AtlasState extends Prefs {
   openEvent: (id: string | null) => void;
   openFigure: (id: string | null) => void;
   openLineage: (id: string | null) => void;
+  openBattle: (id: string | null) => void;
   setHold: (until: number | null) => void;
   shiftHold: (ms: number) => void;
   setHoldPaused: (paused: boolean) => void;
   setRouteStep: (step: number) => void;
   setPeriodStep: (step: number) => void;
+  setBattleStep: (step: number) => void;
+  setSiteFocus: (index: number | null) => void;
   start: () => void;
   setReady: (ready: boolean) => void;
   setNotesOpen: (open: boolean) => void;
@@ -86,11 +93,14 @@ export const useAtlas = create<AtlasState>((set) => ({
   eventId: null,
   figureId: null,
   lineageId: null,
+  battleId: null,
   holdUntil: null,
   holdSpan: 0,
   holdPaused: false,
   routeStep: 0,
   periodStep: 0,
+  battleStep: 0,
+  siteFocus: null,
   started: false,
   ready: false,
   notesOpen: false,
@@ -107,11 +117,14 @@ export const useAtlas = create<AtlasState>((set) => ({
   openEvent: (eventId) => set({ eventId, figureId: null }),
   openFigure: (figureId) => set({ figureId, routeStep: 0, eventId: null, playing: false, holdUntil: null }),
   openLineage: (lineageId) => set({ lineageId, periodStep: 0, playing: false, holdUntil: null }),
+  openBattle: (battleId) => set({ battleId, battleStep: 0, siteFocus: null, eventId: null, playing: false, holdUntil: null }),
   setHold: (holdUntil) => set({ holdUntil, holdSpan: holdUntil === null ? 0 : Math.max(0, holdUntil - performance.now()) }),
   shiftHold: (ms) => set((s) => (s.holdUntil === null ? s : { holdUntil: s.holdUntil + ms })),
   setHoldPaused: (holdPaused) => set({ holdPaused }),
   setRouteStep: (routeStep) => set({ routeStep }),
   setPeriodStep: (periodStep) => set({ periodStep }),
+  setBattleStep: (battleStep) => set((s) => (Math.round(battleStep) === Math.round(s.battleStep) ? { battleStep } : { battleStep, siteFocus: null })),
+  setSiteFocus: (siteFocus) => set({ siteFocus }),
   start: () => set({ started: true }),
   setReady: (ready) => set({ ready }),
   setNotesOpen: (notesOpen) => set({ notesOpen }),

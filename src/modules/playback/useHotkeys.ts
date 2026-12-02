@@ -3,11 +3,13 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
+import { BATTLE_BY_ID } from '@/data/battles';
+import { goToPhase } from '@/modules/battle_map/framing';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { frameLeg, presentEvent } from './usePlayback';
 
-// 按模式前后切换：大事、人物行迹站点或疆域时期
+// 按模式前后切换：大事、人物行迹站点、战局阶段或疆域时期
 function step(dir: 1 | -1) {
   const s = useAtlas.getState();
   s.setPlaying(false);
@@ -17,6 +19,11 @@ function step(dir: 1 | -1) {
     s.setRouteStep(i);
     s.setYear(f.route[i].year);
     frameLeg(f.id, i);
+    return;
+  }
+  if (s.mode === 'battle' && s.battleId) {
+    const b = BATTLE_BY_ID.get(s.battleId)!;
+    goToPhase(b, Math.round(s.battleStep) + dir);
     return;
   }
   if (s.mode === 'territory' && s.lineageId) {
@@ -45,6 +52,7 @@ export function useHotkeys() {
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'Escape') {
         if (s.notesOpen) s.setNotesOpen(false);
+        else if (s.siteFocus !== null) s.setSiteFocus(null);
         else s.openEvent(null);
       }
     };

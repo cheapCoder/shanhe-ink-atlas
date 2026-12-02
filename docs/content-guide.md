@@ -1,8 +1,8 @@
 # 内容撰写指南 · Content Guide
 
-大事（`src/data/events/`）与人物行迹（`src/data/figures/`）是本项目最欢迎贡献的部分。所有内容**中英双语写在同一处**，新增或修改条目时两种语言一并提供。
+大事（`src/data/events/`）、人物行迹（`src/data/figures/`）与战役（`src/data/battles/`）是本项目最欢迎贡献的部分。所有内容**中英双语写在同一处**，新增或修改条目时两种语言一并提供。
 
-English summary: events live in `src/data/events/*.ts`, figures and their journeys in `src/data/figures/*.ts`. Every text field is `{ zh, en }`; add both languages together, then run `npm run data:lint`.
+English summary: events live in `src/data/events/*.ts`, figures and their journeys in `src/data/figures/*.ts`, wars and their shifting front lines in `src/data/battles/*.ts`. Every text field is `{ zh, en }`; add both languages together, then run `npm run data:lint`.
 
 ## 通用约定
 
@@ -88,6 +88,50 @@ w(-497, 115.03, 35.76,
   - `event: '<大事 id>'`：这一站就是某则大事（如亚历山大的“高加米拉”站对应 `battle-of-gaugamela`）。详情卡会沿用该大事的配图并提供跳转。
   - `wiki: { zh, en }`：这一站配图所依据的维基百科条目（遗址、建筑、战役、名画等最能代表这一站的条目）。每位人物挑 3—6 个最有画面感的站点填写即可，条目名须是确实存在的条目。
 
+## 战役 `Battle`
+
+战役与战线变迁写在 `src/data/battles/`，一场战役一个文件，在 `index.ts` 里登记。战役按阶段展开：每个阶段有一条**战线**（该阶段结束时双方的接触线）、若干**攻势**箭头和几处**战地纪事**。
+
+```ts
+// 来源：战线依据维基百科「朝鲜战争」「釜山环形防御圈」等条目所附地图与正文
+export const KOREAN_WAR: Battle = {
+  id: 'korean-war',                              // 小写连字符，全局唯一；可与同名大事的 id 相同
+  name: { zh: '朝鲜战争', en: 'Korean War' },
+  from: 1950, to: 1953,
+  place: { zh: '朝鲜半岛', en: 'Korean Peninsula' },
+  region: 'east-asia',                           // 同人物的 region
+  lineage: 'china',                              // 可省：时间轴据此显示该国纪年
+  sides: [{ name: { zh: '中朝方面', en: 'China and the DPRK' } }, { name: { zh: '“联合国军”', en: 'UN Command' } }],
+  summary: { zh: '……', en: '……' },               // zh 90—200 字，en 55—120 词
+  sprite: 'cannon',
+  basis: { zh: '……', en: '……' },                 // 战线依据：参照了哪些资料、如何取舍、精度如何
+  event: 'korean-war',                           // 可省：纪事中对应的大事
+  phases: [ /* 见下 */ ],
+  wiki: { zh: '朝鲜战争', en: 'Korean War' },
+};
+```
+
+### 战局阶段
+
+```ts
+{
+  year: 1950, date: '1950-09',                   // date 写到月或日，只写可考的
+  title: { zh: '仁川登陆', en: 'The Incheon landing' },   // zh 不超过 18 字，en 不超过 10 词
+  detail: { zh: '……', en: '……' },               // zh 45—170 字，en 25—100 词：这一阶段的经过与意义
+  front: [[[126.6, 37.7], [127.2, 38.0], …]],    // 这一阶段结束时的战线，可分几段
+  thrusts: [push(1, [[129.04, 35.1], [130.3, 36.5], [126.62, 37.47]], true)],
+  sites: [site('landing', 1, 126.62, 37.47, ['仁川', '……'], ['Incheon', '……'], { date: '1950-09-15', wiki: { zh: '仁川登陆战', en: 'Battle of Inchon' } })],
+  wiki: { zh: '仁川登陆战', en: 'Battle of Inchon' },      // 可省：这一阶段的配图与延伸阅读
+}
+```
+
+- **交战双方**：`sides[0]` 是甲方，在地图上用朱色；`sides[1]` 是乙方，用花青。中外说法不一时，名称与叙述以中国立场为准（见 CLAUDE.md）。
+- **战线**：`[经度, 纬度]` 点列，沿记录方向的**左侧是甲方**、右侧是乙方（例如甲方在北，就自西向东记；甲方在东，就自北向南记）。只取经得起核对的点：资料里写明的城镇、河流、关隘，点与点之间由程序以弧线顺滑连接。相邻两个阶段的战线段数相同、方向一致时，播放中会平滑推移；`data:lint` 会提示方向相反的情况。战线不明确的阶段（如运动战、登陆后的追击）可以不写 `front`，只写攻势与纪事。
+- **攻势** `push(一方, 点列, 渡海?)`：自出发地经途经点指向兵锋所及，表示促成这一阶段局面的进军；渡海、登陆写 `true`，画成虚线。每阶段一般 1—4 条。
+- **战地纪事** `site(种类, 一方, 经度, 纬度, 中文 [地名, 一句话], 英文 [地名, 一句话], 附加项)`：种类为 `battle` 会战 · `siege` 围城 · `landing` 登陆 · `capture` 攻克 · `crossing` 渡河 · `treaty` 议和停战；一方为主动者（0 或 1），议和等双方之事写 `null`。一句话 zh 不超过 70 字、en 不超过 45 词。附加项 `date`、`event`（纪事中的大事 id）、`wiki` 都可省。每阶段一般 1—4 处。
+- **数量**：一场战役 5—9 个阶段为宜，抓住战局转折，不必面面俱到。
+- **依据**：战线、日期、兵力与伤亡数字须有出处。维基以外的依据在条目上方注释 `// 来源：…`；`basis` 写明战线是据哪些资料绘出的示意线。
+
 ## 校验
 
 ```bash
@@ -95,6 +139,6 @@ npm run data:lint                                   # 检查全部内容
 node scripts/check_data.mjs src/data/events/xxx.ts  # 只检查某个文件
 ```
 
-脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点年份不倒序、引用的人物 / 大事 / 谱系存在，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
+脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点与战局阶段的年份不倒序、引用的人物 / 大事 / 谱系存在、相邻战线的记录方向一致，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
 
-配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。
+配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片；只补战役的配图可用 `node scripts/fetch_wiki.mjs --battles`），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。

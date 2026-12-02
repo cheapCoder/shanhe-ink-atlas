@@ -51,6 +51,16 @@ export const SOURCES: SourceEntry[] = [
     url: 'https://www.wikidata.org/',
   },
   {
+    group: 'content',
+    name: { zh: '战役战线（示意）', en: 'Front lines of wars (schematic)' },
+    detail: {
+      zh: '战线依据维基百科各战役条目的正文与所附地图绘出：只取资料中写明的城镇、河流与关隘，再以弧线顺滑连接，表示某一阶段双方接触线的大致走向，不代表精确的阵地位置。每场战役的“战线依据”写明所据资料。',
+      en: 'Front lines are drawn from the text and maps of the Wikipedia articles on each war. Only towns, rivers and passes named in those sources are used, joined by smooth curves, so each line shows the rough course of the contact line in one phase rather than exact positions. Each war lists its sources under "About the front lines".',
+    },
+    license: { zh: 'CC BY-SA 4.0', en: 'CC BY-SA 4.0' },
+    url: 'https://github.com/cheapCoder/shanhe-ink-atlas/blob/main/docs/content-guide.md',
+  },
+  {
     group: 'images',
     name: { zh: 'Wikimedia Commons', en: 'Wikimedia Commons' },
     detail: {

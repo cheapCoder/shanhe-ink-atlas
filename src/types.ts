@@ -9,7 +9,7 @@ export interface Text {
   en: string;
 }
 
-export type Mode = 'overview' | 'territory' | 'figure' | 'events';
+export type Mode = 'overview' | 'territory' | 'figure' | 'battle' | 'events';
 
 export type EventCategory = 'war' | 'politics' | 'culture' | 'science' | 'religion' | 'exploration' | 'disaster' | 'economy';
 
@@ -73,6 +73,66 @@ export interface Figure {
   summary: Text;
   sprite: SpriteKind;
   route: Waypoint[];
+  wiki: WikiRef;
+}
+
+// 战役：交战双方与按时间排列的战局阶段。
+// 战线按点列记录，沿记录方向的左侧为甲方（sides[0]，朱色），右侧为乙方（sides[1]，花青）；
+// 相邻两个阶段的战线段数相同时，播放中战线由前一阶段平滑推移到后一阶段，否则淡出淡入
+export interface BattleSide {
+  name: Text;
+}
+
+// 战地纪事的种类：会战、围城、登陆、攻克、渡河、议和与停战
+export type BattleSiteKind = 'battle' | 'siege' | 'landing' | 'capture' | 'crossing' | 'treaty';
+
+// 战地纪事：标在地图上的一处战事。side 为主动的一方（决定印色），议和等双方之事可省；
+// event 关联纪事中的一则大事，wiki 为延伸阅读与配图所依据的条目
+export interface BattleSite {
+  kind: BattleSiteKind;
+  side?: 0 | 1;
+  coord: LonLat;
+  date?: string;
+  name: Text;
+  note: Text;
+  event?: string;
+  wiki?: WikiRef;
+}
+
+// 攻势：一方的进军方向，点列自出发地至兵锋所及；sea 为渡海、登陆
+export interface BattleThrust {
+  side: 0 | 1;
+  path: LonLat[];
+  sea?: boolean;
+}
+
+// 战局阶段：front 为该阶段结束时的战线（可分数段，可省），thrusts 为促成这一局面的攻势
+export interface BattlePhase {
+  year: number;
+  date?: string;
+  title: Text;
+  detail: Text;
+  front?: LonLat[][];
+  thrusts?: BattleThrust[];
+  sites?: BattleSite[];
+  wiki?: WikiRef;
+}
+
+export interface Battle {
+  id: string;
+  name: Text;
+  from: number;
+  to: number;
+  place: Text;
+  region: Region;
+  lineage?: string;
+  sides: [BattleSide, BattleSide];
+  summary: Text;
+  sprite: SpriteKind;
+  // 战线依据：绘制战线时参照的资料与取舍说明
+  basis: Text;
+  event?: string;
+  phases: BattlePhase[];
   wiki: WikiRef;
 }
 

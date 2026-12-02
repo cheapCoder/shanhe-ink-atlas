@@ -12,7 +12,11 @@ import { levelOf } from '@/modules/territory/lineage';
 import { useHover } from '@/store/useHover';
 import './mapView.css';
 
+// 战役模式下各政权设色一律退淡，让战线与攻势浮在上面
+const NONE = () => 0 as const;
+
 function highlightFor(lineageId: string | null, mode: string): Pick<EnginePolicy, 'highlight' | 'highlightKey'> {
+  if (mode === 'battle') return { highlight: NONE, highlightKey: 'battle' };
   const lineage = lineageId && mode === 'territory' ? LINEAGE_BY_ID.get(lineageId) : null;
   if (!lineage) return { highlight: null, highlightKey: null };
   return { highlight: (name, subj, year) => levelOf(lineage, name, subj, year), highlightKey: lineage.id };

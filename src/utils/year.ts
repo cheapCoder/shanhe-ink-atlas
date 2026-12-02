@@ -59,3 +59,14 @@ export function formatArea(km2: number): string {
   const wan = km2 / 1e4;
   return wan >= 100 ? Math.round(wan).toLocaleString('zh-CN') : wan.toFixed(1);
 }
+
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// 只到月份的纪年（地图上的战线题注）：1950年9月 / Sep 1950；没有日期时只写年份
+export function formatMonth(year: number, date?: string): string {
+  const m = date?.match(/^-?\d+-(\d{2})/);
+  if (!m) return formatYear(year);
+  const month = Number(m[1]);
+  if (getLang() === 'en') return `${MONTHS_SHORT[month - 1]} ${formatYear(year)}`;
+  return `${formatYear(year)}${month}月`;
+}

@@ -12,7 +12,7 @@ export function usePanelPadding() {
     if (!engine) return;
     const wide = window.innerWidth > 760;
     const left = wide && mode !== 'overview' && panelOpen ? 430 : 0;
-    const right = wide && (mode === 'figure' || mode === 'territory' || eventId) ? 430 : 0;
+    const right = wide && (mode === 'figure' || mode === 'territory' || mode === 'battle' || eventId) ? 430 : 0;
     engine.setPadding({ left, right });
   }, [engine, mode, panelOpen, eventId]);
 }

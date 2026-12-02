@@ -4,10 +4,12 @@ import { useAtlas, YEAR_MAX, YEAR_MIN } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
+import { BATTLE_BY_ID } from '@/data/battles';
+import { openBattleAt } from '@/modules/battle_map/framing';
 import type { Mode } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 
-const MODES: Mode[] = ['overview', 'territory', 'figure', 'events'];
+const MODES: Mode[] = ['overview', 'territory', 'figure', 'battle', 'events'];
 
 interface Link {
   mode?: Mode;
@@ -16,6 +18,7 @@ interface Link {
   figure?: string;
   step?: number;
   lineage?: string;
+  battle?: string;
 }
 
 function parse(hash: string): Link {
@@ -33,6 +36,8 @@ function parse(hash: string): Link {
   if (p.has('s') && Number.isInteger(step) && step >= 0) link.step = step;
   const lineage = p.get('l');
   if (lineage && LINEAGE_BY_ID.has(lineage)) link.lineage = lineage;
+  const battle = p.get('b');
+  if (battle && BATTLE_BY_ID.has(battle)) link.battle = battle;
   return link;
 }
 
@@ -43,7 +48,7 @@ export const hasDeepLink = () => Object.keys(initial).length > 0;
 function apply(link: Link) {
   const s = useAtlas.getState();
   const engine = getMapEngine();
-  const mode = link.mode ?? (link.figure ? 'figure' : link.lineage ? 'territory' : 'overview');
+  const mode = link.mode ?? (link.figure ? 'figure' : link.battle ? 'battle' : link.lineage ? 'territory' : 'overview');
   s.setMode(mode);
   if (mode === 'figure' && link.figure) {
     const f = FIGURE_BY_ID.get(link.figure)!;
@@ -52,6 +57,8 @@ function apply(link: Link) {
     s.setRouteStep(step);
     s.setYear(f.route[step].year);
     engine?.flyToBounds(f.route.map((w) => w.coord), 4.5, 1600);
+  } else if (mode === 'battle' && link.battle) {
+    openBattleAt(BATTLE_BY_ID.get(link.battle)!, link.step ?? 0);
   } else if (mode === 'territory' && link.lineage) {
     s.openLineage(link.lineage);
     if (link.year !== undefined) s.setYear(link.year);
@@ -70,6 +77,10 @@ function serialize(): string {
   if (s.mode === 'figure' && s.figureId) {
     p.set('f', s.figureId);
     const step = Math.round(s.routeStep);
+    if (step > 0) p.set('s', String(step));
+  } else if (s.mode === 'battle' && s.battleId) {
+    p.set('b', s.battleId);
+    const step = Math.round(s.battleStep);
     if (step > 0) p.set('s', String(step));
   } else if (s.mode === 'territory' && s.lineageId) {
     p.set('l', s.lineageId);
@@ -95,7 +106,7 @@ export function useUrlState() {
     };
     const unsub = useAtlas.subscribe((s, prev) => {
       if (s.playing && s.holdUntil === null) return;
-      if (s.mode !== prev.mode || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
+      if (s.mode !== prev.mode || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
     });
     const onHash = () => apply(parse(location.hash));
     window.addEventListener('hashchange', onHash);

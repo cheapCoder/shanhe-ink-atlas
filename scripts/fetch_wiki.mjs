@@ -1,15 +1,18 @@
 // 素材抓取：维基百科摘要（规范链接、Wikidata 编号、主图）→ Commons 许可信息 → 本地 WebP
 // 只采用 Wikimedia Commons 上的自由许可图片；结果写入 src/data/generated/media.json
-// 覆盖三类条目：大事、人物，以及行迹站点的 wiki 条目（topics，以英文条目名为键，多位人物到过同一处时共用一张图）
-// 用法：node scripts/fetch_wiki.mjs [--force]
+// 覆盖三类条目：大事、人物，以及行迹站点、战役与战局阶段的 wiki 条目（topics，以英文条目名为键，多处引用同一条目时共用一张图）
+// 用法：node scripts/fetch_wiki.mjs [--force] [--battles]
+//       --battles 只抓战役与战局阶段的条目，并入现有结果，其余条目原样保留
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { EVENTS } from '../src/data/events/index.ts';
 import { FIGURES } from '../src/data/figures/index.ts';
+import { BATTLES } from '../src/data/battles/index.ts';
 import { IMAGE_OVERRIDES } from './media_overrides.mjs';
 
 const FORCE = process.argv.includes('--force');
+const ONLY_BATTLES = process.argv.includes('--battles');
 const UA = 'ShanheMoshi/1.0 (educational offline history atlas build script)';
 const OUT_JSON = 'src/data/generated/media.json';
 const IMG_DIR = 'public/images';
@@ -24,7 +27,18 @@ const previous = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, 
 // 站点条目：按英文条目名去重；文件名取条目名的小写连字符形式
 const slug = (title) => title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
 const topicByTitle = new Map();
-for (const f of FIGURES) for (const p of f.route) if (p.wiki?.en && !topicByTitle.has(p.wiki.en)) topicByTitle.set(p.wiki.en, { id: p.wiki.en, file: slug(p.wiki.en), wiki: p.wiki });
+const addTopic = (wiki) => {
+  if (wiki?.en && !topicByTitle.has(wiki.en)) topicByTitle.set(wiki.en, { id: wiki.en, file: slug(wiki.en), wiki });
+};
+for (const f of FIGURES) for (const p of f.route) addTopic(p.wiki);
+// 战役：题图取战役条目，各阶段取阶段条目（战地纪事的条目只作延伸阅读，不抓图）
+const battleTopics = new Set();
+for (const b of BATTLES) {
+  for (const w of [b.wiki, ...b.phases.map((p) => p.wiki)]) {
+    addTopic(w);
+    if (w?.en) battleTopics.add(w.en);
+  }
+}
 const TOPICS = [...topicByTitle.values()];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -191,9 +205,17 @@ async function runAll(kind, items, concurrency = 2) {
   return { out, problems };
 }
 
-const ev = await runAll('events', EVENTS);
-const fg = await runAll('figures', FIGURES);
-const tp = await runAll('topics', TOPICS);
-fs.writeFileSync(OUT_JSON, JSON.stringify({ generatedAt: new Date().toISOString(), events: ev.out, figures: fg.out, topics: tp.out }, null, 1));
-console.log(`\n写入 ${OUT_JSON}：大事 ${EVENTS.length}、人物 ${FIGURES.length}、站点条目 ${TOPICS.length}`);
-for (const p of [...ev.problems, ...fg.problems, ...tp.problems]) console.log('  ⚠', p);
+if (ONLY_BATTLES) {
+  const tp = await runAll('topics', TOPICS.filter((t) => battleTopics.has(t.id)));
+  const topics = { ...(previous.topics ?? {}), ...tp.out };
+  fs.writeFileSync(OUT_JSON, JSON.stringify({ ...previous, generatedAt: new Date().toISOString(), topics }, null, 1));
+  console.log(`\n写入 ${OUT_JSON}：战役条目 ${battleTopics.size}`);
+  for (const p of tp.problems) console.log('  ⚠', p);
+} else {
+  const ev = await runAll('events', EVENTS);
+  const fg = await runAll('figures', FIGURES);
+  const tp = await runAll('topics', TOPICS);
+  fs.writeFileSync(OUT_JSON, JSON.stringify({ generatedAt: new Date().toISOString(), events: ev.out, figures: fg.out, topics: tp.out }, null, 1));
+  console.log(`\n写入 ${OUT_JSON}：大事 ${EVENTS.length}、人物 ${FIGURES.length}、站点与战役条目 ${TOPICS.length}`);
+  for (const p of [...ev.problems, ...fg.problems, ...tp.problems]) console.log('  ⚠', p);
+}

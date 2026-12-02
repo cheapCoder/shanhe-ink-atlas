@@ -183,6 +183,19 @@
   white-space: nowrap;
 }
 
+@media (min-width: 761px) and (max-width: 1400px) {
+  .app--en .mode-tabs__tab {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .app--en .mode-tabs__tab {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .app--en .mode-tabs__tab {
     padding: 4px 6px 8px;
