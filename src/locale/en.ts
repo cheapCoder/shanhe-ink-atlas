@@ -103,6 +103,7 @@ export const en: Record<LocaleKey, string> = {
   site_landing: 'Landing',
   site_capture: 'Capture',
   site_crossing: 'Crossing',
+  site_junction: 'Link-up',
   site_treaty: 'Truce or treaty',
 
   figure_route: 'Life journey',

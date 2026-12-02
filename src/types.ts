@@ -83,8 +83,8 @@ export interface BattleSide {
   name: Text;
 }
 
-// 战地纪事的种类：会战、围城、登陆、攻克、渡河、议和与停战
-export type BattleSiteKind = 'battle' | 'siege' | 'landing' | 'capture' | 'crossing' | 'treaty';
+// 战地纪事的种类：会战、围城、登陆、攻克、渡河、会师、议和与停战
+export type BattleSiteKind = 'battle' | 'siege' | 'landing' | 'capture' | 'crossing' | 'junction' | 'treaty';
 
 // 战地纪事：标在地图上的一处战事。side 为主动的一方（决定印色），议和等双方之事可省；
 // event 关联纪事中的一则大事，wiki 为延伸阅读与配图所依据的条目

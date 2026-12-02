@@ -5,7 +5,7 @@ import { getMapEngine } from '@/modules/map_view/mapBus';
 import { battleBox, phaseFocus } from './geometry';
 
 // 战场往往只有几百公里见方，允许比人物路线放得更近
-const MAX_ZOOM = 22;
+const MAX_ZOOM = 28;
 
 export function framePhase(battle: Battle, index: number, duration = 1500) {
   const box = phaseFocus(battle, index);

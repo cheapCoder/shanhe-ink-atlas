@@ -117,6 +117,7 @@ export const zh = {
   site_landing: '登陆',
   site_capture: '攻克',
   site_crossing: '渡河',
+  site_junction: '会师',
   site_treaty: '议和停战',
 
   region_china: '中国',

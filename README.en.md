@@ -19,7 +19,7 @@
 
 </div>
 
-An interactive atlas of world history in the style of Chinese ink-wash painting. From 3200 BCE to the present day, the map plays back the rise and fall of states like a hand scroll being unrolled, pauses at the scene of major events to tell their story, and marks each one with a small animated ink sprite. You can also follow a single nation or civilization through the ages, or trace the lifelong journey of a historical figure. The interface and all content are available in **English and Chinese**.
+An interactive atlas of world history in the style of Chinese ink-wash painting. From 3200 BCE to the present day, the map plays back the rise and fall of states like a hand scroll being unrolled, pauses at the scene of major events to tell their story, and marks each one with a small animated ink sprite. You can also follow a single nation or civilization through the ages, trace the lifelong journey of a historical figure, or watch the front lines of major wars shift phase by phase. The interface and all content are available in **English and Chinese**.
 
 ## Highlights
 
@@ -28,6 +28,7 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
 - 🗺️ **Five millennia of borders** — 62 time slices (54 from historical-basemaps, 8 redrawn for key years such as the Qin unification, the Treaty of Shaoxing and the Ming-Qing transition), cross-faded as time flows.
 - 📜 **219 events** — the camera flies to each site and pauses for a short narration with images and sources. The tour has three depths (Key, More, All); how long it lingers depends on how much there is to read, and it waits while your pointer is on the card.
 - 🧭 **64 lives, 1129 stops** — from Zhang Qian, Xuanzang and Zheng He to Marco Polo, Magellan and Captain Cook. Routes are drawn as curved brush strokes, and every stop tells its story in two or three sentences.
+- ⚔️ **4 wars, 31 phases** — the Chu-Han Contention, the Western Front of the First World War, the Eastern Front of the Second and the Korean War. Front lines are drawn in ink with a wash of colour on each side, earlier lines linger as faint traces, and the front glides from one phase to the next while offensive arrows push forward. Battles, sieges, landings and truces are marked on the map with small seals and link to the events in the chronicle.
 - 🏯 **15 nations and civilizations** — China, Rome, Persia, the Mongols, the Ottomans and more, highlighted in cinnabar with a territory chart. The dynasties on the timeline change with the nation you are looking at.
 - 🎵 **Music that follows the map** — no audio files: a plucked-string improvisation synthesised in the browser, whose scale and timbre shift as the camera moves between East Asia, South Asia, West Asia and Europe.
 - 🔗 **Shareable views** — the address bar records the year, mode and selection, so a copied link opens the same view.
@@ -65,13 +66,14 @@ npm run preview    # preview the production build
 | Overview | Plays back changing borders along the timeline. With *Tour* on, playback flies to events, pauses to narrate, then moves on |
 | Nations | Pick a nation or civilization: its core is highlighted in cinnabar, dependencies dashed, with a territory chart and periods in the side panel; the timeline switches to that nation's chronology |
 | Journeys | Pick a person: the timeline marks their lifespan, the map draws their route leg by leg with a sprite travelling along it, and the panel narrates each stop |
+| Fronts | Pick a war: polity colours fade back, and the map shows each phase's front line (the cinnabar side is one belligerent, the indigo side the other), offensive arrows and the key battles. During playback the front glides from phase to phase, leaving earlier lines as faint ink traces; the panel narrates each phase, and a battle can be opened in the chronicle |
 | Events | All events in chronological order, searchable in either language and filterable by category; click one to fly there |
 
 **Timeline** — world-history eras and the chronology of the nation in view on top (click the nation's name under the year to choose another); time-slice ticks and event marks below. Click or drag to jump to any year. Three playback speeds.
 
 **Tour** — *Key* stops only at turning points, *More* at every major event, *All* at everything; hover a depth to see roughly how long the whole run takes. Dwell time is estimated from the length of the narration, pauses while your pointer is on the card, and can be cut short with *Continue*. Events that follow closely are chained without flying home in between.
 
-**Keyboard** — `Space` play/pause; `←` `→` previous/next event (stop in Journeys mode, period in Nations mode); `Esc` close details or notes.
+**Keyboard** — `Space` play/pause; `←` `→` previous/next event (stop in Journeys mode, phase in Fronts mode, period in Nations mode); `Esc` close details or notes.
 
 **Language and music** — the three small seals at the top right are music on/off, language, and data notes. You can also force a language with `?lang=en` or `?lang=zh`.
 
@@ -82,7 +84,7 @@ In dev mode, open `/?sprites` to browse every ink sprite.
 Content is the most welcome contribution: a missing event, a richer journey, a corrected date or coordinate, a better translation. Both languages of an entry live in the same place, so one entry is one edit.
 
 ```bash
-npm run data:lint   # offline check of every event and figure: fields, both languages, dates, coordinates, cross-references
+npm run data:lint   # offline check of every event, figure and war: fields, both languages, dates, coordinates, cross-references
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and ground rules (the detailed writing guide, in Chinese, is [docs/content-guide.md](docs/content-guide.md)).
@@ -95,15 +97,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and ground rules (the
 | Coastlines, rivers, lakes | [Natural Earth](https://www.naturalearthdata.com/) 1:50m (plus 1:10m historic water bodies) | Public domain |
 | Shaded relief | Natural Earth SR_50M | Public domain |
 | Disputed areas, South China Sea line | Natural Earth 1:10m disputed areas, boundaries and maritime indicators (China point of view) | Public domain |
-| Events and figures | Chinese and English Wikipedia, Wikidata | CC BY-SA 4.0 / CC0 |
+| Events, figures and wars | Chinese and English Wikipedia, Wikidata | CC BY-SA 4.0 / CC0 |
 | Images | Wikimedia Commons, free-licence or public-domain files only | Credited per image |
 
-Every event and figure lists the Wikipedia articles it draws on at the bottom of its card. The in-app notes panel (the 注 seal) lists all sources, the full correction log and the notes on borders.
+Every event, figure and war lists the Wikipedia articles it draws on at the bottom of its card. Front lines are schematic, drawn from the text and maps of those articles; each war explains its sources under *About the front lines*. The in-app notes panel (the 注 seal) lists all sources, the full correction log and the notes on borders.
 
 ## License
 
 - Code, data pipeline and `public/data/borders`: [GPL-3.0](LICENSE)
-- Event and figure text: written from Wikipedia, CC BY-SA 4.0
+- Event, figure and war text: written from Wikipedia, CC BY-SA 4.0
 - Images: each keeps its original Wikimedia Commons licence, credited in the app
 - Coastlines, rivers, lakes and relief: Natural Earth, public domain
 
@@ -116,10 +118,10 @@ npm run data:raw       # download historical-basemaps, Natural Earth vectors and
 npm run data:borders   # borders: clean, correct, redraw, simplify to TopoJSON; write index, areas and correction log
 npm run data:base      # base map: land, lakes (modern reservoirs removed), rivers with names, South China Sea line and islands
 npm run data:relief    # reproject shaded relief into a 4096×2130 ink mountain texture
-npm run data:wiki      # fetch Wikipedia links and Commons images (licence-checked, converted to WebP) for events, figures and journey stops
+npm run data:wiki      # fetch Wikipedia links and Commons images (licence-checked, converted to WebP) for events, figures, journey stops and wars (--battles for wars only)
 npm run data:verify    # cross-check dates, coordinates and birthplaces against Wikidata → docs/verify_report.md
 npm run data:check     # check ring orientation and abnormal areas in the output slices
-npm run data:lint      # offline check of the event and figure content
+npm run data:lint      # offline check of the event, figure and war content
 ```
 
 Events and stops added since the last `data:wiki` run have no image yet; their cards still show the text and article links.
@@ -140,6 +142,7 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 
 - **Map engine** (`src/modules/map_view/engine`) — at rest the map shows crisp layers rendered for the current view (paper, base map, polity washes, water, highlight and labels, each cached). As soon as the camera moves, it switches to a whole-world proxy bitmap prepared on a background thread: each frame just places that bitmap at the current view, and the crisp layers are redrawn and faded back in once the camera settles. Flight smoothness therefore does not depend on how many polities or how much coastline is in view.
 - **Journeys** (`src/modules/figure_route`) — each leg is drawn as an arc, so outbound and return trips along the same road separate naturally; sea legs with intermediate points run through them as a smooth spline.
+- **Fronts** (`src/modules/battle_map`) — each front line is a spline through its recorded points, resampled by arc length to a fixed number of evenly spaced points, so the lines of neighbouring phases can be interpolated point by point and glide during playback; offensive arrows are cut from their splines by progress and taper from tail to head.
 - **Music** (`src/modules/sound`) — Karplus-Strong plucked strings, a flute and a drone synthesised with Web Audio; no audio files.
 - **Languages** (`src/locale`) — interface strings are one file per language; content data keeps both languages side by side and `tx()` picks the current one.
 
@@ -149,12 +152,12 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 scripts/                 data pipeline (download, borders, base map, relief, Wikipedia, verification)
 public/data/borders      time-slice TopoJSON, index, area table, correction log
 public/data/base         land, lakes, rivers, relief texture, South China Sea layer
-public/images            images for events, figures and journey stops (WebP)
-src/data                 events, journeys, lineages, per-nation chronologies, names of polities and places, sources
+public/images            images for events, figures, journey stops and wars (WebP)
+src/data                 events, journeys, wars and front lines, lineages, per-nation chronologies, names of polities and places, sources
 src/locale               interface strings (Chinese, English)
 src/store                global state (zustand)
 src/modules/map_view     Canvas ink-wash map engine: projection, paper, base map, colouring, labels, layer cache, proxy bitmaps
-src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, music, share links, sprites, intro, notes
+src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, music, share links, sprites, intro, notes
 docs/content-guide.md    content writing guide (Chinese)
 ```
 

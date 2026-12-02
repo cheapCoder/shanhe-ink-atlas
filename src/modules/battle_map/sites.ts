@@ -8,6 +8,7 @@ export const SITE_KINDS: Record<BattleSiteKind, { glyph: string; key: LocaleKey 
   landing: { glyph: '登', key: 'site_landing' },
   capture: { glyph: '克', key: 'site_capture' },
   crossing: { glyph: '渡', key: 'site_crossing' },
+  junction: { glyph: '会', key: 'site_junction' },
   treaty: { glyph: '约', key: 'site_treaty' },
 };
 

@@ -269,7 +269,7 @@
   z-index: 2;
 }
 
-.battle-site.is-flip .battle-site__card {
+.battle-site.is-card-flip .battle-site__card {
   left: auto;
   right: 18px;
 }

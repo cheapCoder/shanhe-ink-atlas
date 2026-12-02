@@ -1,4 +1,4 @@
-import { t, tx } from '@/locale';
+import { getLang, t, tx } from '@/locale';
 import type { Battle } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
@@ -8,7 +8,10 @@ import { formatDated } from '@/utils/year';
 import { SITE_KINDS, sideClass } from './sites';
 import './battle.css';
 
+type Box = [number, number, number, number];
+
 const toScreen = (v: View, p: [number, number]) => [p[0] * v.k + v.x, p[1] * v.k + v.y];
+const overlaps = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
 // 地图上的战地纪事：停在某一阶段时，这一阶段的各处战事以小印标出，题写地名；
 // 点开一处，旁边展开日期与经过，关联大事的可一键跳到纪事
@@ -19,22 +22,48 @@ export default function BattleSites({ battle, view }: { battle: Battle; view: Vi
   const at = Math.round(step);
   if (Math.abs(step - at) > 1e-3) return null;
   const sites = battle.phases[at]?.sites ?? [];
+  // 题签择位：先放下全部印，再依次为题签在右、左两侧找空处；挤不下的只留印，悬停时提示地名
+  const zh = getLang() === 'zh';
+  const boxes: Box[] = [];
+  const marks = sites.map((s) => {
+    const [x, y] = toScreen(view, project(s.coord));
+    boxes.push([x - 12, y - 12, x + 12, y + 12]);
+    return { x, y };
+  });
+  const sides = marks.map(({ x, y }, i) => {
+    const name = tx(sites[i].name);
+    const w = zh ? [...name].length * 16 + 10 : name.length * 7.6 + 10;
+    const right: Box = [x + 13, y - 10, x + 13 + w, y + 10];
+    const left: Box = [x - 13 - w, y - 10, x - 13, y + 10];
+    // 靠右边缘的纪事先试左侧，免得被挂轴遮住
+    const order = x > view.width * 0.62 ? [left, right] : [right, left];
+    const free = order.find((b) => !boxes.some((o, j) => j !== i && overlaps(o, b)));
+    if (free) boxes.push(free);
+    return free ? (free === left ? 'left' : 'right') : null;
+  });
   return (
     <>
       {sites.map((s, i) => {
-        const [x, y] = toScreen(view, project(s.coord));
+        const { x, y } = marks[i];
         if (x < -60 || y < -60 || x > view.width + 60 || y > view.height + 60) return null;
         const kind = SITE_KINDS[s.kind];
         const open = focus === i;
         const event = s.event ? EVENT_BY_ID.get(s.event) : undefined;
-        // 靠右边缘的纪事把题签放到左侧，免得被挂轴遮住
-        const flip = x > view.width * 0.62;
+        const flip = sides[i] === 'left' || (sides[i] === null && x > view.width * 0.62);
+        // 展开的经过卡较宽，只按屏幕位置决定朝向：靠右才朝左展开，免得被左侧挂轴挡住
+        const cardFlip = x > view.width * 0.62;
         return (
-          <div key={`${at}-${i}`} className={`battle-site${open ? ' is-open' : ''}${flip ? ' is-flip' : ''}`} style={{ transform: `translate(${x}px, ${y}px)` }}>
-            <button className={`battle-site__seal seal ${sideClass(s.side)}`} onClick={() => setSiteFocus(open ? null : i)} aria-label={`${t(kind.key)}: ${tx(s.name)}`} aria-expanded={open}>
+          <div key={`${at}-${i}`} className={`battle-site${open ? ' is-open' : ''}${flip ? ' is-flip' : ''}${cardFlip ? ' is-card-flip' : ''}`} style={{ transform: `translate(${x}px, ${y}px)`, zIndex: open ? 2 : undefined }}>
+            <button
+              className={`battle-site__seal seal ${sideClass(s.side)}`}
+              onClick={() => setSiteFocus(open ? null : i)}
+              title={sides[i] ? undefined : tx(s.name)}
+              aria-label={`${t(kind.key)}: ${tx(s.name)}`}
+              aria-expanded={open}
+            >
               {kind.glyph}
             </button>
-            {!open && <span className="battle-site__label">{tx(s.name)}</span>}
+            {!open && sides[i] && <span className="battle-site__label">{tx(s.name)}</span>}
             {open && (
               <div className="battle-site__card">
                 <b>{tx(s.name)}</b>
