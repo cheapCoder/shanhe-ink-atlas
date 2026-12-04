@@ -7,3 +7,4 @@ scripts/_*.mjs
 .playwright-cli
 .claude/
 .vercel
+*.local

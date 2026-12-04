@@ -141,6 +141,7 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 - **Map engine** (`src/modules/map_view/engine`) — at rest the map shows crisp layers rendered for the current view (paper, base map, polity washes, water, highlight and labels, each cached). As soon as the camera moves, it switches to a whole-world proxy bitmap prepared on a background thread: each frame just places that bitmap at the current view, and the crisp layers are redrawn and faded back in once the camera settles. Flight smoothness therefore does not depend on how many polities or how much coastline is in view.
 - **Journeys** (`src/modules/figure_route`) — each leg is drawn as an arc, so outbound and return trips along the same road separate naturally; sea legs with intermediate points run through them as a smooth spline.
 - **Music** (`src/modules/sound`) — Karplus-Strong plucked strings, a flute and a drone synthesised with Web Audio; no audio files.
+  You can swap in a looping audio file instead: set `VITE_BGM_URL` at build time to a path relative to the site root (e.g. `audio/bgm.mp3` for a file in `public/audio/`) or a full URL — in `.env.local` locally, or in the project's Environment Variables on Vercel, then redeploy. The synthesised music, and its regional changes, are then switched off. Only use music you have the right to play publicly.
 - **Languages** (`src/locale`) — interface strings are one file per language; content data keeps both languages side by side and `tx()` picks the current one.
 
 ## Project structure
