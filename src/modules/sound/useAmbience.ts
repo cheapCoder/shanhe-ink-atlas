@@ -2,9 +2,15 @@ import { useEffect } from 'react';
 import { useAtlas } from '@/store/useAtlas';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { Ambience, regionAt } from './ambience';
+import { Track, trackUrl } from './track';
 
 let ambience: Ambience | null = null;
 let context: AudioContext | null = null;
+let track: Track | null = null;
+
+// 配置了外部音轨时只放这段音频，不再合成散板，大事停驻时也不敲磬
+const TRACK_URL = trackUrl(import.meta.env.VITE_BGM_URL);
+const TRACK_VOLUME = 0.6;
 
 // 浏览器只允许在用户操作之后发声：首次点击或按键时创建音频上下文
 function ensure(): Ambience | null {
@@ -35,6 +41,7 @@ export function useAmbience() {
   const started = useAtlas((s) => s.started);
 
   useEffect(() => {
+    if (TRACK_URL) return trackEffect(TRACK_URL, sound, started);
     if (!sound) {
       ambience?.fade(0, 0.6);
       return;
@@ -74,4 +81,30 @@ export function useAmbience() {
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [sound, started]);
+}
+
+// 外部音轨的开关：与合成配乐一样，等到用户操作之后才发声，页面隐藏时渐弱暂停
+function trackEffect(url: string, sound: boolean, started: boolean): (() => void) | undefined {
+  if (!sound) {
+    track?.fade(0, 0.6);
+    return;
+  }
+  const wake = () => {
+    track ??= new Track(url);
+    if (!document.hidden) track.fade(TRACK_VOLUME);
+  };
+  const onVisibility = () => {
+    if (!track) return;
+    if (document.hidden) track.fade(0, 0.4);
+    else track.fade(TRACK_VOLUME);
+  };
+  if (started) wake();
+  window.addEventListener('pointerdown', wake);
+  window.addEventListener('keydown', wake);
+  document.addEventListener('visibilitychange', onVisibility);
+  return () => {
+    window.removeEventListener('pointerdown', wake);
+    window.removeEventListener('keydown', wake);
+    document.removeEventListener('visibilitychange', onVisibility);
+  };
 }
