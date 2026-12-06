@@ -6,6 +6,7 @@ import { EVENTS } from '@/data/events';
 import { CHRONOLOGIES, WORLD_ERAS, type Period } from '@/data/chronology';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
+import { BATTLE_BY_ID } from '@/data/battles';
 import { formatRange, formatYear, formatYearShort } from '@/utils/year';
 import { useSnapshotMeta, useEngine } from '@/modules/map_view/useMapState';
 import { lineageSpan } from '@/modules/territory/lineage';
@@ -46,8 +47,8 @@ export default function Timeline() {
   const track = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{ x: number; year: number } | null>(null);
   const [trackWidth, setTrackWidth] = useState(0);
-  const { playing, speed, tour, tourDepth, mode, figureId, lineageId } = useAtlas(
-    useShallow((s) => ({ playing: s.playing, speed: s.speed, tour: s.tour, tourDepth: s.tourDepth, mode: s.mode, figureId: s.figureId, lineageId: s.lineageId })),
+  const { playing, speed, tour, tourDepth, mode, figureId, lineageId, battleId } = useAtlas(
+    useShallow((s) => ({ playing: s.playing, speed: s.speed, tour: s.tour, tourDepth: s.tourDepth, mode: s.mode, figureId: s.figureId, lineageId: s.lineageId, battleId: s.battleId })),
   );
   const { togglePlay, setSpeed, setTour, setTourDepth, setYear, setPlaying } = useAtlas.getState();
   const engine = useEngine();
@@ -86,18 +87,20 @@ export default function Timeline() {
     return () => observer.disconnect();
   }, []);
 
-  // 人物模式显示生卒区间，疆域模式显示谱系存续区间
+  // 人物模式显示生卒区间，战役模式显示战事起讫，疆域模式显示谱系存续区间
 
   const band = useMemo(() => {
     const f = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
     if (f) return { from: f.birth, to: f.death, label: tx(f.name) };
+    const b = mode === 'battle' && battleId ? BATTLE_BY_ID.get(battleId) : null;
+    if (b) return { from: b.from, to: Math.max(b.to, b.from + 1), label: tx(b.name) };
     const l = mode === 'territory' && lineageId ? LINEAGE_BY_ID.get(lineageId) : null;
     if (l) {
       const [a, b] = lineageSpan(l);
       return { from: a, to: Math.max(b, a + 1), label: tx(l.name) };
     }
     return null;
-  }, [mode, figureId, lineageId]);
+  }, [mode, figureId, lineageId, battleId]);
 
   const yearAt = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();

@@ -10,6 +10,8 @@ import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { routeHead } from '@/modules/figure_route/routePainter';
+import { BATTLE_BY_ID } from '@/data/battles';
+import BattleSites from '@/modules/battle_map/BattleSites';
 import { formatYearShort } from '@/utils/year';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import './mapOverlay.css';
@@ -43,16 +45,17 @@ function Marker({ e, view, active, fade }: { e: HistoryEvent; view: View; active
   );
 }
 
-// 地图浮层：随时间浮现的大事印记、当前事件的动画精灵、人物路线上的行进精灵与站点题签
+// 地图浮层：随时间浮现的大事印记、当前事件的动画精灵、人物路线上的行进精灵与站点题签、战役的战地纪事
 export default function MapOverlay() {
   const view = useMapView();
-  const { year, mode, eventId, figureId, routeStep } = useAtlas(
-    useShallow((s) => ({ year: s.year, mode: s.mode, eventId: s.eventId, figureId: s.figureId, routeStep: s.routeStep })),
+  const { year, mode, eventId, figureId, routeStep, battleId } = useAtlas(
+    useShallow((s) => ({ year: s.year, mode: s.mode, eventId: s.eventId, figureId: s.figureId, routeStep: s.routeStep, battleId: s.battleId })),
   );
   if (!view) return null;
   const now = yearToT(year);
   const browsing = mode === 'overview' || mode === 'events';
   const figure = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
+  const battle = mode === 'battle' && battleId ? BATTLE_BY_ID.get(battleId) : null;
 
   const markers = browsing
     ? EVENTS.flatMap((e) => {
@@ -77,6 +80,7 @@ export default function MapOverlay() {
       {markers.map((m) => (
         <Marker key={m.e.id} e={m.e} view={view} active={m.active} fade={m.fade} />
       ))}
+      {battle && <BattleSites battle={battle} view={view} />}
       {figure && head && (
         <div className="route-head" style={{ transform: `translate(${hx}px, ${hy}px)` }}>
           <span style={{ transform: flip ? 'scaleX(-1)' : undefined }}>

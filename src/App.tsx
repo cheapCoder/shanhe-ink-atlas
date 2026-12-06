@@ -17,6 +17,7 @@ import { usePlayback } from '@/modules/playback/usePlayback';
 import { useHotkeys } from '@/modules/playback/useHotkeys';
 import { usePanelPadding } from '@/modules/map_view/usePanelPadding';
 import { useRoutePainter } from '@/modules/figure_route/useRoutePainter';
+import { useBattlePainter } from '@/modules/battle_map/useBattlePainter';
 import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
 import { useUrlState } from '@/modules/share/urlState';
 import { useAmbience } from '@/modules/sound/useAmbience';
@@ -27,6 +28,7 @@ export default function App() {
   useHotkeys();
   usePanelPadding();
   useRoutePainter();
+  useBattlePainter();
   useTerritoryFraming();
   useUrlState();
   useAmbience();

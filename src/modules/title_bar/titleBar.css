@@ -273,6 +273,33 @@
   color: var(--cinnabar-deep);
 }
 
+/* 中等宽度：五个模式标签加三枚小印放不进年份右侧的空当，先收窄标签，再把年份挪到左上角题名旁 */
+@media (min-width: 761px) and (max-width: 1400px) {
+  .mode-tabs__tab {
+    padding: 6px 9px 10px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1260px) {
+  .year-banner {
+    left: 132px;
+    transform: none;
+    text-align: left;
+  }
+
+  .year-banner__main,
+  .year-banner__meta {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .mode-tabs__tab {
+    padding: 6px 6px 10px;
+    font-size: 19px;
+  }
+}
+
 @media (max-width: 760px) {
   .title-seal {
     top: 12px;
