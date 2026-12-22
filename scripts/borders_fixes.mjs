@@ -43,6 +43,8 @@ const WEST_SECTOR = { admin: 'India', box: [76, 29, 81.5, 34] };
 
 // 原数据中上述地区被划出中国的年份，及该年份（校勘更名后）中国政权的要素名；1912、1949 两幅合成切片从 1914、1960 移植，随之修正
 const CHINA_YEARS = [
+  ...[1650, 1700, 1715].map((year) => [year, 'Manchu Empire']),
+  ...[1783, 1800].map((year) => [year, 'Qing Empire']),
   ...[1815, 1878, 1880, 1900].map((year) => [year, 'Manchu Empire']),
   ...[1914, 1920, 1930, 1938].map((year) => [year, 'Republic of China']),
   ...[1945, 1960, 1994, 2000, 2010].map((year) => [year, 'China']),
@@ -50,16 +52,147 @@ const CHINA_YEARS = [
 
 const zhwiki = (title) => `https://zh.wikipedia.org/wiki/${encodeURIComponent(title)}`;
 
+// 国务院新闻办公室《新疆的若干历史问题》白皮书（2019 年 7 月）
+const XINJIANG_PAPER = 'https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm';
+
+// 库页岛（避开黑龙江口的大陆一侧）
+const SAKHALIN_AREA = [[141.55, 45.7], [143.9, 45.7], [145.2, 49.0], [143.6, 54.7], [142.0, 54.7], [141.6, 53.4], [141.62, 51.9], [141.3, 50.0], [141.55, 45.7]];
+
+// 敦煌：东接酒泉，西至玉门关、阳关，南抵阿尔金山与祁连山
+const DUNHUANG_AREA = [[93.0, 39.3], [93.0, 40.9], [95.5, 41.4], [98.6, 41.1], [99.6, 39.6], [98.6, 38.9], [96.0, 39.1], [93.0, 39.3]];
+
+// 天山以南至昆仑山，兼及吐鲁番、哈密与天山北麓东段（车师、庭州），西至葱岭；自西向东再折回
+const WESTERN_REGIONS_AREA = [
+  [73.6, 39.6], [74.9, 40.5], [76.5, 40.9], [78.2, 41.4], [80.2, 42.1], [82.5, 42.5], [84.5, 43.0], [86.0, 43.5], [87.0, 44.4], [90.5, 44.6], [93.5, 44.2],
+  [95.6, 43.3], [96.4, 42.2], [95.5, 41.4], [93.0, 40.9], [93.0, 39.3], [90.5, 38.6], [87.5, 37.6], [85.0, 36.9], [82.0, 36.2], [79.5, 35.9], [77.8, 36.2], [76.0, 36.9],
+  [75.0, 37.3], [73.8, 38.3], [73.6, 39.6],
+];
+
+// 1815 年仍属清而原数据划归俄国、中亚的两处（黑龙江以北与乌苏里江以东、巴尔喀什湖以东以南）之间，两年边界的描绘略有出入，不借
+const SIBERIAN_BORDER = [85, 47, 119, 57];
+
 // 哈塔伊（伊斯肯德伦地区）的大致范围
 const HATAY = [35.6, 35.75, 36.75, 37.0];
 
 // 年份内的单条修正。op 取值：
 // rename：更名；merge：并入另一政权；splitByLine：按线拆分（side 为线的“北/东”侧取名 a，另一侧取名 b）；
 // borrow：借用其他年代的同一地域几何（clip 到 within 指定的现有要素范围内）；
-// claimLand：以陆地轮廓补缺失岛屿；transfer：把 claim 范围从现有政权中划出，并入 into；
+// claimLand：在无人认领处按陆地轮廓补绘岛屿或一地（area 为大致范围，subject 注明所属）；draw：同上，但不论原先属谁；transfer：把 claim 范围从现有政权中划出，并入 into；
 // view：把中国视角数据中 country 国（ADM0_A3）落在 within 境内的部分改归 into。
 // borrow 可用 skip（[西, 南, 东, 北]）留出不借的范围
 export const fixes = [
+  {
+    year: -100, op: 'merge', from: 'Nan-Yue', into: 'Han Empire',
+    note: '汉武帝于公元前 111 年灭南越，在其地设郡；原数据在公元前 100 年仍将南越单列。',
+    noteEn: 'Emperor Wu of Han conquered Nanyue in 111 BC and set up commanderies there; the source data still lists Nanyue separately in 100 BC.',
+    source: zhwiki('南越国'),
+  },
+  {
+    year: -100, op: 'merge', from: 'Min-Yue', into: 'Han Empire',
+    note: '闽越于公元前 110 年为汉所灭；原数据在公元前 100 年仍将其单列。',
+    noteEn: 'Minyue was conquered by the Han in 110 BC; the source data still lists it separately in 100 BC.',
+    source: zhwiki('闽越'),
+  },
+  {
+    year: -100, op: 'borrow', from: -1, source_name: 'Han', within: 'Xiongnu', name: 'Han Empire',
+    note: '公元前 127 年至前 119 年汉三次出兵重创匈奴，并先后设武威、张掖、酒泉、敦煌四郡。原数据将河西与边塞以南划入匈奴，借用公元前 1 年汉的范围改正（示意）。',
+    noteEn: 'Between 127 and 119 BC the Han struck the Xiongnu in three great campaigns and went on to set up the commanderies of Wuwei, Zhangye, Jiuquan and Dunhuang. The source data gives the Hexi Corridor and land south of the frontier to the Xiongnu; the Han extent of 1 BC is borrowed to correct it (schematic).',
+    source: XINJIANG_PAPER,
+  },
+  {
+    year: -100, op: 'borrow', from: -1, source_name: 'Han', name: 'Han Empire',
+    note: '汉于公元前 109 年在滇地置益州郡，次年灭卫满朝鲜、在其旧地设乐浪等郡，原数据均留白。借用公元前 1 年汉的范围补足（示意）。',
+    noteEn: "In 109 BC the Han set up Yizhou Commandery in the land of Dian (Yunnan), and the next year conquered Wiman Joseon and set up Lelang and other commanderies in its place; the source data leaves these areas blank. The Han extent of 1 BC is borrowed to fill them (schematic).",
+    source: zhwiki('汉四郡'),
+  },
+  {
+    year: -1, op: 'borrow', from: 100, source_name: 'Han', within: 'Koguryo', name: 'Han',
+    note: '公元前 108 年至公元 313 年，朝鲜半岛西北部为汉所置乐浪郡（郡治在今平壤）；原数据将其划入高句丽。借用公元 100 年汉的范围改正（示意）。',
+    noteEn: 'From 108 BC to AD 313 the northwest of the Korean Peninsula was Lelang Commandery, set up by the Han with its seat at present-day Pyongyang; the source data assigns it to Goguryeo. The Han extent of AD 100 is borrowed to correct it (schematic).',
+    source: zhwiki('乐浪郡'),
+  },
+  ...[[-1, 'Han'], [100, 'Han'], [200, 'Han'], [300, 'Jin'], [400, 'Sixteen Kingdoms'], [500, 'Toba Wei'], [600, 'Sui Empire']].map(([year, into]) => ({
+    year, op: 'claimLand', land: '敦煌', area: DUNHUANG_AREA, into,
+    note: '敦煌为西汉所置河西四郡之一，此后历代沿置郡、镇或州，原数据于此留白。补绘范围为示意。',
+    noteEn: 'Dunhuang was one of the four Hexi commanderies set up by the Western Han and was kept as a commandery, garrison or prefecture by later dynasties; the source data leaves it blank. The extent drawn here is schematic.',
+    source: zhwiki('敦煌郡'),
+  })),
+  ...[-1, 100].map((year) => ({
+    year, op: 'claimLand', land: '西域', area: WESTERN_REGIONS_AREA, into: 'Protectorate of the Western Regions', subject: 'Han',
+    note: '公元前 60 年西汉统一西域，设西域都护府管理其地，东汉沿置，公元 123 年改为西域长史府；原数据于此留白。只绘天山以南与天山北麓东段，范围为示意。',
+    noteEn: 'In 60 BC the Western Han unified the Western Regions and set up the Protectorate of the Western Regions to govern them; the Eastern Han restored it and in AD 123 replaced it with the office of the Chief Official. The source data leaves the area blank. Only the lands south of the Tianshan and the eastern part of its northern foothills are drawn, schematically.',
+    source: XINJIANG_PAPER,
+  })),
+  {
+    year: 700, op: 'draw', land: '西域', area: WESTERN_REGIONS_AREA, into: 'Anxi Protectorate', subject: 'Tang Empire',
+    note: '唐先后设安西大都护府和北庭大都护府，统辖天山南北；692 年收复安西四镇后，安西的治所在龟兹。原数据将此地标为回鹘、葛逻禄与吐蕃，而回鹘西迁在 9 世纪中叶。范围为示意。',
+    noteEn: 'The Tang set up the Anxi and Beiting protectorates to govern the lands north and south of the Tianshan; after the Four Garrisons of Anxi were retaken in 692 the seat of Anxi was at Kucha. The source data marks the area as Uyghur, Karluk and Tibetan, but the westward migration of the Uyghurs dates from the mid-9th century. The extent is schematic.',
+    source: XINJIANG_PAPER,
+  },
+  {
+    year: 700, op: 'draw', land: '敦煌', area: DUNHUANG_AREA, into: 'Tang Empire',
+    note: '唐于 633 年改敦煌所在的西沙州为沙州；原数据将其划入葛逻禄。范围为示意。',
+    noteEn: 'In 633 the Tang renamed the prefecture at Dunhuang Shazhou; the source data assigns it to the Karluks. The extent is schematic.',
+    source: zhwiki('敦煌郡'),
+  },
+  {
+    year: 400, op: 'borrow', from: 500, source_name: 'Koguryo', within: 'Sixteen Kingdoms', name: 'Koguryo',
+    note: '乐浪、带方二郡于 313 年为高句丽所据，公元 400 年平壤一带属高句丽；原数据将其划入十六国。借用公元 500 年高句丽的范围改正（示意）。',
+    noteEn: 'Goguryeo took over the Lelang and Daifang commanderies in 313, so in AD 400 the area around Pyongyang belonged to Goguryeo; the source data assigns it to the Sixteen Kingdoms. The Goguryeo extent of AD 500 is borrowed to correct it (schematic).',
+    source: zhwiki('汉四郡'),
+  },
+  {
+    year: 700, op: 'merge', from: 'Paekche', into: 'Silla',
+    note: '百济于 660 年灭亡，676 年后新罗据有朝鲜半岛中南部；原数据在 700 年仍绘三国并立。',
+    noteEn: 'Baekje fell in 660, and after 676 Silla held the centre and south of the Korean Peninsula; the source data still draws the three kingdoms in 700.',
+    source: zhwiki('统一新罗'),
+  },
+  {
+    year: 700, op: 'borrow', from: 800, source_name: 'Silia', within: 'Koguryo', name: 'Silla',
+    note: '高句丽于 668 年灭亡，大同江以南后为新罗所有；原数据在 700 年仍绘高句丽。借用公元 800 年新罗的范围改正（示意）。',
+    noteEn: 'Goguryeo fell in 668, and the land south of the Taedong River later became part of Silla; the source data still draws Goguryeo in 700. The Silla extent of AD 800 is borrowed to correct it (schematic).',
+    source: zhwiki('统一新罗'),
+  },
+  {
+    year: 700, op: 'rename', from: 'Koguryo', to: 'Parhae',
+    note: '大祚荣于 698 年建立渤海国；原数据在 700 年仍将其地标为高句丽。范围为示意。',
+    noteEn: 'Dae Jo-yeong founded Balhae in 698; the source data still labels the area Goguryeo in 700. The extent is schematic.',
+    source: zhwiki('渤海国'),
+  },
+  {
+    year: 700, op: 'merge', from: 'Uyghurs', into: 'Tufan Empire',
+    note: '祁连山以南、柴达木一带为吐谷浑故地，663 年为吐蕃所并；原数据标为回鹘，而回鹘西迁在 9 世纪中叶。',
+    noteEn: 'The area south of the Qilian Mountains and around the Qaidam Basin was the former land of Tuyuhun, conquered by Tibet in 663; the source data labels it Uyghur, but the westward migration of the Uyghurs dates from the mid-9th century.',
+    source: zhwiki('吐谷浑'),
+  },
+  ...[1492, 1500].map((year) => ({
+    year, op: 'rename', from: 'Taiwan', to: 'Taiwanese Tribes',
+    note: '原数据此处的“Taiwan”指岛上的原住民诸部，与 1200 年的切片统一称谓。',
+    noteEn: 'Here "Taiwan" in the source data refers to the indigenous peoples of the island; the name is brought into line with the 1200 slice.',
+    source: zhwiki('台湾原住民族'),
+  })),
+  {
+    year: 1700, op: 'merge', from: 'Dutch Formosa', into: 'Manchu Empire',
+    note: '荷兰人已于 1662 年退出台湾；1683 年清统一台湾，次年设台湾府。原数据在 1700 年仍标荷属。',
+    noteEn: 'The Dutch had left Taiwan in 1662; the Qing reunified Taiwan with the mainland in 1683 and set up Taiwan Prefecture the next year. The source data still shows it as Dutch in 1700.',
+    source: zhwiki('台湾府'),
+  },
+  ...[[1783, 'Qing Empire'], [1800, 'Qing Empire'], [1815, 'Manchu Empire']].map(([year, into]) => ({
+    year, op: 'claimLand', land: '库页岛', area: SAKHALIN_AREA, into,
+    note: '清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年《中俄北京条约》割予俄国。原数据于此留白。',
+    noteEn: 'Under the Qing, Sakhalin was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; it was ceded to Russia under the Convention of Peking of 1860. The source data leaves the island blank.',
+    source: zhwiki('库页岛'),
+  })),
+  ...['Russian Empire', 'central Asian khanates', 'Turan'].map((within) => ({
+    year: 1815, op: 'borrow', from: 1800, source_name: 'Qing Empire', within, name: 'Manchu Empire', skip: SIBERIAN_BORDER,
+    note: within === 'Russian Empire'
+      ? '黑龙江以北、乌苏里江以东约 100 万平方千米的土地，由 1858 年《瑷珲条约》与 1860 年《中俄北京条约》割予俄国，1815 年仍属清。原数据误用了割让之后的边界，借用 1800 年清的范围改正。'
+      : '巴尔喀什湖以东以南约 44 万平方千米的土地，由 1864 年《中俄勘分西北界约记》割予俄国，1815 年仍属清。原数据误用了割让之后的边界，借用 1800 年清的范围改正。',
+    noteEn: within === 'Russian Empire'
+      ? 'About 1 million square km north of the Heilongjiang (Amur) and east of the Ussuri were ceded to Russia under the Treaty of Aigun (1858) and the Convention of Peking (1860), and were still Qing territory in 1815. The source data uses the borders after the cession; the Qing extent of 1800 is borrowed to correct it.'
+      : 'About 440,000 square km east and south of Lake Balkhash were ceded to Russia under the Protocol of Chuguchak (1864) and were still Qing territory in 1815. The source data uses the borders after the cession; the Qing extent of 1800 is borrowed to correct it.',
+    source: zhwiki(within === 'Russian Empire' ? '瑷珲条约' : '中俄勘分西北界约记'),
+  })),
   {
     year: 300, op: 'rename', from: 'Parthian Empire', to: 'Sasanian Empire',
     note: '萨珊王朝于 224 年推翻安息，公元 300 年波斯为萨珊王朝统治。',
@@ -522,10 +655,14 @@ export const fixes = [
   // 中印边界：原数据把藏南与西段、中段的争议地区划给阿萨姆、英属印度或印度，按中国政府立场并入中国；须在上面的更名之后执行
   ...CHINA_YEARS.map(([year, into]) => ({
     year, op: 'transfer', land: '藏南地区', claim: SOUTH_TIBET, into,
-    note: year < 1914
+    note: year < 1815
+      ? '藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。'
+      : year < 1914
       ? '藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。'
       : '1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。',
-    noteEn: year < 1914
+    noteEn: year < 1815
+      ? 'South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
+      : year < 1914
       ? 'South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the "Outer Line" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
       : 'In 1914 British India unilaterally drew the "McMahon Line", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).',
     source: zhwiki('藏南地区'),

@@ -39,6 +39,22 @@ describe('近现代切片', () => {
     return features.find((f) => geoContains(f, at))?.properties.n;
   };
 
+  it('中国历代疆域：关键地点归属', () => {
+    for (const [year, name, at, whose] of [
+      [-100, '福州', [119.3, 26.05], 'Han Empire'],
+      [-100, '敦煌', [94.66, 40.14], 'Han Empire'],
+      [-1, '库车', [82.96, 41.7], 'Protectorate of the Western Regions'],
+      [700, '库车', [82.96, 41.7], 'Anxi Protectorate'],
+      [700, '敦煌', [94.66, 40.14], 'Tang Empire'],
+      [1700, '台南', [120.3, 23.1], 'Manchu Empire'],
+      [1800, '库页岛', [142.7, 50], 'Qing Empire'],
+      [1815, '海参崴', [131.9, 43.2], 'Manchu Empire'],
+      [1815, '伯力', [135.1, 48.5], 'Manchu Empire'],
+      [1815, '香港', [114.17, 22.4], 'Manchu Empire'],
+      [1880, '海参崴', [131.9, 43.2], 'Russian Empire'],
+    ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
+  });
+
   it('西亚与南亚：国家不早于建立之年出现', () => {
     expect(holder(1938, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');
     expect(holder(1945, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');

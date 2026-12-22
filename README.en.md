@@ -142,6 +142,7 @@ Raw data lives in `data_raw/` (not committed). Run these in order to rebuild eve
 
 ```bash
 npm run data:raw       # download historical-basemaps, Natural Earth vectors and SR_50M relief
+npm run data:patch     # borders: apply only newly written fixes to the existing slices (the everyday command)
 npm run data:borders   # borders: clean, correct, redraw, simplify to TopoJSON; write index, areas and correction log
 npm run data:base      # base map: land, lakes (modern reservoirs removed), rivers with names, South China Sea line and islands
 npm run data:relief    # reproject shaded relief into a 4096×2130 ink mountain texture

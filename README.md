@@ -146,6 +146,7 @@ npm run data:lint   # 离线检查全部大事、人物与战役：字段、双�
 
 ```bash
 npm run data:raw       # 下载 historical-basemaps、Natural Earth 矢量与 SR_50M 晕渲
+npm run data:patch     # 疆域：只把新写的校勘施加到现有切片上，别处不动（平时用这一条）
 npm run data:borders   # 疆域：清理、校勘、补绘、简化为 TopoJSON，输出切片索引、面积表、校勘记录
 npm run data:base      # 底图：陆地、湖泊（剔除现代水库）、河流及中文河名，南海断续线与南海诸岛
 npm run data:relief    # 晕渲地形重投影为 4096×2130 的墨色山体纹理

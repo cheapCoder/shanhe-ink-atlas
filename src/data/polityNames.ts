@@ -13,7 +13,7 @@ const EAST_ASIA: Record<string, string> = {
   Tibet: '西藏', 'Tibetan Empire': '吐蕃', 'Tufan Empire': '吐蕃', Tibetans: '藏人诸部', 'Proto-Tibetan cultures': '原始藏人文化',
   'Zhangzhung Kingdom': '象雄', 'Nan Chao': '南诏', 'Nan-Zhao': '南诏', 'Dali Kingdom': '大理', 'Min-Yue': '闽越', 'Nan-Yue': '南越', Yue: '越',
   Xiongnu: '匈奴', 'Southern Xiongnu': '南匈奴', 'Donghu tribes': '东胡', Yuezhi: '月氏', Ruanruan: '柔然', Göktürks: '突厥',
-  'Western Gokturk Khaganate': '西突厥', Uyghurs: '回鹘', Karluks: '葛逻禄', Kurykans: '骨利干', Yueban: '悦般', Khitans: '契丹',
+  'Western Gokturk Khaganate': '西突厥', Uyghurs: '回鹘', 'Protectorate of the Western Regions': '西域都护府', 'Anxi Protectorate': '安西都护府', Karluks: '葛逻禄', Kurykans: '骨利干', Yueban: '悦般', Khitans: '契丹',
   'Kara Khitai Khaganate': '西辽', 'Mongol tribes': '蒙古诸部', Mongols: '蒙古诸部', 'Mongol Empire': '大蒙古国', Mongolia: '蒙古',
   'Jurchen tribes': '女真诸部', Oirats: '瓦剌', 'Oirat Confederation': '瓦剌', Moghulistan: '东察合台汗国', 'Chagatai Khanate': '察合台汗国',
   'Yarkent Khanate': '叶尔羌汗国', 'Dzungar Khanate': '准噶尔汗国', Khalkha: '喀尔喀蒙古',
