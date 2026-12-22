@@ -73,6 +73,13 @@
   color: var(--ink-3);
 }
 
+.country-card__area-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
 .area-chart {
   position: relative;
 }
@@ -151,9 +158,16 @@
   font-size: 13px;
 }
 
-.country-card__play {
+.country-card__actions {
+  display: flex;
+  gap: 8px;
   margin-top: 14px;
-  width: 100%;
+}
+
+.country-card__actions .ink-button {
+  flex: 1 1 auto;
+  padding: 0 12px;
+  white-space: nowrap;
 }
 
 .country-card__periods {

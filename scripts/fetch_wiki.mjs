@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import { EVENTS } from '../src/data/events/index.ts';
 import { FIGURES } from '../src/data/figures/index.ts';
 import { BATTLES } from '../src/data/battles/index.ts';
-import { IMAGE_OVERRIDES } from './media_overrides.mjs';
+import { CREDIT_OVERRIDES, IMAGE_OVERRIDES } from './media_overrides.mjs';
 import { getBuffer, lookupFiles, lookupPages, sleep } from './lib/wiki_api.mjs';
 
 const FORCE = process.argv.includes('--force');
@@ -111,7 +111,7 @@ async function run({ kind, item, e, z, candidates }) {
       await sleep(250);
     }
     const meta = await sharp(abs).metadata();
-    Object.assign(media, { image: rel, width: meta.width, height: meta.height, credit: info.credit, license: info.license, filePage: info.filePage, sourceFile: name });
+    Object.assign(media, { image: rel, width: meta.width, height: meta.height, credit: CREDIT_OVERRIDES[name.replace(/_/g, ' ')] ?? info.credit, license: info.license, filePage: info.filePage, sourceFile: name });
     if (!topic) {
       const thumbRel = rel.replace('.webp', '.thumb.webp');
       const thumbAbs = path.join('public', thumbRel);

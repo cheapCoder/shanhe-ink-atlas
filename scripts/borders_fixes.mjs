@@ -267,6 +267,13 @@ export const fixes = [
     source: zhwiki('东北易帜'),
   })),
   {
+    year: 1938, op: 'borrow', from: 1930, source_name: 'Manchuria', within: 'Empire of Japan', name: 'Republic of China',
+    note: '1931 年九一八事变后日本侵占中国东北，1932 年扶植伪满洲国，中国政府从未承认；1943 年《开罗宣言》规定，日本所窃取于中国之领土，例如东北、台湾、澎湖群岛等，归还中国。原数据把东北画入日本，此处仍作中国领土显示（范围借用 1930 年）。',
+    noteEn: 'After the Mukden Incident of 18 September 1931 Japan occupied Northeast China and in 1932 set up the puppet state of Manchukuo, which the Chinese government never recognized; the Cairo Declaration of 1943 stated that all the territories Japan had stolen from China, such as Northeast China, Taiwan and the Penghu Islands, should be restored to China. The source data draws the Northeast as part of Japan; here it is shown as Chinese territory (extent borrowed from 1930).',
+    // 《台湾问题与新时代中国统一事业》白皮书（2022 年 8 月）
+    source: 'http://ws.china-embassy.gov.cn/sgxw/202208/t20220811_10740813.htm',
+  },
+  {
     year: 1945, op: 'merge', from: 'Manchuria', into: 'China',
     note: '1945 年日本投降，伪满洲国覆灭，东北主权归还中华民国。',
     noteEn: 'With the surrender of Japan in 1945 the puppet state of Manchukuo collapsed, and sovereignty over Northeast China was returned to the Republic of China.',

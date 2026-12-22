@@ -13,11 +13,15 @@ const local = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
 
 const server = await preview({ preview: { port: 4188, host: '127.0.0.1' }, logLevel: 'error' });
 const browser = await chromium.launch(fs.existsSync(local) ? { executablePath: local } : {});
-const url = (lang, hash) => `http://127.0.0.1:4188/?lang=${lang}${hash ? `#${hash}` : ''}`;
+const LOCAL = 'http://127.0.0.1:4188';
+const url = (lang, hash, site = LOCAL) => `${site}/?lang=${lang}${hash ? `#${hash}` : ''}`;
+// 画片上印着网址：以线上域名打开，内容仍取自本地构建
+const LIVE = 'https://shanhe-ink-atlas.vercel.app';
 
-async function open(lang, hash, { width = 1440, height = 810, scale = 1.25, enter = true, ...rest } = {}) {
+async function open(lang, hash, { width = 1440, height = 810, scale = 1.25, enter = true, site = LOCAL, ...rest } = {}) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, ...rest });
-  await page.goto(url(lang, hash));
+  if (site !== LOCAL) await page.route(`${site}/**`, async (route) => route.fulfill({ response: await route.fetch({ url: route.request().url().replace(site, LOCAL) }) }));
+  await page.goto(url(lang, hash, site));
   await page.waitForSelector('.intro__enter:not([disabled])');
   if (enter) {
     await page.click('.intro__enter');
@@ -32,12 +36,16 @@ const save = async (page, name, quality = 82) => {
 };
 
 if (on('shots')) {
+  // 中英文 README 各用本语言的界面，英文版文件名带 .en
   const shots = [
     ['overview', 'zh', 'e=fall-of-constantinople'],
+    ['overview.en', 'en', 'e=fall-of-constantinople'],
     ['territory', 'zh', 'm=territory&l=rome&y=117'],
+    ['territory.en', 'en', 'm=territory&l=rome&y=117'],
     ['figure', 'zh', 'm=figure&f=xuanzang&s=14'],
-    ['battle', 'zh', 'm=battle&b=eastern-front-ww2&s=3'],
-    ['english', 'en', 'm=figure&f=zheng-he&s=9'],
+    ['figure.en', 'en', 'm=figure&f=zheng-he&s=9'],
+    ['battle', 'zh', 'm=battle&b=eastern-front-ww2&s=2'],
+    ['battle.en', 'en', 'm=battle&b=eastern-front-ww2&s=2'],
   ];
   for (const [name, lang, hash] of shots) {
     const page = await open(lang, hash);
@@ -49,25 +57,47 @@ if (on('shots')) {
   await save(intro, 'intro');
   await intro.close();
 
-  const finder = await open('en', 'y=1271');
-  await finder.keyboard.press('/');
-  await finder.keyboard.type('samarkand', { delay: 40 });
-  await finder.waitForTimeout(900);
-  await save(finder, 'search');
-  await finder.close();
+  for (const [name, lang, place] of [['search', 'zh', '撒马尔罕'], ['search.en', 'en', 'samarkand']]) {
+    const finder = await open(lang, 'y=1271');
+    await finder.keyboard.press('/');
+    await finder.locator('.finder input').fill(place);
+    await finder.waitForTimeout(900);
+    await save(finder, name);
+    await finder.close();
+  }
 
-  const share = await open('zh', 'm=figure&f=li-bai');
-  await share.click('.map-controls button:last-child');
-  const card = share.locator('.share__card img');
-  await card.waitFor({ timeout: 30000 });
-  const bytes = await card.evaluate(async (el) => Array.from(new Uint8Array(await (await fetch(el.src)).arrayBuffer())));
-  await sharp(Buffer.from(bytes)).resize({ width: 900 }).webp({ quality: 84, effort: 6 }).toFile(`${OUT}/card.webp`);
-  console.log('card');
-  await share.close();
+  // 识年：日期固定，题目随之固定；第二题落笔后揭晓的样子
+  for (const [name, lang] of [['quiz', 'zh'], ['quiz.en', 'en']]) {
+    const quiz = await browser.newPage({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 1.25 });
+    await quiz.clock.setFixedTime('2026-12-22T09:00:00');
+    await quiz.goto(url(lang, 'quiz'));
+    await quiz.click('.intro__enter:not([disabled])');
+    for (let i = 0; i < 2; i++) await quiz.click('.quiz__lock');
+    await quiz.waitForTimeout(5000);
+    for (let i = 0; i < 46; i++) await quiz.locator('.quiz-scale input').press('PageUp');
+    await quiz.click('.quiz__lock');
+    await quiz.mouse.move(720, 300);
+    await quiz.waitForTimeout(1500);
+    await save(quiz, name);
+    await quiz.close();
+  }
 
-  const phone = await open('zh', 'm=figure&f=zhang-qian&s=6', { width: 390, height: 844, scale: 2, isMobile: true, hasTouch: true });
-  await save(phone, 'mobile');
-  await phone.close();
+  for (const [name, lang, who] of [['card', 'zh', 'li-bai'], ['card.en', 'en', 'marco-polo']]) {
+    const share = await open(lang, `m=figure&f=${who}`, { site: LIVE });
+    await share.click('.map-controls button:last-child');
+    const card = share.locator('.share__card img');
+    await card.waitFor({ timeout: 30000 });
+    const bytes = await card.evaluate(async (el) => Array.from(new Uint8Array(await (await fetch(el.src)).arrayBuffer())));
+    await sharp(Buffer.from(bytes)).resize({ width: 900 }).webp({ quality: 84, effort: 6 }).toFile(`${OUT}/${name}.webp`);
+    console.log(name);
+    await share.close();
+  }
+
+  for (const [name, lang] of [['mobile', 'zh'], ['mobile.en', 'en']]) {
+    const phone = await open(lang, 'm=figure&f=zhang-qian&s=6', { width: 390, height: 844, scale: 2, isMobile: true, hasTouch: true });
+    await save(phone, name);
+    await phone.close();
+  }
 }
 
 if (on('og')) {

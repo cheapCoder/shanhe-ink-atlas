@@ -4,10 +4,11 @@ import type { Lineage, Text } from '../types.ts';
 
 export const LINEAGES: Lineage[] = [
   {
+    // 来源：陆地总面积据中国政府网“中国概况” https://www.gov.cn/guoqing/index.htm
     id: 'china',
     name: { zh: '中国', en: 'China' },
     color: '#d6a640',
-    note: { zh: '以历代中原王朝为本体，同时期的边疆政权与并立王朝作为“并立”淡染。夏、商、西周范围为考古与文献推定的示意。', en: 'The successive dynasties of the Central Plains form the core; contemporary frontier regimes and rival dynasties are tinted lightly as related states. The extents of Xia, Shang and Western Zhou are indicative, inferred from archaeology and texts.' },
+    note: { zh: '以历代中原王朝为本体，同时期的边疆政权与并立王朝作为“并立”淡染。夏、商、西周范围为考古与文献推定的示意。中国陆地总面积约960万平方千米，图上量算值因疆域线简化而略小。', en: 'The successive dynasties of the Central Plains form the core; contemporary frontier regimes and rival dynasties are tinted lightly as related states. The extents of Xia, Shang and Western Zhou are indicative, inferred from archaeology and texts. China\'s total land area is about 9.6 million km²; the figure measured on the map is slightly smaller because its borders are simplified.' },
     members: [
       { from: -2000, to: -2000, names: ['Xia'], label: { zh: '夏', en: 'Xia' } },
       { from: -1500, to: -1500, names: ['Shang'], label: { zh: '商', en: 'Shang' } },
@@ -209,10 +210,15 @@ export const LINEAGES: Lineage[] = [
     ],
   },
   {
+    // 来源：割占台湾据《台湾问题与新时代中国统一事业》白皮书 http://ws.china-embassy.gov.cn/sgxw/202208/t20220811_10740813.htm
     id: 'japan',
     name: { zh: '日本', en: 'Japan' },
     color: '#bb7a4c',
     showcase: 1650,
+    note: {
+      zh: '日本1895年迫使清政府签订《马关条约》割占台湾，1910年吞并朝鲜半岛，1945年战败前的切片把两地涂入日本范围；1945年台湾归还中国。1931年后日本侵占的中国东北仍作中国领土显示。',
+      en: 'In 1895 Japan forced the Qing government to sign the Treaty of Shimonoseki and seized Taiwan, and in 1910 it annexed Korea; slices before its defeat in 1945 tint both as part of Japan. Taiwan was returned to China in 1945. Northeast China, occupied by Japan from 1931, is still shown as Chinese territory.',
+    },
     members: [
       { from: -400, to: 100, names: ['Yayoi'], label: { zh: '弥生时代', en: 'Yayoi period' } },
       { from: 500, to: 700, names: ['Yamato'], label: { zh: '大和', en: 'Yamato' } },

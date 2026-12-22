@@ -10,12 +10,12 @@ import { select } from 'd3-selection';
 import { interpolateZoom } from 'd3-interpolate';
 import { easeCubicInOut } from 'd3-ease';
 import type { Lang, LonLat, SnapshotMeta } from '@/types';
-import { BASE_H, BASE_W, fitView, getCenter, project, toBase, unproject, type Center, type View } from './projection';
+import { BASE_H, BASE_W, fitView, getCenter, project, toBase, unite, unproject, type Box, type Center, type View } from './projection';
 import { SnapshotStore, type Polity, type Snapshot } from './snapshots';
 import { Studio, type Picture, type Priority } from './studio';
 import { LabelSheet, Sheet } from './sheets';
 import { paintPaper } from './paper';
-import { CHINA_SEA_SINCE, drawHover } from './render';
+import { CHINA_SEA_CORNERS, CHINA_SEA_SINCE, PRC, drawHover } from './render';
 import { drawLabels, drawRiverLabels, drawSeaLabels, labelFont, layoutLabels, resetLabelMetrics } from './labels';
 
 export interface EnginePolicy {
@@ -226,15 +226,27 @@ export class MapEngine {
     };
   }
 
-  // 当前切片中高亮政权（一级）的范围，基准平面坐标
-  highlightBounds(): [number, number, number, number] | null {
+  // 一张切片（省略时为当前的）中高亮政权（一级）的范围，基准平面坐标；中华人民共和国连同南海诸岛
+  highlightBounds(snap = this.snap): Box | null {
     const h = this.policy.highlight;
-    if (!this.snap || !h) return null;
-    let box: [number, number, number, number] | null = null;
-    for (const p of this.snap.polities) {
-      if (h(p.name, p.subj, this.snap.meta.year) !== 1) continue;
-      const f = p.frame;
-      box = box ? [Math.min(box[0], f[0]), Math.min(box[1], f[1]), Math.max(box[2], f[2]), Math.max(box[3], f[3])] : [...f];
+    if (!snap || !h) return null;
+    let box: Box | null = null;
+    for (const p of snap.polities) {
+      if (h(p.name, p.subj, snap.meta.year) !== 1) continue;
+      box = unite(box, p.frame);
+      if (p.name !== PRC || snap.year < CHINA_SEA_SINCE) continue;
+      for (const [x, y] of CHINA_SEA_CORNERS.map(project)) box = unite(box, [x, y, x, y]);
+    }
+    return box;
+  }
+
+  // 高亮政权在若干年代里到过的总范围（短片固定取景用）；逐张读切片，每读一张报一次进度
+  async highlightSpan(years: number[], onStep: () => void): Promise<Box | null> {
+    let box: Box | null = null;
+    for (const year of years) {
+      const b = this.highlightBounds(await this.store.load(this.store.metaFor(year)));
+      if (b) box = unite(box, b);
+      onStep();
     }
     return box;
   }
@@ -246,10 +258,14 @@ export class MapEngine {
   }
 
   // 另画一幅静止的画（画片用）：年代、高亮、标注与眼前相同，尺寸与取景自定。
-  // focus 为要框住的范围或居中的一点（基准平面坐标），省略时沿用眼前的取景
-  async still(size: { width: number; height: number; dpr: number }, focus: { box?: [number, number, number, number] | null; at?: [number, number] }, painters: FxPainter[] = []): Promise<{ canvas: HTMLCanvasElement; view: View } | null> {
-    const snap = this.snap;
-    if (!snap) return null;
+  // focus 为要框住的范围或居中的一点（基准平面坐标），省略时沿用眼前的取景；year 省略时为眼前的年代
+  async still(size: { width: number; height: number; dpr: number }, focus: { box?: [number, number, number, number] | null; at?: [number, number] }, painters: FxPainter[] = [], year = this.year): Promise<{ canvas: HTMLCanvasElement; view: View } | null> {
+    if (!this.snap) return null;
+    let snap = this.snap;
+    if (year !== this.year) {
+      snap = await this.store.load(this.store.metaFor(year));
+      await this.loadFonts(this.labelText(snap));
+    }
     const { left, top } = this.insets();
     const seen = this.focusSize();
     // 纵览全图时竖幅装不下整个世界，以欧亚非为中心
@@ -289,7 +305,7 @@ export class MapEngine {
     const ctx = canvas.getContext('2d')!;
     ctx.drawImage(picture, 0, 0);
     if ('close' in picture) picture.close();
-    for (const step of this.writeLabels(ctx, snap, view)) void step;
+    for (const step of this.writeLabels(ctx, snap, view, year)) void step;
     const now = performance.now();
     for (const p of painters) p(ctx, view, now);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -662,9 +678,9 @@ export class MapEngine {
     return busy;
   }
 
-  private *writeLabels(ctx: CanvasRenderingContext2D, snap: Snapshot, at: View): Generator<void> {
+  private *writeLabels(ctx: CanvasRenderingContext2D, snap: Snapshot, at: View, year = this.year): Generator<void> {
     const { lang, placeName } = this.policy;
-    const specs = layoutLabels(snap, at, lang, (n) => this.policy.nameOf(n, snap.meta.year, this.year), this.highlightLevels(snap));
+    const specs = layoutLabels(snap, at, lang, (n) => this.policy.nameOf(n, snap.meta.year, year), this.highlightLevels(snap));
     yield;
     yield* drawRiverLabels(ctx, this.studio.labels.rivers, at, lang, placeName);
     if (snap.year >= CHINA_SEA_SINCE) yield* drawSeaLabels(ctx, this.studio.labels.sea, at, lang, placeName);

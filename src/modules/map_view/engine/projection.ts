@@ -67,6 +67,9 @@ export function viewBox(view: View, marginPx: number): Box {
   return [-view.x / view.k - m, -view.y / view.k - m, (view.width - view.x) / view.k + m, (view.height - view.y) / view.k + m];
 }
 
+// 两个范围合并后的外框；第一个可以还没有
+export const unite = (a: Box | null, b: Box): Box => (a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : [...b]);
+
 export const intersects = (a: Box, b: Box) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 
 // 适配视口的初始缩放：让整个基准平面完整落在视口内（留出时间轴等界面的空间）

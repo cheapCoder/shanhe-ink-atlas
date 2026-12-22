@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { getLang, t, tx } from '@/locale';
 import type { Lineage } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
@@ -8,11 +8,16 @@ import AreaChart from './AreaChart';
 import { areaSeries } from './lineage';
 import './territory.css';
 
+const FilmSheet = lazy(() => import('@/modules/film/FilmSheet'));
+// 浏览器能否录制画布；不能时不显示入口
+const CAN_FILM = typeof MediaRecorder !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype;
+
 // 疆域详情：面积曲线、当前时期与逐期列表（列表同时充当图表的表格视图）
 export default function CountryCard({ lineage }: { lineage: Lineage }) {
   const engine = useEngine();
   const snap = useSnapshotMeta();
   const playing = useAtlas((s) => s.playing);
+  const [filming, setFilming] = useState(false);
   const { setYear, setPlaying, setPeriodStep } = useAtlas.getState();
 
   const points = useMemo(() => {
@@ -63,9 +68,21 @@ export default function CountryCard({ lineage }: { lineage: Lineage }) {
           <span>{t('country_none')}</span>
         )}
       </div>
-      <button className="ink-button country-card__play" onClick={play} disabled={points.length < 2}>
-        {playing ? t('timeline_pause') : t('country_play')}
-      </button>
+      <div className="country-card__actions">
+        <button className="ink-button country-card__play" onClick={play} disabled={points.length < 2}>
+          {playing ? t('timeline_pause') : t('country_play')}
+        </button>
+        {CAN_FILM && points.length > 1 && (
+          <button className="ink-button ink-button--ghost" onClick={() => setFilming(true)}>
+            {t('film_button')}
+          </button>
+        )}
+      </div>
+      {filming && (
+        <Suspense>
+          <FilmSheet lineage={lineage} points={points} onClose={() => setFilming(false)} />
+        </Suspense>
+      )}
 
       <ol className="country-card__periods">
         {points.map((p, i) => (
@@ -78,6 +95,7 @@ export default function CountryCard({ lineage }: { lineage: Lineage }) {
           </li>
         ))}
       </ol>
+      {points.length > 0 && <p className="country-card__area-note">{t('country_area_note')}</p>}
     </article>
   );
 }

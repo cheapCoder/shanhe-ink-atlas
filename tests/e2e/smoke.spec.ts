@@ -152,3 +152,13 @@ test('识年：答题时不露年份，五题之后给出成绩，可去看某�
   await expect(page).toHaveURL(/y=-?\d+/);
   expect(errors).toEqual([]);
 });
+
+test('疆域短片：能录起来，中途关掉不留痕迹', async ({ page }) => {
+  const errors = await open(page, 'zh', 'm=territory&l=china&y=2010');
+  await page.locator('.country-card__actions button').last().click();
+  await expect(page.locator('.film__screen canvas.is-rolling')).toBeVisible({ timeout: 45000 });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.share')).toHaveCount(0);
+  await expect(page.locator('.country-card__actions button').last()).toBeFocused();
+  expect(errors).toEqual([]);
+});

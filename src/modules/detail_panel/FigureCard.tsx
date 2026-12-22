@@ -100,9 +100,12 @@ export default function FigureCard({ figure }: { figure: Figure }) {
         </span>
       </p>
       <p className="panel-text">{tx(figure.summary)}</p>
-      {media?.credit && (
+      {media?.image && (
         <p className="figure-card__credit">
-          {t('panel_image')}: {media.credit} · {media.license}
+          {t('panel_image')}: {media.credit || t('panel_anonymous')} ·{' '}
+          <a href={media.filePage} target="_blank" rel="noreferrer">
+            {media.license}
+          </a>
         </p>
       )}
 

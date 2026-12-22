@@ -175,7 +175,7 @@ const AFRICA: Record<string, string> = {
   'Aghlabid Emirate': '阿格拉布王朝', 'Idrisid Caliphate': '伊德里斯王朝', 'Fatimid Caliphate': '法蒂玛王朝', 'Almoravid dynasty': '穆拉比特王朝',
   'Almohad Caliphate': '穆瓦希德王朝', Ibadites: '伊巴德派诸国', 'Hafsid Caliphate': '哈夫斯王朝', Merinides: '马林王朝', Abdelouadides: '扎亚尼德王朝',
   'Zayyanid Caliphate': '扎亚尼德王朝', 'Wattasid Caliphate': '瓦塔斯王朝', 'Watassid Morocco': '瓦塔斯王朝', 'Mamluke Sultanate': '马穆鲁克苏丹国',
-  Morocco: '摩洛哥', 'Morocco (France)': '法属摩洛哥', 'Spanish Morocco': '西属摩洛哥', Algiers: '阿尔及尔', 'Algeria (FR)': '法属阿尔及利亚',
+  Morocco: '摩洛哥', 'Morocco (France)': '法属摩洛哥', 'Spanish Morocco': '西属摩洛哥', 'Spanish Guinea': '西属几内亚', Algiers: '阿尔及尔', 'Algeria (FR)': '法属阿尔及利亚',
   'Algeria (France)': '法属阿尔及利亚', Algeria: '阿尔及利亚', Tunis: '突尼斯', Tunisia: '突尼斯', Tripolitania: '的黎波里塔尼亚',
   'Tripolitana (UK Lybia)': '的黎波里塔尼亚（英）', Cyrenaica: '昔兰尼加', 'Cyraneica (UK Lybia)': '昔兰尼加（英）', 'Fezzan (Frech Lybia)': '费赞（法）',
   'Libya (IT)': '意属利比亚', Libya: '利比亚', 'Saharan pastoral nomads': '撒哈拉游牧民', 'Saharan Nomadic Tribes': '撒哈拉游牧诸部',

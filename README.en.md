@@ -26,13 +26,15 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
 - 🖌️ **A living scroll painting** — rice-paper texture, watercolour washes, ink-shaded mountains and coastal ripples are all drawn on Canvas. The English edition is centred on the Atlantic, the Chinese one on the Pacific, and you can switch at any time.
 - 🌏 **Bilingual throughout** — interface, event narration, life journeys, and the names of states and rivers on the map, switchable with one click. Adding a language means adding one more set of strings.
 - 🗺️ **Five millennia of borders** — 62 time slices (54 from historical-basemaps, 8 redrawn for key years such as the Qin unification, the Treaty of Shaoxing and the Ming-Qing transition), cross-faded as time flows.
-- 📜 **441 events** — the camera flies to each site and pauses for a short, sourced narration, most of them illustrated. While you read about one, see what was going on **elsewhere in the world at the same time**.
+- 📜 **441 events** — the camera flies to each site and pauses for a short, sourced and illustrated narration. While you read about one, see what was going on **elsewhere in the world at the same time**.
 - 🎞️ **15 themed tours** — the Silk Roads, the Age of Sail, the ascent of science, reaching for the stars, digging up the past. Skip the five-thousand-year version and take one with a dozen or two stops, or follow the history of a single nation.
-- 🧭 **84 lives, 1,700+ stops** — from Zhang Qian, Xuanzang and Zheng He to Marco Polo, Vasco da Gama and Captain Cook. Routes are drawn as curved brush strokes, and every stop tells its story in two or three sentences.
+- 🧭 **84 lives, 1,700+ stops** — from Zhang Qian, Xuanzang and Zheng He to Marco Polo, Vasco da Gama and Captain Cook. Routes are drawn as curved brush strokes, every stop tells its story in two or three sentences, and the traveller changes from camel to oared galley, treasure ship, galleon, steamer or airship as the age and the sea require.
+- 🎯 **Guess the Year** — a map with its year hidden: who rules where, and when is this? Five maps a day, the same for everyone, with a score to share. [Play today's five](https://shanhe-ink-atlas.vercel.app/en/#quiz).
 - 🏯 **32 nations and civilizations** — highlighted in cinnabar with a territory chart. **The dynasties on the timeline change with the nation you are looking at**: Asuka, Nara and Heian for Japan; kingdom, republic and empire for Rome.
 - ⚔️ **4 wars, 31 phases** — the Chu-Han Contention, the Western Front of the First World War, the Eastern Front of the Second and the Korean War. Front lines are drawn in ink and glide from phase to phase, earlier lines linger as faint traces, and battles, sieges, landings and truces are marked with small seals.
 - 🎵 **Music that follows the map** — no audio files: a plucked-string improvisation synthesised in the browser, whose scale and timbre shift as the camera moves between East Asia, South Asia, West Asia and Europe.
 - 🖼️ **Cards to keep** — turn the view in front of you into an inscribed vertical print with a QR code, to save or send.
+- 🎞️ **Borders on film** — one click records a nation's changing territory as a short video, entirely in your browser; nothing is uploaded.
 - 🔎 **Search everything** — press `/` to find events, people, places along a journey, nations and tours, in either language.
 - 🔗 **A page for every entry** — each event and person has its own address in both languages, with a title and picture when shared.
 - 📚 **Traceable by design** — every border correction records its reason and source; events and figures are cross-checked against Wikidata.
@@ -40,22 +42,22 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/english.webp" alt="Journeys mode"><p align="center">Journeys · The voyages of Zheng He</p></td>
-    <td width="50%"><img src="docs/screenshots/search.webp" alt="Search"><p align="center">Search · Look up a place, see who went there</p></td>
+    <td width="50%"><img src="docs/screenshots/figure.en.webp" alt="Journeys mode"><p align="center">Journeys · The voyages of Zheng He</p></td>
+    <td width="50%"><img src="docs/screenshots/quiz.en.webp" alt="Guess the Year"><p align="center">Guess the Year · Five maps a day</p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/territory.webp" alt="Nations mode"><p align="center">Nations · Rome and its chronology</p></td>
-    <td width="50%"><img src="docs/screenshots/battle.webp" alt="Fronts mode"><p align="center">Fronts · The Eastern Front of World War II</p></td>
+    <td width="50%"><img src="docs/screenshots/territory.en.webp" alt="Nations mode"><p align="center">Nations · Rome and its chronology</p></td>
+    <td width="50%"><img src="docs/screenshots/battle.en.webp" alt="Fronts mode"><p align="center">Fronts · The Eastern Front of World War II</p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/overview.webp" alt="Overview mode"><p align="center">Overview · 1453, the fall of Constantinople</p></td>
-    <td width="50%"><img src="docs/screenshots/figure.webp" alt="Chinese interface"><p align="center">中文 · Xuanzang's road to India</p></td>
+    <td width="50%"><img src="docs/screenshots/overview.en.webp" alt="Overview mode"><p align="center">Overview · 1453, the fall of Constantinople</p></td>
+    <td width="50%"><img src="docs/screenshots/search.en.webp" alt="Search"><p align="center">Search · Look up a place, see who went there</p></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screenshots/card.webp" alt="A shareable card" width="38%">&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/mobile.webp" alt="On a phone" width="28.6%">
+  <img src="docs/screenshots/card.en.webp" alt="A shareable card" width="38%">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile.en.webp" alt="On a phone" width="28.6%">
 </p>
 <p align="center">A card to share · On a phone</p>
 
@@ -86,6 +88,8 @@ npm test           # unit tests; end-to-end tests: npm run test:e2e (build first
 **Timeline** — world-history eras and the chronology of the nation in view on top (it follows the nation, person or event you are looking at; click the name under the year to choose another); time-slice ticks and event marks below. Click or drag to jump to any year. Three playback speeds.
 
 **Tour** — open the *Tour* menu beside the timeline and pick a route. World history comes in three depths: *Essentials* stops only at turning points, *In depth* at every major event, *Complete* at all of them. There are also 15 themed tours and a tour for each nation, each marked with its number of stops and approximate length. Dwell time is estimated from the length of the narration, pauses while your pointer is on the card, and can be cut short with *Continue*. Events that follow closely are chained without flying home in between.
+
+**Guess the Year** — start it from the opening scroll or the top of the *Tour* menu. Drag and zoom the map, mark your guess on the time line, and see how close you came; older maps allow a wider margin. Share your score, or tap a map on the score sheet to visit its year.
 
 **Keyboard** — `/` or `Ctrl`+`K` search; `Space` play/pause; `←` `→` previous/next event (stop in Journeys mode, phase in Fronts mode, period in Nations mode); `Esc` close details or notes.
 
@@ -142,15 +146,15 @@ npm run data:lint      # offline check of the event, figure and war content
 
 Events and stops added since the last `data:wiki` run have no image yet; their cards still show the text and article links.
 
-The map uses the Natural Earth projection centred on 150°E (Pacific in the middle, edges in the Atlantic). The relief texture and label anchors are precomputed for this projection, so after changing it (keep `src/modules/map_view/engine/projection.ts` and `scripts/lib/geo_ops.mjs` in sync) re-run `data:borders` and `data:relief`.
+The map uses the Natural Earth projection, centred on 150°E (Pacific) or 11°E (Atlantic). The relief texture and label anchors are precomputed for the Pacific view and converted for the other, so after changing it (keep `src/modules/map_view/engine/projection.ts` and `scripts/lib/geo_ops.mjs` in sync) re-run `data:borders` and `data:relief`.
 
 ### Corrections
 
-Some historical-basemaps slices disagree with the accepted record (no Tang dynasty in 700, a misplaced Jin-Southern Song border in 1200, the Qing still shown during the Republic, and so on). `scripts/borders_fixes.mjs` records every fix with its reason and source, in both languages:
+Some historical-basemaps slices disagree with the accepted record (no Tang dynasty in 700, a misplaced Jin-Southern Song border in 1200, the Qing still shown during the Republic, and so on). `scripts/borders_fixes.mjs` records every fix with its reason and source, in both languages. Upstream keeps changing, so a fresh `data:borders` run yields extra years and slightly different edges: review each slice before merging it. The kinds of fix are:
 
 - `rename` — fix anachronistic polity names (Sui → Tang in 700, Eastern Jin → Southern Qi in 500, Qing → Republic of China in 1914);
 - `merge` / `splitByLine` — merge regions shown separately into their polity, or split along historical boundaries (the Huai River-Dasan Pass line between Southern Song and Jin);
-- `borrow` — the source still shows the whole Yuan in 1400, so the 1492 Ming and Joseon outlines are borrowed as an approximation;
+- `borrow` — the source still shows the whole Yuan in 1400, so the 1492 Ming and Joseon outlines are borrowed as an approximation; for 1938 it draws Japanese-occupied Northeast China as part of Japan, which is returned to China using the 1930 outline;
 - `transfer` — move South Tibet and the disputed areas on the western and middle sectors of the China-India border into China, using Natural Earth's China point-of-view data;
 - `synthetic` — new slices for key years missing from the source: Qin unification (221 BCE), Treaty of Shaoxing (1142), rise of the Mongols (1206), fall of the Jin (1234), early Ming (1368), Ming-Qing transition (1644), Republic of China (1912), People's Republic of China (1949).
 
@@ -187,7 +191,7 @@ src/data                 events, journeys, wars and front lines, lineages, per-n
 src/locale               interface strings (Chinese, English)
 src/store                global state (zustand)
 src/modules/map_view     Canvas ink-wash map engine: projection, paper, base map, colouring, labels, background painter, stacked sheets
-src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, search, music, share cards and links, sprites, intro, notes
+src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, search, quiz, music, share cards and links, border films, sprites, intro, notes
 tests                    unit tests (vitest) and end-to-end tests (Playwright)
 docs/content-guide.md    content writing guide (Chinese)
 ```

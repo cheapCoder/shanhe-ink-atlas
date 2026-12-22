@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { tidyCredit } from './credit.ts';
 
 const UA = process.env.WIKI_USER_AGENT || 'history-atlas-build/2.0 (static content build script)';
 const CACHE_DIR = 'data_raw/wiki_cache';
@@ -192,7 +193,7 @@ export async function lookupFiles(names, width) {
         height: info.height,
         mime: info.mime,
         license,
-        credit: strip(meta.Artist?.value || meta.Credit?.value || '').slice(0, 160),
+        credit: tidyCredit(strip(meta.Artist?.value || meta.Credit?.value || '')),
         free: !NOT_FREE.test(license) && (FREE.test(license) || meta.Copyrighted?.value === 'False'),
       });
     }

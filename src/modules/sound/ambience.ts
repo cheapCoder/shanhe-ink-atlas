@@ -79,6 +79,9 @@ export class Ambience {
   private nextPhrase = 0;
   private level = 0;
 
+  // 总输出，录短片时另接一路
+  readonly out: AudioNode;
+
   constructor(readonly ctx: BaseAudioContext, seed = Date.now()) {
     this.rand = mulberry(seed);
     this.master = ctx.createGain();
@@ -90,6 +93,7 @@ export class Ambience {
     limiter.attack.value = 0.004;
     limiter.release.value = 0.3;
     this.master.connect(limiter).connect(ctx.destination);
+    this.out = limiter;
 
     this.dry = ctx.createGain();
     this.dry.gain.value = 0.78;

@@ -228,23 +228,32 @@ export function drawHighlight(ctx: Ctx2D, view: View, base: Basemap, snap: Snaps
   ctx.setLineDash([]);
   keepLand(ctx, view, base);
   ctx.restore();
+  // 看中国疆域时，断续线与南海诸岛同国界一样突出，不随其余政权退淡
+  const home = lit.some(({ p, level }) => level === 1 && p.name === PRC);
+  if (home && base.chinaSea && snap.year >= CHINA_SEA_SINCE) drawChinaSea(ctx, view, base.chinaSea, line, 1.6);
 }
 
 // 南海断续线与南海诸岛：中华人民共和国成立后的切片显示；断续线同国界线墨色，岛礁以墨点示意（地名见标注层）
 export const CHINA_SEA_SINCE = 1949;
+export const PRC = "People's Republic of China";
+// 断续线所及的西南与东北两角（经纬度）：以中国为主体取景时一并框入
+export const CHINA_SEA_CORNERS: [number, number][] = [
+  [108, 3.2],
+  [122, 21.8],
+];
 
-function drawChinaSea(ctx: Ctx2D, view: View, sea: ChinaSea) {
+function drawChinaSea(ctx: Ctx2D, view: View, sea: ChinaSea, color = INK, width = 0.9) {
   const k = view.k;
   ctx.save();
   ctx.lineCap = 'round';
-  ctx.strokeStyle = rgba(INK, 0.32);
-  ctx.lineWidth = 2.2 / k;
+  ctx.strokeStyle = rgba(color, 0.32);
+  ctx.lineWidth = (width + 1.3) / k;
   ctx.stroke(sea.dashes);
-  ctx.strokeStyle = rgba(INK, 0.7);
-  ctx.lineWidth = 0.9 / k;
+  ctx.strokeStyle = rgba(color, color === INK ? 0.7 : 0.9);
+  ctx.lineWidth = width / k;
   ctx.stroke(sea.dashes);
   const r = Math.min(1.4, 0.5 + k * 0.2) / k;
-  ctx.fillStyle = rgba(INK, 0.6);
+  ctx.fillStyle = rgba(color, color === INK ? 0.6 : 0.9);
   ctx.beginPath();
   for (const [x, y] of sea.islands) {
     ctx.moveTo(x + r, y);

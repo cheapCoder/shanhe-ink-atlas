@@ -34,6 +34,15 @@ export function playAccent(category: EventCategory) {
   if (ambience?.audible && context?.state === 'running') ambience.accent(ACCENTS[category] ?? 'chime');
 }
 
+// 正在演奏的配乐另引一路声音，供录短片用；没有开配乐、或放的是外部音轨时为 null
+export function tapAmbience(): { stream: MediaStream; release: () => void } | null {
+  if (!ambience?.audible || !context || context.state !== 'running') return null;
+  const tap = context.createMediaStreamDestination();
+  const { out } = ambience;
+  out.connect(tap);
+  return { stream: tap.stream, release: () => out.disconnect(tap) };
+}
+
 const VOLUME = 0.7;
 const TICK_MS = 400;
 const AHEAD_SECONDS = 1.6;
