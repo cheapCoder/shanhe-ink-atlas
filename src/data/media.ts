@@ -2,20 +2,20 @@
 // 素材表在展卷前后另行载入（见 prose.ts），到达之前各处按没有配图显示
 import type { Battle, BattlePhase, HistoryEvent, MediaInfo, Waypoint, WikiRef } from '@/types';
 import { EVENT_BY_ID } from './events';
+import { unpackMedia, type MediaTables, type PackedMedia } from './media_pack';
 
 // topics：行迹站点的配图，以英文维基条目名为键，多位人物到过同一处时共用
-type Table = Record<string, MediaInfo>;
-let data: { events: Table; figures: Table; topics?: Table } = { events: {}, figures: {} };
+let data: MediaTables = { events: {}, figures: {}, topics: {} };
 
 export const installMedia = (raw: unknown) => {
-  data = raw as typeof data;
+  data = (raw as Partial<PackedMedia>).packed ? unpackMedia(raw as PackedMedia) : (raw as MediaTables);
 };
 
 export const eventMedia = (id: string): MediaInfo | undefined => data.events[id];
 
 export const figureMedia = (id: string): MediaInfo | undefined => data.figures[id];
 
-export const topicMedia = (wiki?: WikiRef): MediaInfo | undefined => (wiki ? data.topics?.[wiki.en] : undefined);
+export const topicMedia = (wiki?: WikiRef): MediaInfo | undefined => (wiki ? data.topics[wiki.en] : undefined);
 
 export const imageUrl = (m?: MediaInfo): string | null => (m?.image ? `${import.meta.env.BASE_URL}${m.image}` : null);
 

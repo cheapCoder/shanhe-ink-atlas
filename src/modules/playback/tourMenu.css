@@ -33,7 +33,7 @@
 }
 
 .tour-menu__button.is-off span {
-  color: var(--ink-4);
+  color: var(--ink-3);
   text-decoration: line-through;
 }
 

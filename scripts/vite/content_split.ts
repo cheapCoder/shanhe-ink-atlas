@@ -1,12 +1,14 @@
 // 构建时拆分内容数据：讲解长文按语言各成一包，展卷之后才需要，也只下载当前语言的那一份；
 // 首屏只带标题、年代、坐标等短字段，并写成 JSON.parse 的形式，解析比等量的 JS 字面量快。
+// 素材表只留推不出来的字段（见 src/data/media_pack.ts）。
 // 开发模式不拆分，内容文件改动即时生效
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Plugin } from 'vite';
 import type { Battle, Figure, HistoryEvent, Lang, Text } from '../../src/types.ts';
 import type { Prose } from '../../src/data/prose.ts';
+import { packMedia } from '../../src/data/media_pack.ts';
 
 const LANGS: Lang[] = ['zh', 'en'];
 const KINDS = ['events', 'figures', 'battles'] as const;
@@ -61,6 +63,10 @@ export default function contentSplit(): Plugin {
       if (id.startsWith(`\0${VIRTUAL}`)) {
         const lang = id.slice(VIRTUAL.length + 1) as Lang;
         return `export default JSON.parse(${JSON.stringify(JSON.stringify(prose[lang]))});`;
+      }
+      if (id.split('?')[0].replace(/\\/g, '/').endsWith('/data/generated/media.json')) {
+        const packed = JSON.stringify(packMedia(JSON.parse(readFileSync(id.split('?')[0], 'utf8'))));
+        return { code: `export default JSON.parse(${JSON.stringify(packed)});`, moduleType: 'js' };
       }
       const code = leaves.get(id.split('?')[0]);
       return code === undefined ? null : { code, moduleType: 'js' };

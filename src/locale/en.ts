@@ -1,5 +1,5 @@
 // Interface strings (English). Keys mirror zh.ts; the type below fails to compile if one is missing.
-import type { LocaleKey } from './zh';
+import type { LocaleKey } from './zh.ts';
 
 export const en: Record<LocaleKey, string> = {
   app_title: '山河墨史',
