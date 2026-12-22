@@ -6,6 +6,7 @@ import { useEngine } from './useMapState';
 // 与样式表里的断点、挂轴尺寸一致（见 panels.css、timeline.css）
 const NARROW = 760;
 const SHEET_RATIO = 0.42;
+const SHORT = 520;
 
 // 镜头取景避开被挂轴遮住的区域：宽屏让出左右两侧，窄屏让出底部。
 // 引擎在每次起飞时询问，因此点开条目的同时起飞，落点也算得准
@@ -17,6 +18,7 @@ export function insets(): Padding {
     const sheet = list || detail ? (sheetFolded ? 60 : window.innerHeight * SHEET_RATIO) : 0;
     return { left: 0, right: 0, top: 118, bottom: 138 + sheet };
   }
+  if (window.innerHeight <= SHORT) return { left: list ? 320 : 0, right: detail ? 370 : 0, top: 50, bottom: 80 };
   return { left: list ? 430 : 0, right: detail ? 430 : 0, top: 70, bottom: 150 };
 }
 

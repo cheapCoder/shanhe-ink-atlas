@@ -1,6 +1,6 @@
 import { getLang, t, tx, type LocaleKey } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
-import { SOURCES, type SourceEntry } from '@/data/sources';
+import { REPO_URL, SOURCES, type SourceEntry } from '@/data/sources';
 import type { Correction } from '@/types';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { formatYear } from '@/utils/year';
@@ -60,6 +60,11 @@ export default function DataNotes() {
           </button>
         </header>
         <p className="notes__disclaimer">{t('data_disclaimer')}</p>
+        <p className="notes__repo">
+          <a href={REPO_URL} target="_blank" rel="noreferrer">
+            {t('data_repo')} ↗
+          </a>
+        </p>
         <div className="notes__grid">
           {GROUPS.map((g) => (
             <section key={g.id}>

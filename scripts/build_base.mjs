@@ -1,10 +1,11 @@
-// 底图矢量：陆地、湖泊（含历史水域）、河流 → 各一个 TopoJSON；南海断续线与南海诸岛 → china_sea.json
+// 底图矢量：陆地、湖泊（含历史水域）、河流 → 各一个 TopoJSON；陆地掩膜 → landmask.png；南海断续线与南海诸岛 → china_sea.json
 // 用法：node scripts/build_base.mjs <naturalearth 目录> <输出目录>
 import fs from 'node:fs';
 import path from 'node:path';
 import mapshaper from 'mapshaper';
 import { geoCentroid } from 'd3-geo';
 import { areaKm2, toMulti } from './lib/geo_ops.mjs';
+import { writeLandMask } from './lib/land_mask.mjs';
 
 const [srcDir, outDir] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
@@ -63,6 +64,7 @@ for (const [file, topo] of [['land.json', landTopo], ['lakes.json', lakeTopo], [
   fs.writeFileSync(path.join(outDir, file), JSON.stringify(topo));
   console.log(file, (fs.statSync(path.join(outDir, file)).size / 1024).toFixed(0), 'KB');
 }
+await writeLandMask(landTopo, path.join(outDir, 'landmask.png'));
 console.log('lakes', lakes.features.length, 'rivers', riverFc.features.length, 'named rivers', riverFc.features.filter((f) => f.properties.n).length);
 
 // 南海断续线与南海诸岛、钓鱼岛（Natural Earth 中国视角数据）：断续线取海上界线指示，岛礁取争议地区中各岛的中心点；

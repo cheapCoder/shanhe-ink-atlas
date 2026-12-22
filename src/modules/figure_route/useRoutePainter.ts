@@ -4,6 +4,7 @@ import { useLocale } from '@/locale';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { makeRoutePainter } from './routePainter';
+import { loadShore, shoreReady } from './shore';
 
 // 人物模式下把路线画笔挂到地图特效层
 export function useRoutePainter() {
@@ -16,6 +17,7 @@ export function useRoutePainter() {
     const figure = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
     if (!engine || !figure) return;
     const remove = engine.addPainter(makeRoutePainter(figure));
+    if (!shoreReady()) void loadShore().then(() => engine.kick());
     const unsub = useAtlas.subscribe((s, prev) => {
       if (s.routeStep !== prev.routeStep) engine.kick();
     });

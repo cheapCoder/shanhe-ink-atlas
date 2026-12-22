@@ -79,12 +79,12 @@ if (on('og')) {
     .og b{font:400 138px/1 var(--font-brush);color:#151412;letter-spacing:.06em}
     .og i{font:600 54px/1.3 var(--font-latin);color:#2b2925;margin-top:14px}
     .og p{font:500 30px/1.45 var(--font-latin);color:#4a4640;margin:20px 0 0;width:560px}
-    .og span{position:absolute;left:690px;top:206px;width:66px;height:66px;font-size:26px;writing-mode:vertical-rl}`,
+    .og i span{display:inline-grid;vertical-align:-10px;margin-left:22px;width:50px;height:50px;font:400 20px/1 var(--font-brush);writing-mode:vertical-rl}`,
   });
   await page.evaluate(() => {
     const el = document.createElement('div');
     el.className = 'og';
-    el.innerHTML = '<b>山河墨史</b><i>Shanhe Ink Atlas</i><p>5,000 years of empires, turning points and great journeys, painted in ink.</p><span class="seal">千秋</span>';
+    el.innerHTML = '<b>山河墨史</b><i>Shanhe Ink Atlas<span class="seal">千秋</span></i><p>5,000 years of empires, turning points and great journeys, painted in ink.</p>';
     document.body.append(el);
   });
   await page.waitForTimeout(800);

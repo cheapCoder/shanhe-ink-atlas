@@ -376,6 +376,51 @@
   }
 }
 
+/* 横放的手机：高度紧，副题让出，纪年与标签收到一行 */
+@media (min-width: 761px) and (max-height: 520px) {
+  .app::before {
+    height: 70px;
+  }
+
+  .title-seal {
+    top: 8px;
+    left: 14px;
+  }
+
+  .title-seal__name {
+    font-size: 30px;
+  }
+
+  .title-seal__stamp {
+    width: 26px;
+    height: 26px;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .title-seal__sub {
+    display: none;
+  }
+
+  .year-banner {
+    top: 6px;
+    left: 96px;
+  }
+
+  .year-banner__num {
+    font-size: 32px;
+  }
+
+  .year-banner__meta {
+    margin-top: 0;
+  }
+
+  .mode-tabs {
+    top: 6px;
+    right: 14px;
+  }
+}
+
 /* 左侧挂轴展开时副题让位 */
 .title-seal__sub {
   transition: opacity 0.3s;
@@ -426,6 +471,28 @@
     align-items: baseline;
     justify-content: center;
     gap: 14px;
+    padding: 0 14px;
+  }
+
+  /* 一行放不下时年份不让，国名与时期收为省略号 */
+  .year-banner__main {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .year-banner__meta,
+  .year-banner__meta .chrono {
+    min-width: 0;
+  }
+
+  .year-banner__meta .chrono__label {
+    display: flex;
+    max-width: 100%;
+  }
+
+  .year-banner__meta .chrono__label span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .year-banner::before {

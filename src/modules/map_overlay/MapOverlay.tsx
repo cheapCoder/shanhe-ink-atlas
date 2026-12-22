@@ -11,6 +11,7 @@ import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { routeHead } from '@/modules/figure_route/routePainter';
+import { atSea } from '@/modules/figure_route/geometry';
 import { BATTLE_BY_ID } from '@/data/battles';
 import BattleSites from '@/modules/battle_map/BattleSites';
 import { formatYearShort } from '@/utils/year';
@@ -101,6 +102,8 @@ export default function MapOverlay() {
   // 停在站点上时，在行进精灵旁题一行“年份 · 所为何事”
   const at = figure ? Math.round(routeStep) : 0;
   const station = figure && Math.abs(routeStep - at) < 1e-3 ? figure.route[at] : null;
+  // 渡海时换乘帆船；本以船代表的人物，走陆路时改为步行
+  const sprite = !figure || station ? figure?.sprite : atSea(figure, routeStep) ? 'ship' : figure.sprite === 'ship' ? 'walker' : figure.sprite;
 
   return (
     <div className="map-overlay">
@@ -108,11 +111,11 @@ export default function MapOverlay() {
         <Marker key={m.e.id} e={m.e} active={m.active} fade={m.fade} quiet={quiet.has(m.e.id)} />
       ))}
       {battle && <BattleSites battle={battle} />}
-      {figure && head && (
+      {head && sprite && (
         <Anchor at={head.p} className="route-head">
           {station && <i key={`ring-${at}`} className="route-head__ring" />}
           <span style={{ transform: flip ? 'scaleX(-1)' : undefined }}>
-            <InkSprite kind={figure.sprite} size={74} />
+            <InkSprite kind={sprite} size={74} />
           </span>
           {station && (
             <p key={at} className={`route-head__caption${captionLeft ? ' is-left' : ''}`}>

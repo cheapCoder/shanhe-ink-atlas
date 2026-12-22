@@ -266,6 +266,24 @@
   display: none;
 }
 
+/* 横放的手机：高度紧，挂轴上下撑满 */
+@media (min-width: 761px) and (max-height: 520px) {
+  .scroll-panel {
+    top: 56px;
+    bottom: 78px;
+  }
+
+  .scroll-panel--right {
+    right: 16px;
+    width: 340px;
+  }
+
+  .scroll-panel--left {
+    left: 64px;
+    width: 240px;
+  }
+}
+
 /* 窄屏：挂轴自底部升起，可收拢 */
 @media (max-width: 760px) {
   .scroll-panel,

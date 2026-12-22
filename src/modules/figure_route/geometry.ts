@@ -3,7 +3,8 @@
 // 有中间点（via）的路段以样条顺滑地穿过各点；越过地图左右边缘的路段仍按大圆线分段绘制。
 import { geoDistance, geoInterpolate } from 'd3-geo';
 import type { Figure, LonLat, Waypoint } from '@/types';
-import { BASE_W, project } from '@/modules/map_view/engine/projection';
+import { BASE_W, project, unproject } from '@/modules/map_view/engine/projection';
+import { onLand, shoreReady } from './shore';
 
 type Pt = [number, number];
 
@@ -12,6 +13,13 @@ export interface Leg {
   parts: Pt[][];
   cum: number[][];
   length: number;
+}
+
+// 一段路程里水陆连续的一截：起讫为自本段起点量起的路程
+export interface Run {
+  sea: boolean;
+  from: number;
+  to: number;
 }
 
 export const haversineKm = (a: LonLat, b: LonLat) => geoDistance(a, b) * 6371.0088;
@@ -110,6 +118,61 @@ export function routeLegs(f: Figure): Leg[] {
   const legs = f.route.slice(1).map((b, i) => buildLeg(f.route[i], b));
   cache.set(f.id, legs);
   return legs;
+}
+
+// 走海路的一段常含头尾的陆路（出海前先乘车到港）：按海陆掩膜切成几截，陆上画墨线、海上画虚线。
+// 太短的一截并入前后：窄峡、小岛与河口不必换笔
+const MIN_LAND = 5;
+const MIN_SEA = 2.5;
+const runCache = new WeakMap<Leg, Run[]>();
+
+export function legRuns(leg: Leg): Run[] {
+  const whole = [{ sea: leg.sea, from: 0, to: leg.length }];
+  if (!leg.sea || !shoreReady()) return whole;
+  const hit = runCache.get(leg);
+  if (hit) return hit;
+  const runs: Run[] = [];
+  const add = (r: Run) => {
+    const last = runs[runs.length - 1];
+    if (last && last.sea === r.sea) last.to = r.to;
+    else runs.push({ ...r });
+  };
+  leg.parts.forEach((part, j) => {
+    for (let i = 1; i < part.length; i++) {
+      const [a, b] = [part[i - 1], part[i]];
+      const [from, to] = [leg.cum[j][i - 1], leg.cum[j][i]];
+      const n = Math.max(1, Math.ceil(to - from));
+      for (let k = 0; k < n; k++) {
+        const t = (k + 0.5) / n;
+        const at = unproject([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        add({ sea: !at || !onLand(at), from: from + ((to - from) * k) / n, to: from + ((to - from) * (k + 1)) / n });
+      }
+    }
+  });
+  // 自最短的一截起逐个并入相邻者，直到每一截都够长
+  for (;;) {
+    let at = -1;
+    runs.forEach((r, i) => {
+      const len = r.to - r.from;
+      if (len < (r.sea ? MIN_SEA : MIN_LAND) && (at < 0 || len < runs[at].to - runs[at].from)) at = i;
+    });
+    if (at < 0 || runs.length === 1) break;
+    const merged = runs.splice(0, runs.length).map((r, i) => (i === at ? { ...r, sea: !r.sea } : r));
+    merged.forEach(add);
+  }
+  if (!runs.some((r) => r.sea)) return whole;
+  runCache.set(leg, runs);
+  return runs;
+}
+
+// 行程走到第 step 站（可为小数）时是否在海上
+export function atSea(f: Figure, step: number): boolean {
+  const legs = routeLegs(f);
+  const i = Math.floor(step + 1e-6);
+  const leg = legs[i];
+  if (!leg || step - i < 1e-3) return false;
+  const at = (step - i) * leg.length;
+  return legRuns(leg).find((r) => at <= r.to)?.sea ?? leg.sea;
 }
 
 // 取一段路程上比例 frac 处的点与前进方向

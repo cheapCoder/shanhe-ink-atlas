@@ -215,6 +215,7 @@ export const en: Record<LocaleKey, string> = {
   data_corrections: 'Corrections',
   data_disclaimer:
     'Historical borders are indicative reconstructions and are not a basis for any boundary claim. Tibet from the Yuan dynasty onward and Taiwan from the Qing dynasty onward are shown within the territory of successive Chinese central governments; Outer Mongolia in the Republican period is shown according to its legal status before its independence was recognised in 1946. South Tibet and the disputed areas along the western and middle sectors of the China-India boundary are included in China in line with the position of the Chinese government, and snapshots after 1949 draw the dashed line and the islands of the South China Sea. Border lines come from open data and may still differ from China\'s standard maps. This is a schematic map, not a standard map.',
+  data_repo: 'Open source on GitHub: corrections and additions welcome',
   data_close: 'Close',
   data_method: 'Note',
   data_source: 'Source',

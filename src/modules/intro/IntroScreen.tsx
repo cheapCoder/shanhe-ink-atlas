@@ -8,6 +8,7 @@ import { FIGURES, FIGURE_BY_ID } from '@/data/figures';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { LangToggle, SoundToggle } from '@/modules/title_bar/ModeTabs';
 import { hasDeepLink, initialEntry, presetLink } from '@/modules/share/urlState';
+import { REPO_URL } from '@/data/sources';
 import { captionOf } from '@/modules/share/caption';
 import InkMountains from './InkMountains';
 import './intro.css';
@@ -98,6 +99,9 @@ export default function IntroScreen() {
           ))}
         </div>}
       </div>
+      <a className="intro__repo" href={REPO_URL} target="_blank" rel="noreferrer">
+        {t('data_repo')} ↗
+      </a>
     </div>
   );
 }

@@ -51,8 +51,8 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['Vaishali (capital of the Licchavis, Bihar, India)', 'Admits women: the order of nuns begins', 'Tradition holds that Mahaprajapati, the aunt who had raised him, walked to Vaishali with a group of Shakya women, heads shaved and feet bare, to ask for ordination. The Buddha at first refused and relented only after Ananda pleaded on their behalf, so founding the order of nuns.'],
         { wiki: { zh: '摩诃波阇波提', en: 'Mahāprajāpatī Gautamī' } }),
       w(-516, 79.27, 27.335,
-        ['僧伽施（今印度北方邦桑吉萨）', '相传自忉利天返回人间', '相传佛陀曾上忉利天，为已故的母亲说法三个月，然后在僧伽施沿三道宝阶返回人间：他走中央的宝阶，梵天和帝释天分列两侧。此地因此列入佛教八大圣地，阿育王后来在这里立柱，象形柱头至今尚存。'],
-        ['Sankissa (Uttar Pradesh, India)', 'Said to descend here from heaven', "Tradition says the Buddha spent three months in the Heaven of the Thirty-Three teaching his late mother, then came down to earth at Sankissa by three jewelled ladders, with Brahma and Indra on either side. It became one of the eight great pilgrimage sites, and the elephant capital of Ashoka's pillar still survives."],
+        ['僧伽施（今印度北方邦桑吉萨）', '相传自忉利天返回人间', '相传佛陀曾上忉利天，为已故的母亲说法三个月，然后在僧伽施沿三道宝阶返回人间：他走中央的宝阶，梵天和帝释天分列两侧。此地因此列入佛教八大圣地，阿育王后来在这里立柱，象形柱头至今尚存。年份为约数。'],
+        ['Sankissa (Uttar Pradesh, India)', 'Said to descend here from heaven', "Tradition says the Buddha spent three months in the Heaven of the Thirty-Three teaching his late mother, then came down to earth at Sankissa by three jewelled ladders, with Brahma and Indra on either side. It became one of the eight great pilgrimage sites, where the elephant capital of Ashoka's pillar survives. The date is approximate."],
         { wiki: { zh: '桑伽施', en: 'Sankissa' } }),
       w(-515, 81.39, 25.34,
         ['憍赏弥（跋蹉国都城，今印度北方邦）', '在憍赏弥说法，调解僧团争执', '憍赏弥是亚穆纳河畔的商业大城，富商瞿师罗在此献出园林供僧团居住。经典记载这里的比丘曾因戒律细节争执不休，佛陀劝解无效，独自离开到林中静住，僧众这才和解。'],
@@ -63,12 +63,12 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['Shravasti (capital of Kosala, Uttar Pradesh, India)', 'Teaches for many years at Jetavana', "The merchant Anathapindika is said to have covered the ground with gold coins to buy Prince Jeta's grove for the Buddha, founding the Jetavana monastery. The Buddha spent more than twenty rainy seasons at Shravasti, and a large share of his recorded discourses were delivered here."],
         { wiki: { zh: '祇园精舍', en: 'Jetavana' } }),
       w(-499, 82.04, 27.51,
-        ['舍卫城外', '度化杀人者央掘魔罗', '相传央掘魔罗受老师蛊惑，要集齐一千根手指，在舍卫城外杀人无数。他追赶缓步而行的佛陀，却怎么也追不上，大喊“停下”，佛陀答道：“我早已停下，没有停下的是你。”他当即弃刀出家，前来围捕的波斯匿王也惊叹不已。'],
-        ['Outside Shravasti', 'Converts the killer Angulimala', "Legend tells of Angulimala, tricked by his teacher into collecting a thousand human fingers, who ran after the Buddha but could not catch him though he only walked. 'Stop!' he cried. 'I have stopped,' came the reply; 'it is you who have not.' He threw down his weapons and became a monk, to King Pasenadi's amazement."],
+        ['舍卫城外', '度化杀人者央掘魔罗', '相传央掘魔罗受老师蛊惑，要集齐一千根手指，在舍卫城外杀人无数。他追赶缓步而行的佛陀，却怎么也追不上，大喊“停下”，佛陀答道：“我早已停下，没有停下的是你。”他当即弃刀出家，前来围捕的波斯匿王也惊叹不已。年份为约数。'],
+        ['Outside Shravasti', 'Converts the killer Angulimala', "Legend tells how Angulimala, tricked by his teacher into collecting a thousand human fingers, ran after the Buddha but could not catch him though he only walked. 'Stop!' he cried. 'I have stopped,' came the reply; 'it is you who have not.' He threw down his weapons and became a monk. The date is approximate."],
         { wiki: { zh: '央掘魔罗', en: 'Aṅgulimāla' } }),
       w(-491, 85.446, 25.002,
-        ['灵鹫山（王舍城外）', '堂弟提婆达多谋害未遂', '相传佛陀的堂弟提婆达多要求接管僧团遭到拒绝，便怂恿阿阇世王子夺取摩揭陀王位，又从山上推下巨石，还放出醉象冲撞佛陀，都没有得逞。阿阇世即位后心生悔意，转而皈依佛陀。灵鹫山因山形似鹫得名，是佛陀常住说法之地。'],
-        ['Vulture Peak (near Rajagriha)', "Survives his cousin Devadatta's plots", 'Tradition says that Devadatta, refused control of the order, urged Prince Ajatashatru to seize the throne of Magadha, then rolled a boulder down on the Buddha and loosed a drunken elephant at him, all in vain. Ajatashatru later repented and became a follower. The hill, shaped like a perched vulture, was a favourite retreat of the Buddha.'],
+        ['灵鹫山（王舍城外）', '堂弟提婆达多谋害未遂', '相传佛陀的堂弟提婆达多要求接管僧团遭到拒绝，便怂恿阿阇世王子夺取摩揭陀王位，又从山上推下巨石，还放出醉象冲撞佛陀，都没有得逞。阿阇世即位后心生悔意，转而皈依佛陀。佛陀常在灵鹫山说法。年份为约数。'],
+        ['Vulture Peak (near Rajagriha)', "Survives his cousin Devadatta's plots", 'Tradition says that Devadatta, refused control of the order, urged Prince Ajatashatru to seize the throne of Magadha, then rolled a boulder down on the Buddha and loosed a drunken elephant at him, all in vain. Ajatashatru later repented and became a follower. The Buddha often taught on this hill. The date is approximate.'],
         { wiki: { zh: '灵鹫山 (印度)', en: 'Vulture Peak' } }),
       w(-484, 85.14, 25.61,
         ['巴连弗邑（后来的华氏城，今印度巴特那）', '最后的旅程：渡恒河北上', '年近八十的佛陀从王舍城灵鹫山动身北行。据《大般涅槃经》，他在恒河岸边的巴连弗邑看到摩揭陀大臣正在筑城，预言此地将成为繁华的大都会；这里后来果然成为孔雀王朝的都城华氏城。'],
@@ -103,6 +103,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['陬邑（今山东曲阜东南）', '生于鲁国陬邑', '孔子的父亲叔梁纥是陬邑大夫，以勇力闻名，母亲颜徵在。相传父母曾到尼丘山祈祷而得子，故名丘、字仲尼。孔子三岁丧父，随母亲迁居鲁都曲阜，在贫寒中长大。'],
         ['Zou (southeast of present Qufu, Shandong)', 'Born in the town of Zou in Lu', "Confucius's father Shuliang He was a minor official of Zou known for his strength; his mother was Yan Zhengzai. Tradition says they prayed for a son at Mount Ni, hence his names Qiu and Zhongni. His father died when he was three, and he grew up poor in the Lu capital, Qufu."],
         { wiki: { zh: '尼山', en: 'Mount Ni' } }),
+      // 来源：《孔子家语·本姓解》；《论语·季氏》
       w(-532, 116.99, 35.58,
         ['曲阜（鲁国都城）', '得子，取名孔鲤', '孔子娶宋国亓官氏之女，次年得子。相传鲁昭公派人送来一条鲤鱼道贺，孔子以国君所赐为荣，便给孩子取名鲤、字伯鱼。后来他在庭院里叮嘱儿子“不学诗，无以言”“不学礼，无以立”，后世“诗礼传家”的说法由此而来。'],
         ['Qufu (capital of Lu)', 'Names his son after a carp', "Confucius married a woman of the Qiguan family from Song, and a son was born the next year. By tradition Duke Zhao of Lu sent a carp as a gift, and the proud father named the boy Li, 'carp'. He later told him that without the Odes he would have nothing to say, and without the rites nowhere to stand."],
@@ -135,6 +136,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['匡（今河南长垣）', '被匡人围困五日', '孔子离开卫都南行，路过匡邑。匡人曾受阳虎欺凌，而孔子相貌与阳虎相似，于是被团团围住五天。弟子们十分恐惧，孔子却说：“天之未丧斯文也，匡人其如予何！”颜回最后才赶到，说：“子在，回何敢死！”脱险后他折回卫国。'],
         ['Kuang (now Changyuan, Henan)', 'Besieged for five days at Kuang', "Travelling south from the Wey capital, Confucius was mistaken at Kuang for Yang Hu, who had once mistreated the townspeople, and was surrounded for five days. He calmed his frightened disciples by saying that if Heaven did not mean this culture to perish, the men of Kuang could do nothing to him. Yan Hui, last to rejoin him, said: 'While you live, how would I dare to die?'"],
         { wiki: { zh: '颜回', en: 'Yan Hui' } }),
+      // 来源：《史记·孔子世家》
       w(-493, 114.5, 35.65,
         ['黄河渡口（卫国以西，位置为示意）', '临河而叹，折返不渡', '据《史记》，孔子打算西去晋国投奔赵简子，走到黄河边，听说晋国贤大夫窦鸣犊、舜华被杀，不禁感叹：“美哉水，洋洋乎！丘之不济此，命也夫！”他说君子应当避开残害同类的人，于是掉头返回，并作琴曲《陬操》哀悼二人。'],
         ['Yellow River crossing (west of Wey; approximate)', 'Turns back at the Yellow River', "The Records of the Historian says Confucius was on his way west to serve Zhao Jianzi of Jin when he heard at the river that two worthy ministers there had been put to death. 'How beautiful the water is, how it flows! That I am not to cross it is fate,' he sighed, and turned back."],
@@ -184,7 +186,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
     name: { zh: '亚里士多德', en: 'Aristotle' },
     birth: -384, death: -322,
     title: { zh: '哲学家、科学家', en: 'Philosopher and scientist' },
-    region: 'europe', sprite: 'scroll',
+    region: 'europe', lineage: 'greece', sprite: 'scroll',
     summary: {
       zh: '古希腊哲学家，柏拉图的学生、亚历山大大帝的老师。生于爱琴海北岸的斯塔基拉，十七岁入雅典柏拉图学园，后游学小亚细亚和莱斯沃斯岛，并在马其顿宫廷任教。前335年回到雅典创办吕克昂学园，著述涵盖逻辑学、形而上学、伦理学、政治学、诗学、生物学和物理学，被称为“百科全书式的学者”，其思想对欧洲与伊斯兰世界的学术影响长达两千年。',
       en: "Greek philosopher, pupil of Plato and tutor of Alexander the Great. Born at Stagira on the north Aegean coast, he entered Plato's Academy in Athens at seventeen, later worked in Asia Minor and on Lesbos, and taught at the Macedonian court. In 335 BCE he returned to Athens and founded the Lyceum. His writings span logic, metaphysics, ethics, politics, poetics, biology and physics, and shaped scholarship in Europe and the Islamic world for some two thousand years.",
@@ -215,6 +217,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['米蒂利尼（莱斯沃斯岛）', '与泰奥弗拉斯托斯同住海岛', '亚里士多德移居对岸的莱斯沃斯岛，那里是他的学生和日后的继承人泰奥弗拉斯托斯的故乡。两人在岛上研究动植物约两年：亚里士多德偏重动物，泰奥弗拉斯托斯偏重植物，后者写成《植物志》，被后人称为“植物学之父”。'],
         ['Mytilene (island of Lesbos)', 'Moves to Lesbos with Theophrastus', "Aristotle moved across the strait to Lesbos, home of his pupil and eventual successor Theophrastus, and the two spent about two years studying living things. Aristotle concentrated on animals and Theophrastus on plants; the pupil's Enquiry into Plants later earned him the name 'father of botany'."],
         { sea: true, via: [[26.52, 39.33]], wiki: { zh: '泰奥弗拉斯托斯', en: 'Theophrastus' } }),
+      // 来源：亚里士多德《动物志》卷六 10 章、卷九 37 章
       w(-344, 26.2, 39.17,
         ['皮拉潟湖（莱斯沃斯岛，今卡洛尼湾）', '在潟湖边观察海洋动物', '《动物志》多次提到这处潟湖。亚里士多德在湖边解剖鱼类、章鱼和海胆，向渔夫、养蜂人打听见闻，记下章鱼能改变体色、有的鲨鱼幼崽在母体内发育等现象，有些观察直到19世纪才得到证实。他因此常被视为生物学的开创者。'],
         ['Pyrrha lagoon (Lesbos, now the Gulf of Kalloni)', 'Studies sea creatures in the lagoon', 'The History of Animals returns again and again to this lagoon. Here Aristotle dissected fish, octopuses and sea urchins, questioned fishermen and beekeepers, and noted that an octopus changes colour and that young dogfish grow inside the mother. Some of his observations were confirmed only in the 19th century.'],
@@ -233,8 +236,8 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         { wiki: { zh: '腓力二世 (马其顿)', en: 'Philip II of Macedon' } }),
       // 来源：德尔斐铭文 SIG³ 275；艾利安《杂闻轶事》卷十四 1 节
       w(-336, 22.501, 38.482,
-        ['德尔斐（希腊中部）', '编订皮提亚竞技会优胜者名录', '亚里士多德与甥孙辈的卡利斯提尼查阅德尔斐的档案，编成皮提亚竞技会历届优胜者名录。德尔斐人立碑致谢，并授予两人冠冕，碑文残件保存至今。相传亚历山大死后这份荣誉被撤销，他说自己“既不太在意，也并非毫不在意”。年份为约数。'],
-        ['Delphi (central Greece)', 'Compiles the list of Pythian victors', "With his great-nephew Callisthenes, Aristotle worked through the records at Delphi to draw up a list of victors at the Pythian Games. The Delphians voted both men crowns, and part of the inscription survives. When the honour was withdrawn after Alexander's death, he reportedly said he neither cared greatly nor was wholly indifferent. The date is approximate."],
+        ['德尔斐（希腊中部）', '编订皮提亚竞技会优胜者名录', '亚里士多德与甥孙辈的卡利斯提尼查阅德尔斐的档案，编成皮提亚竞技会历届优胜者名录。德尔斐人立碑致谢，并授予两人冠冕，碑文残件保存至今。相传这份荣誉后来被撤销，他说自己“既不太在意，也并非毫不在意”。年份为约数。'],
+        ['Delphi (central Greece)', 'Compiles the list of Pythian victors', "With his great-nephew Callisthenes, Aristotle worked through the records at Delphi to draw up a list of victors at the Pythian Games. The Delphians voted both men crowns, and part of the inscription survives. When the honour was later withdrawn, he reportedly said he neither cared greatly nor was wholly indifferent. The date is approximate."],
         { via: [[22.95, 40.6], [22.45, 39.65], [22.55, 38.85]], wiki: { zh: '皮提亚运动会', en: 'Pythian Games' } }),
       w(-335, 23.7275, 37.9838,
         ['雅典', '创办吕克昂学园，著述讲学', '亚历山大即位后，亚里士多德回到雅典，在城东阿波罗圣林旁的吕克昂体育场办学。他习惯边散步边讲课，学派因此得名“逍遥学派”。此后十二年间他在这里积聚大量藏书，带领学生分工研究，现存著作多出自这一时期的讲稿。'],
@@ -252,6 +255,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['雅典（吕克昂）', '率弟子汇集158种城邦政制', '为研究政治，亚里士多德和弟子汇编了158个城邦的政制，《政治学》便以这些材料为基础，书中有“人天生是政治的动物”的名言。汇编几乎全部失传，直到19世纪末埃及出土纸草抄本，其中的《雅典政制》才重见天日。'],
         ['Athens (the Lyceum)', 'Collects 158 constitutions with his students', 'To study politics, Aristotle and his students compiled the constitutions of 158 states. The collection underlies the Politics, with its famous line that man is by nature a political animal. Almost all of it was lost until papyri found in Egypt in the late 19th century brought back the Constitution of the Athenians.'],
         { wiki: { zh: '雅典政制 (亚里士多德)', en: 'Constitution of the Athenians (Aristotle)' } }),
+      // 来源：普鲁塔克《亚历山大传》8、55 节
       w(-327, 23.7275, 37.9838,
         ['雅典', '卡利斯提尼死于亚历山大军中', '随军东征的史官卡利斯提尼是亚里士多德的亲属和学生。前327年他当众反对向亚历山大行跪拜礼，不久因牵连侍从谋反案被捕，死于狱中。据普鲁塔克记载，亚历山大晚年对老师也起了猜疑，两人不复昔日的亲密。'],
         ['Athens', "Callisthenes dies in Alexander's custody", "Callisthenes, historian of Alexander's expedition, was Aristotle's relative and pupil. In 327 BCE he spoke out against bowing down before the king; soon afterwards he was accused of a part in the royal pages' plot, and he died in prison. Plutarch says Alexander grew suspicious of his old teacher too, and their former warmth was gone."]),
@@ -271,7 +275,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
     name: { zh: '亚历山大大帝', en: 'Alexander the Great' },
     birth: -356, death: -323,
     title: { zh: '马其顿国王、军事统帅', en: 'King of Macedon and military commander' },
-    region: 'europe', sprite: 'horse',
+    region: 'europe', lineage: 'greece', sprite: 'horse',
     summary: {
       zh: '马其顿国王，古代最著名的军事统帅之一。少年时师从亚里士多德，二十岁即位后率军东征，十年间征服波斯帝国、埃及与中亚，兵锋直抵印度河流域，建立起横跨欧亚非的庞大帝国，并建立了多座以其名字命名的城市。他三十二岁病逝于巴比伦，帝国随即分裂，但希腊文化随之广布东方，开启了“希腊化时代”。',
       en: 'King of Macedon and one of the most celebrated commanders of antiquity. Taught by Aristotle as a boy, he came to the throne at twenty and led his army east; in ten years he conquered the Persian Empire, Egypt and Central Asia and reached the Indus valley, creating an empire that spanned Europe, Asia and Africa and founding many cities named after himself. He died at Babylon aged thirty-two and his empire soon broke apart, but Greek culture spread across the East in its wake, opening the Hellenistic age.',
@@ -425,9 +429,10 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['桑吉（今印度中央邦）', '修建桑吉大塔', '桑吉大塔最初由阿育王下令修建，砖砌塔心内供奉佛陀舍利，直径约为今天的一半，旁边的石柱刻有告诫僧团不得分裂的诏令。据《大史》，摩哂陀启程前往斯里兰卡之前，曾到这一带的寺院探望母亲提毗。年份为约数。'],
         ['Sanchi (Madhya Pradesh, India)', 'Builds the first stupa at Sanchi', 'The Great Stupa of Sanchi was first commissioned by Ashoka, as a brick dome over relics of the Buddha about half its present diameter. A pillar beside it carries his edict against schism in the order. The Mahavamsa says Mahinda visited his mother Devi at a monastery here before leaving for Sri Lanka. The date is approximate.'],
         { wiki: { zh: '桑吉', en: 'Sanchi Stupa' } }),
-      w(-249, 87.92, 22.29,
-        ['耽摩栗底（恒河口古港，今印度塔姆鲁克）', '送女儿携菩提树枝渡海', '据斯里兰卡史书《大史》，即位第十九年，女儿僧伽蜜多携菩提树的南枝前往斯里兰卡，建立比丘尼僧团。相传阿育王一路护送到耽摩栗底港，目送船只远去，挥泪作别。斯里兰卡的阿努拉德普勒至今仍供奉着相传由此枝长成的菩提树。'],
-        ['Tamralipti (ancient port, now Tamluk, West Bengal)', 'Sees the Bodhi tree branch off to sea', "According to the Mahavamsa, in Ashoka's nineteenth regnal year his daughter Sanghamitta carried the southern branch of the Bodhi tree to Sri Lanka to found an order of nuns. Ashoka is said to have escorted it to the port and wept as the ship sailed. The tree at Anuradhapura is revered as its descendant."],
+      // 来源：《大史》第十九、二十章
+      w(-250, 87.92, 22.29,
+        ['耽摩栗底（恒河口古港，今印度塔姆鲁克）', '送女儿携菩提树枝渡海', '据斯里兰卡史书《大史》，即位第十八年，女儿僧伽蜜多携菩提树的南枝前往斯里兰卡，建立比丘尼僧团。相传阿育王一路护送到耽摩栗底港，目送船只远去，挥泪作别。斯里兰卡的阿努拉德普勒至今仍供奉着相传由此枝长成的菩提树。'],
+        ['Tamralipti (ancient port, now Tamluk, West Bengal)', 'Sees the Bodhi tree branch off to sea', "According to the Mahavamsa, in Ashoka's eighteenth regnal year his daughter Sanghamitta carried the southern branch of the Bodhi tree to Sri Lanka to found an order of nuns. Ashoka is said to have escorted it to the port and wept as the ship sailed. The tree at Anuradhapura is revered as its descendant."],
         { wiki: { zh: '阇耶室利摩诃菩提树', en: 'Jaya Sri Maha Bodhi' } }),
       w(-249, 83.276, 27.469,
         ['蓝毗尼（今尼泊尔南部）', '亲临佛陀诞生地，立石柱', '即位第二十年，阿育王亲自来到蓝毗尼朝拜，立起一根石柱，并把当地村庄的田赋减为收成的八分之一。柱上铭文写明佛陀释迦牟尼诞生于此，1896年被重新发现，成为确认佛陀诞生地的关键证据。'],
@@ -441,7 +446,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['鹿野苑（今印度瓦拉纳西附近的萨尔纳特）', '在初转法轮处立狮子柱', '相传阿育王曾在高僧优波毱多引导下巡礼各处佛迹。在佛陀初次说法的鹿野苑，他建塔立柱，柱上刻有告诫僧尼不得分裂僧团的诏令。石柱顶端的四狮柱头1950年被定为印度国徽，柱头上的法轮则出现在印度国旗中央。'],
         ['Sarnath (near Varanasi, India)', 'Raises the lion pillar where the Buddha first preached', 'Legend has Ashoka touring the holy places guided by the monk Upagupta. At Sarnath, where the Buddha first taught, he built a stupa and set up a pillar warning against schism in the order. Its capital of four lions became the national emblem of India in 1950, and the wheel carved on it appears on the Indian flag.'],
         { wiki: { zh: '鹿野苑', en: 'Sarnath' } }),
-      // 来源：《阿育王传》《杂阿含经》卷二十三；玄奘《大唐西域记》卷六
+      // 来源：《阿育王传》；玄奘《大唐西域记》卷六
       w(-249, 83.888, 26.741,
         ['拘尸那揭罗（今印度北方邦）', '相传在佛陀涅槃地悲恸昏倒', '据《阿育王传》，优波毱多带阿育王来到拘尸那揭罗，告诉他佛陀在此入灭，阿育王悲恸昏倒，侍从以水洒面才苏醒过来，随后布施黄金、建塔供养。7世纪玄奘到访时，当地仍有相传由他修建的高塔。'],
         ['Kushinagar (Uttar Pradesh, India)', 'Said to faint where the Buddha died', 'In the Legend of Ashoka the monk Upagupta leads the king to Kushinagar and tells him that here the Buddha passed into nirvana. Ashoka collapses in grief and is revived with water, then gives gold and builds a shrine. Xuanzang, visiting in the 7th century, still saw a tall stupa attributed to him.'],
@@ -883,7 +888,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['安条克（今土耳其安塔基亚）', '与安东尼重聚，获赠东方领地', '安东尼为筹备远征帕提亚回到东方，把克利奥帕特拉请到安条克。他把塞浦路斯、奇里乞亚沿海、腓尼基和柯里叙利亚的大片土地划归埃及，这些地区盛产造船的木材。她带来三岁的双胞胎，安东尼第一次见到他们，“太阳”“月亮”的别名大概就在此时取下。她从这时起使用新的双重纪年。'],
         ['Antioch (now Antakya, Turkey)', 'Reunited with Antony, who grants her eastern territories', 'Returning east to prepare his Parthian war, Antony sent for Cleopatra at Antioch. He assigned to Egypt Cyprus, parts of the Cilician coast, Phoenicia and Coele-Syria, lands rich in the timber needed for ships. She brought their three-year-old twins, whom he now saw for the first time and who were probably given the names Helios and Selene here, and she adopted a new double system of regnal dates.'],
         { sea: true, via: [[30.2, 31.7], [32.5, 32.5], [34.6, 34.2], [35.55, 35.7], [35.88, 36.08]], wiki: { zh: '亚历山大·赫利俄斯', en: 'Alexander Helios' } }),
-      // 来源：约瑟夫斯《犹太古史》卷十五 4 章
+      // 来源：约瑟夫斯《犹太古史》卷十五 4 章、《犹太战争》卷一 18.5
       w(-36, 35.44, 31.87,
         ['耶利哥（犹太王国，约旦河谷）', '巡视新领地，与希律王周旋', '她陪安东尼走到幼发拉底河，目送他远征帕提亚，然后经大马士革进入犹太。安东尼已把耶利哥一带出产香脂的园林划给她，希律王只得向她租回。据约瑟夫斯记载，希律曾想趁机杀掉她，被友人劝阻，改为厚礼护送她到埃及边境。当年夏天，她生下幼子托勒密·费拉德尔福斯。'],
         ['Jericho (Jordan valley, Judaea)', "Tours her new lands as Herod's guest", "She went with Antony as far as the Euphrates, then returned by way of Damascus and Judaea. Antony had given her Jericho's balsam groves, which King Herod had to lease back. Josephus says Herod thought of killing her but was talked out of it and escorted her to Egypt with gifts. That summer she bore Ptolemy Philadelphus."],
@@ -898,8 +903,8 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         { sea: true, via: [[28.3, 33.5], [27.5, 35.6], [26.95, 36.3], [26.7, 36.9], [26.48, 37.6], [26.8, 37.93]], wiki: { zh: '以弗所', en: 'Ephesus' } }),
       // 来源：普鲁塔克《安东尼传》56 节；斯特拉波《地理学》卷十四 1.14
       w(-32, 26.885, 37.672,
-        ['萨摩斯岛（爱琴海东部）', '大战前夕大宴宾客', '据普鲁塔克记载，两人召集各地艺人到萨摩斯岛，一连多日鼓乐喧天，附庸的国王争相献礼设宴，旁人不禁发问：备战已如此铺张，将来庆祝胜利又该怎样？安东尼还从岛上的赫拉神庙取走了雕塑家米隆的三尊巨像，后来奥古斯都归还了其中两尊。'],
-        ['Samos (eastern Aegean)', 'Feasts on the eve of war', "Plutarch says performers were summoned from all over to Samos, which rang with music for days while client kings vied in gifts and banquets; people asked how such a couple would celebrate a victory. From the island's temple of Hera Antony carried off three colossal statues by Myron, two of which Augustus later returned."],
+        ['萨摩斯岛（爱琴海东部）', '大战前夕大宴宾客', '据普鲁塔克记载，两人召集各地艺人到萨摩斯岛，一连多日鼓乐喧天，附庸的国王争相献礼设宴，旁人不禁发问：备战已如此铺张，将来庆祝胜利又该怎样？斯特拉波则说，安东尼从岛上赫拉神庙取走米隆的三尊巨像，后来奥古斯都归还了两尊。'],
+        ['Samos (eastern Aegean)', 'Feasts on the eve of war', "Plutarch says performers were summoned from all over to Samos, which rang with music for days while client kings vied in gifts and banquets; people asked how such a couple would celebrate a victory. Strabo adds that Antony carried off three colossal statues by Myron from the temple of Hera, two of which Augustus later returned."],
         { sea: true, via: [[27.15, 37.82], [27, 37.8]], wiki: { zh: '萨摩斯岛的赫拉神庙', en: 'Heraion of Samos' } }),
       w(-32, 23.7275, 37.9838,
         ['雅典', '安东尼休妻，罗马对她宣战', '在雅典，安东尼正式与屋大维的姐姐屋大维娅离婚。屋大维在罗马公布了据称是安东尼的遗嘱，其中要求死后葬在亚历山大里亚，舆论哗然。罗马元老院剥夺安东尼的权力，却只对克利奥帕特拉一人宣战，把内战说成一场对外战争。'],
@@ -971,6 +976,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
         ['亚历山大里亚（今埃及亚历山大港）', '攻入埃及，托勒密王朝灭亡', '屋大维在萨摩斯岛过冬后，经叙利亚从东面进入埃及，前30年8月1日占领亚历山大里亚。安东尼和克利奥帕特拉先后自杀，凯撒里昂被处死。埃及成为由屋大维直接委派骑士总督治理的行省，托勒密王室的巨额财富让他得以清偿债务、安置老兵。'],
         ['Alexandria (Egypt)', 'Invades Egypt; the Ptolemaic dynasty ends', 'After wintering on Samos, Octavian advanced on Egypt through Syria and took Alexandria on 1 August 30 BCE. Antony and Cleopatra killed themselves and Caesarion was put to death. Egypt became a province governed by an equestrian prefect answerable to Octavian alone, and the Ptolemaic treasure allowed him to pay his debts and settle his veterans.'],
         { sea: true, via: [[22.0, 36.0], [27.0, 33.0]], wiki: { zh: '亚历山大大帝陵墓', en: 'Tomb of Alexander the Great' } }),
+      // 来源：苏维托尼乌斯《神圣的奥古斯都传》29 节
       w(-28, 12.4853, 41.8892,
         ['罗马帕拉蒂尼山', '在宅邸旁建成阿波罗神庙', '前36年海战获胜后，屋大维准备扩建宅邸，雷电击中了工地，占卜师说这是神想在此立庙，他便把这块地献出，为阿波罗修建神庙，前28年10月9日落成。柱廊旁设有希腊文和拉丁文两座图书馆。他把阿克提姆的胜利归功于这位神祇。'],
         ['Palatine Hill, Rome', 'Dedicates a temple to Apollo by his house', 'After the naval victory of 36 BCE lightning struck land Octavian had bought on the Palatine; the diviners said a god wanted a temple there, and he gave the plot to Apollo. It was dedicated on 9 October 28 BCE, with Greek and Latin libraries beside it, in thanks to the god he credited with victory at Actium.'],

@@ -6,7 +6,7 @@ import { w } from './waypoint.ts';
 export const FIGURES_CLASSICAL: Figure[] = [
   {
     id: 'jesus', name: { zh: '耶稣', en: 'Jesus' }, birth: -4, death: 30, approx: true,
-    title: { zh: '基督教核心人物', en: 'Central figure of Christianity' }, region: 'west-asia', sprite: 'walker',
+    title: { zh: '基督教核心人物', en: 'Central figure of Christianity' }, region: 'west-asia', lineage: 'rome', sprite: 'walker',
     summary: {
       zh: '基督教的核心人物，生活于罗马帝国治下的犹太和加利利地区。据《新约》记载，他在加利利海一带传道，宣讲爱与悔改，约公元30年（一说33年）在耶路撒冷被罗马总督本丢·彼拉多判处钉十字架。其门徒相信他复活，并将其教导传遍罗马帝国，形成基督教。',
       en: "The central figure of Christianity, who lived in Judaea and Galilee under Roman rule. According to the New Testament he preached around the Sea of Galilee, teaching love of God and neighbour and calling for repentance, and was crucified in Jerusalem about AD 30 (some prefer 33) on the order of the Roman prefect Pontius Pilate. His followers came to believe that he had risen from the dead, and they carried his teaching across the Roman Empire, where it grew into Christianity.",
@@ -14,7 +14,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
     route: [
       w(-4, 35.2, 31.705,
         ['伯利恒（今巴勒斯坦伯利恒）', '据《新约》记载生于伯利恒', '《马太福音》和《路加福音》都说耶稣生于大卫王的故乡伯利恒，时在大希律王在位末年，学者多据此推定为公元前6—前4年。4世纪起，这里的一处洞穴被认作诞生地，其上建有圣诞教堂。'],
-        ["Bethlehem (West Bank)", "Born in Bethlehem, according to the Gospels", "The Gospels of Matthew and Luke place the birth of Jesus in Bethlehem, the town of King David, late in the reign of Herod the Great, which is why scholars usually date it between 6 and 4 BC. Since the 4th century a grotto here, now beneath the Church of the Nativity, has been venerated as the birthplace."],
+        ["Bethlehem (Palestine)", "Born in Bethlehem, according to the Gospels", "The Gospels of Matthew and Luke place the birth of Jesus in Bethlehem, the town of King David, late in the reign of Herod the Great, which is why scholars usually date it between 6 and 4 BC. Since the 4th century a grotto here, now beneath the Church of the Nativity, has been venerated as the birthplace."],
         { wiki: { zh: '圣诞教堂', en: 'Church of the Nativity' } }),
       w(-4, 31.2301, 30.006,
         ['埃及（开罗老城，传统认定）', '随父母逃往埃及避难', '《马太福音》记载，天使在梦中警告约瑟，希律王要搜寻并杀害这个孩子，一家人连夜逃往埃及，直到希律去世才返回。开罗老城的圣色尔爵巴克斯教堂始建于7世纪末，祭坛下的洞穴相传就是圣家族的避难处，至今仍是科普特基督徒的朝圣地。'],
@@ -42,7 +42,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         { wiki: { zh: '迦拿的婚礼', en: 'Wedding at Cana' } }),
       w(28, 35.285, 32.2095,
         ['叙加（撒马利亚，今巴勒斯坦纳布卢斯附近）', '在雅各井旁与撒马利亚妇人交谈', '《约翰福音》记载，耶稣从犹太返回加利利途中经过撒马利亚，走累了坐在雅各井旁，向一位来打水的妇人讨水喝。当时犹太人与撒马利亚人素不往来，妇人十分惊讶。这口深井至今仍在，位于一座东正教教堂的地下室里。'],
-        ["Sychar (Samaria, near Nablus)", "Talks with a Samaritan woman at a well", "John's Gospel relates that, passing through Samaria on his way back to Galilee, Jesus sat down tired at Jacob's Well and asked a woman drawing water for a drink. She was astonished, since Jews and Samaritans had no dealings with each other. The deep well can still be seen, in the crypt of an Orthodox church."],
+        ["Sychar (Samaria, near Nablus, Palestine)", "Talks with a Samaritan woman at a well", "John's Gospel relates that, passing through Samaria on his way back to Galilee, Jesus sat down tired at Jacob's Well and asked a woman drawing water for a drink. She was astonished, since Jews and Samaritans had no dealings with each other. The deep well can still be seen, in the crypt of an Orthodox church."],
         { wiki: { zh: '雅各井', en: "Jacob's Well" } }),
       w(28, 35.575, 32.88,
         ['迦百农（加利利海北岸）', '以加利利海畔为中心传道', '耶稣离开拿撒勒，住到加利利海北岸的渔村迦百农，在湖边呼召彼得、安得烈、雅各和约翰等渔夫作门徒，在会堂里讲道，并往来于周围村镇。《马太福音》称这里为他“自己的城”。'],
@@ -440,9 +440,10 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['武功（今陕西武功）', '生于隋朝武功别馆', '李世民是唐国公李渊的次子，母亲窦氏，出身北周以来的关陇贵族之家，生于渭水北岸武功的李家别馆。他少年时习骑射，后娶长孙氏为妻。隋炀帝末年天下大乱，他随父亲在太原任上。'],
         ["Wugong (Shaanxi)", "Born at the family villa in Wugong", "Li Shimin was the second son of Li Yuan, Duke of Tang, and Lady Dou, of the north-western aristocracy that had dominated since Northern Zhou times; he was born at the family's country house at Wugong, north of the Wei River. Trained in riding and archery, he was with his father at Taiyuan as the Sui empire fell into chaos."],
         { wiki: { zh: '李渊', en: 'Emperor Gaozu of Tang' } }),
-      w(615, 112.86, 39.19,
-        ['雁门（今山西代县）', '应募救援被围的隋炀帝', '615年，隋炀帝北巡，在雁门被突厥始毕可汗率大军围困。据唐代史书，十几岁的李世民应募从军，建议白天多设旗帜、夜里鼓声相应，让突厥误以为大批援军已到，始毕可汗随后解围而去。不过《大唐创业起居注》记载的是李渊领兵赴援。'],
-        ["Yanmen (now Daixian, Shanxi)", "Joins the relief of Emperor Yang", "In 615 the Turks under Shibi Khagan surrounded Emperor Yang of Sui at Yanmen. Tang histories say the teenage Li Shimin volunteered and suggested a show of banners by day and drums by night to suggest a great army coming, and the Turks withdrew. An earlier record, however, credits the relief to his father, Li Yuan."],
+      // 来源：《旧唐书》卷二；《资治通鉴》卷一百八十二；温大雅《大唐创业起居注》卷一
+      w(615, 112.94, 39.07,
+        ['雁门（今山西代县）', '应募救援被围的隋炀帝', '615年，隋炀帝北巡，在雁门被突厥始毕可汗率大军围困。据《旧唐书》，十几岁的李世民应募从军，建议白天多设旗帜、夜里鼓声相应，虚张援军声势，始毕可汗随后解围而去。《大唐创业起居注》则把解围归功于太原兵马和李渊征发的援军。'],
+        ["Yanmen (now Daixian, Shanxi)", "Joins the relief of Emperor Yang", "In 615 the Turks under Shibi Khagan surrounded Emperor Yang of Sui at Yanmen. The Old Book of Tang says the teenage Li Shimin volunteered and proposed a show of banners by day and drums by night to feign a great army, and the Turks withdrew. An earlier record credits the Taiyuan garrison and troops raised by his father, Li Yuan."],
         { wiki: { zh: '雁门关', en: 'Yanmen Pass' } }),
       w(617, 112.55, 37.87,
         ['晋阳（今山西太原）', '随父李渊在太原起兵', '617年各地起事不断，隋朝濒于瓦解，太原留守李渊在晋阳起兵。年轻的李世民参与密谋、招募兵士，随后与兄长李建成率军攻取西河郡，为大军南下打开通路。'],
@@ -486,6 +487,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['长安', '文成公主入藏和亲', '640年唐军攻灭高昌，设安西都护府，同年吐蕃赞普松赞干布派大相禄东赞到长安请婚。641年太宗以宗室女文成公主出嫁吐蕃，由江夏王李道宗护送。阎立本的《步辇图》相传画的就是太宗接见禄东赞的情景。'],
         ["Chang'an", "Princess Wencheng is sent to Tibet", "In 640 Tang armies conquered Gaochang and set up the Anxi Protectorate, and the Tibetan ruler Songtsen Gampo sent his minister Gar Tongtsen to Chang'an to ask for a bride. In 641 Taizong sent Princess Wencheng, a lady of the imperial clan, to Tibet. A painting attributed to Yan Liben shows Taizong receiving the Tibetan envoy."],
         { wiki: { zh: '步辇图', en: 'Emperor Taizong Receiving the Tibetan Envoy' } }),
+      // 来源：《旧唐书》卷七十一《魏徵传》；《资治通鉴》卷一百九十六
       w(643, 108.94, 34.34,
         ['长安', '痛失魏徵，图画功臣于凌烟阁', '以直谏闻名的魏徵病逝，太宗亲临痛哭，对侍臣说：“以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。”他叹息自己从此失去了一面镜子。不久，他命人把长孙无忌、魏徵等二十四位功臣的画像绘于凌烟阁。'],
         ["Chang'an", "Mourns Wei Zheng and honours his ministers", "When Wei Zheng, famous for his blunt advice, died, Taizong wept at his side. A bronze mirror, he told his courtiers, lets one straighten one's clothes, history shows the rise and fall of states, and a good man shows one's own faults; now he had lost that mirror. Soon after, portraits of twenty-four ministers were painted in the Lingyan Pavilion."],
@@ -496,7 +498,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ["Luoyang", "Receives Xuanzang before the campaign", "Early in 645, about to march east, Taizong received Xuanzang, newly back from India, at the Luoyang palace and questioned him closely about the lands he had seen. Impressed, he urged the monk to leave his order and take office. Xuanzang declined, but at the emperor's wish wrote the Records of the Western Regions, finished the next year."],
         { wiki: { zh: '大唐西域记', en: 'Records of the Western Regions' } }),
       w(645, 123.17, 41.27,
-        ['辽东城（今辽宁辽阳）', '亲征高句丽', '太宗以高句丽权臣渊盖苏文弑君为由亲征。645年春他命李世勣（李勣）率军先行，自己从洛阳出发，经定州、幽州渡过辽水，五月唐军借南风纵火攻克辽东城，随后又取白岩城。'],
+        ['辽东城（今辽宁辽阳）', '亲征高句丽', '太宗以高句丽权臣渊盖苏文弑君为由亲征。他先命李世勣（李勣）率军进发，645年春自己从洛阳出发，经定州、幽州渡过辽水，五月唐军借南风纵火攻克辽东城，随后又取白岩城。'],
         ["Liaodong (now Liaoyang, Liaoning)", "Leads the campaign against Goguryeo", "Citing the murder of the Goguryeo king by the strongman Yeon Gaesomun, Taizong took the field in person. With Li Shiji sent ahead, he set out from Luoyang in spring 645, passed through Dingzhou and Youzhou and crossed the Liao River; in the fifth month his army stormed the fortress of Liaodong and then took Baiyan."],
         { via: [[115.0, 38.52], [116.4, 39.9], [120.45, 41.57]], wiki: { zh: '李勣', en: 'Li Shiji' } }),
       w(645, 122.8, 40.8,
@@ -655,7 +657,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['长安', '被唐高宗立为皇后', '武氏回宫后封为昭仪，很快压倒王皇后和萧淑妃。655年，高宗不顾长孙无忌、褚遂良等元老的反对，在李勣“此陛下家事”一语的支持下废黜王皇后，立武氏为皇后。此后几年，反对她的大臣相继被贬逐或处死。'],
         ["Chang'an", "Made empress by Emperor Gaozong", "Back in the palace as a consort of the second rank, Lady Wu soon eclipsed Empress Wang and Consort Xiao. In 655 Gaozong overrode the elder statesmen Zhangsun Wuji and Chu Suiliang, encouraged by Li Ji's remark that this was 'a family matter', deposed Empress Wang and installed Wu in her place. Within a few years her opponents had been exiled or put to death."],
         { wiki: { zh: '长孙无忌', en: 'Zhangsun Wuji' } }),
-      // 来源：道世《法苑珠林》卷三十八；《资治通鉴》卷二百
+      // 来源：道宣《集神州三宝感通录》卷上；道世《法苑珠林》（四库全书本卷五十一）；《资治通鉴》卷二百
       w(660, 112.45, 34.62,
         ['洛阳', '供养法门寺佛骨，开始裁决奏章', '据佛教史籍记载，660年高宗把法门寺塔下的佛指舍利迎入洛阳宫中供养，武后施舍衣帐所值的绢一千匹，为舍利打造雕镂精巧的金棺银椁。这年冬天，高宗风眩发作，目不能视，百官奏事常由武后裁决。'],
         ["Luoyang", "Honours a Buddha relic and begins reading memorials", "Buddhist chronicles say that in 660 the finger-bone relic of Famen Temple was brought to the palace at Luoyang, and the empress gave a thousand bolts of silk to have finely worked gold and silver caskets made for it. That winter Gaozong suffered dizzy spells and could hardly see, and he often left official business to her."],
@@ -676,14 +678,15 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['长安大明宫', '当面考试并重用上官婉儿', '上官婉儿是上官仪的孙女，祖父被杀时她尚在襁褓，随母亲没入宫中为婢。677年，武后召见十四岁的婉儿，当场出题考试，她应对如流，文章片刻写成。武后免去她的奴婢身份，后来让她掌管宫中诏命。'],
         ["Daming Palace, Chang'an", "Tests and promotes Shangguan Wan'er", "Shangguan Wan'er was the granddaughter of the executed chancellor Shangguan Yi and had grown up as a palace slave. In 677 the empress summoned the girl, aged fourteen by Chinese reckoning, and set her a composition, which she finished on the spot. She was freed from bondage and later entrusted with drafting palace edicts."],
         { wiki: { zh: '上官婉儿', en: "Shangguan Wan'er" } }),
+      // 来源：《资治通鉴》卷二百三
       w(684, 112.45, 34.62,
         ['洛阳', '废中宗，临朝称制', '683年底高宗在洛阳去世，太子李显即位，是为中宗。两个月后，武后以他要把天下让给岳父为由将其废为庐陵王，改立幼子李旦（睿宗），自己临朝称制，改东都洛阳为“神都”。同年徐敬业在扬州起兵反对，不到三个月即被平定；相传她读了骆宾王写的檄文，反而惋惜朝廷错失了这样的人才。'],
         ["Luoyang", "Deposes Zhongzong and rules as regent", "Gaozong died at the end of 683 and his son Li Xian succeeded as Zhongzong. Two months later the empress dowager deposed him for a rash remark about giving the empire to his father-in-law, installed her youngest son Li Dan as a figurehead and governed herself, renaming Luoyang the Divine Capital. Xu Jingye's revolt at Yangzhou was crushed within three months; she is said to have admired the manifesto Luo Binwang wrote for it."],
         { wiki: { zh: '骆宾王', en: 'Luo Binwang' } }),
       // 来源：《资治通鉴》卷二百四；《唐东都武则天明堂遗址发掘简报》，《考古》1988 年第 3 期
       w(688, 112.45, 34.62,
-        ['洛阳（神都）', '建成明堂，号“万象神宫”', '武则天命僧人薛怀义督工，拆除乾元殿，役使上万人改建明堂，不到一年便落成。据史书记载，它高二百九十四尺，分为三层，顶上立着涂金的铁凤，号称“万象神宫”，建成后还准许百姓入内参观。1986年，考古人员在洛阳发掘出它的遗址。'],
-        ["Luoyang (the Divine Capital)", "Completes the great Mingtang hall", "Wu Zetian had the monk Xue Huaiyi pull down the old throne hall and build a Mingtang in its place, with ten thousand labourers, in less than a year. The histories give it three storeys, a height of 294 Chinese feet and a gilded iron phoenix on top. Commoners were let in to see it. Archaeologists excavated the site in 1986."]),
+        ['洛阳（神都）', '建成明堂，号“万象神宫”', '武则天命僧人薛怀义督工，拆除乾元殿，役使数万人改建明堂，不到一年便落成。据史书记载，它高二百九十四尺，分为三层，顶上立着涂金的铁凤，号称“万象神宫”，建成后还准许百姓入内参观。1986年，考古人员在洛阳发掘出它的遗址。'],
+        ["Luoyang (the Divine Capital)", "Completes the great Mingtang hall", "Wu Zetian had the monk Xue Huaiyi replace the old throne hall with a Mingtang, built by tens of thousands of labourers in under a year. The histories give it three storeys, a height of 294 Chinese feet and a gilded iron phoenix on top. Commoners were let in to see it. Archaeologists excavated the site in 1986."]),
       w(690, 112.45, 34.62,
         ['洛阳（神都）', '改唐为周，登基称帝', '僧人进献《大云经疏》，称她是弥勒下生，当取代唐朝，她下令颁行天下；又有数万人上表劝进。690年重阳节，年过六旬的武则天在洛阳则天门登基，改国号为周，自称“圣神皇帝”。她在位期间亲自策问贡士，破格选用人才，也纵容酷吏罗织罪名。'],
         ["Luoyang (the Divine Capital)", "Proclaims the Zhou dynasty and takes the throne", "The way was prepared by a Buddhist commentary hailing her as Maitreya reborn, and by petitions with tens of thousands of names. On the Double Ninth festival of 690 Wu Zetian, in her mid-sixties, ascended the throne at Luoyang as emperor of a new Zhou dynasty. She promoted talent freely, examining candidates in person, yet gave free rein to her secret police."],
@@ -692,6 +695,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['嵩山（今河南登封）', '封禅嵩山', '武则天把嵩山尊为“神岳”，696年亲自登山行封礼，又在少室山行禅礼，改年号为“万岁登封”，嵩阳县和阳城县因此改名登封、告成，沿用至今。700年她再游嵩山，派道士投下一枚祈求除罪的金简，1982年在峻极峰被人发现。'],
         ["Mount Song (Dengfeng, Henan)", "Performs the feng and shan rites at Mount Song", "Wu Zetian honoured Mount Song as the 'Divine Peak' and in 696 climbed it to perform the feng sacrifice, with the shan rite at nearby Shaoshi. She named the new era 'Wansui Dengfeng', and the counties renamed Dengfeng and Gaocheng still bear those names. A gold tablet asking the gods to remit her sins, deposited on the mountain in 700, was found there in 1982."],
         { wiki: { zh: '嵩山', en: 'Mount Song' } }),
+      // 来源：《资治通鉴》卷二百六
       w(698, 112.45, 34.62,
         ['洛阳', '听从狄仁杰劝说，接回庐陵王', '侄子武承嗣、武三思谋求立为太子，武则天犹豫不决。宰相狄仁杰问她：“姑侄与母子，哪个更亲？”立儿子，千秋万岁后可配享太庙；立侄子，没听说过侄儿为姑母立庙。她终于醒悟，派人把流放房州的李显接回洛阳，当年立为太子。'],
         ["Luoyang", "Recalls her son on Di Renjie's advice", "Her nephews Wu Chengsi and Wu Sansi were pressing to be named heir. Which is closer, asked the chancellor Di Renjie, a mother and son or an aunt and nephew? A son would honour her in the ancestral temple; no nephew had ever done so for an aunt. She had Li Xian brought back from exile and made him crown prince."],
@@ -731,6 +735,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['扬州大明寺', '回扬州弘法，成为一方宗师', '鉴真回到扬州，在大明寺等处讲律授戒。此后三十年间，他主持修建寺院、塑造佛像，设悲田院救济贫病，据传记记载，前后经他授戒的僧俗多达四万余人，被誉为江淮一带的授戒大师。年份为约数。'],
         ["Daming Temple, Yangzhou", "Returns to teach in Yangzhou", "Back in Yangzhou from about 713, Jianzhen lectured on the Vinaya and conferred ordinations at Daming Temple and elsewhere. Over the next thirty years he built monasteries, commissioned images and ran charitable infirmaries; his biography claims that more than forty thousand people received the precepts from him, and he was regarded as the leading ordination master of the lower Yangtze."],
         { wiki: { zh: '扬州大明寺', en: 'Daming Temple' } }),
+      // 来源：真人元开《唐大和上东征传》
       w(742, 119.42, 32.39,
         ['扬州大明寺', '应日本僧人荣叡、普照之请发愿东渡', '日本佛教当时缺少合格的授戒师，留学僧荣叡、普照奉命到唐朝聘请高僧，在中国寻访了十年。742年他们来到大明寺恳请。鉴真提到日本长屋王曾赠唐僧千领袈裟，上绣“山川异域，风月同天”，随后问弟子谁愿前往，众人默然，他说：“是为法事也，何惜身命！诸人不去，我即去耳。”'],
         ["Daming Temple, Yangzhou", "Vows to go to Japan", "Japan lacked masters qualified to ordain monks properly, and the student monks Yōei and Fushō had spent ten years in China seeking one. In 742 they came to Daming Temple. Jianzhen recalled the thousand robes Prince Nagaya of Japan had once sent to China's monks. When he asked which of his disciples would go, none spoke, and he said: 'This is for the Dharma; why grudge our lives? If none of you will go, I will.'"],
@@ -754,10 +759,11 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['桂州始安（今广西桂林）', '北返途中留居桂林', '鉴真一行由振州经万安州到崖州，渡过琼州海峡在雷州登岸，再经今广西境内北上。始安都督冯古璞步行出城迎接，请他在开元寺住了一年，为官员和僧俗授菩萨戒。随后他应广州太守卢奂之邀，顺桂江、西江东下。'],
         ["Shi'an in Guizhou (now Guilin, Guangxi)", "Stays a year at Guilin on the way north", "From Zhenzhou the party went round Hainan to Yazhou, crossed the strait to the Leizhou peninsula and travelled north through what is now Guangxi. At Shi'an the governor Feng Gupu came out on foot to welcome Jianzhen and kept him a year at Kaiyuan Temple, conferring bodhisattva precepts. He then went downriver towards Guangzhou at the invitation of its prefect."],
         { via: [[110.35, 20.0], [110.1, 20.9]], wiki: { zh: '漓江', en: 'Li River' } }),
+      // 来源：真人元开《唐大和上东征传》
       w(750, 112.47, 23.05,
-        ['端州（今广东肇庆）', '荣叡病逝于端州龙兴寺', '船到端州，追随鉴真奔波了八年的日本僧人荣叡在龙兴寺病逝，鉴真“哀恸悲切”，亲自送葬。他最终没能回到故国，今天肇庆鼎湖山立有他的纪念碑。'],
-        ["Duanzhou (now Zhaoqing, Guangdong)", "Yōei dies at Longxing Temple in Duanzhou", "At Duanzhou the Japanese monk Yōei, who had shared eight years of Jianzhen's wanderings, fell ill and died at Longxing Temple; Jianzhen mourned him bitterly and saw him buried. He never saw his homeland again; a memorial to him stands today on Dinghu Mountain near Zhaoqing."],
-        { wiki: { zh: '七星岩 (肇庆)', en: 'Seven Star Crags' } }),
+        ['端州（今广东肇庆）', '荣叡病逝于端州龙兴寺', '船到端州，追随鉴真奔波了八年的日本僧人荣叡在龙兴寺病逝，鉴真“哀恸悲切”，亲自送葬。他当年为延请戒师渡海入唐，最终没能回到故国。'],
+        ["Duanzhou (now Zhaoqing, Guangdong)", "Yōei dies at Longxing Temple in Duanzhou", "At Duanzhou the Japanese monk Yōei, who had shared eight years of Jianzhen's wanderings, fell ill and died at Longxing Temple; Jianzhen mourned him bitterly and saw him buried. He had crossed the sea to Tang China to invite a master of the precepts, and never saw his homeland again."],
+        { wiki: { zh: '端州区', en: 'Duanzhou, Zhaoqing' } }),
       // 来源：真人元开《唐大和上东征传》
       w(750, 113.26, 23.13,
         ['广州', '在广州登坛授戒', '太守卢奂率众出城迎接，鉴真住进大云寺，登坛为僧俗授戒，停留了一个春天。据《唐大和上东征传》，江上停满婆罗门、波斯、昆仑等国的商船，香药珍宝堆积如山。六祖慧能落发的古寺也在城中，就是今天的光孝寺。'],
@@ -853,9 +859,10 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ['洛阳', '赐金放还，与杜甫相识', '李白在宫中只是文学侍从，又遭人谗毁，744年春上书请求还山，玄宗“赐金放还”。这年夏天他在洛阳遇见小他十一岁的杜甫，两位诗人一见如故；秋天又与高适同游梁宋，登吹台、访古迹，饮酒赋诗。'],
         ["Luoyang", "Dismissed with gold; meets Du Fu", "At court Li Bai was only a literary attendant, and he had enemies. In spring 744 he asked leave to go, and the emperor sent him away with a gift of gold. That summer in Luoyang he met Du Fu, eleven years younger, and they became friends at once. In autumn they travelled with Gao Shi through the old lands of Liang and Song."],
         { wiki: { zh: '杜甫', en: 'Du Fu' } }),
+      // 来源：张彦远《历代名画记》卷九；故宫博物院藏品页“李白草书上阳台帖”
       w(744, 112.28, 35.17,
-        ['王屋山（今河南济源）', '登王屋山，写下《上阳台帖》', '李白早年在江陵结识的道士司马承祯，曾奉诏在王屋山创建阳台观，观中有他绘制的壁画。李白来此观画，写下“山高水长，物象万千，非有老笔，清壮何穷”。这幅《上阳台帖》今藏故宫博物院，一般认为是李白仅存的墨迹。年份为约数。'],
-        ["Mount Wangwu (Jiyuan, Henan)", "Writes the Shangyangtai scroll", "Sima Chengzhen, the Daoist master Li Bai had met at Jiangling, had founded the Yangtai Monastery here by imperial order and painted its murals. Li Bai came to see them and wrote four short lines in admiration. The scroll, now in the Palace Museum in Beijing, is generally held to be his only surviving handwriting. The date is approximate."],
+        ['王屋山（今河南济源）', '登王屋山，写下《上阳台帖》', '李白早年在江陵结识的道士司马承祯，曾奉诏在王屋山创建阳台观，观中有他绘制的壁画。一般认为，李白来此观画后写下“山高水长，物象千万，非有老笔，清壮何穷”。这幅《上阳台帖》今藏故宫博物院，是他传世的唯一书迹。年份为约数。'],
+        ["Mount Wangwu (Jiyuan, Henan)", "Writes the Shangyangtai scroll", "Sima Chengzhen, the Daoist master Li Bai had met at Jiangling, had founded the Yangtai Monastery here by imperial order and painted its murals. Li Bai is thought to have come to see them and written four short lines in admiration. The scroll, now in the Palace Museum in Beijing, is his only surviving handwriting. The date is approximate."],
         { wiki: { zh: '王屋山', en: 'Mount Wangwu' } }),
       w(745, 116.83, 35.55,
         ['兖州石门（今山东兖州）', '与杜甫同游齐鲁后分别', '李白在齐州紫极宫受道箓，正式成为道士；745年秋天，他与杜甫在东鲁重逢，“醉眠秋共被，携手日同行”。两人在兖州城东的石门分别，李白赠诗说“飞蓬各自远，且尽手中杯”。此后他们再没有见面，杜甫却一生不断写诗怀念他。'],
@@ -972,7 +979,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         ["St Peter's Basilica, Rome", "Crowned emperor of the Romans on Christmas Day", "Charles reached Rome in November 800, and Pope Leo cleared himself by a public oath. On 25 December, as Charles attended Mass in St Peter's, the pope set a crown on his head and the congregation acclaimed him Augustus and emperor. His biographer Einhard claims he had not known of the plan. Constantinople recognised his title only in 812."],
         { event: 'charlemagne-coronation' }),
       w(802, 6.08, 50.78,
-        ['亚琛', '整顿帝国，倡导学术', '称帝后查理大多留在亚琛。802年他要求全体自由人重新宣誓效忠，并派“钦差”成对巡视各地。他延揽阿尔昆等学者，命教堂和修道院办学、抄书，字形清晰的加洛林小写体由此推广。'],
+        ['亚琛', '整顿帝国，倡导学术', '称帝后查理大多留在亚琛。802年他要求全体自由人重新宣誓效忠，并派“钦差”成对巡视各地。他延揽阿尔琴等学者，命教堂和修道院办学、抄书，字形清晰的加洛林小写体由此推广。'],
         ["Aachen", "Orders the empire and fosters learning", "As emperor Charles seldom left Aachen. In 802 he required a new oath of loyalty from all free men and sent royal envoys, the missi dominici, to inspect the provinces. Scholars such as Alcuin served him, and cathedrals and monasteries were told to keep schools and copy books, spreading the Carolingian minuscule."],
         { wiki: { zh: '加洛林文艺复兴', en: 'Carolingian Renaissance' } }),
       // 来源：《法兰克王家年代记》801、802、807 年条
@@ -982,8 +989,8 @@ export const FIGURES_CLASSICAL: Figure[] = [
         { wiki: { zh: '哈伦·拉希德', en: 'Harun al-Rashid' } }),
       // 来源：《法兰克王家年代记》806 年条
       w(806, 6.17, 49.36,
-        ['蒂永维尔（今法国东北部）', '预先把帝国分给三个儿子', '806年2月，查理召集诸子和贵族，颁布《分国诏书》，规定自己死后由查理、丕平和路易三个儿子分治帝国，兄弟之间应当互助。诏书没有提到皇帝称号由谁继承。丕平和小查理后来在810、811年相继先父而死，分国之议就此落空。'],
-        ["Thionville (north-eastern France)", "Plans to divide the realm among his sons", "In February 806 Charles gathered his sons and nobles and issued the Division of the Realm, under which Charles the Younger, Pepin and Louis were to share the empire after his death and help one another. It said nothing about the imperial title. Pepin died in 810 and the younger Charles in 811, and the plan lapsed."],
+        ['蒂永维尔（今法国东北部）', '预先把帝国分给三个儿子', '806年初，查理召集诸子和贵族，颁布《分国诏书》，规定自己死后由查理、丕平和路易三个儿子分治帝国，兄弟之间应当互助。诏书没有提到皇帝称号由谁继承。丕平和小查理后来在810、811年相继先父而死，分国之议就此落空。'],
+        ["Thionville (north-eastern France)", "Plans to divide the realm among his sons", "Early in 806 Charles gathered his sons and nobles and issued the Division of the Realm, under which Charles the Younger, Pepin and Louis were to share the empire after his death and help one another. It said nothing about the imperial title. Pepin died in 810 and the younger Charles in 811, and the plan lapsed."],
         { wiki: { zh: '丕平·卡洛曼', en: 'Pepin of Italy' } }),
       w(814, 6.08, 50.78,
         ['亚琛', '病逝，葬于亚琛大教堂', '813年9月，查理在亚琛的宫廷礼拜堂为唯一在世的嫡子路易加冕，立为共治皇帝。次年1月28日他因胸膜炎病逝，在位四十五年有余，当天葬在礼拜堂内。843年《凡尔登条约》把帝国分给他的三个孙子，形成后来法、德、意的雏形。'],

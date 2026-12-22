@@ -43,6 +43,11 @@
   border-left: 3px solid var(--cinnabar);
 }
 
+.notes__repo {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
 .notes__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

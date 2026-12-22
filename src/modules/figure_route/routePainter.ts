@@ -1,5 +1,5 @@
 // 人物路线画笔：在特效画布上绘制一生行迹。全程先以淡墨细点勾出走向，
-// 已走过的路程用一笔一笔的墨线（陆路浓墨、起笔重收笔轻，海路花青虚线）盖在上面，并标出站点与地名
+// 已走过的路程用一笔一笔的墨线（陆上浓墨、起笔重收笔轻，海上花青虚线）盖在上面，并标出站点与地名
 import type { Figure } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
 import { getLang, tx } from '@/locale';
@@ -7,36 +7,31 @@ import type { FxPainter } from '@/modules/map_view/engine/MapEngine';
 import type { View } from '@/modules/map_view/engine/projection';
 import { project } from '@/modules/map_view/engine/projection';
 import { labelFont } from '@/modules/map_view/engine/labels';
-import { pointAt, routeLegs, type Leg } from './geometry';
+import { legRuns, pointAt, routeLegs, type Leg } from './geometry';
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
 
 const toScreen = (v: View, p: Pt): Pt => [p[0] * v.k + v.x, p[1] * v.k + v.y];
 
-// 截取一段路程的前 frac 比例，返回屏幕坐标折线（可能因地图边缘分成多段）及各点在整段中的进度
-function partialParts(leg: Leg, frac: number, v: View): { pts: Pt[]; u: number[] }[] {
-  const limit = leg.length * frac;
+// 截取一段路程中 from 至 to 的一截，返回屏幕坐标折线（可能因地图边缘分成多段）及各点在整段中的进度
+function sliceParts(leg: Leg, from: number, to: number, v: View): { pts: Pt[]; u: number[] }[] {
   const out: { pts: Pt[]; u: number[] }[] = [];
   const total = Math.max(1e-9, leg.length);
   leg.parts.forEach((part, j) => {
     const cum = leg.cum[j];
     const pts: Pt[] = [];
     const u: number[] = [];
-    for (let i = 0; i < part.length; i++) {
-      if (cum[i] <= limit) {
-        pts.push(toScreen(v, part[i]));
-        u.push(cum[i] / total);
-      } else {
-        if (i > 0) {
-          const t = (limit - cum[i - 1]) / Math.max(1e-9, cum[i] - cum[i - 1]);
-          const a = part[i - 1];
-          const b = part[i];
-          pts.push(toScreen(v, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]));
-          u.push(limit / total);
-        }
-        break;
-      }
+    const put = (p: Pt, at: number) => {
+      pts.push(toScreen(v, p));
+      u.push(at / total);
+    };
+    for (let i = 1; i < part.length; i++) {
+      const [a, b, s, e] = [part[i - 1], part[i], cum[i - 1], cum[i]];
+      if (e < from || s > to || e <= s) continue;
+      const mix = (at: number): Pt => [a[0] + ((b[0] - a[0]) * (at - s)) / (e - s), a[1] + ((b[1] - a[1]) * (at - s)) / (e - s)];
+      if (!pts.length) put(mix(Math.max(from, s)), Math.max(from, s));
+      put(mix(Math.min(to, e)), Math.min(to, e));
     }
     if (pts.length > 1) out.push({ pts, u });
   });
@@ -136,37 +131,43 @@ export function makeRoutePainter(figure: Figure, progress = () => useAtlas.getSt
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // 已走过的路程：先铺一道淡墨晕边，再压一笔浓墨；海路改用花青虚线
+    // 已走过的路程：先铺一道淡墨晕边，再压一笔浓墨；海上改用花青虚线
 
     legs.forEach((leg, i) => {
       if (i > current) return;
       const frac = i < current ? 1 : step - current;
       if (frac <= 0) return;
-      const parts = partialParts(leg, frac, view);
-      if (!parts.length) return;
-      ctx.strokeStyle = leg.sea ? 'rgba(62, 92, 118, 0.14)' : 'rgba(20, 18, 15, 0.12)';
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      parts.forEach((part) => tracePath(ctx, part.pts));
-      ctx.stroke();
-      if (leg.sea) {
-        ctx.setLineDash([7, 6]);
-        ctx.strokeStyle = 'rgba(52, 82, 108, 0.92)';
-        ctx.lineWidth = 1.9;
+      const limit = leg.length * frac;
+      const runs = legRuns(leg);
+      runs.forEach((run, r) => {
+        if (run.from >= limit) return;
+        const parts = sliceParts(leg, run.from, Math.min(run.to, limit), view);
+        if (!parts.length) return;
+        ctx.strokeStyle = run.sea ? 'rgba(62, 92, 118, 0.14)' : 'rgba(20, 18, 15, 0.12)';
+        ctx.lineWidth = 7;
         ctx.beginPath();
         parts.forEach((part) => tracePath(ctx, part.pts));
         ctx.stroke();
-        ctx.setLineDash([]);
-      } else {
-        ctx.fillStyle = 'rgba(26, 22, 18, 0.9)';
-        parts.forEach((part, j) => brushStroke(ctx, part.pts, part.u, i * 2.3 + j, frac < 1 && j === parts.length - 1));
-      }
+        if (run.sea) {
+          ctx.setLineDash([7, 6]);
+          ctx.strokeStyle = 'rgba(52, 82, 108, 0.92)';
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          parts.forEach((part) => tracePath(ctx, part.pts));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          ctx.fillStyle = 'rgba(26, 22, 18, 0.9)';
+          parts.forEach((part, j) => brushStroke(ctx, part.pts, part.u, i * 2.3 + r * 1.3 + j, run.to >= limit && frac < 1 && j === parts.length - 1));
+        }
+      });
       if (frac >= 1) {
         const mid = pointAt(leg, 0.56);
-        const a = toScreen(view, pointAt(leg, 0)!.p);
-        const b = toScreen(view, pointAt(leg, 1)!.p);
+        const a = toScreen(view, pointAt(leg, 0).p);
+        const b = toScreen(view, pointAt(leg, 1).p);
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 46) {
-          ctx.fillStyle = leg.sea ? 'rgba(52, 82, 108, 0.9)' : 'rgba(26, 22, 18, 0.82)';
+          const sea = runs.find((run) => leg.length * 0.56 <= run.to)?.sea ?? leg.sea;
+          ctx.fillStyle = sea ? 'rgba(52, 82, 108, 0.9)' : 'rgba(26, 22, 18, 0.82)';
           arrow(ctx, toScreen(view, mid.p), mid.angle, 5.2);
         }
       }

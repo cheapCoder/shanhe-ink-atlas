@@ -266,6 +266,22 @@
   right: 432px;
 }
 
+/* 横放的手机：缩放靠双指，只留复位与分享 */
+@media (min-width: 761px) and (max-height: 520px) {
+  .map-controls {
+    right: 16px;
+    bottom: 86px;
+  }
+
+  .map-controls button:nth-child(-n + 2) {
+    display: none;
+  }
+
+  .app:has(.scroll-panel--right) .map-controls {
+    right: 372px;
+  }
+}
+
 @media (max-width: 760px) {
   .map-controls,
   .app:has(.scroll-panel--right) .map-controls {
