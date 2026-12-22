@@ -14,6 +14,7 @@ import { getLang } from '@/locale';
 import { parsePath, pathOf, type EntryKind } from '@/utils/permalink';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { bestYear } from '@/modules/territory/lineage';
+import { leaveQuiz, startQuiz, useQuiz } from '@/modules/quiz/useQuiz';
 
 const MODES: Mode[] = ['overview', 'territory', 'figure', 'battle', 'events'];
 
@@ -26,6 +27,7 @@ export interface Link {
   step?: number;
   lineage?: string;
   battle?: string;
+  quiz?: boolean;
 }
 
 export function parse(hash: string): Link {
@@ -47,6 +49,7 @@ export function parse(hash: string): Link {
   if (lineage && LINEAGE_BY_ID.has(lineage)) link.lineage = lineage;
   const battle = p.get('b');
   if (battle && BATTLE_BY_ID.has(battle)) link.battle = battle;
+  if (p.has('quiz')) link.quiz = true;
   return link;
 }
 
@@ -73,6 +76,8 @@ export const initialEntry = (): Readonly<Link> => initial;
 export const presetLink = (hash: string) => (initial = parse(hash));
 
 function apply(link: Link) {
+  if (link.quiz) return startQuiz();
+  if (useQuiz.getState().on) leaveQuiz();
   const s = useAtlas.getState();
   const engine = getMapEngine();
   const mode = link.mode ?? (link.figure ? 'figure' : link.battle ? 'battle' : link.lineage ? 'territory' : 'overview');
@@ -104,6 +109,8 @@ function apply(link: Link) {
 }
 
 export function serialize(): string {
+  // 答题时地址栏不能透露年份
+  if (useQuiz.getState().on) return 'quiz';
   const s = useAtlas.getState();
   const p = new URLSearchParams();
   if (s.mode !== 'overview') p.set('m', s.mode);
@@ -146,10 +153,12 @@ export function useUrlState() {
       if (s.playing && s.holdUntil === null) return;
       if (s.mode !== prev.mode || s.routeId !== prev.routeId || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
     });
+    const unsubQuiz = useQuiz.subscribe((s, prev) => s.on !== prev.on && write());
     const onHash = () => apply(parse(location.hash));
     window.addEventListener('hashchange', onHash);
     return () => {
       unsub();
+      unsubQuiz();
       window.clearTimeout(timer);
       window.removeEventListener('hashchange', onHash);
     };

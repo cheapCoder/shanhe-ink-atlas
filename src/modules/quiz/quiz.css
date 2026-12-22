@@ -1,0 +1,412 @@
+/* 识年：地图下方一张横展的答卷；矮屏（横屏手机）改放在右侧 */
+.quiz {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  width: min(820px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  animation: scroll-unroll 0.7s var(--ease-ink) both;
+}
+
+.quiz .scroll-panel__paper {
+  height: auto;
+  max-height: calc(100dvh - 120px);
+  padding: 16px 26px 18px;
+}
+
+.quiz__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 36px;
+}
+
+.quiz__head .seal {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+}
+
+.quiz__head h2 {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.quiz__head span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.quiz__ask {
+  margin: 8px 0 0;
+  font-family: var(--font-brush);
+  font-size: 26px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.quiz__tip {
+  margin: 2px 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.quiz__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quiz__step {
+  min-width: 42px;
+  height: 34px;
+  font-size: 16px;
+  color: var(--ink-2);
+  border: 1px solid rgba(70, 58, 44, 0.3);
+  border-radius: 2px;
+}
+
+.quiz__step:hover {
+  color: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+
+.quiz__year {
+  min-width: 190px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.quiz__lock {
+  margin-left: 14px;
+}
+
+/* 年表 */
+.quiz-scale {
+  position: relative;
+  height: 52px;
+  margin: 10px 8px 0;
+}
+
+.quiz-scale__line {
+  position: absolute;
+  inset: 18px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink-2);
+}
+
+.quiz-scale__tick {
+  position: absolute;
+  top: 28px;
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.quiz-scale__tick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 1px;
+  height: 6px;
+  background: var(--ink-4);
+}
+
+.quiz-scale__tick:first-of-type {
+  transform: none;
+}
+
+.quiz-scale__tick:first-of-type::before {
+  left: 0;
+}
+
+.quiz-scale__pen,
+.quiz-scale__answer {
+  position: absolute;
+  top: 9px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--paper-light);
+  box-shadow: 0 0 0 2px var(--ink-1), 0 3px 8px rgba(60, 42, 20, 0.3);
+}
+
+.quiz--guess .quiz-scale__pen,
+.quiz-scale__answer {
+  background: var(--cinnabar);
+  box-shadow: 0 0 0 2px var(--paper-light), 0 3px 8px rgba(60, 42, 20, 0.35);
+}
+
+.quiz-scale__gap {
+  position: absolute;
+  top: 18px;
+  height: 3px;
+  background: var(--cinnabar);
+  animation: gap-in 0.6s var(--ease-ink) both;
+}
+
+@keyframes gap-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+.quiz-scale input {
+  position: absolute;
+  inset: 0 -10px auto;
+  width: calc(100% + 20px);
+  height: 38px;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+}
+
+.quiz-scale input:active {
+  cursor: grabbing;
+}
+
+.quiz-scale:has(input:focus-visible) .quiz-scale__pen {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 4px;
+}
+
+/* 揭晓 */
+.quiz__near {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.quiz__score {
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--cinnabar);
+}
+
+/* 成绩 */
+.quiz__total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 10px;
+}
+
+.quiz__total .seal {
+  padding: 5px 12px;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
+}
+
+.quiz__total p {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+.quiz__total b {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-0);
+}
+
+.quiz__list {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz__list button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr 48px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 10px;
+  font-size: 14px;
+  text-align: left;
+  border-bottom: 1px dashed rgba(70, 58, 44, 0.24);
+}
+
+.quiz__list button:hover {
+  background: rgba(178, 58, 43, 0.06);
+}
+
+.quiz__list i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  background: rgba(178, 58, 43, 0.14);
+}
+
+.quiz__list li {
+  position: relative;
+  z-index: 0;
+}
+
+.quiz__list b {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.quiz__list span {
+  color: var(--ink-3);
+}
+
+.quiz__list span:last-child {
+  font-size: 17px;
+  text-align: right;
+  color: var(--cinnabar);
+}
+
+/* 答题时只留缩放：分享会带出年份 */
+.app--quiz .map-controls {
+  bottom: 330px;
+}
+
+.app--quiz .map-controls button:last-of-type {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .quiz {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: calc(100vw - 32px);
+  }
+
+  .quiz .scroll-panel__paper {
+    padding: 12px 14px 14px;
+  }
+
+  .quiz__ask {
+    font-size: 22px;
+  }
+
+  .quiz__row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quiz__year {
+    min-width: 128px;
+    font-size: 25px;
+  }
+
+  .quiz__step {
+    min-width: 36px;
+  }
+
+  .quiz__lock {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .quiz__near {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  .quiz__score ~ .quiz__lock {
+    order: 2;
+  }
+
+  /* 刻度太密时隔一个写一个 */
+  .quiz-scale__tick:nth-of-type(even) {
+    font-size: 0;
+  }
+
+  .quiz__list button {
+    grid-template-columns: 112px 1fr 44px;
+  }
+}
+
+@media (max-height: 520px) {
+  .quiz {
+    left: auto;
+    right: calc(12px + env(safe-area-inset-right));
+    top: 12px;
+    bottom: 12px;
+    width: 350px;
+    transform: none;
+  }
+
+  .quiz .scroll-panel__paper {
+    height: 100%;
+    max-height: none;
+    padding: 10px 16px 12px;
+  }
+
+  .quiz__row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quiz__near {
+    flex: 1 0 100%;
+  }
+
+  .quiz__head h2 {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+
+  .quiz__head span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .quiz__ask {
+    margin-top: 4px;
+    font-size: 21px;
+  }
+
+  .quiz-scale {
+    margin-top: 6px;
+  }
+
+  .quiz__list button {
+    grid-template-columns: 96px 1fr 44px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .quiz__year {
+    min-width: 120px;
+    font-size: 24px;
+  }
+
+  .quiz__step {
+    min-width: 34px;
+    height: 30px;
+  }
+
+  .quiz-scale__tick:nth-of-type(even) {
+    font-size: 0;
+  }
+
+  .app--quiz .map-controls {
+    right: 380px;
+    bottom: 16px;
+  }
+}

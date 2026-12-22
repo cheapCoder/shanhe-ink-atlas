@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useAtlas } from '@/store/useAtlas';
 import type { Padding } from './engine/MapEngine';
+import { useQuiz } from '@/modules/quiz/useQuiz';
 import { useEngine } from './useMapState';
 
 // 与样式表里的断点、挂轴尺寸一致（见 panels.css、timeline.css）
@@ -11,6 +12,10 @@ const SHORT = 520;
 // 镜头取景避开被挂轴遮住的区域：宽屏让出左右两侧，窄屏让出底部。
 // 引擎在每次起飞时询问，因此点开条目的同时起飞，落点也算得准
 export function insets(): Padding {
+  if (useQuiz.getState().on) {
+    // “识年”的答卷在下方，矮屏在右侧
+    return window.innerHeight <= SHORT ? { left: 0, right: 380, top: 10, bottom: 10 } : { left: 0, right: 0, top: 30, bottom: 290 };
+  }
   const { mode, panelOpen, eventId, sheetFolded } = useAtlas.getState();
   const list = mode !== 'overview' && panelOpen;
   const detail = mode === 'figure' || mode === 'territory' || mode === 'battle' || eventId !== null;

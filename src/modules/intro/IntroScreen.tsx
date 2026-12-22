@@ -15,12 +15,13 @@ import './intro.css';
 
 const STOPS = FIGURES.reduce((n, f) => n + f.route.length, 0);
 
-// 捷径：一条专题、一位人物、一场战役，展卷即看
+// 捷径：专题、人物、战役，展卷即看；另有看图猜年代的“识年”
 const SHORTCUTS: { hash: string; glyph: string; label: () => string }[] = [
   { hash: 'r=t:silk-road', glyph: '丝', label: () => tx(TOUR_BY_ID.get('silk-road')!.name) },
   { hash: 'f=xuanzang', glyph: '行', label: () => tf('app_shortcut_figure', { name: tx(FIGURE_BY_ID.get('xuanzang')!.name) }) },
   { hash: 'b=eastern-front-ww2', glyph: '战', label: () => tx(BATTLE_BY_ID.get('eastern-front-ww2')!.name) },
   { hash: 'r=t:stars', glyph: '星', label: () => tx(TOUR_BY_ID.get('stars')!.name) },
+  { hash: 'quiz', glyph: '识', label: () => t('quiz_title') },
 ];
 
 // 捷径里的人物与战役，展卷后先看清全貌，再起步
@@ -42,7 +43,7 @@ export default function IntroScreen() {
       s.start();
       // 从分享链接进来时直接停在链接所指的画面，不自动开播
       if (!hasDeepLink()) s.setPlaying(true);
-      else if (hash) {
+      else if (hash && hash !== 'quiz') {
         window.setTimeout(() => {
           s.setPlaying(true);
           if (!hash.startsWith('r=')) s.setHold(performance.now() + SETTLE_MS);
@@ -88,7 +89,7 @@ export default function IntroScreen() {
           {ready ? t('app_enter') : `${t('app_loading')}…`}
         </button>
         <p className="intro__stats">{ready ? stats : ' '}</p>
-        <p className="intro__hint">{t('app_hint')}</p>
+        {!entry && <p className="intro__hint">{t('app_hint')}</p>}
         {!entry && <div className="intro__shortcuts">
           <span>{t('app_shortcuts')}</span>
           {SHORTCUTS.map((c) => (

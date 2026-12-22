@@ -447,7 +447,7 @@ export const FIGURES_ENLIGHTENMENT: Figure[] = [
         ['St Petersburg', 'Dies in the capital he built', 'Peter died in the Winter Palace on 8 February 1725, aged fifty-two, of a disease of the urinary tract, without having named an heir; his widow succeeded him as Catherine I. He was buried in the Peter and Paul Cathedral. In 1782 Catherine II raised the Bronze Horseman statue to him beside the Neva.'],
         { wiki: { zh: '彼得大帝青铜骑士像', en: 'Bronze Horseman' } }),
     ],
-    wiki: { zh: '彼得一世', en: 'Peter the Great' },
+    wiki: { zh: '彼得大帝', en: 'Peter the Great' },
   },
   {
     id: 'james-cook', name: { zh: '詹姆斯·库克', en: 'James Cook' }, birth: 1728, death: 1779,

@@ -283,7 +283,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
       en: "In 399 BCE the philosopher Socrates, aged about seventy, was charged with impiety towards the city's gods and with corrupting the young, and a jury of some five hundred Athenian citizens condemned him to death. Refusing to flee, he died in prison by drinking hemlock. Socrates left no writings; his ideas and his trial are known chiefly from the dialogues of his pupil Plato, such as the Apology and the Phaedo, and they shaped the course of Western philosophy.",
     },
     zoom: 4,
-    wiki: { zh: '苏格拉底的审判', en: 'Trial of Socrates' },
+    wiki: { zh: '苏格拉底', en: 'Trial of Socrates' },
   },
   {
     id: 'shang-yang-reform',
@@ -479,7 +479,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
       en: "Around 30 CE (33 by another reckoning) Jesus of Nazareth, who had been preaching in Galilee and Judea, was arrested in Jerusalem and sentenced to crucifixion by Pontius Pilate, the Roman governor of Judea. His followers believed that he rose from the dead on the third day, and over the following decades they carried his teaching across the eastern Mediterranean. Christianity grew out of Judaism into a separate faith and in time became the world's largest religion. The Church of the Holy Sepulchre stands on the traditional site.",
     },
     figures: ['jesus'], zoom: 4,
-    wiki: { zh: '耶稣受难', en: 'Crucifixion of Jesus' },
+    wiki: { zh: '耶穌被釘十字架', en: 'Crucifixion of Jesus' },
   },
   {
     id: 'white-horse-temple',
@@ -562,7 +562,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
       en: 'In February 313 the Roman emperors Constantine I and Licinius met at Milan and agreed to grant Christians, and everyone else, freedom of worship and to restore church property confiscated during the persecutions. Known as the Edict of Milan, the settlement gave Christianity legal standing after more than two centuries of intermittent persecution. Constantine went on to favour the church and summoned the Council of Nicaea in 325; in 380 Christianity became the state religion of the Roman Empire.',
     },
     figures: ['constantine'], lineage: 'rome',
-    wiki: { zh: '米兰敕令', en: 'Edict of Milan' },
+    wiki: { zh: '米兰敕令 (君士坦丁)', en: 'Edict of Milan' },
   },
   {
     id: 'founding-of-constantinople',

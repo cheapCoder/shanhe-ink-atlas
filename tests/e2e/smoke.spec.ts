@@ -134,3 +134,21 @@ test('开发服务器：打得开，讲解与配图都在', async ({ page }) => 
   await expect(page.locator('.event-card figure img')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('识年：答题时不露年份，五题之后给出成绩，可去看某一年', async ({ page }) => {
+  const errors = await open(page, 'en', 'quiz');
+  await expect(page.locator('.quiz')).toBeVisible();
+  await expect(page.locator('.timeline, .year-banner')).toHaveCount(0);
+  await expect(page).toHaveURL(/#quiz$/);
+  for (let i = 0; i < 5; i++) {
+    await page.locator('.quiz-scale input').press('PageUp');
+    await page.locator('.quiz__lock').click();
+    await expect(page.locator('.quiz__score')).toHaveText(/^\+\d+$/);
+    await page.locator('.quiz__lock').click();
+  }
+  await expect(page.locator('.quiz__total b')).toHaveText(/^\d+$/);
+  await page.locator('.quiz__list button').first().click();
+  await expect(page.locator('.year-banner__num')).toBeVisible();
+  await expect(page).toHaveURL(/y=-?\d+/);
+  expect(errors).toEqual([]);
+});

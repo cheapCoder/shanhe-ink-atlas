@@ -29,7 +29,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'battle-of-boyaca',
-    title: { zh: '博亚卡战役', en: 'Battle of Boyacá' },
+    title: { zh: '西蒙·玻利瓦尔', en: 'Battle of Boyacá' },
     year: 1819, date: '1819-08-07',
     place: { zh: '博亚卡桥（今哥伦比亚通哈附近）', en: 'Boyacá Bridge, near Tunja, Colombia' },
     coord: [-73.43, 5.45], category: 'war', sprite: 'battle', importance: 1,
@@ -37,7 +37,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '1819年，玻利瓦尔率军翻越安第斯山，8月7日在博亚卡桥击败西班牙殖民军，三天后进入波哥大，新格拉纳达获得解放。同年12月，哥伦比亚共和国（史称大哥伦比亚）宣告成立。1824年苏克雷在秘鲁阿亚库乔取胜，西班牙在南美大陆的殖民统治基本终结。',
       en: 'In 1819 Simón Bolívar led his army across the Andes and on 7 August defeated the Spanish royalist forces at the bridge of Boyacá. Three days later he entered Bogotá, and New Granada was liberated. The Republic of Colombia, known to historians as Gran Colombia, was proclaimed that December. Sucre\'s victory at Ayacucho in Peru in 1824 effectively brought Spanish rule on the South American mainland to an end.',
     },
-    figures: ['simon-bolivar'], zoom: 4, wiki: { zh: '博亚卡战役', en: 'Battle of Boyacá' },
+    figures: ['simon-bolivar'], zoom: 4, wiki: { zh: '西蒙·玻利瓦尔', en: 'Battle of Boyacá' },
   },
   {
     id: 'beethoven-ninth',
@@ -469,7 +469,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '1944年6月6日，美、英、加等盟军在法国诺曼底沿岸发动人类历史上规模最大的两栖登陆作战，开辟欧洲第二战场，加速了纳粹德国的覆灭。',
       en: 'On 6 June 1944 American, British, Canadian and other Allied forces landed on the coast of Normandy in France in the largest amphibious operation in human history. The landings opened a second front in Europe and hastened the downfall of Nazi Germany.',
     },
-    lineage: 'france', zoom: 5, wiki: { zh: '诺曼底战役', en: 'Normandy landings' },
+    lineage: 'france', zoom: 5, wiki: { zh: '诺曼底登陆', en: 'Normandy landings' },
   },
   {
     id: 'bretton-woods',
@@ -685,7 +685,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '1974年3月，陕西临潼西杨村的农民在打井时挖出陶俑残片，考古工作者随后在秦始皇陵封土以东约1.5公里处发掘出大型兵马俑坑。已发现的三座俑坑估计埋藏真人大小的陶俑、陶马约8000件，以及大量青铜兵器和木质战车遗迹。1979年秦始皇兵马俑博物馆建成开放，1987年秦始皇陵及兵马俑坑被列入《世界遗产名录》。',
       en: 'In March 1974 farmers digging a well at Xiyang village in Lintong, Shaanxi, turned up fragments of pottery figures. Archaeologists went on to excavate large pits of terracotta warriors about 1.5 km east of the burial mound of Qin Shi Huang, the first emperor of China. The three pits found so far are estimated to hold some 8,000 life-size soldiers and horses, along with many bronze weapons and the remains of wooden chariots. A site museum opened in 1979, and the mausoleum and its pits were inscribed on the World Heritage List in 1987.',
     },
-    lineage: 'china', zoom: 4, wiki: { zh: '兵马俑', en: 'Terracotta Army' },
+    lineage: 'china', zoom: 4, wiki: { zh: '秦始皇兵马俑', en: 'Terracotta Army' },
   },
   {
     id: 'reform-and-opening',
@@ -809,7 +809,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'china-joins-wto',
-    title: { zh: '中国加入世界贸易组织', en: 'China joins the World Trade Organization' },
+    title: { zh: '中国与世界贸易组织', en: 'China joins the World Trade Organization' },
     year: 2001, date: '2001-12-11',
     place: { zh: '多哈（卡塔尔）', en: 'Doha, Qatar' },
     coord: [51.53, 25.29], category: 'economy', sprite: 'steam', importance: 2,
@@ -817,7 +817,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '2001年11月10日，世界贸易组织第四届部长级会议在卡塔尔多哈审议通过中国加入世贸组织的决定，12月11日中国正式成为其第143个成员。此前，中国为恢复关贸总协定缔约国地位和加入世贸组织进行了长达15年的谈判。加入后中国大幅降低关税、扩大市场开放，对外贸易迅速增长，2009年成为世界第一大货物出口国。',
       en: 'On 10 November 2001 the Fourth Ministerial Conference of the World Trade Organization, meeting in Doha, Qatar, approved the accession of China, and on 11 December China formally became the 143rd member of the organisation. The step followed 15 years of negotiations, first to resume China\'s status as a contracting party to the GATT and then to join the WTO. China went on to cut tariffs substantially and open its markets further; its foreign trade grew rapidly, and in 2009 it became the largest exporter of goods in the world.',
     },
-    lineage: 'china', zoom: 4, wiki: { zh: '中国加入世界贸易组织', en: 'China and the World Trade Organization' },
+    lineage: 'china', zoom: 4, wiki: { zh: '中国与世界贸易组织', en: 'China and the World Trade Organization' },
   },
   {
     id: 'beijing-olympics',

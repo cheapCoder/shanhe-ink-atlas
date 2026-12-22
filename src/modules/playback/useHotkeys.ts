@@ -7,6 +7,7 @@ import { BATTLE_BY_ID } from '@/data/battles';
 import { goToPhase } from '@/modules/battle_map/framing';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { lineagePeriods } from '@/modules/territory/lineage';
+import { useQuiz } from '@/modules/quiz/useQuiz';
 import { frameLeg, presentEvent, skipStop } from './usePlayback';
 
 // 按模式前后切换：大事、人物行迹站点、战局阶段或疆域时期
@@ -45,7 +46,7 @@ export function useHotkeys() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = useAtlas.getState();
-      if (!s.started) return;
+      if (!s.started || useQuiz.getState().on) return;
       // Ctrl/⌘ + K 随处可用，“/”只在没有输入框时
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

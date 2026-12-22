@@ -355,6 +355,14 @@
   font-size: clamp(48px, 8vh, 84px);
 }
 
+/* 引言收短，让题名、去处与按钮同在一屏 */
+@media (min-width: 761px) {
+  .intro:has(.intro__entry) .intro__lead {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+}
+
 .intro:has(.intro__entry) .intro__foot {
   margin-top: 3vh;
 }

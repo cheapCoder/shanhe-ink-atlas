@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, Suspense, lazy, useEffect } from 'react';
 import MapView from '@/modules/map_view/MapView';
 import InkDefs from '@/modules/common/InkDefs';
 import TitleSeal from '@/modules/title_bar/TitleSeal';
@@ -26,10 +26,14 @@ import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
 import { useUrlState } from '@/modules/share/urlState';
 import { useDocTitle } from '@/modules/share/useDocTitle';
 import { useAmbience } from '@/modules/sound/useAmbience';
+import { useQuiz } from '@/modules/quiz/useQuiz';
+
+const QuizPanel = lazy(() => import('@/modules/quiz/QuizPanel'));
 
 export default function App() {
   const lang = useLocale((s) => s.lang);
   const center = useCenter((s) => s.center);
+  const quiz = useQuiz((s) => s.on);
   // 长文与配图到达后整个界面重绘一次
   useProseVersion();
   useEffect(() => void loadProse(lang), [lang]);
@@ -43,24 +47,33 @@ export default function App() {
   useDocTitle();
   useAmbience();
   return (
-    <div className={`app app--${lang}`}>
+    <div className={`app app--${lang}${quiz ? ' app--quiz' : ''}`}>
       <InkDefs />
       <MapView />
       {/* 贴在地图上的题签按投影坐标摆放，换居中方式时重挂 */}
       <Fragment key={`${lang}-${center}`}>
-        <MapOverlay />
-        <HoverTip />
+        {!quiz && <MapOverlay />}
+        {!quiz && <HoverTip />}
       </Fragment>
       {/* 切换语言时界面整体重挂，各处文案随之更新；地图引擎不在其内，只换标注 */}
       <Fragment key={lang}>
         <TitleSeal />
-        <YearBanner />
-        <ModeTabs />
-        <SidePanel />
-        <DetailPanel />
+        {/* “识年”答题时收起一切会透露年份的界面 */}
+        {quiz ? (
+          <Suspense>
+            <QuizPanel />
+          </Suspense>
+        ) : (
+          <>
+            <YearBanner />
+            <ModeTabs />
+            <SidePanel />
+            <DetailPanel />
+            <Timeline />
+            <DataNotes />
+          </>
+        )}
         <MapControls />
-        <Timeline />
-        <DataNotes />
         <Finder />
         <ShareSheet />
         <IntroScreen />

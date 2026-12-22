@@ -797,7 +797,7 @@ export const FIGURES_ANTIQUITY: Figure[] = [
       w(-48, 22.38, 39.29,
         ['法萨卢斯（希腊色萨利）', '击败庞培', '庞培在元老们催促下，以约两倍于对手的兵力在法萨卢斯平原决战。凯撒预料到敌军骑兵将包抄自己的右翼，暗设第四列步兵迎击，骑兵溃散后反过来包抄庞培左翼，大获全胜。庞培乔装逃往埃及，刚一上岸就被托勒密十三世的臣下杀害。'],
         ['Pharsalus (Thessaly, Greece)', 'Defeats Pompey', "Pressed by the senators in his camp, Pompey offered battle on the plain of Pharsalus with roughly twice Caesar's numbers. Foreseeing a cavalry attack on his right, Caesar had posted a hidden fourth line of infantry, which routed the horsemen and then turned Pompey's flank. Pompey fled in disguise to Egypt and was murdered as he stepped ashore."],
-        { wiki: { zh: '法尔萨拉', en: 'Farsala' } }),
+        { wiki: { zh: '法尔萨拉 (城镇)', en: 'Farsala' } }),
       w(-48, 29.92, 31.2,
         ['亚历山大里亚（今埃及亚历山大港）', '介入埃及王位之争，结识克利奥帕特拉', '凯撒追到亚历山大里亚，相传见到庞培的首级后落泪。他留下调解托勒密十三世与其姐克利奥帕特拉的王位之争，并与后者结为情人，结果被埃及军围困在王宫数月，大火还波及城中藏书。次年援军赶到，他击败埃及军，扶克利奥帕特拉重登王位。'],
         ['Alexandria (Egypt)', 'Intervenes in the Egyptian succession and meets Cleopatra', "Caesar followed Pompey to Alexandria and reportedly wept when shown his head. Staying to settle the quarrel between Ptolemy XIII and his sister Cleopatra, who became his lover, he was besieged in the palace for months; a fire he set in the harbour burned some of the city's books. Relieved next spring, he defeated the Egyptian army and restored Cleopatra."],

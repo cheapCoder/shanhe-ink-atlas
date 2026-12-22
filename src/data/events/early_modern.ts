@@ -25,7 +25,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '1508年，教宗儒略二世委托米开朗基罗为西斯廷教堂绘制天顶画。米开朗基罗在脚手架上工作四年，于1512年完成这幅约五百平方米的湿壁画，以《创世记》的九个场景为中心，绘有三百多个人物，其中《创造亚当》最为著名。它被视为文艺复兴盛期艺术的巅峰之作。',
       en: 'In 1508 Pope Julius II commissioned Michelangelo to paint the ceiling of the Sistine Chapel. Working on scaffolding for four years, he finished in 1512 a fresco of about 500 square metres centred on nine scenes from the Book of Genesis and peopled with more than 300 figures; the Creation of Adam is the best known. It is regarded as one of the supreme works of the High Renaissance.',
     },
-    zoom: 5, wiki: { zh: '西斯廷小堂', en: 'Sistine Chapel ceiling' },
+    zoom: 5, wiki: { zh: '创世纪 (壁画)', en: 'Sistine Chapel ceiling' },
   },
   {
     id: 'ninety-five-theses',
@@ -181,7 +181,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '莫卧儿皇帝阿克巴为纪念苏非圣人萨利姆·奇什蒂，1571年起在其隐居的西克里村营建新都，以红砂岩筑成宫殿、大清真寺与高大的“胜利门”，融合波斯与印度的建筑风格。阿克巴在城中的“礼拜堂”召集伊斯兰教、印度教、耆那教、基督教等各派学者辩论，推行宗教宽容。1585年朝廷迁往拉合尔，此城遂被废弃。',
       en: 'In 1571 the Mughal emperor Akbar began a new capital at the village of Sikri, home of the Sufi saint Salim Chishti, whom he wished to honour. Its red sandstone palaces, great mosque and towering Buland Darwaza gateway blend Persian and Indian styles. In its House of Worship Akbar gathered Muslim, Hindu, Jain, Christian and other scholars to debate, part of his policy of religious tolerance. The court left for Lahore in 1585 and the city was abandoned.',
     },
-    figures: ['akbar'], lineage: 'india', zoom: 4.5, wiki: { zh: '阿克巴', en: 'Fatehpur Sikri' },
+    figures: ['akbar'], lineage: 'india', zoom: 4.5, wiki: { zh: '法塔赫布尔西格里', en: 'Fatehpur Sikri' },
   },
   {
     id: 'spanish-armada',
@@ -301,7 +301,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '德川幕府自1633年起接连颁布禁令，禁止日本人出海和海外日侨归国，严禁天主教；1637—1638年岛原之乱后，又于1639年禁止葡萄牙船来航。此后二百余年间，幕府只准荷兰与中国商船在长崎一港贸易，荷兰商馆于1641年迁至人工岛出岛。这一“锁国”体制一直延续到1853年美国佩里舰队来航。',
       en: 'From 1633 the Tokugawa shogunate issued a series of edicts forbidding Japanese to travel abroad or to return from overseas and banning Christianity. After the Shimabara Rebellion of 1637-38 it barred Portuguese ships in 1639. For more than two centuries only Dutch and Chinese vessels were allowed to trade, and only at Nagasaki, where the Dutch post was moved to the artificial island of Dejima in 1641. This policy of seclusion lasted until Commodore Perry\'s American squadron arrived in 1853.',
     },
-    lineage: 'japan', zoom: 4.5, wiki: { zh: '锁国', en: 'Sakoku' },
+    lineage: 'japan', zoom: 4.5, wiki: { zh: '锁国 (日本)', en: 'Sakoku' },
   },
   {
     id: 'fall-of-ming',
@@ -433,7 +433,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '1755年，乾隆帝趁准噶尔汗国内乱，发兵两路直取伊犁，俘获其首领达瓦齐。归附清朝的阿睦尔撒纳随后反叛，至1757年被平定，立国百余年的准噶尔汗国灭亡，其部众因战争杀戮、天花流行和逃亡而人口锐减。1759年，清军又平定天山南路的大小和卓之乱。清廷于1762年设伊犁将军统辖天山南北，此地后称“新疆”。',
       en: 'In 1755 the Qianlong Emperor took advantage of a succession struggle in the Dzungar Khanate to send two armies to Ili, capturing its ruler Dawachi. Amursana, who had sided with the Qing, then rebelled; by 1757 he was defeated and the century-old khanate destroyed, its people decimated by killing, smallpox and flight. In 1759 Qing forces also put down the Khoja brothers south of the Tianshan. A General of Ili, appointed in 1762, governed both regions, which came to be called Xinjiang.',
     },
-    lineage: 'china', zoom: 3, wiki: { zh: '准噶尔汗国', en: 'Dzungar–Qing Wars' },
+    lineage: 'china', zoom: 3, wiki: { zh: '準噶爾之役', en: 'Dzungar–Qing Wars' },
   },
   {
     id: 'battle-of-plassey',

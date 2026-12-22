@@ -101,7 +101,7 @@ export const FIGURES_RENAISSANCE: Figure[] = [
   },
   {
     id: 'mehmed-ii',
-    name: { zh: '穆罕默德二世', en: 'Mehmed II' },
+    name: { zh: '穆罕默德二世 (奥斯曼帝国)', en: 'Mehmed II' },
     birth: 1432, death: 1481,
     title: { zh: '奥斯曼帝国苏丹', en: 'Ottoman sultan' },
     region: 'west-asia',
@@ -193,7 +193,7 @@ export const FIGURES_RENAISSANCE: Figure[] = [
         ['Gebze', 'Dies on campaign', 'In spring 1481 Mehmed crossed to Anatolia at the head of an army whose destination he kept secret. He died in camp near Gebze on 3 May, aged 49, and was buried at the Fatih Mosque in Istanbul. His sons Bayezid and Cem then fought over the succession.'],
         { wiki: { zh: '法提赫清真寺', en: 'Fatih Mosque, Istanbul' } }),
     ],
-    wiki: { zh: '穆罕默德二世', en: 'Mehmed II' },
+    wiki: { zh: '穆罕默德二世 (奥斯曼帝国)', en: 'Mehmed II' },
   },
   {
     id: 'columbus',
@@ -588,7 +588,7 @@ export const FIGURES_RENAISSANCE: Figure[] = [
   },
   {
     id: 'suleiman',
-    name: { zh: '苏莱曼一世', en: 'Suleiman the Magnificent' },
+    name: { zh: '苏莱曼一世 (奥斯曼帝国)', en: 'Suleiman the Magnificent' },
     birth: 1494, death: 1566,
     title: { zh: '奥斯曼帝国苏丹', en: 'Ottoman sultan' },
     region: 'west-asia',
@@ -679,7 +679,7 @@ export const FIGURES_RENAISSANCE: Figure[] = [
         ['Szigetvár (southern Hungary)', 'Dies in camp during the siege of Szigetvár', 'In 1566 Suleiman, aged 71 and ailing, set out on his thirteenth campaign and besieged Szigetvár, held by the Croatian nobleman Nikola Zrinski. He died in his tent in early September, a day or so before the fortress fell. Grand Vizier Sokollu Mehmed Pasha concealed the death for weeks until the heir, Selim II, arrived. Suleiman was buried at the Süleymaniye.'],
         { wiki: { zh: '锡盖特堡战役', en: 'Siege of Szigetvár' } }),
     ],
-    wiki: { zh: '苏莱曼一世', en: 'Suleiman the Magnificent' },
+    wiki: { zh: '苏莱曼一世 (奥斯曼帝国)', en: 'Suleiman the Magnificent' },
   },
   {
     id: 'elizabeth-i',

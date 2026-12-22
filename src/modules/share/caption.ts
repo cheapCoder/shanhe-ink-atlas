@@ -51,6 +51,7 @@ const ofFigure = (f: Figure): Caption => ({ glyph: t('find_glyph_figure'), title
 
 // 链接所指的条目：展卷之前先告诉读者将去往哪里
 export function captionOf(link: Readonly<Link>): Caption | null {
+  if (link.quiz) return { glyph: t('quiz_glyph'), title: t('quiz_title'), line: t('quiz_line'), body: t('quiz_body') };
   const figure = link.figure && FIGURE_BY_ID.get(link.figure);
   if (figure) return ofFigure(figure);
   const battle = link.battle && BATTLE_BY_ID.get(link.battle);

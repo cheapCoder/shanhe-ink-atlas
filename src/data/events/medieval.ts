@@ -113,7 +113,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "In 711 Tariq ibn Ziyad, a commander serving Musa ibn Nusayr, the Umayyad governor of North Africa, crossed the strait and landed at Gibraltar, whose name comes from the Arabic for 'mountain of Tariq'. He defeated the Visigothic king Roderic at the Guadalete, and within a few years Muslim armies held nearly all of the Iberian Peninsula, which they called al-Andalus. Their advance north was checked in 732 by the Frankish leader Charles Martel between Tours and Poitiers.",
     },
     lineage: 'arab',
-    wiki: { zh: '倭马亚王朝征服西哥特王国', en: 'Umayyad conquest of Hispania' },
+    wiki: { zh: '穆斯林征服西班牙', en: 'Umayyad conquest of Hispania' },
   },
   {
     id: 'battle-of-talas',
@@ -155,7 +155,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "In 762 al-Mansur, the second Abbasid caliph, founded a new capital on the west bank of the Tigris and named it Madinat al-Salam, the City of Peace: Baghdad. The original city was circular, with four gates and the caliph's palace and great mosque at its centre. Set between the Tigris and Euphrates where trade routes met, it soon became one of the largest cities in the world and for centuries the political, commercial and intellectual centre of the Islamic world.",
     },
     lineage: 'arab', zoom: 3.5,
-    wiki: { zh: '巴格达', en: 'Round city of Baghdad' },
+    wiki: { zh: '巴格达圆城', en: 'Round city of Baghdad' },
   },
   {
     id: 'charlemagne-coronation',
@@ -612,7 +612,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "From 1337 England and France fought on and off for more than a century over the French succession and English lands in France, the Hundred Years' War. In 1428 the English besieged Orleans on the Loire. Joan, a peasant girl, won over the Dauphin Charles and entered the city with a relief force in late April 1429; on 8 May the English withdrew, and in July Charles was crowned at Reims. Joan was captured the next year and burned at Rouen in 1431, but the tide had turned: by 1453 England had lost nearly all its French territory.",
     },
     figures: ['joan-of-arc'], lineage: 'france', zoom: 4,
-    wiki: { zh: '奥尔良之围', en: 'Siege of Orléans' },
+    wiki: { zh: '奥尔良之围', en: 'Siege of Orléans (1428–1429)' },
   },
   {
     id: 'inca-pachacuti',

@@ -5,6 +5,7 @@ import { useAtlas, type TourDepth } from '@/store/useAtlas';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { TOURS } from '@/data/tours';
 import { usePopover } from '@/modules/common/usePopover';
+import { startQuiz } from '@/modules/quiz/useQuiz';
 import { nationRoutes, planMinutes, planOf } from './tour';
 import { startRoute } from './usePlayback';
 import './tourMenu.css';
@@ -39,6 +40,11 @@ export default function TourMenu() {
       </button>
       {open && (
         <div className="tour-menu__sheet" role="dialog" aria-label={t('tour_menu')}>
+          <button className="tour-menu__quiz" onClick={() => startQuiz()}>
+            <i className="seal">{t('quiz_glyph')}</i>
+            <b>{t('quiz_title')}</b>
+            <span>{t('quiz_line')}</span>
+          </button>
           <h3>{t('tour_general')}</h3>
           <div className="tour-menu__depths">
             {DEPTHS.map((d) => (
