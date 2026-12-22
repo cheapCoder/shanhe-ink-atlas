@@ -55,6 +55,13 @@ export function areaSeries(lineage: Lineage, areas: Record<string, [number, numb
   return points;
 }
 
+// 选中一国时先看哪一年：另行指定的年代，否则为本体疆域最大的一年
+export function bestYear(lineage: Lineage, areas: Record<string, [number, number][]>, snapshotYears: number[]): number | null {
+  if (lineage.showcase !== undefined) return lineage.showcase;
+  const peak = areaSeries(lineage, areas, snapshotYears).reduce<AreaPoint | null>((a, b) => (!a || b.core > a.core ? b : a), null);
+  return peak ? peak.year : null;
+}
+
 export function lineageSpan(lineage: Lineage): [number, number] {
   return [lineage.members[0].from, lineage.members[lineage.members.length - 1].to];
 }

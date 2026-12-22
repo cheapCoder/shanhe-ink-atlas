@@ -4,7 +4,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { LINEAGE_BY_ID, LINEAGE_GROUPS } from '@/data/lineages';
 import { formatYearShort } from '@/utils/year';
 import { useEngine } from '@/modules/map_view/useMapState';
-import { areaSeries, levelOf, lineageSpan } from './lineage';
+import { bestYear, levelOf, lineageSpan } from './lineage';
 import './territory.css';
 
 // 国家与文明列表：按地域分组，选中后跳到该国疆域极盛（或另行指定）的年代
@@ -13,13 +13,7 @@ export default function CountryList() {
   const { openLineage, setYear } = useAtlas.getState();
   const engine = useEngine();
 
-  const peakYear = (id: string): number | null => {
-    const l = LINEAGE_BY_ID.get(id)!;
-    if (l.showcase !== undefined) return l.showcase;
-    const pts = engine ? areaSeries(l, engine.store.areas, engine.store.list.map((m) => m.year)) : [];
-    const peak = pts.reduce<(typeof pts)[number] | null>((a, b) => (!a || b.core > a.core ? b : a), null);
-    return peak ? peak.year : null;
-  };
+  const peakYear = (id: string): number | null => (engine ? bestYear(LINEAGE_BY_ID.get(id)!, engine.store.areas, engine.store.list.map((m) => m.year)) : null);
 
   const choose = (id: string) => {
     openLineage(id);

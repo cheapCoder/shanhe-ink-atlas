@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="山河墨史：水墨风格的世界历史疆域变迁、大事纪年与人物行迹交互地图" />
-    <meta name="theme-color" content="#f1e9d8" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="山河墨史 · Shanhe Ink Atlas" />
-    <meta property="og:description" content="An ink-wash atlas of world history: 5,000 years of shifting borders, turning points and great journeys. 以水墨之笔，绘五千年山河更迭、大事兴替与人物行迹。" />
-    <meta property="og:image" content="https://raw.githubusercontent.com/cheapCoder/shanhe-ink-atlas/main/docs/screenshots/overview.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 以下标题、简介与分享信息在构建时按语言与条目改写，见 scripts/vite/pages.ts -->
+    <!--head-->
     <title>山河墨史 · Shanhe Ink Atlas</title>
+    <meta name="description" content="山河墨史：水墨风格的世界历史疆域变迁、大事纪年与人物行迹交互地图" />
+    <!--/head-->
+    <meta name="theme-color" content="#f1e9d8" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       /* 脚本加载完成前先显示的占位画面，应用挂载后被替换 */
       .boot {
@@ -38,6 +38,34 @@
         color: #78736a;
         animation: boot-breathe 1.6s ease-in-out infinite alternate;
       }
+      article.boot {
+        gap: 10px;
+        padding: 24px;
+        text-align: center;
+      }
+      article.boot h1 {
+        margin: 12px 0 0;
+        font-size: 26px;
+        font-weight: 600;
+      }
+      article.boot p {
+        margin: 0;
+        font-size: 14px;
+        color: #b23a2b;
+      }
+      article.boot div {
+        max-width: 560px;
+        font: 15px/1.8 'Songti SC', 'SimSun', Georgia, serif;
+      }
+      article.boot nav {
+        display: flex;
+        gap: 24px;
+        margin: 6px 0;
+        font-size: 13px;
+      }
+      article.boot nav a {
+        color: #78736a;
+      }
       @keyframes boot-breathe {
         to {
           opacity: 0.35;
@@ -47,7 +75,7 @@
   </head>
   <body>
     <div id="root">
-      <div class="boot"><b>山河墨史</b><span>研墨中 · Grinding ink</span></div>
+      <!--boot--><div class="boot"><b>山河墨史</b><span>研墨中 · Grinding ink</span></div><!--/boot-->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

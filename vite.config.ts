@@ -3,9 +3,10 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 import contentSplit from './scripts/vite/content_split.ts';
 import inkFonts from './scripts/vite/fonts.ts';
+import entryPages from './scripts/vite/pages.ts';
 
 export default defineConfig({
-  plugins: [react(), contentSplit(), inkFonts()],
+  plugins: [react(), contentSplit(), inkFonts(), entryPages()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -83,11 +83,27 @@ test('分享：画出画片，链接指向当前画面', async ({ page }) => {
   const errors = await open(page, 'zh', 'f=xuanzang&s=3');
   await expect(page.locator('.figure-card .panel-title')).toHaveText('玄奘');
   await page.getByRole('button', { name: '分享此刻的画面' }).click();
-  await expect(page.locator('.share__link')).toHaveValue(/\?lang=zh#m=figure&f=xuanzang&s=3$/);
+  await expect(page.locator('.share__link')).toHaveValue(/\/zh\/figure\/xuanzang\/#m=figure&f=xuanzang&s=3$/);
   const card = page.locator('.share__card img');
   await expect(card).toBeVisible({ timeout: 30_000 });
   expect(await card.evaluate((el: HTMLImageElement) => [el.naturalWidth, el.naturalHeight])).toEqual([2160, 2880]);
   await page.keyboard.press('Escape');
   await expect(page.locator('.share')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('固定网址：条目页自带标题与正文，打开即到所指条目', async ({ page, request }) => {
+  const html = await (await request.get('/en/event/apollo-11/')).text();
+  expect(html).toMatch(/<html lang="en">/);
+  expect(html).toMatch(/<title>[^<]*Apollo[^<]*<\/title>/);
+  expect(html).toContain('hreflang="zh-CN"');
+  expect(html).toMatch(/<article class="boot">[\s\S]*Armstrong/);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/zh/nation/japan/');
+  await expect(page.locator('.intro__entry h2')).toContainText('日本');
+  await page.locator('.intro__enter:not([disabled])').click();
+  await expect(page.locator('.timeline__whose')).toContainText('日本');
+  await expect(page.locator('.year-banner__num')).toHaveText('1650');
   expect(errors).toEqual([]);
 });

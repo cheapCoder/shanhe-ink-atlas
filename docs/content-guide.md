@@ -47,7 +47,7 @@ English summary: events live in `src/data/events/*.ts`, figures and their journe
   - `2` 重要的大事（约四成）；
   - `1` 值得一记的事件（约四成）。
 - `sprite`（水墨小动画，选最贴切的一个）：`battle` 交战 · `horse` 骑兵远征 · `cannon` 火炮与近代战争 · `fire` 焚毁、起义、动乱 · `mushroom` 核爆 · `ship` 航海 · `camel` 商旅、沙漠 · `walker` 行脚、长征 · `rocket` 航天 · `seal` 开国、立制 · `crown` 加冕、帝国 · `flag` 独立、革命、建政 · `scroll` 典籍、条约、思想 · `printing` 印刷、出版 · `temple` 宗教与纪念性建筑 · `pyramid` 金字塔与巨石建筑 · `wall` 城墙、长城、柏林墙 · `wreath` 竞技、庆典、和平 · `steam` 工业、经济、技术 · `atom` 现代科学 · `plague` 瘟疫 · `volcano` 天灾
-- `lineage`（事件属于某国历史时填写）：`china` `rome` `persia` `mongol` `russia` `ottoman` `arab` `britain` `france` `spain` `usa` `japan` `india` `egypt` `germany`
+- `lineage`（事件属于某国历史时填写，时间轴据此切换到该国纪年，国别导览也由此汇集）：取 `src/data/lineages.ts` 里的 id，现有 `china` `mongol` `korea` `japan` `india` `vietnam` `khmer` `thailand` `mesopotamia` `persia` `arab` `ottoman` `greece` `rome` `britain` `france` `germany` `italy` `spain` `portugal` `netherlands` `austria` `poland` `sweden` `russia` `egypt` `ethiopia` `mali` `usa` `mexico` `peru` `brazil`
 
 ## 人物 `Figure`
 
@@ -81,12 +81,12 @@ w(-497, 115.03, 35.76,
 - **一句话标题**：zh 不超过 18 字，en 不超过 10 个词，说清这一站发生了什么。
 - **讲解**：zh 45—110 字，en 25—60 词。写这一站的经过和意义，可以带一个生动的细节；不要重复标题。
 - 站点按时间先后排列，年份不递减；第一站是出生，最后一站通常是去世。
-- **数量**：依人物生平而定，一般 10—20 站。优先写“人到了哪里、在那里做了什么”的关键节点，宁缺毋滥；长期停留在一地的人物不必硬凑，同一地点的不同阶段可以写成多站。
+- **数量**：依人物生平而定，一般 15—25 站。优先写“人到了哪里、在那里做了什么”的关键节点，宁缺毋滥；长期停留在一地的人物不必硬凑，同一地点的不同阶段可以写成多站。
 - **附加项**（都可省）：
   - `sea: true`：这一站是走海路到达的（从上一站到这一站的路线画成花青虚线）。
   - `via: [[经度, 纬度], …]`：途经的中间点，用来让路线绕开陆地或沿实际路径行进，不标注地名。
   - `event: '<大事 id>'`：这一站就是某则大事（如亚历山大的“高加米拉”站对应 `battle-of-gaugamela`）。详情卡会沿用该大事的配图并提供跳转。
-  - `wiki: { zh, en }`：这一站配图所依据的维基百科条目（遗址、建筑、战役、名画等最能代表这一站的条目）。每位人物挑 3—6 个最有画面感的站点填写即可，条目名须是确实存在的条目。
+  - `wiki: { zh, en }`：这一站配图所依据的维基百科条目（遗址、建筑、战役、名画等最能代表这一站的条目）。尽量每站都填，挑不出贴切的条目就不填；条目名须是确实存在的条目。
 
 ## 战役 `Battle`
 
@@ -132,6 +132,37 @@ export const KOREAN_WAR: Battle = {
 - **数量**：一场战役 5—9 个阶段为宜，抓住战局转折，不必面面俱到。
 - **依据**：战线、日期、兵力与伤亡数字须有出处。维基以外的依据在条目上方注释 `// 来源：…`；`basis` 写明战线是据哪些资料绘出的示意线。
 
+## 专题导览 `Tour`
+
+写在 `src/data/tours.ts`，把若干则已有的大事串成一条路线：
+
+```ts
+{
+  id: 'silk-road',                               // 小写连字符，也是固定网址的一部分
+  glyph: '丝',                                   // 印文，一个汉字
+  name: { zh: '丝路驼铃', en: 'The Silk Roads' },
+  note: { zh: '从张骞出使到藏经洞重见天日', en: 'From Zhang Qian to the cave library of Dunhuang' },
+  events: ['zhang-qian-mission', 'white-horse-temple', /* … */],   // 大事 id，程序按年代排先后
+}
+```
+
+一条 12—24 站为宜，约十来分钟看完；要有一条说得清的线索，不求全。
+
+## 国家谱系与年表
+
+- **谱系**（`src/data/lineages.ts`）：把各年代切片里的政权名串成一国疆域的演变。`names` 是本体（朱色），`related` 是同时期并立或附属的政权（淡染）；切片里的政权名可用 `node scripts/list_names.mjs public/data/borders names.csv` 导出。`showcase` 指定从列表选中时先看哪一年，省略则取疆域最大的一年。新增的国家还要登记进 `LINEAGE_GROUPS`。
+- **年表**（`src/data/chronology.ts`）：时间轴上该国的朝代或政体，依通行年表。
+- 牵涉领土、主权与族群归属的处理先在 issue 里讨论，见 README 的合规说明。
+
+## 核实史实
+
+```bash
+npm run wiki -- "Battle of Talas"                       # 条目是否存在、另一语言的条目名、坐标、导言
+npm run wiki -- --zh "怛罗斯战役"                        # 查中文条目
+npm run wiki -- --full "Battle of Talas" --grep "751|paper"   # 在全文里找能佐证某个细节的句子
+npm run wiki -- --commons "Zheng He treasure ship"      # 在 Commons 找自由许可的图片
+```
+
 ## 校验
 
 ```bash
@@ -139,6 +170,6 @@ npm run data:lint                                   # 检查全部内容
 node scripts/check_data.mjs src/data/events/xxx.ts  # 只检查某个文件
 ```
 
-脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点与战局阶段的年份不倒序、引用的人物 / 大事 / 谱系存在、相邻战线的记录方向一致，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
+脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点与战局阶段的年份不倒序、引用的人物 / 大事 / 谱系 / 专题存在、相邻战线的记录方向一致，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
 
-配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片；只补战役的配图可用 `node scripts/fetch_wiki.mjs --battles`），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。
+配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片；加 `-- --only=events`、`figures` 或 `topics` 只抓某一类。条目主图不合适时，用 `npm run wiki -- --commons "关键词"` 找一张，写进 `scripts/media_overrides.mjs`），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。

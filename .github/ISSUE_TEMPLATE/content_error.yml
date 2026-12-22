@@ -1,0 +1,25 @@
+name: 内容订正 · Content correction
+description: 年份、地点、数字、译文或配图有误 · A wrong date, place, number, translation or picture
+labels: [content]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 哪一条 · Which entry
+      description: 粘贴该条目的网址（右下角「赠」印可复制） · Paste its address (the 赠 seal at the bottom right copies it)
+      placeholder: https://shanhe-ink-atlas.vercel.app/en/event/…
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 现在怎么写，应当怎么写 · What it says, and what it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 依据 · Source
+      description: 可查的出处：官方发布、学术著作或维基百科条目 · Something a reader can check, such as an official publication, a scholarly work or a Wikipedia article
+    validations:
+      required: true

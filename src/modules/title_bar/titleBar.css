@@ -56,10 +56,12 @@
   color: var(--ink-3);
 }
 
+/* 居中；右侧模式标签挤过来时向左让出 --tabs-room（标签与小印的宽度，加上年份的一半） */
 .year-banner {
+  --tabs-room: 708px;
   position: absolute;
   top: 16px;
-  left: 50%;
+  left: min(50%, calc(100% - var(--tabs-room)));
   width: max-content;
   max-width: calc(100vw - 32px);
   transform: translateX(-50%);
@@ -75,6 +77,10 @@
   inset: -22px -90px -16px;
   z-index: -1;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 86%, transparent) 55%, transparent);
+}
+
+:lang(en) .year-banner {
+  --tabs-room: 772px;
 }
 
 .year-banner__main {
@@ -343,7 +349,7 @@
   bottom: calc(100% + 12px);
 }
 
-/* 中等宽度：五个模式标签加三枚小印放不进年份右侧的空当，先收窄标签，再把年份挪到左上角题名旁 */
+/* 中等宽度：五个模式标签加四枚小印放不进年份右侧的空当，先收窄标签，再把年份挪到左上角题名旁 */
 @media (min-width: 761px) and (max-width: 1400px) {
   .mode-tabs__tab {
     padding: 6px 9px 10px;

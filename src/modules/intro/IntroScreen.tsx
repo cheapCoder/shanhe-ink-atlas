@@ -7,7 +7,8 @@ import { TOUR_BY_ID } from '@/data/tours';
 import { FIGURES, FIGURE_BY_ID } from '@/data/figures';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { LangToggle, SoundToggle } from '@/modules/title_bar/ModeTabs';
-import { hasDeepLink, presetLink } from '@/modules/share/urlState';
+import { hasDeepLink, initialEntry, presetLink } from '@/modules/share/urlState';
+import { captionOf } from '@/modules/share/caption';
 import InkMountains from './InkMountains';
 import './intro.css';
 
@@ -49,6 +50,9 @@ export default function IntroScreen() {
     }, 900);
   };
 
+  // 由链接而来：先写明将去往何处
+  const entry = captionOf(initialEntry());
+
   const stats = tf('app_stats', { s: engine?.store.list.length ?? '—', e: EVENTS.length, f: FIGURES.length, w: STOPS, b: BATTLES.length });
 
   return (
@@ -69,12 +73,22 @@ export default function IntroScreen() {
         </div>
       </div>
       <div className="intro__foot">
+        {entry && (
+          <section className="intro__entry">
+            <h2>
+              <i className="seal">{entry.glyph}</i>
+              {entry.title}
+            </h2>
+            <p className="intro__entry-line">{entry.line}</p>
+            <p className="intro__entry-body">{entry.body}</p>
+          </section>
+        )}
         <button className="intro__enter seal" disabled={!ready} onClick={() => enter()}>
           {ready ? t('app_enter') : `${t('app_loading')}…`}
         </button>
         <p className="intro__stats">{ready ? stats : ' '}</p>
         <p className="intro__hint">{t('app_hint')}</p>
-        <div className="intro__shortcuts">
+        {!entry && <div className="intro__shortcuts">
           <span>{t('app_shortcuts')}</span>
           {SHORTCUTS.map((c) => (
             <button key={c.hash} className="chip" disabled={!ready} onClick={() => enter(c.hash)}>
@@ -82,7 +96,7 @@ export default function IntroScreen() {
               {c.label()}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
     </div>
   );

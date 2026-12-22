@@ -1,12 +1,13 @@
 // 画片的题记：随当前画面取大事、人物、战役、国家或某一年的标题与说明
-import type { Text } from '@/types';
-import { t, tx } from '@/locale';
+import type { Figure, HistoryEvent, Text } from '@/types';
+import { getLang, t, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENTS, EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { BATTLE_BY_ID } from '@/data/battles';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { eraAt, periodAt } from '@/data/chronology';
+import { TOUR_BY_ID } from '@/data/tours';
 import { project } from '@/modules/map_view/engine/projection';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import type { FxPainter } from '@/modules/map_view/engine/MapEngine';
@@ -15,9 +16,10 @@ import { makeRoutePainter } from '@/modules/figure_route/routePainter';
 import { routeLegs } from '@/modules/figure_route/geometry';
 import { makeBattlePainter } from '@/modules/battle_map/battlePainter';
 import { phaseFocus } from '@/modules/battle_map/geometry';
-import { areaSeries } from '@/modules/territory/lineage';
+import { areaSeries, lineageSpan } from '@/modules/territory/lineage';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { formatArea, formatDated, formatRange, formatYear, formatYearShort } from '@/utils/year';
+import type { Link } from './urlState';
 
 export interface Caption {
   glyph: string;
@@ -38,6 +40,33 @@ export interface Scene extends Caption {
 const join = (...parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(' · ');
 const text = (x: Text | undefined) => (x ? tx(x) : '');
 
+const ofEvent = (e: HistoryEvent): Caption => ({
+  glyph: t(CATEGORY_BY_ID.get(e.category)!.glyph),
+  title: tx(e.title),
+  line: join(e.date ? formatDated(e.year, e.date) : formatRange(e.year, e.endYear), tx(e.place)),
+  body: text(e.summary),
+});
+
+const ofFigure = (f: Figure): Caption => ({ glyph: t('find_glyph_figure'), title: tx(f.name), line: join(formatRange(f.birth, f.death), tx(f.title)), body: text(f.summary) });
+
+// 链接所指的条目：展卷之前先告诉读者将去往哪里
+export function captionOf(link: Readonly<Link>): Caption | null {
+  const figure = link.figure && FIGURE_BY_ID.get(link.figure);
+  if (figure) return ofFigure(figure);
+  const battle = link.battle && BATTLE_BY_ID.get(link.battle);
+  if (battle) return { glyph: t('find_glyph_battle'), title: tx(battle.name), line: join(formatRange(battle.from, battle.to), tx(battle.place)), body: text(battle.summary) };
+  const lineage = link.lineage && LINEAGE_BY_ID.get(link.lineage);
+  if (lineage) {
+    const [from, to] = lineageSpan(lineage);
+    return { glyph: t('find_glyph_nation'), title: tx(lineage.name), line: `${formatYear(from)} — ${to >= 2000 ? t('country_now') : formatYear(to)}`, body: [...new Set(lineage.members.map((m) => tx(m.label)))].join(getLang() === 'zh' ? '、' : ', ') };
+  }
+  const event = link.event && EVENT_BY_ID.get(link.event);
+  if (event) return ofEvent(event);
+  const tour = link.route?.startsWith('t:') && TOUR_BY_ID.get(link.route.slice(2));
+  if (tour) return { glyph: tour.glyph, title: tx(tour.name), line: tx(tour.note), body: tour.events.map((id) => text(EVENT_BY_ID.get(id)?.title)).join(getLang() === 'zh' ? '、' : ' · ') };
+  return null;
+}
+
 export function currentScene(): Scene {
   const s = useAtlas.getState();
   const engine = getMapEngine();
@@ -50,10 +79,7 @@ export function currentScene(): Scene {
     const xs = all.map((p) => p[0]);
     const ys = all.map((p) => p[1]);
     return {
-      glyph: t('find_glyph_figure'),
-      title: tx(figure.name),
-      line: join(formatRange(figure.birth, figure.death), tx(figure.title)),
-      body: text(figure.summary),
+      ...ofFigure(figure),
       box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
       painters: [makeRoutePainter(figure, () => figure.route.length - 1)],
       mark: null,
@@ -92,16 +118,7 @@ export function currentScene(): Scene {
   }
 
   const event = s.eventId ? EVENT_BY_ID.get(s.eventId) : null;
-  if (event) {
-    return {
-      ...bare,
-      glyph: t(CATEGORY_BY_ID.get(event.category)!.glyph),
-      title: tx(event.title),
-      line: join(event.date ? formatDated(event.year, event.date) : formatRange(event.year, event.endYear), tx(event.place)),
-      body: text(event.summary),
-      mark: { at: project(event.coord), name: tx(event.title) },
-    };
-  }
+  if (event) return { ...bare, ...ofEvent(event), mark: { at: project(event.coord), name: tx(event.title) } };
 
   const year = Math.round(s.year);
   return { ...bare, glyph: t('find_glyph_year'), title: formatYear(year), line: join(t('share_overview'), tx(eraAt(year).name)), body: list(EVENTS, year) };

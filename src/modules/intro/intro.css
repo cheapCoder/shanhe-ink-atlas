@@ -271,3 +271,68 @@
     text-align: center;
   }
 }
+
+/* 由链接而来时，在展卷按钮上方写明将去往何处 */
+.intro__entry {
+  width: min(560px, calc(100vw - 40px));
+  margin-bottom: 8px;
+  padding: 14px 22px 16px;
+  text-align: center;
+  background: rgba(250, 245, 233, 0.82);
+  box-shadow: 0 0 0 1px rgba(70, 58, 44, 0.18), 0 10px 26px rgba(60, 42, 20, 0.12);
+  animation: title-in 1.4s 0.3s var(--ease-ink) both;
+}
+
+.intro__entry h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink-0);
+}
+
+.app--en .intro__entry h2 {
+  font-family: var(--font-latin);
+  font-weight: 600;
+}
+
+.intro__entry h2 .seal {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.intro__entry-line {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--cinnabar);
+}
+
+.intro__entry-body {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.intro:has(.intro__entry) .intro__body {
+  margin-top: 0;
+}
+
+.intro:has(.intro__entry) .intro__title {
+  font-size: clamp(48px, 8vh, 84px);
+}
+
+.intro:has(.intro__entry) .intro__foot {
+  margin-top: 3vh;
+}

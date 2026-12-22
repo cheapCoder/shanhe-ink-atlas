@@ -23,6 +23,7 @@ import { useRoutePainter } from '@/modules/figure_route/useRoutePainter';
 import { useBattlePainter } from '@/modules/battle_map/useBattlePainter';
 import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
 import { useUrlState } from '@/modules/share/urlState';
+import { useDocTitle } from '@/modules/share/useDocTitle';
 import { useAmbience } from '@/modules/sound/useAmbience';
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
   useBattlePainter();
   useTerritoryFraming();
   useUrlState();
+  useDocTitle();
   useAmbience();
   return (
     <div className={`app app--${lang}`}>

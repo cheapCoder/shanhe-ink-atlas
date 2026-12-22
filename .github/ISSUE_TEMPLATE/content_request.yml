@@ -1,0 +1,15 @@
+name: 想看的内容 · Content request
+description: 建议补一则大事、一位人物、一场战役、一个国家或一条专题 · Suggest an event, person, war, nation or tour
+labels: [content]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 补什么 · What to add
+      description: 一句话说明它为什么值得收录 · And one line on why it belongs here
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 可参考的资料 · Useful sources

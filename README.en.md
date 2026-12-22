@@ -6,7 +6,7 @@
 
 *以水墨之笔，绘五千年山河更迭、大事兴替与人物行迹*
 
-[**Live demo**](https://shanhe-ink-atlas.vercel.app/?lang=en) · English · [简体中文](README.md)
+[**Live demo**](https://shanhe-ink-atlas.vercel.app/en/) · English · [简体中文](README.md)
 
 [![CI](https://github.com/cheapCoder/shanhe-ink-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/cheapCoder/shanhe-ink-atlas/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-b03a2e)](LICENSE)
@@ -15,7 +15,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![D3](https://img.shields.io/badge/d3--geo-Canvas-f9a03c?logo=d3dotjs&logoColor=white)](https://d3js.org)
 
-<img src="docs/screenshots/english.webp" alt="Shanhe Ink Atlas: the voyages of Zheng He" width="100%">
+<img src="docs/screenshots/demo.webp" alt="Shanhe Ink Atlas in motion: unrolling the scroll, switching nations, following Zheng He" width="100%">
 
 </div>
 
@@ -26,25 +26,38 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
 - 🖌️ **A living scroll painting** — rice-paper texture, watercolour washes, ink-shaded mountains and coastal ripples are all drawn on Canvas, on a Pacific-centred world map.
 - 🌏 **Bilingual throughout** — interface, event narration, life journeys, and the names of states and rivers on the map, switchable with one click. Adding a language means adding one more set of strings.
 - 🗺️ **Five millennia of borders** — 62 time slices (54 from historical-basemaps, 8 redrawn for key years such as the Qin unification, the Treaty of Shaoxing and the Ming-Qing transition), cross-faded as time flows.
-- 📜 **219 events** — the camera flies to each site and pauses for a short narration with images and sources. The tour has three depths (Key, More, All); how long it lingers depends on how much there is to read, and it waits while your pointer is on the card.
-- 🧭 **64 lives, 1129 stops** — from Zhang Qian, Xuanzang and Zheng He to Marco Polo, Magellan and Captain Cook. Routes are drawn as curved brush strokes, and every stop tells its story in two or three sentences.
-- ⚔️ **4 wars, 31 phases** — the Chu-Han Contention, the Western Front of the First World War, the Eastern Front of the Second and the Korean War. Front lines are drawn in ink with a wash of colour on each side, earlier lines linger as faint traces, and the front glides from one phase to the next while offensive arrows push forward. Battles, sieges, landings and truces are marked on the map with small seals and link to the events in the chronicle.
-- 🏯 **15 nations and civilizations** — China, Rome, Persia, the Mongols, the Ottomans and more, highlighted in cinnabar with a territory chart. The dynasties on the timeline change with the nation you are looking at.
+- 📜 **441 events** — the camera flies to each site and pauses for a short, sourced narration, most of them illustrated. While you read about one, see what was going on **elsewhere in the world at the same time**.
+- 🎞️ **15 themed tours** — the Silk Roads, the Age of Sail, the ascent of science, reaching for the stars, digging up the past. Skip the five-thousand-year version and take one with a dozen or two stops, or follow the history of a single nation.
+- 🧭 **84 lives, 1,700+ stops** — from Zhang Qian, Xuanzang and Zheng He to Marco Polo, Vasco da Gama and Captain Cook. Routes are drawn as curved brush strokes, and every stop tells its story in two or three sentences.
+- 🏯 **32 nations and civilizations** — highlighted in cinnabar with a territory chart. **The dynasties on the timeline change with the nation you are looking at**: Asuka, Nara and Heian for Japan; kingdom, republic and empire for Rome.
+- ⚔️ **4 wars, 31 phases** — the Chu-Han Contention, the Western Front of the First World War, the Eastern Front of the Second and the Korean War. Front lines are drawn in ink and glide from phase to phase, earlier lines linger as faint traces, and battles, sieges, landings and truces are marked with small seals.
 - 🎵 **Music that follows the map** — no audio files: a plucked-string improvisation synthesised in the browser, whose scale and timbre shift as the camera moves between East Asia, South Asia, West Asia and Europe.
-- 🔗 **Shareable views** — the address bar records the year, mode and selection, so a copied link opens the same view.
-- 🔍 **Traceable by design** — every border correction records its reason and a Wikipedia source; events and figures are cross-checked against Wikidata.
-- ⚡ **Fully static, no backend** — all data is preprocessed into static files. While the camera is flying, the map is drawn from a whole-world bitmap prepared on a background thread instead of re-rendering vectors every frame, so switching nations and flying to events stay smooth.
+- 🖼️ **Cards to keep** — turn the view in front of you into an inscribed vertical print with a QR code, to save or send.
+- 🔎 **Search everything** — press `/` to find events, people, places along a journey, nations and tours, in either language.
+- 🔗 **A page for every entry** — each event and person has its own address in both languages, with a title and picture when shared.
+- 📚 **Traceable by design** — every border correction records its reason and source; events and figures are cross-checked against Wikidata.
+- ⚡ **Static, serverless, smooth** — the map is painted entirely on a background thread, so the main thread draws no vectors while you fly between nations (see [Performance](#performance)).
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/intro.webp" alt="Opening scroll"><p align="center">Opening · unroll the scroll</p></td>
-    <td width="50%"><img src="docs/screenshots/territory.webp" alt="Nations mode"><p align="center">Nations · Rome and its chronology</p></td>
+    <td width="50%"><img src="docs/screenshots/english.webp" alt="Journeys mode"><p align="center">Journeys · The voyages of Zheng He</p></td>
+    <td width="50%"><img src="docs/screenshots/search.webp" alt="Search"><p align="center">Search · Look up a place, see who went there</p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/figure.webp" alt="Journeys mode"><p align="center">Journeys · Alexander's campaign</p></td>
+    <td width="50%"><img src="docs/screenshots/territory.webp" alt="Nations mode"><p align="center">Nations · Rome and its chronology</p></td>
+    <td width="50%"><img src="docs/screenshots/battle.webp" alt="Fronts mode"><p align="center">Fronts · The Eastern Front of World War II</p></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/overview.webp" alt="Overview mode"><p align="center">Overview · 1453, the fall of Constantinople</p></td>
+    <td width="50%"><img src="docs/screenshots/figure.webp" alt="Chinese interface"><p align="center">中文 · Xuanzang's road to India</p></td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="docs/screenshots/card.webp" alt="A shareable card" width="38%">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile.webp" alt="On a phone" width="28.6%">
+</p>
+<p align="center">A card to share · On a phone</p>
 
 ## Getting started
 
@@ -55,9 +68,10 @@ npm install
 npm run dev        # dev server at http://127.0.0.1:5173
 npm run build      # type-check + production build into dist/
 npm run preview    # preview the production build
+npm test           # unit tests; end-to-end tests: npm run test:e2e (build first)
 ```
 
-`dist/` is a plain static site that can be hosted anywhere. Borders, base maps and images are all preprocessed static files (`public/data`, `public/images`); nothing is fetched from third-party services at runtime.
+`dist/` is a plain static site that can be hosted anywhere. When deploying to your own domain, set `SITE_URL` (e.g. `https://example.com`) at build time so that entry pages and `sitemap.xml` carry the right addresses; on Vercel the production domain is picked up automatically. Borders, base maps and images are all preprocessed static files (`public/data`, `public/images`); nothing is fetched from third-party services at runtime.
 
 ## How to use
 
@@ -69,13 +83,15 @@ npm run preview    # preview the production build
 | Fronts | Pick a war: polity colours fade back, and the map shows each phase's front line (the cinnabar side is one belligerent, the indigo side the other), offensive arrows and the key battles. During playback the front glides from phase to phase, leaving earlier lines as faint ink traces; the panel narrates each phase, and a battle can be opened in the chronicle |
 | Events | All events in chronological order, searchable in either language and filterable by category; click one to fly there |
 
-**Timeline** — world-history eras and the chronology of the nation in view on top (click the nation's name under the year to choose another); time-slice ticks and event marks below. Click or drag to jump to any year. Three playback speeds.
+**Timeline** — world-history eras and the chronology of the nation in view on top (it follows the nation, person or event you are looking at; click the name under the year to choose another); time-slice ticks and event marks below. Click or drag to jump to any year. Three playback speeds.
 
-**Tour** — *Key* stops only at turning points, *More* at every major event, *All* at everything; hover a depth to see roughly how long the whole run takes. Dwell time is estimated from the length of the narration, pauses while your pointer is on the card, and can be cut short with *Continue*. Events that follow closely are chained without flying home in between.
+**Tour** — open the *Tour* menu beside the timeline and pick a route. World history comes in three depths: *Essentials* stops only at turning points, *In depth* at every major event, *Complete* at all of them. There are also 15 themed tours and a tour for each nation, each marked with its number of stops and approximate length. Dwell time is estimated from the length of the narration, pauses while your pointer is on the card, and can be cut short with *Continue*. Events that follow closely are chained without flying home in between.
 
-**Keyboard** — `Space` play/pause; `←` `→` previous/next event (stop in Journeys mode, phase in Fronts mode, period in Nations mode); `Esc` close details or notes.
+**Keyboard** — `/` or `Ctrl`+`K` search; `Space` play/pause; `←` `→` previous/next event (stop in Journeys mode, phase in Fronts mode, period in Nations mode); `Esc` close details or notes.
 
-**Language and music** — the three small seals at the top right are music on/off, language, and data notes. You can also force a language with `?lang=en` or `?lang=zh`.
+**Language and music** — the four small seals at the top right are search, music on/off, language, and data notes. You can also force a language with `?lang=en` or `?lang=zh`.
+
+**Sharing** — the 赠 seal at the bottom right of the map turns the current view into a card and gives you its address. Every entry also has a permanent address, such as `/en/event/qin-unification/`, `/en/figure/xuanzang/`, `/en/nation/japan/` or `/en/tour/silk-road/`.
 
 In dev mode, open `/?sprites` to browse every ink sprite.
 
@@ -118,7 +134,7 @@ npm run data:raw       # download historical-basemaps, Natural Earth vectors and
 npm run data:borders   # borders: clean, correct, redraw, simplify to TopoJSON; write index, areas and correction log
 npm run data:base      # base map: land, lakes (modern reservoirs removed), rivers with names, South China Sea line and islands
 npm run data:relief    # reproject shaded relief into a 4096×2130 ink mountain texture
-npm run data:wiki      # fetch Wikipedia links and Commons images (licence-checked, converted to WebP) for events, figures, journey stops and wars (--battles for wars only)
+npm run data:wiki      # fetch Wikipedia links and Commons images (licence-checked, converted to WebP) for events, figures, journey stops and wars
 npm run data:verify    # cross-check dates, coordinates and birthplaces against Wikidata → docs/verify_report.md
 npm run data:check     # check ring orientation and abnormal areas in the output slices
 npm run data:lint      # offline check of the event, figure and war content
@@ -140,12 +156,24 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 
 ## How it works
 
-- **Map engine** (`src/modules/map_view/engine`) — at rest the map shows crisp layers rendered for the current view (paper, base map, polity washes, water, highlight and labels, each cached). As soon as the camera moves, it switches to a whole-world proxy bitmap prepared on a background thread: each frame just places that bitmap at the current view, and the crisp layers are redrawn and faded back in once the camera settles. Flight smoothness therefore does not depend on how many polities or how much coastline is in view.
+- **Map engine** (`src/modules/map_view/engine`) — the main thread draws no map vectors at all. A background painter produces two kinds of bitmap: one of the whole world, and a crisp one for the current view. At rest you see the crisp one; as soon as the camera moves, the whole-world bitmap takes over and each frame only changes a CSS transform, leaving the compositing to the browser. While the camera is in flight the painter is already working on the destination, which fades in on approach, so nothing is left to draw on landing. Resting the pointer on a nation is enough to have its pictures prepared in advance.
+- **Initial load** (`scripts/vite`) — long-form narration is split into one bundle per language and fetched only after the opening scroll; Chinese fonts are re-subset to the characters the site actually uses, so the first screen needs two or three slices.
+- **Entry pages** (`scripts/vite/pages.ts`) — the build writes a page in each language for every event, person, nation, war and tour, carrying its own title, description, picture and text while remaining the same app.
 - **Journeys** (`src/modules/figure_route`) — each leg is drawn as an arc, so outbound and return trips along the same road separate naturally; sea legs with intermediate points run through them as a smooth spline.
 - **Fronts** (`src/modules/battle_map`) — each front line is a spline through its recorded points, resampled by arc length to a fixed number of evenly spaced points, so the lines of neighbouring phases can be interpolated point by point and glide during playback; offensive arrows are cut from their splines by progress and taper from tail to head.
 - **Music** (`src/modules/sound`) — Karplus-Strong plucked strings, a flute and a drone synthesised with Web Audio; no audio files.
   You can swap in a looping audio file instead: set `VITE_BGM_URL` at build time to a path relative to the site root (e.g. `audio/bgm.mp3` for a file in `public/audio/`) or a full URL — in `.env.local` locally, or in the project's Environment Variables on Vercel, then redeploy. The synthesised music, and its regional changes, are then switched off. Only use music you have the right to play publicly.
 - **Languages** (`src/locale`) — interface strings are one file per language; content data keeps both languages side by side and `tx()` picks the current one.
+
+## Performance
+
+Same machine, same actions (Chromium at 1440×860 in a 4-core cloud container with no GPU, so everything is composited in software; an everyday computer is considerably faster):
+
+| | Before background painting | Now |
+| --- | --- | --- |
+| Main-thread stalls over 50 ms while switching between 10 nations | 5-8 per switch, 50-142 ms each | 0 |
+| Initial download (Chinese / English) | 3250 / 1956 KB | 1719 / 1085 KB |
+| Ready to unroll at 10 Mbps, 60 ms latency (Chinese / English) | 5.9 / 4.8 s | 4.8 / 3.8 s |
 
 ## Project structure
 
@@ -153,12 +181,14 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 scripts/                 data pipeline (download, borders, base map, relief, Wikipedia, verification)
 public/data/borders      time-slice TopoJSON, index, area table, correction log
 public/data/base         land, lakes, rivers, relief texture, South China Sea layer
+scripts/vite             build plugins (content splitting, font subsetting, entry pages)
 public/images            images for events, figures, journey stops and wars (WebP)
-src/data                 events, journeys, wars and front lines, lineages, per-nation chronologies, names of polities and places, sources
+src/data                 events, journeys, wars and front lines, lineages, per-nation chronologies, themed tours, names of polities and places, sources
 src/locale               interface strings (Chinese, English)
 src/store                global state (zustand)
-src/modules/map_view     Canvas ink-wash map engine: projection, paper, base map, colouring, labels, layer cache, proxy bitmaps
-src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, music, share links, sprites, intro, notes
+src/modules/map_view     Canvas ink-wash map engine: projection, paper, base map, colouring, labels, background painter, stacked sheets
+src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, search, music, share cards and links, sprites, intro, notes
+tests                    unit tests (vitest) and end-to-end tests (Playwright)
 docs/content-guide.md    content writing guide (Chinese)
 ```
 

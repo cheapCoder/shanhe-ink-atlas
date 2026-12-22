@@ -61,7 +61,7 @@ const jobs = all.map(({ kind, item }) => {
   if (e?.disambiguation) problems.push(`${kind} ${item.id}: 英文条目「${item.wiki.en}」是消歧义页`);
   if (z?.disambiguation) problems.push(`${kind} ${item.id}: 中文条目「${item.wiki.zh}」是消歧义页`);
   if (e && z && e.wikidata && z.wikidata && e.wikidata !== z.wikidata) problems.push(`${kind} ${item.id}: 中英条目不是同一主题（${z.title} / ${e.title}）`);
-  const override = IMAGE_OVERRIDES[item.id];
+  const override = IMAGE_OVERRIDES[kind][item.id];
   const candidates =
     override === null
       ? []

@@ -1,4 +1,5 @@
-// 地址栏状态：把当前所看的年份、模式与选中项写进地址的 # 片段，复制地址即可分享同一画面
+// 地址栏状态：把当前所看的年份、模式与选中项写进地址的 # 片段，复制地址即可分享同一画面；
+// 也认得条目的固定网址（见 utils/permalink.ts），分享时优先给出固定网址，转发后带有标题与题图
 import { useEffect } from 'react';
 import { useAtlas, YEAR_MAX, YEAR_MIN } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
@@ -10,11 +11,13 @@ import { startRoute } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
 import type { Mode } from '@/types';
 import { getLang } from '@/locale';
+import { parsePath, pathOf, type EntryKind } from '@/utils/permalink';
 import { getMapEngine } from '@/modules/map_view/mapBus';
+import { bestYear } from '@/modules/territory/lineage';
 
 const MODES: Mode[] = ['overview', 'territory', 'figure', 'battle', 'events'];
 
-interface Link {
+export interface Link {
   mode?: Mode;
   route?: string;
   year?: number;
@@ -47,9 +50,24 @@ export function parse(hash: string): Link {
   return link;
 }
 
-let initial = parse(location.hash);
+// 固定网址所指的条目，写成与 # 片段相同的形式；不存在的条目按没有处理
+export function entryHash(kind: EntryKind, id: string): string {
+  const key: Record<EntryKind, string> = { event: `e=${id}`, figure: `m=figure&f=${id}`, nation: `m=territory&l=${id}`, battle: `m=battle&b=${id}`, tour: `r=t:${id}` };
+  return key[kind];
+}
+
+function initialLink(): Link {
+  const link = parse(location.hash);
+  if (Object.keys(link).length) return link;
+  const page = parsePath(location.pathname);
+  return page?.kind && page.id ? parse(entryHash(page.kind, page.id)) : {};
+}
+
+let initial = initialLink();
 
 export const hasDeepLink = () => Object.keys(initial).length > 0;
+
+export const initialEntry = (): Readonly<Link> => initial;
 
 // 开篇的捷径：展卷后直接去往某一画面，写法与地址栏片段相同
 export const presetLink = (hash: string) => (initial = parse(hash));
@@ -75,7 +93,8 @@ function apply(link: Link) {
     openBattleAt(BATTLE_BY_ID.get(link.battle)!, link.step ?? 0);
   } else if (mode === 'territory' && link.lineage) {
     s.openLineage(link.lineage);
-    if (link.year !== undefined) s.setYear(link.year);
+    const year = link.year ?? (engine ? bestYear(LINEAGE_BY_ID.get(link.lineage)!, engine.store.areas, engine.store.list.map((m) => m.year)) : null);
+    if (year !== null) s.setYear(year);
   } else if (link.event) {
     const e = EVENT_BY_ID.get(link.event)!;
     s.openEvent(e.id);
@@ -118,7 +137,9 @@ export function useUrlState() {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const hash = serialize();
-        if (`#${hash}` !== location.hash) history.replaceState(null, '', `${location.pathname}${location.search}#${hash}`);
+        // 离开固定网址所指的条目后，路径回到首页，免得路径与画面对不上
+        const home = parsePath(location.pathname) ? pathOf(getLang()) : location.pathname;
+        if (`#${hash}` !== location.hash) history.replaceState(null, '', `${home}${location.search}#${hash}`);
       }, 400);
     };
     const unsub = useAtlas.subscribe((s, prev) => {
@@ -135,5 +156,19 @@ export function useUrlState() {
   }, [started]);
 }
 
-// 当前画面的完整链接：带上语言，朋友打开时与自己看到的一致
-export const shareUrl = () => `${location.origin}${location.pathname}?lang=${getLang()}#${serialize()}`;
+// 当前画面的完整链接：条目有固定网址就用固定网址，所停的站点、年份等细节仍写在 # 片段里
+export function shareUrl(): string {
+  const hash = serialize();
+  const link = parse(hash);
+  const [kind, id] = ((): [EntryKind?, string?] => {
+    if (link.figure) return ['figure', link.figure];
+    if (link.battle) return ['battle', link.battle];
+    if (link.lineage) return ['nation', link.lineage];
+    if (link.event) return ['event', link.event];
+    if (link.route?.startsWith('t:')) return ['tour', link.route.slice(2)];
+    return [];
+  })();
+  const path = pathOf(getLang(), kind, id);
+  const same = kind && id && new URLSearchParams(entryHash(kind, id)).toString() === hash;
+  return `${location.origin}${path}${same ? '' : `#${hash}`}`;
+}
