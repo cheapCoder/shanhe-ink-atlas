@@ -27,7 +27,9 @@ const yearOfFile = (f) => {
   const n = f.slice(6, -8);
   return n.startsWith('bc') ? -Number(n.slice(2)) : Number(n);
 };
-const files = fs.readdirSync(srcDir).filter((f) => /^world_.*\.geojson$/.test(f));
+// 上游后来增补、尚未逐条校勘的年份，暂不采用
+const UNREVIEWED = new Set([1871, 1872, 1873, 1879, 2012]);
+const files = fs.readdirSync(srcDir).filter((f) => /^world_.*\.geojson$/.test(f) && !UNREVIEWED.has(yearOfFile(f)));
 const fileByYear = new Map(files.map((f) => [yearOfFile(f), f]));
 const years = [...fileByYear.keys()].sort((a, b) => a - b);
 
@@ -119,6 +121,7 @@ function claimArea({ box }) {
 // 中国视角数据中某点所属的国家名
 const viewAdmin = (p) => loadView().find((f) => geoContains(f, p))?.properties.ADMIN;
 const REMNANT_KM2 = 2000;
+const VIEW_MIN_KM2 = 200;
 
 // 从 geom 中扣除与之相邻的其他政权，只留下无人认领的空白
 function blankPart(feats, geom, except) {
@@ -160,11 +163,24 @@ async function applyFixes(year, feats) {
       const within = fix.within && feats.get(fix.within);
       if (!donor || (fix.within && !within)) ok = false;
       else if (within) {
-        const piece = intersection(donor.geom, within.geom);
+        const shared = intersection(donor.geom, within.geom);
+        const piece = fix.skip ? difference(shared, boxMask(fix.skip)) : shared;
         within.geom = difference(within.geom, piece);
         within.fixed = true;
         put(feats, fix.name, piece, { prec: 1 });
       } else put(feats, fix.name, blankPart(feats, donor.geom, fix.name), { prec: 1 });
+    }
+    // 中国视角数据中某国在 within 境内的部分改归 into；两套海岸线、边界线之间的碎片不算
+    if (fix.op === 'view') {
+      const within = feats.get(fix.within);
+      const country = toMulti(loadView().find((f) => f.properties.ADM0_A3 === fix.country).geometry);
+      const piece = within ? intersection(within.geom, country).filter((poly) => areaKm2([poly]) >= VIEW_MIN_KM2) : [];
+      if (isEmpty(piece)) ok = false;
+      else {
+        within.geom = difference(within.geom, piece);
+        within.fixed = true;
+        put(feats, fix.into, piece, { prec: 3 });
+      }
     }
     if (fix.op === 'claimLand') {
       const piece = blankPart(feats, landIn(fix.area), fix.into);

@@ -50,10 +50,15 @@ const CHINA_YEARS = [
 
 const zhwiki = (title) => `https://zh.wikipedia.org/wiki/${encodeURIComponent(title)}`;
 
+// 哈塔伊（伊斯肯德伦地区）的大致范围
+const HATAY = [35.6, 35.75, 36.75, 37.0];
+
 // 年份内的单条修正。op 取值：
 // rename：更名；merge：并入另一政权；splitByLine：按线拆分（side 为线的“北/东”侧取名 a，另一侧取名 b）；
 // borrow：借用其他年代的同一地域几何（clip 到 within 指定的现有要素范围内）；
-// claimLand：以陆地轮廓补缺失岛屿；transfer：把 claim 范围从现有政权中划出，并入 into
+// claimLand：以陆地轮廓补缺失岛屿；transfer：把 claim 范围从现有政权中划出，并入 into；
+// view：把中国视角数据中 country 国（ADM0_A3）落在 within 境内的部分改归 into。
+// borrow 可用 skip（[西, 南, 东, 北]）留出不借的范围
 export const fixes = [
   {
     year: 300, op: 'rename', from: 'Parthian Empire', to: 'Sasanian Empire',
@@ -273,6 +278,43 @@ export const fixes = [
     // 《台湾问题与新时代中国统一事业》白皮书（2022 年 8 月）
     source: 'http://ws.china-embassy.gov.cn/sgxw/202208/t20220811_10740813.htm',
   },
+  // 近现代西亚与南亚：原数据沿用别的年代的国界
+  ...[1930, 1938].flatMap((year) => ['Armenia', 'Syria (France)'].map((within) => ({
+    year, op: 'borrow', from: 1945, source_name: 'Turkey', within, name: year === 1930 ? 'Republic of Turkey' : 'Turkey', skip: HATAY,
+    note: '1923 年《洛桑条约》已大体划定土耳其共和国的疆界，原数据仍按 1920 年《塞夫尔条约》把安纳托利亚东部与东南部划归亚美尼亚、叙利亚等；此处借用 1945 年范围改正，哈塔伊 1939 年才并入土耳其，仍留在叙利亚。',
+    noteEn: 'The Treaty of Lausanne of 1923 had largely settled the borders of the Republic of Turkey, but the source data still follows the Treaty of Sevres of 1920 and gives eastern and southeastern Anatolia to Armenia, Syria and others; here this is corrected with the 1945 extent. Hatay joined Turkey only in 1939 and stays with Syria.',
+    source: zhwiki('洛桑条约'),
+  }))),
+  ...[[1930, 'Armenia'], [1930, 'Azerbaijan'], [1930, 'Georgia'], [1938, 'Armenia']].map(([year, from]) => ({
+    year, op: 'merge', from, into: 'USSR',
+    note: '1922 年外高加索三国组成的联邦加入苏联，1936 年分为三个加盟共和国；原数据把它们单列，此处并入苏联显示。',
+    noteEn: 'In 1922 the federation of the three Transcaucasian republics joined the Soviet Union, and in 1936 it was split into three union republics; the source data lists them separately, and here they are shown merged into the Soviet Union.',
+    source: zhwiki('外高加索社会主义联邦苏维埃共和国'),
+  })),
+  ...['India', 'Pakistan', 'Bangladesh'].map((from) => ({
+    year: 1945, op: 'merge', from, into: 'British Raj',
+    note: '印度与巴基斯坦 1947 年 8 月才分别独立，孟加拉国 1971 年独立；1945 年仍为英属印度，原数据却画成分治之后的样子。',
+    noteEn: 'India and Pakistan became independent only in August 1947 and Bangladesh in 1971; in 1945 this was still British India, though the source data draws it as after partition.',
+    source: zhwiki('印巴分治'),
+  })),
+  ...[1938, 1945].map((year) => ({
+    year, op: 'rename', from: 'Israel', to: 'Mandatory Palestine (GB)',
+    note: '以色列 1948 年 5 月才建国，此前为英国委任统治下的巴勒斯坦。',
+    noteEn: 'Israel was founded only in May 1948; before that the area was Palestine under British mandate.',
+    source: zhwiki('巴勒斯坦託管地'),
+  })),
+  ...[1960, 1994, 2000, 2010].map((year) => ({
+    year, op: 'view', country: 'PSX', within: 'Israel', into: 'Palestine',
+    note: '约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。',
+    noteEn: 'The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).',
+    source: 'https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676332/sbgx_676336/',
+  })),
+  ...[1994, 2000, 2010].map((year) => ({
+    year, op: 'merge', from: 'Turkish Cypriot-administered area', into: 'Cyprus',
+    note: '塞浦路斯北部的“北塞浦路斯土耳其共和国”只有土耳其承认，联合国安理会第 541 号决议认定其成立在法律上无效；此处并入塞浦路斯显示。',
+    noteEn: 'The "Turkish Republic of Northern Cyprus" in the north of the island is recognized only by Turkey, and UN Security Council Resolution 541 considers its declaration legally invalid; here it is shown merged into Cyprus.',
+    source: zhwiki('北塞浦路斯'),
+  })),
   {
     year: 1945, op: 'merge', from: 'Manchuria', into: 'China',
     note: '1945 年日本投降，伪满洲国覆灭，东北主权归还中华民国。',
@@ -296,6 +338,19 @@ export const fixes = [
     note: '依一个中国原则，台湾作为中国领土的一部分合并显示。',
     noteEn: 'In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.',
     source: zhwiki('一个中国原则'),
+  })),
+
+  // 香港：原数据自 1650 年起一律单列
+  ...[
+    [1650, 'Manchu Empire'], [1700, 'Manchu Empire'], [1715, 'Manchu Empire'], [1783, 'Qing Empire'], [1800, 'Qing Empire'], [1815, 'Manchu Empire'],
+    [1878, 'Manchu Empire'], [1880, 'Manchu Empire'], [1900, 'Manchu Empire'], [1914, 'Republic of China'], [1920, 'Republic of China'], [1930, 'Republic of China'],
+    [1938, 'Republic of China'], [1945, 'China'], [1960, 'China'], [1994, 'China'], [2000, 'China'], [2010, 'China'],
+  ].map(([year, into]) => ({
+    year, op: 'merge', from: 'Hong Kong', into,
+    note: '香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。',
+    noteEn: 'Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.',
+    // 《“一国两制”在香港特别行政区的实践》白皮书（2014 年 6 月）
+    source: 'https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm',
   })),
 
   // 元以后西藏属历代中央政府版图；原数据在明、清初与民国时期将西藏单列，须在上面的明朝借用与民国更名之后合并
@@ -559,11 +614,12 @@ export const synthetic = [
   {
     year: 1949, base: 1945,
     steps: [
-      { op: 'transplant', donor: 1960, names: ["People's Republic of China", "Korea, Democratic People's Republic of", 'Korea, Republic of'] },
-      { op: 'remove', names: ['Republic of China', 'Korea (USSR)', 'Korea (USA)'] },
+      { op: 'transplant', donor: 1960, names: ["People's Republic of China", "Korea, Democratic People's Republic of", 'Korea, Republic of', 'India', 'Pakistan', 'Israel', 'Palestine', 'Syria'] },
+      { op: 'remove', names: ['Republic of China', 'Korea (USSR)', 'Korea (USA)', 'British Raj', 'Mandatory Palestine (GB)'] },
+      { op: 'unionInto', names: ['Canada', 'Dominion of Newfoundland'], name: 'Canada' },
     ],
-    note: '1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国。东亚范围沿用 1960 年，其余地区沿用 1945 年。',
-    noteEn: "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948. East Asia follows the 1960 data, and other regions follow the 1945 data.",
+    note: '1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国，印度与巴基斯坦、以色列也已建国，纽芬兰同年并入加拿大。上述各国范围沿用 1960 年，其余地区沿用 1945 年。',
+    noteEn: "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948, India, Pakistan and Israel had been founded, and Newfoundland joined Canada that year. These countries follow the 1960 data, and other regions follow the 1945 data.",
     source: zhwiki('中华人民共和国开国大典'),
   },
 ];

@@ -286,61 +286,61 @@
   {
    "year": 1650,
    "file": "1650.json",
-   "count": 592,
+   "count": 591,
    "synthetic": false
   },
   {
    "year": 1700,
    "file": "1700.json",
-   "count": 582,
+   "count": 581,
    "synthetic": false
   },
   {
    "year": 1715,
    "file": "1715.json",
-   "count": 599,
+   "count": 598,
    "synthetic": false
   },
   {
    "year": 1783,
    "file": "1783.json",
-   "count": 548,
+   "count": 547,
    "synthetic": false
   },
   {
    "year": 1800,
    "file": "1800.json",
-   "count": 546,
+   "count": 545,
    "synthetic": false
   },
   {
    "year": 1815,
    "file": "1815.json",
-   "count": 312,
+   "count": 311,
    "synthetic": false
   },
   {
    "year": 1878,
    "file": "1878.json",
-   "count": 171,
+   "count": 170,
    "synthetic": false
   },
   {
    "year": 1880,
    "file": "1880.json",
-   "count": 168,
+   "count": 167,
    "synthetic": false
   },
   {
    "year": 1900,
    "file": "1900.json",
-   "count": 165,
+   "count": 164,
    "synthetic": false
   },
   {
    "year": 1912,
    "file": "1912.json",
-   "count": 164,
+   "count": 163,
    "synthetic": true,
    "base": 1900,
    "note": "1912 年 1 月 1 日中华民国成立，2 月 12 日清帝退位；日本已于 1910 年吞并朝鲜。东亚范围沿用 1914 年，其余地区沿用 1900 年。",
@@ -350,41 +350,41 @@
   {
    "year": 1914,
    "file": "1914.json",
-   "count": 139,
+   "count": 138,
    "synthetic": false
   },
   {
    "year": 1920,
    "file": "1920.json",
-   "count": 159,
+   "count": 158,
    "synthetic": false
   },
   {
    "year": 1930,
    "file": "1930.json",
-   "count": 158,
+   "count": 157,
    "synthetic": false
   },
   {
    "year": 1938,
    "file": "1938.json",
-   "count": 164,
+   "count": 162,
    "synthetic": false
   },
   {
    "year": 1945,
    "file": "1945.json",
-   "count": 179,
+   "count": 177,
    "synthetic": false
   },
   {
    "year": 1949,
    "file": "1949.json",
-   "count": 179,
+   "count": 178,
    "synthetic": true,
    "base": 1945,
-   "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国。东亚范围沿用 1960 年，其余地区沿用 1945 年。",
-   "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948. East Asia follows the 1960 data, and other regions follow the 1945 data.",
+   "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国，印度与巴基斯坦、以色列也已建国，纽芬兰同年并入加拿大。上述各国范围沿用 1960 年，其余地区沿用 1945 年。",
+   "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948, India, Pakistan and Israel had been founded, and Newfoundland joined Canada that year. These countries follow the 1960 data, and other regions follow the 1945 data.",
    "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%BC%80%E5%9B%BD%E5%A4%A7%E5%85%B8"
   },
   {
@@ -396,19 +396,19 @@
   {
    "year": 1994,
    "file": "1994.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   },
   {
    "year": 2000,
    "file": "2000.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   },
   {
    "year": 2010,
    "file": "2010.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   }
  ]

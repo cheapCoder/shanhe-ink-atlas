@@ -101,9 +101,9 @@ const CENTRAL_WEST_ASIA: Record<string, string> = {
   'Crimean Khanate': '克里米亚汗国', 'Ottoman Empire': '奥斯曼帝国', 'Ottoman Sultanate': '奥斯曼帝国', 'Beylik of Aydin': '艾登侯国',
   Trebizond: '特拉布宗帝国', Turkey: '土耳其', 'Republic of Turkey': '土耳其', Arabia: '阿拉伯', 'Arabia (Nejd)': '内志', Nejd: '内志',
   'Emirate of Bin Shal\'an': '沙兰酋长国', Hail: '哈伊勒', 'Saudi Arabia': '沙特阿拉伯', Yemen: '也门', 'Yemen (UK)': '也门（英）',
-  Oman: '阿曼', 'Muscat and Oman': '阿曼', 'Oman (British Raj)': '阿曼', Mahra: '马赫拉苏丹国', Gharra: '加拉', 'Trucial Oman': '特鲁西尔诸国',
+  Oman: '阿曼', 'Muscat and Oman': '阿曼', 'Oman (British Raj)': '阿曼', Mahra: '马赫拉苏丹国', Gharra: '加拉', 'Trucial Oman': '停战诸国',
   'United Arab Emirates': '阿联酋', 'Mesopotamia (GB)': '美索不达米亚（英）', Iraq: '伊拉克', 'Syria (France)': '叙利亚（法）', Syria: '叙利亚',
-  Jordan: '约旦', 'Mandatory Palestine (GB)': '巴勒斯坦（英）', Israel: '以色列', Kazakhstan: '哈萨克斯坦', Uzbekistan: '乌兹别克斯坦',
+  Jordan: '约旦', 'Mandatory Palestine (GB)': '巴勒斯坦（英）', Palestine: '巴勒斯坦', Israel: '以色列', Kazakhstan: '哈萨克斯坦', Uzbekistan: '乌兹别克斯坦',
   Turkmenistan: '土库曼斯坦', Kyrgyzstan: '吉尔吉斯斯坦', Tajikistan: '塔吉克斯坦', Azerbaijan: '阿塞拜疆',
   'Levantine Corridor (Neolithic Farmers)': '黎凡特新石器农人', 'Amuq D': '阿穆克文化', Ghassul: '加苏尔文化',
 };
@@ -278,8 +278,23 @@ const OCEANIA_POLAR: Record<string, string> = {
   Nganasan: '恩加纳桑人', Khanty: '汉特人', Komi: '科米人', Chukchi: '楚科奇人', Koryaks: '科里亚克人', Itelmen: '伊捷尔缅人', Yukagir: '尤卡吉尔人',
 };
 
+// 近现代的小国与岛屿；译名从外交部与新华社惯用写法
+const SMALL_STATES: Record<string, string> = {
+  Albania: '阿尔巴尼亚', Andorra: '安道尔', Cyprus: '塞浦路斯', Danzig: '但泽自由市', Liechtenstein: '列支敦士登', Macedonia: '马其顿', Malta: '马耳他',
+  Montenegro: '黑山', 'Saar Protectorate': '萨尔保护领', Slovenia: '斯洛文尼亚', 'South Russia': '南俄',
+  Brunei: '文莱', Kuwait: '科威特', Lebanon: '黎巴嫩', Qatar: '卡塔尔',
+  Djibouti: '吉布提', 'Equatorial Guinea': '赤道几内亚', 'French Somaliland': '法属索马里', Gambia: '冈比亚', 'Gambia, The': '冈比亚',
+  'Rwanda (Belgium)': '卢旺达（比）', Swaziland: '斯威士兰', Basutoland: '巴苏陀兰', Zululand: '祖鲁兰', 'Gold Coast (GB)': '黄金海岸', 'Walbis Bay': '沃尔维斯湾',
+  'Antigua and Barbuda': '安提瓜和巴布达', Bahamas: '巴哈马', Barbados: '巴巴多斯', Belize: '伯利兹', Dominica: '多米尼克', 'El Salvador': '萨尔瓦多',
+  Grenada: '格林纳达', Guadeloupe: '瓜德罗普', Haiti: '海地', Jamaica: '牙买加', 'Jamaica (UK)': '牙买加', Martinique: '马提尼克', 'Martinique (France)': '马提尼克',
+  'Puerto Rico': '波多黎各', 'Saint Kitts and Nevis': '圣基茨和尼维斯', 'Saint Lucia': '圣卢西亚', 'Saint Vincent and the Grenadines': '圣文森特和格林纳丁斯',
+  Trinidad: '特立尼达', 'Turks and Caicos Islands': '特克斯和凯科斯群岛',
+  Fiji: '斐济', Guam: '关岛', 'Kingdom of Hawaii': '夏威夷王国', 'New Caledonia': '新喀里多尼亚', Polynesians: '波利尼西亚人', 'Rapa Nui': '复活节岛',
+  Samoa: '萨摩亚', Tonga: '汤加',
+};
+
 export const POLITY_ZH: Record<string, string> = {
-  ...EAST_ASIA, ...SOUTH_EAST_ASIA, ...SOUTH_ASIA, ...CENTRAL_WEST_ASIA, ...EUROPE, ...AFRICA, ...AMERICAS, ...OCEANIA_POLAR,
+  ...SMALL_STATES, ...EAST_ASIA, ...SOUTH_EAST_ASIA, ...SOUTH_ASIA, ...CENTRAL_WEST_ASIA, ...EUROPE, ...AFRICA, ...AMERICAS, ...OCEANIA_POLAR,
 };
 
 // 政权英文显示名：底图英文名拼写有误、冗长或不合英文历史地图惯例者，在此给出通行写法；未列出者直接沿用底图原名。
@@ -537,15 +552,40 @@ const BY_YEAR: Record<string, [number, number, string, string][]> = {
   Tibet: [[1000, 1278, '吐蕃诸部', 'Tibetan polities'], [1279, 1644, '乌思藏', 'Ü-Tsang'], [1645, 2010, '西藏', 'Tibet']],
   Korea: [[1000, 1391, '高丽', 'Goryeo']],
   Egypt: [[-5000, -300, '古埃及', 'Ancient Egypt']],
-  Mali: [[1000, 1800, '马里帝国', 'Mali Empire']],
-  Ghana: [[700, 1300, '加纳帝国', 'Ghana Empire']],
-  Congo: [[1400, 1900, '刚果王国', 'Kingdom of Kongo'], [1945, 2010, '刚果（布）', 'Congo (Brazzaville)']],
+  Mali: [[1000, 1800, '马里帝国', 'Mali Empire'], [1945, 1949, '法属苏丹', 'French Sudan']],
+  Congo: [[1400, 1900, '刚果王国', 'Kingdom of Kongo'], [1945, 1949, '中央刚果', 'Middle Congo'], [1950, 2010, '刚果（布）', 'Congo (Brazzaville)']],
   Persia: [[400, 400, '萨珊波斯', 'Sasanian Empire'], [1783, 1914, '波斯（恺加）', 'Persia (Qajar)']],
   Armenia: [[-400, 500, '亚美尼亚王国', 'Kingdom of Armenia']],
   Japan: [[800, 900, '日本（平安）', 'Japan (Heian)'], [1492, 1500, '日本（室町）', 'Japan (Muromachi)']],
   Spain: [[1530, 1644, '西班牙帝国', 'Spanish Empire']],
   Sweden: [[1600, 1715, '瑞典帝国', 'Swedish Empire']],
   France: [[1279, 1783, '法兰西王国', 'Kingdom of France'], [1800, 1815, '法兰西帝国', 'French Empire']],
+  // 独立或更名之前的称谓：底图在早期切片里提前用了今名，起讫依各国维基百科条目
+  Zaire: [[1945, 1959, '比属刚果', 'Belgian Congo'], [1960, 1970, '刚果（利奥波德维尔）', 'Congo (Leopoldville)'], [1971, 1996, '扎伊尔', 'Zaire'], [1997, 2010, '刚果（金）', 'DR Congo']],
+  'Tanzania, United Republic of': [[1920, 1963, '坦噶尼喀', 'Tanganyika']],
+  Zambia: [[1914, 1963, '北罗得西亚', 'Northern Rhodesia']],
+  Zimbabwe: [[1920, 1979, '南罗得西亚', 'Southern Rhodesia']],
+  Rhodesia: [[1945, 1964, '南罗得西亚', 'Southern Rhodesia']],
+  Malawi: [[1914, 1963, '尼亚萨兰', 'Nyasaland']],
+  Botswana: [[1914, 1965, '贝专纳', 'Bechuanaland']],
+  Lesotho: [[1914, 1965, '巴苏陀兰', 'Basutoland']],
+  Namibia: [[1945, 1967, '西南非洲', 'South West Africa']],
+  Ghana: [[700, 1300, '加纳帝国', 'Ghana Empire'], [1914, 1956, '黄金海岸', 'Gold Coast']],
+  Benin: [[1945, 1974, '达荷美', 'Dahomey']],
+  'Burkina Faso': [[1945, 1983, '上沃尔特', 'Upper Volta']],
+  'Central African Republic': [[1945, 1957, '乌班吉沙里', 'Ubangi-Shari']],
+  Guinea: [[1945, 1957, '法属几内亚', 'French Guinea']],
+  'Equatorial Guinea': [[1914, 1967, '西属几内亚', 'Spanish Guinea']],
+  Djibouti: [[1914, 1966, '法属索马里', 'French Somaliland']],
+  Sudan: [[1920, 1955, '英埃苏丹', 'Anglo-Egyptian Sudan']],
+  'Sri Lanka': [[1945, 1971, '锡兰', 'Ceylon']],
+  Jordan: [[1945, 1948, '外约旦', 'Transjordan']],
+  'United Arab Emirates': [[1945, 1970, '停战诸国', 'Trucial States']],
+  'Mesopotamia (GB)': [[1932, 1944, '伊拉克', 'Iraq']],
+  Iran: [[1920, 1934, '波斯', 'Persia']],
+  Belize: [[1862, 1972, '英属洪都拉斯', 'British Honduras']],
+  Guyana: [[1914, 1965, '英属圭亚那', 'British Guiana']],
+  Malaysia: [[1920, 1956, '英属马来亚与婆罗洲', 'British Malaya and Borneo'], [1957, 1962, '马来亚', 'Malaya']],
 };
 
 // 中文同名、英文称谓随年代而异的政权（起年、止年、英文）；中文仍取上表与 POLITY_ZH
@@ -553,8 +593,6 @@ const BY_YEAR_EN: Record<string, [number, number, string][]> = {
   Korea: [[1392, 1896, 'Joseon']],
   Burma: [[1989, 2010, 'Myanmar']],
   Moldova: [[1300, 1900, 'Moldavia']],
-  Zaire: [[1945, 1959, 'Belgian Congo'], [1960, 1970, 'Congo (Leopoldville)'], [1997, 2010, 'DR Congo']],
-  Israel: [[1920, 1947, 'Palestine (UK)']],
 };
 
 // 两幅切片之间发生的朝代更替：几何沿用切片，名称按当前年份显示（年份区间含两端）

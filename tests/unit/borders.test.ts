@@ -18,6 +18,8 @@ const PLACES: { name: string; at: [number, number]; since: number }[] = [
   { name: '乌鲁木齐', at: [87.6, 43.8], since: 1912 },
   { name: '拉萨', at: [91.13, 29.65], since: 1912 },
   { name: '达旺', at: [91.87, 27.59], since: 1912 },
+  { name: '阿克赛钦', at: [79.5, 35.2], since: 1912 },
+  { name: '香港', at: [114.17, 22.4], since: 1912 },
   { name: '台北', at: [121.52, 25.04], since: 1945 },
 ];
 
@@ -29,5 +31,20 @@ describe('近现代切片', () => {
     expect(china).toHaveLength(1);
     for (const p of PLACES) if (year >= p.since) expect(geoContains(china[0], p.at), `${p.name} ${year}`).toBe(true);
     if (year >= 1945) expect(features.some((f) => /Taiwan|Manchuria|Tibet|Xinjiang/.test(f.properties.n))).toBe(false);
+  });
+
+  const holder = (year: number, at: [number, number]) => {
+    const topo = read<Topology<{ polities: GeometryCollection<{ n: string }> }>>(`${year}.json`);
+    const { features } = feature(topo, topo.objects.polities) as FeatureCollection<Geometry, { n: string }>;
+    return features.find((f) => geoContains(f, at))?.properties.n;
+  };
+
+  it('西亚与南亚：国家不早于建立之年出现', () => {
+    expect(holder(1938, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');
+    expect(holder(1945, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');
+    for (const year of [1949, 1960, 1994, 2000, 2010]) expect(holder(year, [35.2, 31.95]), `拉姆安拉 ${year}`).toBe('Palestine');
+    expect(holder(1938, [41.27, 39.9]), '埃尔祖鲁').toBe('Turkey');
+    expect(holder(1945, [77.2, 28.6]), '德里').toBe('British Raj');
+    expect(holder(1949, [90.4, 23.8]), '达卡').toBe('Pakistan');
   });
 });

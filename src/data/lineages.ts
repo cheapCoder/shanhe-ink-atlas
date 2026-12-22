@@ -251,8 +251,9 @@ export const LINEAGES: Lineage[] = [
       { from: 1200, to: 1500, names: ['Sultanate of Delhi'], label: { zh: '德里苏丹国', en: 'Delhi Sultanate' } },
       { from: 1530, to: 1715, names: ['Mughal Empire'], label: { zh: '莫卧儿帝国', en: 'Mughal Empire' } },
       { from: 1815, to: 1815, names: ['British East India Company'], label: { zh: '英国东印度公司', en: 'East India Company rule' } },
-      { from: 1878, to: 1938, names: ['British Raj'], label: { zh: '英属印度', en: 'British India' } },
-      { from: 1945, to: 2010, names: ['India'], label: { zh: '印度共和国', en: 'Republic of India' } },
+      { from: 1878, to: 1945, names: ['British Raj'], label: { zh: '英属印度', en: 'British India' } },
+      { from: 1949, to: 1949, names: ['India'], label: { zh: '印度自治领', en: 'Dominion of India' } },
+      { from: 1960, to: 2010, names: ['India'], label: { zh: '印度共和国', en: 'Republic of India' } },
     ],
   },
   {

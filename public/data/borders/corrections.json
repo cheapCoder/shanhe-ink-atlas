@@ -425,6 +425,15 @@
  {
   "year": 1650,
   "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1650,
+  "op": "merge",
   "target": "Tibet",
   "result": "Manchu Empire",
   "note": "1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。",
@@ -466,6 +475,15 @@
   "note": "三藩之乱于 1681 年平定，1683 年清收台湾，1700 年华南、西南均属清。",
   "noteEn": "The Revolt of the Three Feudatories was put down in 1681 and the Qing took Taiwan in 1683; in 1700 South China and Southwest China both belonged to the Qing.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E8%97%A9%E4%B9%8B%E4%B9%B1"
+ },
+ {
+  "year": 1700,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1700,
@@ -515,6 +533,15 @@
  {
   "year": 1715,
   "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1715,
+  "op": "merge",
   "target": "Tibet",
   "result": "Manchu Empire",
   "note": "1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。",
@@ -538,6 +565,15 @@
   "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
   "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
   "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+ },
+ {
+  "year": 1783,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Qing Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1783,
@@ -568,6 +604,15 @@
  },
  {
   "year": 1800,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Qing Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1800,
   "op": "splitByLine",
   "target": "central Asian khanates",
   "result": "Qing Empire / central Asian khanates",
@@ -586,6 +631,15 @@
  },
  {
   "year": 1815,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1815,
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Manchu Empire",
@@ -622,6 +676,15 @@
  },
  {
   "year": 1878,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1878,
   "op": "transfer",
   "target": "藏南地区",
   "result": "Manchu Empire",
@@ -649,6 +712,15 @@
  },
  {
   "year": 1880,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1880,
   "op": "transfer",
   "target": "藏南地区",
   "result": "Manchu Empire",
@@ -664,6 +736,15 @@
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
   "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1900,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Manchu Empire",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1900,
@@ -709,6 +790,15 @@
   "note": "新疆为中华民国一省，杨增新、金树仁、盛世才等相继主政。",
   "noteEn": "Xinjiang was a province of the Republic of China, governed in succession by Yang Zengxin, Jin Shuren, Sheng Shicai and others.",
   "source": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%96%86%E7%9C%81_(%E4%B8%AD%E5%8D%8E%E6%B0%91%E5%9B%BD)"
+ },
+ {
+  "year": 1914,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Republic of China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1914,
@@ -781,6 +871,15 @@
   "note": "东北为奉系主政，1928 年东北易帜归附国民政府。",
   "noteEn": "Northeast China was governed by the Fengtian clique, which gave its allegiance to the Nationalist government in the Northeast Flag Replacement of 1928.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E5%8C%97%E6%98%93%E5%B8%9C"
+ },
+ {
+  "year": 1920,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Republic of China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1920,
@@ -865,6 +964,60 @@
  },
  {
   "year": 1930,
+  "op": "borrow",
+  "target": 1945,
+  "result": "Republic of Turkey",
+  "note": "1923 年《洛桑条约》已大体划定土耳其共和国的疆界，原数据仍按 1920 年《塞夫尔条约》把安纳托利亚东部与东南部划归亚美尼亚、叙利亚等；此处借用 1945 年范围改正，哈塔伊 1939 年才并入土耳其，仍留在叙利亚。",
+  "noteEn": "The Treaty of Lausanne of 1923 had largely settled the borders of the Republic of Turkey, but the source data still follows the Treaty of Sevres of 1920 and gives eastern and southeastern Anatolia to Armenia, Syria and others; here this is corrected with the 1945 extent. Hatay joined Turkey only in 1939 and stays with Syria.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B4%9B%E6%A1%91%E6%9D%A1%E7%BA%A6"
+ },
+ {
+  "year": 1930,
+  "op": "borrow",
+  "target": 1945,
+  "result": "Republic of Turkey",
+  "note": "1923 年《洛桑条约》已大体划定土耳其共和国的疆界，原数据仍按 1920 年《塞夫尔条约》把安纳托利亚东部与东南部划归亚美尼亚、叙利亚等；此处借用 1945 年范围改正，哈塔伊 1939 年才并入土耳其，仍留在叙利亚。",
+  "noteEn": "The Treaty of Lausanne of 1923 had largely settled the borders of the Republic of Turkey, but the source data still follows the Treaty of Sevres of 1920 and gives eastern and southeastern Anatolia to Armenia, Syria and others; here this is corrected with the 1945 extent. Hatay joined Turkey only in 1939 and stays with Syria.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B4%9B%E6%A1%91%E6%9D%A1%E7%BA%A6"
+ },
+ {
+  "year": 1930,
+  "op": "merge",
+  "target": "Armenia",
+  "result": "USSR",
+  "note": "1922 年外高加索三国组成的联邦加入苏联，1936 年分为三个加盟共和国；原数据把它们单列，此处并入苏联显示。",
+  "noteEn": "In 1922 the federation of the three Transcaucasian republics joined the Soviet Union, and in 1936 it was split into three union republics; the source data lists them separately, and here they are shown merged into the Soviet Union.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E8%81%94%E9%82%A6%E8%8B%8F%E7%BB%B4%E5%9F%83%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1930,
+  "op": "merge",
+  "target": "Azerbaijan",
+  "result": "USSR",
+  "note": "1922 年外高加索三国组成的联邦加入苏联，1936 年分为三个加盟共和国；原数据把它们单列，此处并入苏联显示。",
+  "noteEn": "In 1922 the federation of the three Transcaucasian republics joined the Soviet Union, and in 1936 it was split into three union republics; the source data lists them separately, and here they are shown merged into the Soviet Union.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E8%81%94%E9%82%A6%E8%8B%8F%E7%BB%B4%E5%9F%83%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1930,
+  "op": "merge",
+  "target": "Georgia",
+  "result": "USSR",
+  "note": "1922 年外高加索三国组成的联邦加入苏联，1936 年分为三个加盟共和国；原数据把它们单列，此处并入苏联显示。",
+  "noteEn": "In 1922 the federation of the three Transcaucasian republics joined the Soviet Union, and in 1936 it was split into three union republics; the source data lists them separately, and here they are shown merged into the Soviet Union.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E8%81%94%E9%82%A6%E8%8B%8F%E7%BB%B4%E5%9F%83%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1930,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Republic of China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1930,
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
@@ -928,6 +1081,51 @@
  },
  {
   "year": 1938,
+  "op": "borrow",
+  "target": 1945,
+  "result": "Turkey",
+  "note": "1923 年《洛桑条约》已大体划定土耳其共和国的疆界，原数据仍按 1920 年《塞夫尔条约》把安纳托利亚东部与东南部划归亚美尼亚、叙利亚等；此处借用 1945 年范围改正，哈塔伊 1939 年才并入土耳其，仍留在叙利亚。",
+  "noteEn": "The Treaty of Lausanne of 1923 had largely settled the borders of the Republic of Turkey, but the source data still follows the Treaty of Sevres of 1920 and gives eastern and southeastern Anatolia to Armenia, Syria and others; here this is corrected with the 1945 extent. Hatay joined Turkey only in 1939 and stays with Syria.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B4%9B%E6%A1%91%E6%9D%A1%E7%BA%A6"
+ },
+ {
+  "year": 1938,
+  "op": "borrow",
+  "target": 1945,
+  "result": "Turkey",
+  "note": "1923 年《洛桑条约》已大体划定土耳其共和国的疆界，原数据仍按 1920 年《塞夫尔条约》把安纳托利亚东部与东南部划归亚美尼亚、叙利亚等；此处借用 1945 年范围改正，哈塔伊 1939 年才并入土耳其，仍留在叙利亚。",
+  "noteEn": "The Treaty of Lausanne of 1923 had largely settled the borders of the Republic of Turkey, but the source data still follows the Treaty of Sevres of 1920 and gives eastern and southeastern Anatolia to Armenia, Syria and others; here this is corrected with the 1945 extent. Hatay joined Turkey only in 1939 and stays with Syria.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B4%9B%E6%A1%91%E6%9D%A1%E7%BA%A6"
+ },
+ {
+  "year": 1938,
+  "op": "merge",
+  "target": "Armenia",
+  "result": "USSR",
+  "note": "1922 年外高加索三国组成的联邦加入苏联，1936 年分为三个加盟共和国；原数据把它们单列，此处并入苏联显示。",
+  "noteEn": "In 1922 the federation of the three Transcaucasian republics joined the Soviet Union, and in 1936 it was split into three union republics; the source data lists them separately, and here they are shown merged into the Soviet Union.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E8%81%94%E9%82%A6%E8%8B%8F%E7%BB%B4%E5%9F%83%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1938,
+  "op": "rename",
+  "target": "Israel",
+  "result": "Mandatory Palestine (GB)",
+  "note": "以色列 1948 年 5 月才建国，此前为英国委任统治下的巴勒斯坦。",
+  "noteEn": "Israel was founded only in May 1948; before that the area was Palestine under British mandate.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E5%8B%92%E6%96%AF%E5%9D%A6%E8%A8%97%E7%AE%A1%E5%9C%B0"
+ },
+ {
+  "year": 1938,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "Republic of China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
+ },
+ {
+  "year": 1938,
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
@@ -974,6 +1172,42 @@
  {
   "year": 1945,
   "op": "merge",
+  "target": "India",
+  "result": "British Raj",
+  "note": "印度与巴基斯坦 1947 年 8 月才分别独立，孟加拉国 1971 年独立；1945 年仍为英属印度，原数据却画成分治之后的样子。",
+  "noteEn": "India and Pakistan became independent only in August 1947 and Bangladesh in 1971; in 1945 this was still British India, though the source data draws it as after partition.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B7%B4%E5%88%86%E6%B2%BB"
+ },
+ {
+  "year": 1945,
+  "op": "merge",
+  "target": "Pakistan",
+  "result": "British Raj",
+  "note": "印度与巴基斯坦 1947 年 8 月才分别独立，孟加拉国 1971 年独立；1945 年仍为英属印度，原数据却画成分治之后的样子。",
+  "noteEn": "India and Pakistan became independent only in August 1947 and Bangladesh in 1971; in 1945 this was still British India, though the source data draws it as after partition.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B7%B4%E5%88%86%E6%B2%BB"
+ },
+ {
+  "year": 1945,
+  "op": "merge",
+  "target": "Bangladesh",
+  "result": "British Raj",
+  "note": "印度与巴基斯坦 1947 年 8 月才分别独立，孟加拉国 1971 年独立；1945 年仍为英属印度，原数据却画成分治之后的样子。",
+  "noteEn": "India and Pakistan became independent only in August 1947 and Bangladesh in 1971; in 1945 this was still British India, though the source data draws it as after partition.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%B7%B4%E5%88%86%E6%B2%BB"
+ },
+ {
+  "year": 1945,
+  "op": "rename",
+  "target": "Israel",
+  "result": "Mandatory Palestine (GB)",
+  "note": "以色列 1948 年 5 月才建国，此前为英国委任统治下的巴勒斯坦。",
+  "noteEn": "Israel was founded only in May 1948; before that the area was Palestine under British mandate.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E5%8B%92%E6%96%AF%E5%9D%A6%E8%A8%97%E7%AE%A1%E5%9C%B0"
+ },
+ {
+  "year": 1945,
+  "op": "merge",
   "target": "Manchuria",
   "result": "China",
   "note": "1945 年日本投降，伪满洲国覆灭，东北主权归还中华民国。",
@@ -988,6 +1222,15 @@
   "note": "1945 年 10 月中华民国政府接收台湾。",
   "noteEn": "In October 1945 the government of the Republic of China took over Taiwan.",
   "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%85%89%E5%A4%8D"
+ },
+ {
+  "year": 1945,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1945,
@@ -1018,6 +1261,14 @@
  },
  {
   "year": 1960,
+  "op": "view",
+  "result": "Palestine",
+  "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
+  "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
+  "source": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676332/sbgx_676336/"
+ },
+ {
+  "year": 1960,
   "op": "merge",
   "target": "Tibet",
   "result": "China",
@@ -1033,6 +1284,15 @@
   "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
   "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+ },
+ {
+  "year": 1960,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1960,
@@ -1054,12 +1314,38 @@
  },
  {
   "year": 1994,
+  "op": "view",
+  "result": "Palestine",
+  "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
+  "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
+  "source": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676332/sbgx_676336/"
+ },
+ {
+  "year": 1994,
+  "op": "merge",
+  "target": "Turkish Cypriot-administered area",
+  "result": "Cyprus",
+  "note": "塞浦路斯北部的“北塞浦路斯土耳其共和国”只有土耳其承认，联合国安理会第 541 号决议认定其成立在法律上无效；此处并入塞浦路斯显示。",
+  "noteEn": "The \"Turkish Republic of Northern Cyprus\" in the north of the island is recognized only by Turkey, and UN Security Council Resolution 541 considers its declaration legally invalid; here it is shown merged into Cyprus.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8C%97%E5%A1%9E%E6%B5%A6%E8%B7%AF%E6%96%AF"
+ },
+ {
+  "year": 1994,
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
   "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
   "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+ },
+ {
+  "year": 1994,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 1994,
@@ -1081,12 +1367,38 @@
  },
  {
   "year": 2000,
+  "op": "view",
+  "result": "Palestine",
+  "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
+  "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
+  "source": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676332/sbgx_676336/"
+ },
+ {
+  "year": 2000,
+  "op": "merge",
+  "target": "Turkish Cypriot-administered area",
+  "result": "Cyprus",
+  "note": "塞浦路斯北部的“北塞浦路斯土耳其共和国”只有土耳其承认，联合国安理会第 541 号决议认定其成立在法律上无效；此处并入塞浦路斯显示。",
+  "noteEn": "The \"Turkish Republic of Northern Cyprus\" in the north of the island is recognized only by Turkey, and UN Security Council Resolution 541 considers its declaration legally invalid; here it is shown merged into Cyprus.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8C%97%E5%A1%9E%E6%B5%A6%E8%B7%AF%E6%96%AF"
+ },
+ {
+  "year": 2000,
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
   "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
   "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+ },
+ {
+  "year": 2000,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 2000,
@@ -1108,12 +1420,38 @@
  },
  {
   "year": 2010,
+  "op": "view",
+  "result": "Palestine",
+  "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
+  "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
+  "source": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676332/sbgx_676336/"
+ },
+ {
+  "year": 2010,
+  "op": "merge",
+  "target": "Turkish Cypriot-administered area",
+  "result": "Cyprus",
+  "note": "塞浦路斯北部的“北塞浦路斯土耳其共和国”只有土耳其承认，联合国安理会第 541 号决议认定其成立在法律上无效；此处并入塞浦路斯显示。",
+  "noteEn": "The \"Turkish Republic of Northern Cyprus\" in the north of the island is recognized only by Turkey, and UN Security Council Resolution 541 considers its declaration legally invalid; here it is shown merged into Cyprus.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8C%97%E5%A1%9E%E6%B5%A6%E8%B7%AF%E6%96%AF"
+ },
+ {
+  "year": 2010,
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
   "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
   "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+ },
+ {
+  "year": 2010,
+  "op": "merge",
+  "target": "Hong Kong",
+  "result": "China",
+  "note": "香港是中国领土，曾受英国殖民统治，1997 年 7 月 1 日中国对香港恢复行使主权；原数据各年份均把香港单列，依中国政府立场并入中国显示。",
+  "noteEn": "Hong Kong is Chinese territory; it was for a time under British colonial rule, and on 1 July 1997 China resumed the exercise of sovereignty over it. The source data lists Hong Kong separately in every year; in line with the position of the Chinese government it is shown merged into China.",
+  "source": "https://ec.china-embassy.gov.cn/chn/sgxw/201406/t20140612_4230375.htm"
  },
  {
   "year": 2010,
@@ -1201,8 +1539,8 @@
   "op": "synthetic",
   "target": "基于 1945 年",
   "result": "合成切片",
-  "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国。东亚范围沿用 1960 年，其余地区沿用 1945 年。",
-  "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948. East Asia follows the 1960 data, and other regions follow the 1945 data.",
+  "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国，印度与巴基斯坦、以色列也已建国，纽芬兰同年并入加拿大。上述各国范围沿用 1960 年，其余地区沿用 1945 年。",
+  "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948, India, Pakistan and Israel had been founded, and Newfoundland joined Canada that year. These countries follow the 1960 data, and other regions follow the 1945 data.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%BC%80%E5%9B%BD%E5%A4%A7%E5%85%B8"
  }
 ]
