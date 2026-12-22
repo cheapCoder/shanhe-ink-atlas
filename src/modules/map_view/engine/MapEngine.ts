@@ -35,6 +35,8 @@ export interface EngineEvents {
   onHover?: (p: Polity | null, snap: SnapshotMeta | null, screen: [number, number]) => void;
   onClick?: (p: Polity | null, lonlat: LonLat | null) => void;
   onSnapshot?: (meta: SnapshotMeta) => void;
+  // 哪些滚轮、触摸归地图所有；不接受的留给所在网页滚动
+  accepts?: (e: Event) => boolean;
 }
 
 export type FxPainter = (ctx: CanvasRenderingContext2D, view: View, now: number) => boolean;
@@ -152,6 +154,7 @@ export class MapEngine {
     this.fxCtx = this.fx.getContext('2d')!;
     this.zoomer = zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([0.2, 40])
+      .filter((e: MouseEvent) => (!e.ctrlKey || e.type === 'wheel') && !e.button && (this.events.accepts?.(e) ?? true))
       .on('start', (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
         if (e.sourceEvent) this.flight = null;
         this.interacting = true;

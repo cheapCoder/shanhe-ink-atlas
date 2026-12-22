@@ -27,6 +27,8 @@ import { useUrlState } from '@/modules/share/urlState';
 import { useDocTitle } from '@/modules/share/useDocTitle';
 import { useAmbience } from '@/modules/sound/useAmbience';
 import { useQuiz } from '@/modules/quiz/useQuiz';
+import EmbedBar from '@/modules/embed/EmbedBar';
+import { EMBED } from '@/modules/embed/embed';
 
 const QuizPanel = lazy(() => import('@/modules/quiz/QuizPanel'));
 
@@ -47,7 +49,7 @@ export default function App() {
   useDocTitle();
   useAmbience();
   return (
-    <div className={`app app--${lang}${quiz ? ' app--quiz' : ''}`}>
+    <div className={`app app--${lang}${quiz ? ' app--quiz' : ''}${EMBED ? ' app--embed' : ''}`}>
       <InkDefs />
       <MapView />
       {/* 贴在地图上的题签按投影坐标摆放，换居中方式时重挂 */}
@@ -57,7 +59,7 @@ export default function App() {
       </Fragment>
       {/* 切换语言时界面整体重挂，各处文案随之更新；地图引擎不在其内，只换标注 */}
       <Fragment key={lang}>
-        <TitleSeal />
+        {EMBED ? <EmbedBar /> : <TitleSeal />}
         {/* “识年”答题时收起一切会透露年份的界面 */}
         {quiz ? (
           <Suspense>
@@ -66,17 +68,21 @@ export default function App() {
         ) : (
           <>
             <YearBanner />
-            <ModeTabs />
-            <SidePanel />
+            {!EMBED && <ModeTabs />}
+            {!EMBED && <SidePanel />}
             <DetailPanel />
             <Timeline />
-            <DataNotes />
+            {!EMBED && <DataNotes />}
           </>
         )}
         <MapControls />
-        <Finder />
-        <ShareSheet />
-        <IntroScreen />
+        {!EMBED && (
+          <>
+            <Finder />
+            <ShareSheet />
+            <IntroScreen />
+          </>
+        )}
       </Fragment>
     </div>
   );

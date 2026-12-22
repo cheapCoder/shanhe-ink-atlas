@@ -561,6 +561,7 @@ const BY_YEAR: Record<string, [number, number, string, string][]> = {
   Sweden: [[1600, 1715, '瑞典帝国', 'Swedish Empire']],
   France: [[1279, 1783, '法兰西王国', 'Kingdom of France'], [1800, 1815, '法兰西帝国', 'French Empire']],
   // 独立或更名之前的称谓：底图在早期切片里提前用了今名，起讫依各国维基百科条目
+  'Kingdom of Brazil': [[1822, 1889, '巴西帝国', 'Empire of Brazil'], [1890, 1912, '巴西', 'Brazil']],
   Zaire: [[1945, 1959, '比属刚果', 'Belgian Congo'], [1960, 1970, '刚果（利奥波德维尔）', 'Congo (Leopoldville)'], [1971, 1996, '扎伊尔', 'Zaire'], [1997, 2010, '刚果（金）', 'DR Congo']],
   'Tanzania, United Republic of': [[1920, 1963, '坦噶尼喀', 'Tanganyika']],
   Zambia: [[1914, 1963, '北罗得西亚', 'Northern Rhodesia']],

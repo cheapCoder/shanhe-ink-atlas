@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { currentScene } from './caption';
+import { embedCode } from '@/modules/embed/embed';
 import { shareUrl } from './urlState';
 import './share.css';
 
@@ -16,7 +17,7 @@ export default function ShareSheet() {
 function Sheet() {
   const { setShareOpen, setPlaying } = useAtlas.getState();
   const [card, setCard] = useState<Card>('painting');
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'link' | 'embed' | null>(null);
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef(document.activeElement as HTMLElement | null);
   const link = useMemo(shareUrl, []);
@@ -48,11 +49,11 @@ function Sheet() {
     };
   }, []);
 
-  const copy = async () => {
+  const copy = async (what: 'link' | 'embed') => {
     try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(what === 'link' ? link : embedCode(link, `${currentScene().title} · ${t('app_title')}`));
+      setCopied(what);
+      window.setTimeout(() => setCopied(null), 1800);
     } catch {
       // 剪贴板不可用时，下方的链接可以手动选取
     }
@@ -83,8 +84,11 @@ function Sheet() {
               {t('share_send')}
             </button>
           )}
-          <button className="ink-button ink-button--ghost" onClick={copy}>
-            {copied ? `✓ ${t('share_copied')}` : t('share_copy')}
+          <button className="ink-button ink-button--ghost" onClick={() => void copy('link')}>
+            {copied === 'link' ? `✓ ${t('share_copied')}` : t('share_copy')}
+          </button>
+          <button className="ink-button ink-button--ghost" onClick={() => void copy('embed')}>
+            {copied === 'embed' ? `✓ ${t('share_embed_copied')}` : t('share_embed')}
           </button>
           <input className="share__link latin" readOnly value={link} aria-label={t('share_copy')} onFocus={(e) => e.target.select()} />
         </div>

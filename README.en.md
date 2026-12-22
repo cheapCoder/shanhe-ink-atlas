@@ -37,6 +37,7 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
 - 🎞️ **Borders on film** — one click records a nation's changing territory as a short video, entirely in your browser; nothing is uploaded.
 - 🔎 **Search everything** — press `/` to find events, people, places along a journey, nations and tours, in either language.
 - 🔗 **A page for every entry** — each event and person has its own address in both languages, with a title and picture when shared.
+- 🪟 **Embed it anywhere** — copy an `<iframe>` for any view and drop it into a blog post, a lesson or an article.
 - 📚 **Traceable by design** — every border correction records its reason and source; events and figures are cross-checked against Wikidata.
 - ⚡ **Static, serverless, smooth** — the map is painted entirely on a background thread, so the main thread draws no vectors while you fly between nations (see [Performance](#performance)).
 
@@ -96,6 +97,12 @@ npm test           # unit tests; end-to-end tests: npm run test:e2e (build first
 **Language and music** — the four small seals at the top right are search, music on/off, language, and data notes. You can also force a language with `?lang=en` or `?lang=zh`.
 
 **Sharing** — the 赠 seal at the bottom right of the map turns the current view into a card and gives you its address. Every entry also has a permanent address, such as `/en/event/qin-unification/`, `/en/figure/xuanzang/`, `/en/nation/japan/` or `/en/tour/silk-road/`.
+
+**Embedding** — copy the embed code next to the card, or add `?embed=1` to any address (`?embed=play` starts it playing). An embedded map stays silent and leaves the page's scrolling alone:
+
+```html
+<iframe src="https://shanhe-ink-atlas.vercel.app/en/nation/rome/?embed=1" width="100%" height="520" style="border:0" loading="lazy"></iframe>
+```
 
 In dev mode, open `/?sprites` to browse every ink sprite.
 
@@ -192,7 +199,7 @@ src/data                 events, journeys, wars and front lines, lineages, per-n
 src/locale               interface strings (Chinese, English)
 src/store                global state (zustand)
 src/modules/map_view     Canvas ink-wash map engine: projection, paper, base map, colouring, labels, background painter, stacked sheets
-src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, search, quiz, music, share cards and links, border films, sprites, intro, notes
+src/modules/…            timeline, playback and tour, detail cards, panels, territory, journeys, fronts, search, quiz, music, share cards and links, border films, embeds, sprites, intro, notes
 tests                    unit tests (vitest) and end-to-end tests (Playwright)
 docs/content-guide.md    content writing guide (Chinese)
 ```

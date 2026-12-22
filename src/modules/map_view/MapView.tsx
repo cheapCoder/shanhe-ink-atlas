@@ -12,6 +12,7 @@ import { LINEAGES, LINEAGE_BY_ID } from '@/data/lineages';
 import { levelOf } from '@/modules/territory/lineage';
 import { useHover } from '@/store/useHover';
 import { useCenter } from '@/store/useCenter';
+import { EMBED, embedAccepts } from '@/modules/embed/embed';
 import './mapView.css';
 
 // 战役模式下各政权设色一律退淡，让战线与攻势浮在上面
@@ -54,6 +55,7 @@ export default function MapView() {
           const hit = LINEAGES.find((l) => levelOf(l, p.name, p.subj, year) === 1);
           if (hit) s.openLineage(hit.id);
         },
+        accepts: EMBED ? embedAccepts : undefined,
       },
     );
     setMapEngine(engine);

@@ -153,6 +153,22 @@ test('识年：答题时不露年份，五题之后给出成绩，可去看某�
   expect(errors).toEqual([]);
 });
 
+test('嵌入模式：不经开篇，滚轮留给所在网页，点题名去往完整地图', async ({ page, context }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1000, height: 560 });
+  await page.goto('/?lang=en&embed=1#m=territory&l=rome&y=117');
+  await expect(page.locator('.timeline__whose')).toContainText('Rome', { timeout: 20_000 });
+  await expect(page.locator('.intro, .mode-tabs, .scroll-panel--left')).toHaveCount(0);
+  await expect(page.locator('.year-banner__num')).toHaveText('117');
+  await page.mouse.move(300, 300);
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator('.embed-hint')).toHaveClass(/is-on/);
+  const [full] = await Promise.all([context.waitForEvent('page'), page.locator('.embed-bar').click()]);
+  await expect(full).toHaveURL(/\/en\/nation\/rome\/#.*y=117/);
+  expect(errors).toEqual([]);
+});
+
 test('疆域短片：能录起来，中途关掉不留痕迹', async ({ page }) => {
   const errors = await open(page, 'zh', 'm=territory&l=china&y=2010');
   await page.locator('.country-card__actions button').last().click();

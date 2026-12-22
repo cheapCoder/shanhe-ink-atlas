@@ -1,5 +1,6 @@
 // 全局状态：当前年份、播放、模式、选中项与各模式的播放进度
 import { create } from 'zustand';
+import { EMBED } from '@/modules/embed/embed';
 import type { Mode } from '@/types';
 
 export const YEAR_MIN = -3200;
@@ -25,7 +26,7 @@ interface Prefs {
 }
 
 const PREFS_KEY = 'shanhe.prefs';
-const DEFAULT_PREFS: Prefs = { speed: 1, tour: true, tourDepth: 1, tourManual: false, chronoPin: null, sound: true };
+const DEFAULT_PREFS: Prefs = { speed: 1, tour: true, tourDepth: 1, tourManual: false, chronoPin: null, sound: !EMBED };
 
 function loadPrefs(): Prefs {
   try {
@@ -36,7 +37,7 @@ function loadPrefs(): Prefs {
       tourDepth: saved.tourDepth === 2 || saved.tourDepth === 3 ? saved.tourDepth : 1,
       tourManual: saved.tourManual === true,
       chronoPin: typeof saved.chronoPin === 'string' ? saved.chronoPin : null,
-      sound: typeof saved.sound === 'boolean' ? saved.sound : DEFAULT_PREFS.sound,
+      sound: typeof saved.sound === 'boolean' && !EMBED ? saved.sound : DEFAULT_PREFS.sound,
     };
   } catch {
     return DEFAULT_PREFS;
@@ -125,7 +126,8 @@ export const useAtlas = create<AtlasState>((set) => ({
   finderOpen: false,
   shareOpen: false,
   panelOpen: true,
-  sheetFolded: false,
+  // 嵌入的小窗低矮，挂轴先收拢着
+  sheetFolded: EMBED,
   setYear: (year) => set({ year: clampYear(year) }),
   setPlaying: (playing) => set({ playing, holdUntil: null }),
   togglePlay: () => set((s) => ({ playing: !s.playing, holdUntil: null })),
@@ -157,8 +159,9 @@ export const useAtlas = create<AtlasState>((set) => ({
   setSheetFolded: (sheetFolded) => set({ sheetFolded }),
 }));
 
-// 偏好设置变化时写入本地存储
+// 偏好设置变化时写入本地存储；嵌入的小窗不留偏好
 useAtlas.subscribe((s, prev) => {
+  if (EMBED) return;
   const keys: (keyof Prefs)[] = ['speed', 'tour', 'tourDepth', 'tourManual', 'chronoPin', 'sound'];
   if (keys.every((k) => s[k] === prev[k])) return;
   try {
