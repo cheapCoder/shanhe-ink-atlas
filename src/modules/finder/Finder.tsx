@@ -18,7 +18,7 @@ function Sheet() {
   const [query, setQuery] = useState('');
   const [at, setAt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const opener = useRef(document.activeElement as HTMLElement | null);
   const ideas = useMemo(() => suggestions(new Date(), Math.random), []);
   const hits = useMemo(() => (query.trim() ? search(query) : ideas), [query, ideas]);
@@ -78,18 +78,25 @@ function Sheet() {
           </button>
         </div>
         {hits.length === 0 && <p className="finder__empty">{t('events_empty')}</p>}
-        <ul id="finder-list" role="listbox" ref={list}>
-          {hits.map((h, i) => (
-            <li key={h.key} role="presentation">
-              {h.group !== hits[i - 1]?.group && <h3 className="finder__group">{t(h.group)}</h3>}
-              <button id={`finder-${i}`} role="option" aria-selected={i === at} tabIndex={-1} className={`finder__hit${i === at ? ' is-at' : ''}`} onPointerMove={() => setAt(i)} onClick={() => go(h)}>
-                {h.thumb ? <img src={h.thumb} alt="" loading="lazy" /> : <i className="seal">{h.glyph}</i>}
-                <b>{h.title}</b>
-                <span>{h.meta}</span>
-              </button>
-            </li>
+        <div id="finder-list" className="finder__list" role="listbox" aria-label={t('find_title')} ref={list}>
+          {[...new Set(hits.map((h) => h.group))].map((group) => (
+            <div key={group} role="group" aria-label={t(group)}>
+              <p className="finder__group" role="presentation">
+                {t(group)}
+              </p>
+              {hits.map(
+                (h, i) =>
+                  h.group === group && (
+                    <button key={h.key} id={`finder-${i}`} role="option" aria-selected={i === at} tabIndex={-1} className={`finder__hit${i === at ? ' is-at' : ''}`} onPointerMove={() => setAt(i)} onClick={() => go(h)}>
+                      {h.thumb ? <img src={h.thumb} alt="" loading="lazy" /> : <i className="seal">{h.glyph}</i>}
+                      <b>{h.title}</b>
+                      <span>{h.meta}</span>
+                    </button>
+                  ),
+              )}
+            </div>
           ))}
-        </ul>
+        </div>
         <p className="finder__keys">{t('find_keys')}</p>
       </div>
     </div>

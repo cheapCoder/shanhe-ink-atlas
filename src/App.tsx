@@ -48,7 +48,7 @@ export default function App() {
   useDocTitle();
   useAmbience();
   return (
-    <div className={`app app--${lang}${quiz ? ' app--quiz' : ''}${EMBED ? ' app--embed' : ''}`}>
+    <main className={`app app--${lang}${quiz ? ' app--quiz' : ''}${EMBED ? ' app--embed' : ''}`}>
       <InkDefs />
       <MapView />
       {/* 贴在地图上的题签按投影坐标摆放，换居中方式时重挂 */}
@@ -81,6 +81,6 @@ export default function App() {
           </>
         )}
       </Fragment>
-    </div>
+    </main>
   );
 }
