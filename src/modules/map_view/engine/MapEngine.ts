@@ -46,6 +46,13 @@ export interface Padding {
   bottom: number;
 }
 
+// “全图适配”时上方让出纪年、下方让出时间轴
+const FRAME = { top: 70, bottom: 150 };
+
+// 窄屏上同样的倍数看到的范围太广，飞往一地时再凑近一些
+const NARROW_PX = 760;
+const NARROW_ZOOM = 1.45;
+
 const HOME_CENTER: LonLat = [85, 8];
 const HOME_MAX_ZOOM = 3.2;
 
@@ -96,7 +103,8 @@ function overscan(v: View): View {
 export class MapEngine {
   readonly store = new SnapshotStore();
   view: View = { k: 1, x: 0, y: 0, width: 1, height: 1, dpr: 1 };
-  padding: Padding = { left: 0, right: 0, top: 70, bottom: 150 };
+  // 取景时要避开的四边（被面板遮住的部分），由界面按当下的布局给出
+  private insets: () => Padding = () => ({ left: 0, right: 0, ...FRAME });
   private studio: Studio;
   private paper = document.createElement('canvas');
   private stack = document.createElement('div');
@@ -205,8 +213,8 @@ export class MapEngine {
     this.kick();
   }
 
-  setPadding(p: Partial<Padding>) {
-    this.padding = { ...this.padding, ...p };
+  setInsets(insets: () => Padding) {
+    this.insets = insets;
   }
 
   subscribeView(cb: (v: View) => void) {
@@ -295,7 +303,7 @@ export class MapEngine {
   // 飞行到经纬度：zoom 为相对“全图适配”的倍数
   flyTo(center: LonLat, zoomLevel: number, duration = 1600) {
     const [cx, cy] = project(center);
-    this.flyToBase(cx, cy, zoomLevel, duration);
+    this.flyToBase(cx, cy, this.view.width < NARROW_PX ? zoomLevel * NARROW_ZOOM : zoomLevel, duration);
   }
 
   flyToBounds(lonlats: LonLat[], maxZoom = 6, duration = 1600) {
@@ -365,7 +373,7 @@ export class MapEngine {
 
   // 起始视图：竖屏时全图按宽度适配会过小，改为放大到填满可用高度，横向以欧亚大陆为中心
   private home(width: number, height: number): [number, number, number] {
-    const { top, bottom } = this.padding;
+    const { top, bottom } = FRAME;
     const fill = (height - top - bottom) / BASE_H / fitView(width, height, top, bottom).k;
     if (fill < 1.3) return [BASE_W / 2, BASE_H / 2, 1];
     const [cx, cy] = project(HOME_CENTER);
@@ -373,16 +381,16 @@ export class MapEngine {
   }
 
   private fitK() {
-    return fitView(this.view.width, this.view.height, this.padding.top, this.padding.bottom).k;
+    return fitView(this.view.width, this.view.height, FRAME.top, FRAME.bottom).k;
   }
 
   private focusSize() {
-    const { left, right, top, bottom } = this.padding;
+    const { left, right, top, bottom } = this.insets();
     return { width: Math.max(80, this.view.width - left - right), height: Math.max(80, this.view.height - top - bottom) };
   }
 
   private flyToBase(cx: number, cy: number, zoomLevel: number, duration: number) {
-    const { left, top } = this.padding;
+    const { left, top } = this.insets();
     const { width, height } = this.focusSize();
     const k1 = this.fitK() * zoomLevel;
     const cur = this.view;
@@ -414,7 +422,7 @@ export class MapEngine {
     this.fx.width = Math.round(width * dpr);
     this.fx.height = Math.round(height * dpr);
     paintPaper(this.paper, width, height, dpr);
-    const { top, bottom } = this.padding;
+    const { top, bottom } = FRAME;
     const fit = fitView(width, height, top, bottom);
     let next = { k: fit.k, x: fit.x, y: fit.y };
     if (first) {

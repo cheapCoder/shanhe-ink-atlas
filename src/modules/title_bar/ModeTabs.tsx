@@ -43,6 +43,7 @@ export default function ModeTabs() {
 
   return (
     <nav className="mode-tabs" aria-label={t('mode_label')}>
+      <span className="mode-tabs__row">
       {MODES.map((m) => (
         <button
           key={m.mode}
@@ -57,6 +58,7 @@ export default function ModeTabs() {
           {t(m.key)}
         </button>
       ))}
+      </span>
       <span className="mode-tabs__tools">
         <SoundToggle />
         <LangToggle />

@@ -1,43 +1,38 @@
-// 播放驱动：纵览按卷面匀速推进并在大事处停驻；人物沿路线逐段行进；战役逐阶段推移战线；疆域逐代切换
+// 播放驱动：纵览按卷面匀速推进并在大事处停驻，专题与国别路线则一站站径直飞过去；
+// 人物沿路线逐段行进；战役逐阶段推移战线；疆域逐代切换
 import { useEffect } from 'react';
-import { useAtlas, type Speed, type TourDepth } from '@/store/useAtlas';
-import { getLang, tx } from '@/locale';
-import { EVENTS } from '@/data/events';
+import { useAtlas, type Speed } from '@/store/useAtlas';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
-import type { BattlePhase, HistoryEvent, Text, Waypoint } from '@/types';
+import type { BattlePhase, HistoryEvent, Waypoint } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { FULL_RUN_SECONDS, tToYear, yearToT } from '@/modules/time_line/timeScale';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { haversineKm, legLonLats } from '@/modules/figure_route/geometry';
 import { framePhase } from '@/modules/battle_map/framing';
 import { playChime } from '@/modules/sound/useAmbience';
+import { currentPlan, dwellMs, LEG_SECONDS, paceOf, readSeconds } from './tour';
 
 type State = ReturnType<typeof useAtlas.getState>;
 
-// EVENTS 已按年份与日期排好
-const TOUR_EVENTS = EVENTS.map((e) => ({ e, t: yearToT(e.year) }));
+// 本轮通史导览中已停驻过的大事
 const presented = new Set<string>();
 
-// 导览详略对应的最低重要度
-export const minImportance = (depth: TourDepth) => 4 - depth;
-
-// 读完一段文字大约要多少秒：中文按每秒 7.5 字，英文按每秒 3.6 词
-function readSeconds(text: Text | undefined): number {
-  const s = tx(text);
-  if (!s) return 0;
-  return getLang() === 'zh' ? [...s].length / 7.5 : s.trim().split(/\s+/).length / 3.6;
+// 由一站飞往下一站的途中：年份与镜头同时走到
+interface Hop {
+  to: HistoryEvent;
+  fromT: number;
+  toT: number;
+  start: number;
+  ms: number;
 }
+let hop: Hop | null = null;
 
-const paceOf = (speed: Speed) => (speed === 0.5 ? 1.35 : speed === 2 ? 0.7 : 1);
+// 路线上最近讲过的一站：读者收起详情卡后，仍知道该往下讲哪一则
+let lastStop: string | null = null;
 
-// 大事的停驻时长：镜头飞抵约两秒，加上读完讲解所需的时间，篇幅越长停得越久
-export function dwellMs(e: HistoryEvent, speed: Speed): number {
-  return Math.min(26, Math.max(7, (4.5 + readSeconds(e.summary)) * paceOf(speed))) * 1000;
-}
-
-// 行迹站点的停留时长：同样随讲解篇幅伸缩
+// 行迹站点的停留时长：随讲解篇幅伸缩
 function stationMs(w: Waypoint, speed: Speed): number {
   return Math.min(14, Math.max(2.2, (1.6 + readSeconds(w.detail)) * paceOf(speed))) * 1000;
 }
@@ -47,37 +42,87 @@ function phaseMs(p: BattlePhase, speed: Speed): number {
   return Math.min(24, Math.max(5, (2.5 + readSeconds(p.detail)) * paceOf(speed))) * 1000;
 }
 
-// 某一档导览会停驻多少则大事、走完全卷大约多少分钟
-export function tourStats(depth: TourDepth, speed: Speed): { count: number; minutes: number } {
-  const list = EVENTS.filter((e) => e.importance >= minImportance(depth));
-  const hold = list.reduce((sum, e) => sum + dwellMs(e, speed) / 1000, 0);
-  return { count: list.length, minutes: Math.round((FULL_RUN_SECONDS / speed + hold) / 60) };
-}
+const flyToEvent = (e: HistoryEvent, ms = 2000) => getMapEngine()?.flyTo(e.coord, e.zoom ?? 3.2, ms);
 
-export function presentEvent(e: HistoryEvent, hold: boolean) {
+export function presentEvent(e: HistoryEvent, hold: boolean, fly = true) {
   const s = useAtlas.getState();
+  hop = null;
   s.openEvent(e.id);
   s.setYear(e.year);
   presented.add(e.id);
-  getMapEngine()?.flyTo(e.coord, e.zoom ?? 3.2, 2000);
+  lastStop = e.id;
+  if (fly) flyToEvent(e);
   if (hold) {
-    s.setHold(performance.now() + dwellMs(e, s.speed));
+    // 手动翻页时一直停着，等读者点“继续”
+    s.setHold(s.tourManual ? Infinity : performance.now() + dwellMs(e, s.speed));
     playChime();
   }
 }
 
-const nextStop = (s: State, from: number, to: number) =>
-  TOUR_EVENTS.find(({ e, t }) => t >= from && t <= to && e.importance >= minImportance(s.tourDepth) && !presented.has(e.id));
+// 启程走一条路线：专题与国别从第一站讲起；通史从当前年份接着走，已在卷末则从头开始
+export function startRoute(routeId: string) {
+  const s = useAtlas.getState();
+  if (s.mode !== 'overview') s.setMode('overview');
+  s.setRouteId(routeId);
+  presented.clear();
+  hop = null;
+  lastStop = null;
+  const plan = currentPlan();
+  s.setPlaying(true);
+  if (plan.direct && plan.stops[0]) presentEvent(plan.stops[0], true);
+  else {
+    s.openEvent(null);
+    if (yearToT(s.year) >= 0.995) s.setYear(-3200);
+  }
+}
 
-function stepOverview(s: State, dt: number) {
+// 路线上与当前画面相邻的一站
+function neighbour(s: State, dir: 1 | -1): HistoryEvent | undefined {
+  const { stops } = currentPlan();
+  const at = stops.findIndex((e) => e.id === (s.eventId ?? lastStop));
+  if (at >= 0) return stops[at + dir];
+  return dir > 0 ? stops.find((e) => e.year > s.year) : [...stops].reverse().find((e) => e.year < s.year);
+}
+
+// 导览中跳到上一站或下一站，不打断播放
+export function skipStop(dir: 1 | -1) {
+  const s = useAtlas.getState();
+  const next = neighbour(s, dir);
+  if (next) presentEvent(next, s.playing);
+}
+
+const nextStop = (from: number, to: number) =>
+  currentPlan().stops.find((e) => {
+    const t = yearToT(e.year);
+    return t >= from && t <= to && !presented.has(e.id);
+  });
+
+// 专题与国别路线：镜头直飞下一站，沿途年代快速翻过
+function stepDirect(s: State, now: number) {
+  if (!hop) {
+    const to = neighbour(s, 1);
+    if (!to) {
+      s.setPlaying(false);
+      getMapEngine()?.resetView(2600);
+      return;
+    }
+    hop = { to, fromT: yearToT(s.year), toT: yearToT(to.year), start: now, ms: LEG_SECONDS * paceOf(s.speed) * 1000 };
+    getMapEngine()?.prefetchYear(to.year);
+    flyToEvent(to, hop.ms);
+    return;
+  }
+  const u = Math.min(1, (now - hop.start) / hop.ms);
+  if (u >= 1) return presentEvent(hop.to, true, false);
+  s.setYear(tToYear(hop.fromT + (hop.toT - hop.fromT) * (u * u * (3 - 2 * u))));
+}
+
+function stepOverview(s: State, dt: number, now: number) {
+  if (s.tour && currentPlan().direct) return stepDirect(s, now);
   const t0 = yearToT(s.year);
   const t1 = Math.min(1, t0 + (dt * s.speed) / FULL_RUN_SECONDS);
   if (s.tour) {
-    const hit = nextStop(s, t0, t1);
-    if (hit) {
-      presentEvent(hit.e, true);
-      return;
-    }
+    const hit = nextStop(t0, t1);
+    if (hit) return presentEvent(hit, true);
   }
   s.setYear(tToYear(t1));
   if (t1 >= 1) s.setPlaying(false);
@@ -87,9 +132,10 @@ function stepOverview(s: State, dt: number) {
 const CHAIN_SECONDS = 2.4;
 
 function leaveEvent(s: State) {
+  if (s.tour && currentPlan().direct) return;
   const t0 = yearToT(s.year);
   const ahead = (CHAIN_SECONDS * s.speed) / FULL_RUN_SECONDS;
-  if (s.tour && nextStop(s, t0, t0 + ahead)) return;
+  if (s.tour && nextStop(t0, t0 + ahead)) return;
   getMapEngine()?.resetView(2600);
 }
 
@@ -165,7 +211,10 @@ export function usePlayback() {
 
       if (s.year < lastYear - 1) presented.clear();
       lastYear = s.year;
-      if (!s.playing) return;
+      if (!s.playing) {
+        hop = null;
+        return;
+      }
       if (s.holdUntil !== null) {
         // 读者正在看详情卡：停驻顺延，不催着往前走
 
@@ -178,7 +227,7 @@ export function usePlayback() {
       if (s.mode === 'figure') stepRoute(s, dt, now);
       else if (s.mode === 'battle') stepBattle(s, dt, now);
       else if (s.mode === 'territory') stepPeriod(s, now);
-      else stepOverview(s, dt);
+      else stepOverview(s, dt, now);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);

@@ -6,9 +6,9 @@
   bottom: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
-  gap: 26px;
+  gap: 10px;
   padding: 26px 34px calc(16px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(to top, rgba(244, 236, 219, 0.97) 0%, rgba(244, 236, 219, 0.9) 62%, rgba(244, 236, 219, 0));
 }
@@ -70,61 +70,14 @@
   color: var(--paper-light);
 }
 
-/* 导览开关与详略档位 */
-.timeline__tourbox {
+/* 朝代行的行首：这一行是哪一国的年表 */
+.timeline__whose {
+  align-self: start;
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.timeline__tourbox.is-off .timeline__depths {
-  opacity: 0.45;
-}
-
-.timeline__depths button {
-  width: 28px;
-  font-size: 16px;
-}
-
-.timeline__tour {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-brush);
-  font-size: 18px;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-
-.timeline__tour input {
-  appearance: none;
-  width: 30px;
-  height: 16px;
-  border-radius: 8px;
-  background: rgba(70, 58, 44, 0.22);
-  position: relative;
-  cursor: pointer;
-  transition: background 0.25s;
-}
-
-.timeline__tour input::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--paper-light);
-  transition: transform 0.25s var(--ease-ink);
-}
-
-.timeline__tour input:checked {
-  background: var(--cinnabar);
-}
-
-.timeline__tour input:checked::after {
-  transform: translateX(14px);
+  justify-content: flex-end;
+  width: 108px;
+  height: 15px;
+  margin-top: 20px;
 }
 
 .timeline__track {
@@ -332,16 +285,25 @@
 }
 
 @media (max-width: 760px) {
+  /* 窄屏的国名与年份都在顶部横幅里 */
+  .timeline__whose,
+  .timeline__knob {
+    display: none;
+  }
+
   .timeline {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
     padding: 16px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   .timeline__controls {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px 10px;
+    gap: 10px;
+  }
+
+  .timeline__controls .tour-menu {
+    min-width: 0;
   }
 
   .timeline__play {

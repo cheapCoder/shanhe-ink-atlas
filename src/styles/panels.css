@@ -173,6 +173,7 @@
 .panel-figure img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 300px;
   object-fit: contain;
   background: #efe6d2;
@@ -261,6 +262,11 @@
   color: var(--paper-light);
 }
 
+.scroll-panel__handle {
+  display: none;
+}
+
+/* 窄屏：挂轴自底部升起，可收拢 */
 @media (max-width: 760px) {
   .scroll-panel,
   .scroll-panel--right,
@@ -269,7 +275,77 @@
     right: 10px;
     width: auto;
     top: auto;
-    bottom: 150px;
-    height: 46vh;
+    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+    height: 42dvh;
+    transition: height 0.35s var(--ease-ink);
+  }
+
+  .scroll-panel.is-folded {
+    height: 58px;
+  }
+
+  /* 未选条目时的提示只在宽屏右侧显示，窄屏上会盖住列表 */
+  .scroll-panel:has(.detail-hint) {
+    display: none;
+  }
+
+  .scroll-panel__handle {
+    display: block;
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: 38px;
+  }
+
+  .scroll-panel__handle i {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 40px;
+    height: 3px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: rgba(255, 232, 196, 0.65);
+  }
+
+  .scroll-panel.is-folded .scroll-panel__handle {
+    height: 72px;
+  }
+
+  .scroll-panel__handle span {
+    position: absolute;
+    top: 32px;
+    left: 24px;
+    right: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--font-brush);
+    font-size: 18px;
+    color: var(--ink-1);
+  }
+
+  .scroll-panel.is-folded .scroll-panel__paper {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .scroll-panel.is-folded .scroll-panel__paper > *,
+  .scroll-panel.is-folded .scroll-panel__close {
+    visibility: hidden;
+  }
+
+  .scroll-panel__body {
+    padding: 7px;
+  }
+
+  .scroll-panel__paper {
+    padding: 16px 16px 20px;
+  }
+
+  .panel-title {
+    font-size: 25px;
   }
 }

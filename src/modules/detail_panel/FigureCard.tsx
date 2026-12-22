@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Figure, Waypoint } from '@/types';
+import { scrollWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { figureMedia, imageUrl, waypointMedia, wikiLinks } from '@/data/media';
 import { formatRange, formatYearShort } from '@/utils/year';
@@ -68,7 +69,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
 
   useEffect(() => {
     // 当前站点连同它的讲解滚到面板上方，前一站还露出一点
-    list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    scrollWithin(list.current?.querySelector('.is-current'));
   }, [current]);
 
   const jump = (i: number) => {

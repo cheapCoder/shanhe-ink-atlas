@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Battle, BattlePhase } from '@/types';
+import { scrollWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { battleMedia, imageUrl, phaseMedia, topicMedia, wikiLinks } from '@/data/media';
@@ -154,7 +155,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
   const other = getLang() === 'zh' ? battle.name.en : battle.name.zh;
 
   useEffect(() => {
-    list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    scrollWithin(list.current?.querySelector('.is-current'));
   }, [current]);
 
   const play = () => {

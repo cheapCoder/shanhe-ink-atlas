@@ -131,6 +131,12 @@
   z-index: 20;
 }
 
+.mode-tabs__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .mode-tabs__tab {
   position: relative;
   padding: 6px 12px 10px;
@@ -212,16 +218,19 @@
   pointer-events: auto;
 }
 
-.chrono__button {
+.chrono__label {
   letter-spacing: inherit;
   color: inherit;
   text-shadow: inherit;
+}
+
+.chrono__button {
   border-bottom: 1px dashed rgba(140, 42, 30, 0.45);
 }
 
-.chrono__button i {
+.chrono__button b {
   margin-left: 3px;
-  font-style: normal;
+  font-weight: 400;
   font-size: 10px;
 }
 
@@ -229,17 +238,20 @@
   color: var(--cinnabar);
 }
 
+.chrono__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
 .chrono__menu {
   position: absolute;
   top: calc(100% + 8px);
   left: 50%;
   z-index: 40;
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 2px 4px;
-  margin: 0;
+  width: max-content;
   padding: 8px;
-  list-style: none;
   transform: translateX(-50%);
   text-shadow: none;
   letter-spacing: 0.04em;
@@ -247,6 +259,15 @@
   border: 1px solid rgba(70, 58, 44, 0.25);
   border-radius: 2px;
   box-shadow: 0 10px 24px rgba(60, 42, 20, 0.2);
+}
+
+.chrono__menu ul {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 1px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .chrono__menu button {
@@ -261,16 +282,53 @@
   border-radius: 2px;
 }
 
-.chrono__menu button i {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
+.chrono__menu .chrono__follow {
+  justify-content: center;
+  margin-bottom: 6px;
+  border: 1px solid rgba(70, 58, 44, 0.2);
 }
 
 .chrono__menu button:hover,
 .chrono__menu button.is-active {
   background: var(--cinnabar-soft);
   color: var(--cinnabar-deep);
+}
+
+/* 时间轴朝代行的行首 */
+.chrono--lane {
+  max-width: 100%;
+}
+
+.chrono--lane .chrono__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 15px;
+  font-size: 12px;
+  line-height: 15px;
+  white-space: nowrap;
+  border: none;
+}
+
+.chrono--lane .chrono__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chrono--lane .chrono__button b {
+  margin-left: -2px;
+  font-size: 9px;
+}
+
+.chrono--lane .chrono__dot {
+  width: 7px;
+  height: 7px;
+}
+
+.chrono--lane .chrono__menu {
+  top: auto;
+  bottom: calc(100% + 12px);
 }
 
 /* 中等宽度：五个模式标签加三枚小印放不进年份右侧的空当，先收窄标签，再把年份挪到左上角题名旁 */
@@ -300,14 +358,39 @@
   }
 }
 
+/* 左侧挂轴展开时副题让位 */
+.title-seal__sub {
+  transition: opacity 0.3s;
+}
+
+.app:has(.scroll-panel--left) .title-seal__sub {
+  opacity: 0;
+}
+
+/* 窄屏：第一行题名与小印，第二行模式标签，第三行纪年 */
 @media (max-width: 760px) {
+  .app::before {
+    height: 150px;
+  }
+
   .title-seal {
-    top: 12px;
+    top: 9px;
     left: 14px;
+    align-items: center;
+    gap: 8px;
   }
 
   .title-seal__name {
-    font-size: 30px;
+    writing-mode: horizontal-tb;
+    font-size: 25px;
+    letter-spacing: 0.08em;
+  }
+
+  .title-seal__stamp {
+    width: 22px;
+    height: 22px;
+    margin-top: 0;
+    font-size: 10px;
   }
 
   .title-seal__sub {
@@ -315,52 +398,81 @@
   }
 
   .year-banner {
-    top: 76px;
+    top: 80px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .year-banner::before {
+    inset: -14px -40px -12px;
   }
 
   .year-banner__num {
-    font-size: 34px;
+    min-width: 0;
+    font-size: 30px;
+  }
+
+  .year-banner__era,
+  .year-banner__unit {
+    font-size: 17px;
   }
 
   .year-banner__meta {
     gap: 10px;
-    font-size: 12px;
-    letter-spacing: 0.06em;
+    margin: 0;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
-  /* 窄屏：模式标签占一行，三枚小印折到下一行靠右 */
+  .year-banner__meta > span:not(.chrono) {
+    display: none;
+  }
+
   .mode-tabs {
-    top: 8px;
-    right: 8px;
-    left: 56px;
-    gap: 0;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    row-gap: 4px;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    height: 0;
   }
 
-  .mode-tabs__tools {
-    flex-basis: 100%;
-    justify-content: flex-end;
+  .mode-tabs__row {
+    position: absolute;
+    top: 44px;
+    left: 8px;
+    right: 8px;
+    justify-content: space-around;
+    gap: 0;
   }
 
   .mode-tabs__tab {
-    padding: 4px 7px 8px;
-    font-size: 18px;
+    padding: 2px 6px 8px;
+    font-size: 19px;
   }
 
   .mode-tabs__tools {
-    gap: 4px;
-    margin-left: 4px;
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    gap: 6px;
+    margin: 0;
   }
 
   .tool-seal {
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     font-size: 13px;
   }
 
-  .chrono__menu {
-    grid-template-columns: repeat(2, max-content);
+  .chrono__menu ul {
+    grid-template-columns: repeat(3, max-content);
+  }
+
+  .chrono__menu button {
+    padding: 6px;
+    font-size: 12px;
   }
 }

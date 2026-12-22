@@ -9,7 +9,7 @@ const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'w
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
 const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'junction', 'treaty']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
-const LINEAGES = new Set(['china', 'rome', 'persia', 'mongol', 'russia', 'ottoman', 'arab', 'britain', 'france', 'spain', 'usa', 'japan', 'india', 'egypt', 'germany']);
+const LINEAGES = new Set(['china', 'rome', 'persia', 'mongol', 'russia', 'ottoman', 'arab', 'britain', 'france', 'spain', 'usa', 'japan', 'india', 'egypt', 'germany', 'korea', 'vietnam', 'khmer', 'thailand', 'mesopotamia', 'greece', 'italy', 'portugal', 'austria', 'poland', 'sweden', 'netherlands', 'ethiopia', 'mali', 'mexico', 'peru', 'brazil']);
 const YEAR_MIN = -3200;
 const YEAR_MAX = 2025;
 
@@ -256,6 +256,21 @@ dup(battles, '战役');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
 battles.forEach((b) => checkBattle(b, known));
+
+// 专题导览只在全量检查时核对：引用的大事须存在、不重复，条数适中
+if (!partial) {
+  const { TOURS } = await import(pathToFileURL(path.resolve('src/data/tours.ts')).href);
+  dup(TOURS, '导览');
+  for (const r of TOURS) {
+    const where = `导览 ${r.id}`;
+    text(where, 'name', r.name, { zh: [2, 10], en: [2, 7] });
+    text(where, 'note', r.note, { zh: [6, 24], en: [4, 14] });
+    if ([...r.glyph].length !== 1) err(where, 'glyph 应为一个汉字');
+    r.events.forEach((id) => !known.events.has(id) && err(where, `引用的大事不存在：${id}`));
+    if (new Set(r.events).size !== r.events.length) err(where, '大事重复');
+    if (r.events.length < 8 || r.events.length > 30) warn(where, `共 ${r.events.length} 则，宜在 8—30 则之间`);
+  }
+}
 
 const stations = figures.reduce((n, f) => n + (f.route?.length ?? 0), 0);
 const phases = battles.reduce((n, b) => n + (b.phases?.length ?? 0), 0);

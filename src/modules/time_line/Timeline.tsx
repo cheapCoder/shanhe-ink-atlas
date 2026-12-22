@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { getLang, t, tf, tx, type LocaleKey } from '@/locale';
-import { useAtlas, type Speed, type TourDepth } from '@/store/useAtlas';
+import { getLang, t, tx, type LocaleKey } from '@/locale';
+import { useAtlas, type Speed } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { CHRONOLOGIES, WORLD_ERAS, type Period } from '@/data/chronology';
 import { FIGURE_BY_ID } from '@/data/figures';
@@ -10,7 +10,9 @@ import { BATTLE_BY_ID } from '@/data/battles';
 import { formatRange, formatYear, formatYearShort } from '@/utils/year';
 import { useSnapshotMeta, useEngine } from '@/modules/map_view/useMapState';
 import { lineageSpan } from '@/modules/territory/lineage';
-import { presentEvent, tourStats } from '@/modules/playback/usePlayback';
+import { presentEvent } from '@/modules/playback/usePlayback';
+import TourMenu from '@/modules/playback/TourMenu';
+import ChronoPicker from '@/modules/title_bar/ChronoPicker';
 import { TICKS, tToYear, yearToT } from './timeScale';
 import { useChrono } from './useChrono';
 import TimelineCursor from './TimelineCursor';
@@ -20,12 +22,6 @@ const SPEEDS: { v: Speed; key: LocaleKey }[] = [
   { v: 0.5, key: 'timeline_slow' },
   { v: 1, key: 'timeline_normal' },
   { v: 2, key: 'timeline_fast' },
-];
-
-const DEPTHS: { v: TourDepth; key: LocaleKey; hint: LocaleKey }[] = [
-  { v: 1, key: 'tour_depth_1', hint: 'tour_hint_1' },
-  { v: 2, key: 'tour_depth_2', hint: 'tour_hint_2' },
-  { v: 3, key: 'tour_depth_3', hint: 'tour_hint_3' },
 ];
 
 const pct = (year: number) => `${(yearToT(year) * 100).toFixed(3)}%`;
@@ -47,10 +43,10 @@ export default function Timeline() {
   const track = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{ x: number; year: number } | null>(null);
   const [trackWidth, setTrackWidth] = useState(0);
-  const { playing, speed, tour, tourDepth, mode, figureId, lineageId, battleId } = useAtlas(
-    useShallow((s) => ({ playing: s.playing, speed: s.speed, tour: s.tour, tourDepth: s.tourDepth, mode: s.mode, figureId: s.figureId, lineageId: s.lineageId, battleId: s.battleId })),
+  const { playing, speed, mode, figureId, lineageId, battleId } = useAtlas(
+    useShallow((s) => ({ playing: s.playing, speed: s.speed, mode: s.mode, figureId: s.figureId, lineageId: s.lineageId, battleId: s.battleId })),
   );
-  const { togglePlay, setSpeed, setTour, setTourDepth, setYear, setPlaying } = useAtlas.getState();
+  const { togglePlay, setSpeed, setYear, setPlaying } = useAtlas.getState();
   const engine = useEngine();
   const snap = useSnapshotMeta();
   const snapshots = useMemo(() => engine?.store.list ?? [], [engine, snap]);
@@ -70,15 +66,6 @@ export default function Timeline() {
       }),
     );
   }, [trackWidth, tickGap]);
-
-  const depthHints = useMemo(
-    () =>
-      DEPTHS.map((d) => {
-        const { count, minutes } = tourStats(d.v, speed);
-        return tf(d.hint, { n: count, m: minutes });
-      }),
-    [speed],
-  );
 
   useLayoutEffect(() => {
     const el = track.current!;
@@ -139,19 +126,11 @@ export default function Timeline() {
             </button>
           ))}
         </div>
-        <div className={`timeline__tourbox${tour ? '' : ' is-off'}`}>
-          <label className="timeline__tour" title={t('timeline_tour_hint')}>
-            <input type="checkbox" checked={tour} onChange={(e) => setTour(e.target.checked)} />
-            <span>{t('timeline_tour')}</span>
-          </label>
-          <div className="timeline__speeds timeline__depths" role="radiogroup" aria-label={t('tour_depth')}>
-            {DEPTHS.map((d, i) => (
-              <button key={d.v} role="radio" aria-checked={tour && tourDepth === d.v} className={tour && tourDepth === d.v ? 'is-active' : ''} title={depthHints[i]} onClick={() => setTourDepth(d.v)}>
-                {t(d.key)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <TourMenu />
+      </div>
+
+      <div className="timeline__whose">
+        <ChronoPicker lane />
       </div>
 
       <div className="timeline__track" ref={track} onPointerDown={onDown} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>

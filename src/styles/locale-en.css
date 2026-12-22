@@ -23,6 +23,19 @@
   font-family: 'Ma Shan Zheng', 'STKaiti', serif;
 }
 
+/* 书名之下另题西文名 */
+.app--en .intro__latin {
+  display: block;
+  margin-top: 0.22em;
+  font-family: var(--font-latin);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-indent: 0;
+  color: var(--ink-1);
+}
+
 .app--en .intro__side {
   flex-direction: row;
   gap: 16px;
@@ -103,9 +116,14 @@
   font-weight: 500;
 }
 
-.app--en .timeline__tour {
-  font-size: 17px;
+.app--en .tour-menu__button {
+  font-size: 15.5px;
   font-weight: 500;
+}
+
+.app--en .tour-menu__sheet h3,
+.app--en .tour-menu__sheet button b {
+  font-weight: 600;
 }
 
 .app--en .timeline__era span {
@@ -198,8 +216,8 @@
 
 @media (max-width: 760px) {
   .app--en .mode-tabs__tab {
-    padding: 4px 6px 8px;
-    font-size: 16px;
+    padding: 2px 4px 8px;
+    font-size: 17.5px;
     letter-spacing: 0;
   }
 

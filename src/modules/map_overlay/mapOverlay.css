@@ -258,3 +258,37 @@
   border-radius: 2px;
   animation: caption-in 0.3s var(--ease-ink) both;
 }
+
+/* 右侧挂轴展开时，缩放与分享按钮移到挂轴左边 */
+.map-controls {
+  transition: right 0.35s var(--ease-ink);
+}
+
+.app:has(.scroll-panel--right) .map-controls {
+  right: 432px;
+}
+
+@media (max-width: 760px) {
+  .map-controls,
+  .app:has(.scroll-panel--right) .map-controls {
+    right: 12px;
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app:has(.scroll-panel) .map-controls {
+    bottom: calc(42dvh + 142px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app:has(.scroll-panel.is-folded) .map-controls {
+    bottom: calc(200px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 触屏以双指缩放，只留复位与分享 */
+  .map-controls button:nth-of-type(-n + 2) {
+    display: none;
+  }
+
+  .route-head__caption {
+    max-width: 190px;
+  }
+}

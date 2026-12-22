@@ -5,6 +5,8 @@ import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
+import { isRoute } from '@/modules/playback/tour';
+import { startRoute } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
 import type { Mode } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
@@ -13,6 +15,7 @@ const MODES: Mode[] = ['overview', 'territory', 'figure', 'battle', 'events'];
 
 interface Link {
   mode?: Mode;
+  route?: string;
   year?: number;
   event?: string;
   figure?: string;
@@ -26,6 +29,8 @@ function parse(hash: string): Link {
   const link: Link = {};
   const mode = p.get('m') as Mode | null;
   if (mode && MODES.includes(mode)) link.mode = mode;
+  const route = p.get('r');
+  if (route && isRoute(route)) link.route = route;
   const year = Number(p.get('y'));
   if (p.has('y') && Number.isFinite(year) && year >= YEAR_MIN && year <= YEAR_MAX) link.year = year;
   const event = p.get('e');
@@ -41,15 +46,23 @@ function parse(hash: string): Link {
   return link;
 }
 
-const initial = parse(location.hash);
+let initial = parse(location.hash);
 
 export const hasDeepLink = () => Object.keys(initial).length > 0;
+
+// 开篇的捷径：展卷后直接去往某一画面，写法与地址栏片段相同
+export const presetLink = (hash: string) => (initial = parse(hash));
 
 function apply(link: Link) {
   const s = useAtlas.getState();
   const engine = getMapEngine();
   const mode = link.mode ?? (link.figure ? 'figure' : link.battle ? 'battle' : link.lineage ? 'territory' : 'overview');
   s.setMode(mode);
+  if (mode === 'overview' && link.route) {
+    // 只给了路线就从头走起；同时指明某一则大事时停在那里，由读者决定何时继续
+    if (!link.event) return startRoute(link.route);
+    s.setRouteId(link.route);
+  }
   if (mode === 'figure' && link.figure) {
     const f = FIGURE_BY_ID.get(link.figure)!;
     const step = Math.min(f.route.length - 1, link.step ?? 0);
@@ -85,8 +98,11 @@ function serialize(): string {
   } else if (s.mode === 'territory' && s.lineageId) {
     p.set('l', s.lineageId);
     p.set('y', String(Math.round(s.year)));
-  } else if (s.eventId) p.set('e', s.eventId);
-  else p.set('y', String(Math.round(s.year)));
+  } else {
+    if (s.mode === 'overview' && s.routeId) p.set('r', s.routeId);
+    if (s.eventId) p.set('e', s.eventId);
+  }
+  if (![...p.keys()].some((k) => 'fble'.includes(k))) p.set('y', String(Math.round(s.year)));
   return p.toString();
 }
 
@@ -106,7 +122,7 @@ export function useUrlState() {
     };
     const unsub = useAtlas.subscribe((s, prev) => {
       if (s.playing && s.holdUntil === null) return;
-      if (s.mode !== prev.mode || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
+      if (s.mode !== prev.mode || s.routeId !== prev.routeId || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
     });
     const onHash = () => apply(parse(location.hash));
     window.addEventListener('hashchange', onHash);

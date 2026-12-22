@@ -7,11 +7,13 @@ import { BATTLE_BY_ID } from '@/data/battles';
 import { goToPhase } from '@/modules/battle_map/framing';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { lineagePeriods } from '@/modules/territory/lineage';
-import { frameLeg, presentEvent } from './usePlayback';
+import { frameLeg, presentEvent, skipStop } from './usePlayback';
 
 // 按模式前后切换：大事、人物行迹站点、战局阶段或疆域时期
 function step(dir: 1 | -1) {
   const s = useAtlas.getState();
+  // 导览途中左右键跳站，不打断播放
+  if (s.mode === 'overview' && s.tour && s.playing) return skipStop(dir);
   s.setPlaying(false);
   if (s.mode === 'figure' && s.figureId) {
     const f = FIGURE_BY_ID.get(s.figureId)!;

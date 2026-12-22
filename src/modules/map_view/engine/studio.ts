@@ -110,6 +110,9 @@ export class Studio {
     if (view) {
       this.queue = this.queue.filter((o) => !o.job.view || o.key === key);
       for (const k of [...this.crispReady]) if (k !== key) this.discard(k);
+    } else if (priority !== 'later') {
+      // 年代连续推移时，途经年代的整幅世界已经用不上
+      this.queue = this.queue.filter((o) => o.job.view || o.priority === 'later' || o.key === key);
     }
     const queued = this.queue.find((o) => o.key === key);
     if (queued) {
