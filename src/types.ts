@@ -183,11 +183,11 @@ export interface SnapshotMeta {
   source?: string;
 }
 
-// target：被处理的政权或地区；“借用”一类的校勘里是所借切片的年份
+// target：被处理的政权或地区；“借用”一类的校勘里是所借切片的年份，“单列”一类的没有这一项
 export interface Correction {
   year: number;
   op: string;
-  target: string | number;
+  target?: string | number;
   result: string;
   note: string;
   noteEn?: string;

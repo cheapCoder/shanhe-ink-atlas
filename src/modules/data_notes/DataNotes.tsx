@@ -20,6 +20,8 @@ const OP_LABEL: Record<string, LocaleKey> = {
   borrow: 'data_op_borrow',
   claimLand: 'data_op_land',
   transfer: 'data_op_transfer',
+  draw: 'data_op_draw',
+  view: 'data_op_view',
   synthetic: 'data_op_synthetic',
 };
 
@@ -28,6 +30,10 @@ const TERM_EN: Record<string, string> = {
   合成切片: 'Redrawn snapshot',
   台湾岛: 'Taiwan Island',
   海南岛: 'Hainan Island',
+  岭南: 'Lingnan',
+  敦煌: 'Dunhuang',
+  西域: 'Western Regions',
+  库页岛: 'Sakhalin (Kuye Island)',
   藏南地区: 'South Tibet',
   '中印边界西段、中段': 'Western and middle sectors of the China-India boundary',
 };
@@ -101,7 +107,7 @@ export default function DataNotes() {
                 <td>{formatYear(c.year)}</td>
                 <td>{OP_LABEL[c.op] ? t(OP_LABEL[c.op]) : c.op}</td>
                 <td>
-                  {term(c.target)} → {term(c.result)}
+                  {c.target === undefined ? term(c.result) : `${term(c.target)} → ${term(c.result)}`}
                 </td>
                 <td>{noteOf(c)}</td>
                 <td>

@@ -142,3 +142,37 @@ test('条目网页：跨公元前后的生卒年写明公元', async ({ request 
   const html = await (await request.get('/zh/figure/augustus/')).text();
   expect(html).toContain('公元前63—公元14年');
 });
+
+test('数据说明中英文都打得开，校勘逐条列出，不露代码', async ({ page }) => {
+  for (const [lang, name] of [['en', 'Palestine'], ['zh', '岭南']]) {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('about:blank');
+    await page.goto(`/?lang=${lang}#y=1405`);
+    await page.locator('.intro__enter:not([disabled])').click();
+    await expect(page.locator('.intro')).toHaveCount(0);
+    await page.locator('.mode-tabs__tools button').last().click();
+    const rows = page.locator('table tbody tr');
+    await expect(rows.filter({ hasText: name }).first()).toBeVisible();
+    const text = (await rows.allInnerTexts()).join('\n');
+    expect(text).not.toContain('undefined');
+    // 处理方式一栏都有译名，不露 draw、splitByLine 之类的代码
+    const ops = new Set(await rows.locator('td:nth-child(2)').allInnerTexts());
+    for (const op of ops) expect(op).toMatch(lang === 'en' ? /^[A-Z][a-z]+$/ : /^[\u4e00-\u9fff]+$/);
+    if (lang === 'en') expect(text).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(errors).toEqual([]);
+  }
+});
+
+test('界面某处出错时有说明与重新载入，不是一张白纸', async ({ page }) => {
+  await page.route(/corrections\.json/, (r) => r.fulfill({ json: [{ year: 100, op: 'merge', target: null, result: 'Han', note: '', noteEn: '', source: '' }] }));
+  await page.goto('/?lang=en#e=apollo-11');
+  await page.locator('.intro__enter:not([disabled])').click();
+  await expect(page.locator('.intro')).toHaveCount(0);
+  await page.locator('.mode-tabs__tools button').last().click();
+  await expect(page.locator('.part-failed')).toBeVisible();
+  await page.unroute(/corrections\.json/);
+  await page.locator('.part-failed button').click();
+  await expect(page.locator('.intro__enter')).toBeVisible();
+  await expect(page).toHaveURL(/apollo-11/);
+});

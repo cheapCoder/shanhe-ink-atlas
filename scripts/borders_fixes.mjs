@@ -36,6 +36,12 @@ const SIBERIA_LINE = [
 const TAIWAN_AREA = [[119.25, 23.0], [119.9, 22.2], [120.6, 21.7], [121.2, 21.7], [122.3, 24.2], [122.3, 25.5], [121.4, 25.6], [120.6, 25.2], [119.9, 24.0], [119.25, 23.9], [119.25, 23.0]];
 const HAINAN_AREA = [[108.4, 18.0], [111.2, 18.0], [111.2, 20.17], [108.4, 20.17], [108.4, 18.0]];
 
+// 南越国的岭南部分：北以五岭为界，西到今广西西部，东到闽粤之间，南临海（示意）
+const NANYUE_AREA = [
+  [106.2, 22.0], [105.9, 23.9], [107.2, 25.0], [108.8, 25.7], [110.3, 25.9], [111.1, 25.3], [111.9, 24.9], [112.8, 25.2], [114.2, 25.2], [115.3, 24.8], [116.4, 24.7], [117.2, 23.9], [117.6, 23.5],
+  [117.6, 22.5], [114.5, 21.4], [111.2, 20.8], [110.9, 20.1], [108.0, 20.5], [107.5, 21.3], [106.2, 22.0],
+];
+
 // 中国主张而为他国实际管辖的地区：原数据中与 Natural Earth 争议地区（admin 管辖、中国视角不承认，即 FCLASS_CN = Unrecognized）
 // 相交的政权，把其落在中国视角中国轮廓内、且位于 box [西, 南, 东, 北] 内的部分划归中国
 const SOUTH_TIBET = { admin: 'India', box: [91, 26, 98, 30] };
@@ -81,6 +87,12 @@ const HATAY = [35.6, 35.75, 36.75, 37.0];
 // view：把中国视角数据中 country 国（ADM0_A3）落在 within 境内的部分改归 into。
 // borrow 可用 skip（[西, 南, 东, 北]）留出不借的范围
 export const fixes = [
+  {
+    year: -200, op: 'draw', land: '岭南', area: NANYUE_AREA, into: 'Nan-Yue',
+    note: '前 203 年赵佗据南海、桂林、象三郡建南越国，都番禺（今广州），有今广东、广西大部与越南北部、中部；原数据把两广画入西汉、闽越与台语诸部，此处改正（北界依五岭示意）。',
+    noteEn: "In 203 BC Zhao Tuo united the commanderies of Nanhai, Guilin and Xiang into the kingdom of Nanyue, with its capital at Panyu (now Guangzhou), covering most of today's Guangdong and Guangxi and northern and central Vietnam; the source data draws Guangdong and Guangxi into the Western Han, Minyue and Tai-speaking peoples, corrected here (the northern limit along the Nanling Mountains is schematic).",
+    source: zhwiki('南越国'),
+  },
   {
     year: -100, op: 'merge', from: 'Nan-Yue', into: 'Han Empire',
     note: '汉武帝于公元前 111 年灭南越，在其地设郡；原数据在公元前 100 年仍将南越单列。',
@@ -516,6 +528,12 @@ export const fixes = [
     source: zhwiki('古尔王朝'),
   },
   {
+    year: 1200, op: 'rename', from: 'Buyid dynasty', to: 'Kashmir',
+    note: '原数据把克什米尔谷地与印度河上游一带误标为布韦希王朝；当地在洛哈拉王朝（1003—约 1171 年）之后由武帕提婆家族统治。',
+    noteEn: 'The source data mislabels the Vale of Kashmir and the upper Indus as the Buyid dynasty; after the Lohara dynasty (1003-c. 1171) Kashmir was ruled by the house of Vuppadeva.',
+    source: 'https://en.wikipedia.org/wiki/Lohara_dynasty',
+  },
+  {
     year: 1200, op: 'rename', from: 'Imperial Japan (Fujiwara)', to: 'Kamakura Shogunate',
     note: '1185 年起日本进入镰仓幕府时代。',
     noteEn: 'From 1185 Japan entered the era of the Kamakura shogunate.',
@@ -865,6 +883,26 @@ export const fixes = [
     source: zhwiki('琼州府'),
   })),
 
+  // 原数据把海南岛单列为一个政权
+  ...[[100, 'Han'], [200, 'Han'], [300, 'Jin'], [400, 'Jin']].map(([year, into]) => ({
+    year, op: 'merge', from: 'Hainan', into,
+    note: '东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。',
+    noteEn: 'In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).',
+    source: zhwiki('海南省'),
+  })),
+  ...[[700, 'Tang Empire'], [800, 'Tang Empire'], [900, 'Tang Empire']].map(([year, into]) => ({
+    year, op: 'merge', from: 'Hainan', into,
+    note: '南朝梁在海南岛设崖州，唐设琼、崖、振、儋、万安五州；原数据将海南岛单列，此处并入。',
+    noteEn: "The Liang dynasty set up Yazhou on Hainan Island, and the Tang had five prefectures there: Qiong, Ya, Zhen, Dan and Wan'an; the source data shows the island on its own, and it is merged here.",
+    source: zhwiki('琼州'),
+  })),
+  ...[[1000, 'Song Empire'], [1100, 'Song Empire'], [1200, 'Southern Song'], [1279, 'Great Khanate'], [1300, 'Great Khanate'], [1400, 'Ming Empire']].map(([year, into]) => ({
+    year, op: 'merge', from: 'Hainan', into,
+    note: '海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。',
+    noteEn: 'Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.',
+    source: zhwiki('琼州'),
+  })),
+
   // 中印边界：原数据把藏南与西段、中段的争议地区划给阿萨姆、英属印度或印度，按中国政府立场并入中国；须在上面的更名之后执行
   ...CHINA_YEARS.map(([year, into]) => ({
     year, op: 'transfer', land: '藏南地区', claim: SOUTH_TIBET, into,
@@ -922,9 +960,9 @@ export const synthetic = [
   },
   {
     year: 1234, base: 1206,
-    steps: [{ op: 'unionInto', names: ['Mongol Empire', 'Jin (Jurchen)', 'Xixia', 'Kara Khitai Khaganate', 'Khwarazmian dynasty'], name: 'Mongol Empire' }],
-    note: '大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金。范围取 1206 年各政权多边形之并。',
-    noteEn: 'The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The extent is the union of the 1206 polygons of these polities.',
+    steps: [{ op: 'unionInto', names: ['Mongol Empire', 'Jin (Jurchen)', 'Xixia', 'Kara Khitai Khaganate', 'Khwarazmian dynasty', 'Ghurid dynasty'], name: 'Mongol Empire' }],
+    note: '大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金；古尔王朝已于 1215 年为花剌子模所灭，其地随之并入。范围取 1206 年各政权多边形之并。',
+    noteEn: 'The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The Ghurid dynasty had fallen to the Khwarazmians in 1215, and its lands are included. The extent is the union of the 1206 polygons of these polities.',
     source: zhwiki('蒙金战争'),
   },
   {

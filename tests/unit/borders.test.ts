@@ -41,6 +41,9 @@ describe('近现代切片', () => {
 
   it('中国历代疆域：关键地点归属', () => {
     for (const [year, name, at, whose] of [
+      [-221, '番禺', [113.3, 23.2], 'Qin Empire'],
+      [-200, '番禺', [113.3, 23.2], 'Nan-Yue'],
+      [-200, '南宁', [108.3, 22.8], 'Nan-Yue'],
       [-100, '福州', [119.3, 26.05], 'Han Empire'],
       [-100, '敦煌', [94.66, 40.14], 'Han Empire'],
       [-1, '库车', [82.96, 41.7], 'Protectorate of the Western Regions'],
@@ -55,6 +58,11 @@ describe('近现代切片', () => {
     ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
   });
 
+  it('唐以后海南岛始终在中国历代版图之内', () => {
+    for (const [year, whose] of [[700, 'Tang Empire'], [900, 'Tang Empire'], [1000, 'Song Empire'], [1142, 'Southern Song'], [1234, 'Southern Song'], [1279, 'Great Khanate'], [1368, 'Ming Empire'], [1400, 'Ming Empire'], [1600, 'Ming Chinese Empire'], [1800, 'Qing Empire']] as [number, string][])
+      expect(holder(year, [109.8, 19.2]), String(year)).toBe(whose);
+  });
+
   it('各国历代疆域：已亡之国不再出现，后起之国各归其位', () => {
     for (const [year, name, at, whose] of [
       [-100, '巴比伦', [44.4, 32.5], 'Parthian Empire'],
@@ -63,6 +71,8 @@ describe('近现代切片', () => {
       [700, '托莱多', [-4, 39.86], 'Visigothic Kingdom'],
       [700, '塞维利亚', [-5.98, 37.5], 'Visigothic Kingdom'],
       [900, '敦煌', [94.66, 40.14], 'Guiyi Circuit'],
+      [1200, '斯利那加', [74.8, 34.1], 'Kashmir'],
+      [1234, '赫拉特', [62.2, 34.3], 'Mongol Empire'],
       [1300, '东爪哇', [112.4, -7.6], 'Majapahit'],
       [1400, '坦贾武尔', [79.1, 10.8], 'Vijayanagara'],
       [1600, '达卡', [90.4, 23.8], 'Mughal Empire'],

@@ -10,6 +10,8 @@ export const en: Record<LocaleKey, string> = {
   app_loading: 'Grinding ink',
   app_failed: 'The map could not be loaded. Please check your connection.',
   app_retry: 'Retry',
+  app_broken: 'Something went wrong. Reload to return to where you were.',
+  app_reload: 'Reload',
   part_failed: 'This page could not be loaded. Please check your connection.',
   app_seal: '千秋',
   app_stats: '{s} border snapshots · {e} events · {f} lives · {w} stops along the way · {b} wars',
@@ -240,6 +242,8 @@ export const en: Record<LocaleKey, string> = {
   data_op_borrow: 'Borrow',
   data_op_land: 'Fill',
   data_op_transfer: 'Transfer',
+  data_op_draw: 'Reshape',
+  data_op_view: 'Separate',
   data_op_synthetic: 'Redraw',
   data_wiki: 'Wikipedia',
 

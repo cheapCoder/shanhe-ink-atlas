@@ -27,6 +27,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
  },
  {
+  "year": -200,
+  "op": "draw",
+  "target": "岭南",
+  "result": "Nan-Yue",
+  "note": "前 203 年赵佗据南海、桂林、象三郡建南越国，都番禺（今广州），有今广东、广西大部与越南北部、中部；原数据把两广画入西汉、闽越与台语诸部，此处改正（北界依五岭示意）。",
+  "noteEn": "In 203 BC Zhao Tuo united the commanderies of Nanhai, Guilin and Xiang into the kingdom of Nanyue, with its capital at Panyu (now Guangzhou), covering most of today's Guangdong and Guangxi and northern and central Vietnam; the source data draws Guangdong and Guangxi into the Western Han, Minyue and Tai-speaking peoples, corrected here (the northern limit along the Nanling Mountains is schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E8%B6%8A%E5%9B%BD"
+ },
+ {
   "year": -100,
   "op": "merge",
   "target": "Nan-Yue",
@@ -162,6 +171,15 @@
   "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
  },
  {
+  "year": 100,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Han",
+  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
+  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
+ },
+ {
   "year": 200,
   "op": "claimLand",
   "target": "敦煌",
@@ -178,6 +196,15 @@
   "note": "弥生时代延续到公元 3 世纪中叶；原数据公元 200 年缺日本列岛，沿用公元 100 年的范围。",
   "noteEn": "The Yayoi period lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank in 200, so the AD 100 extent is carried forward.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
+  "year": 200,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Han",
+  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
+  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
  },
  {
   "year": 300,
@@ -205,6 +232,15 @@
   "note": "古坟时代始于公元 3 世纪，大和一带的王权在此期间形成；原数据缺日本列岛，近似取公元 500 年的范围。",
   "noteEn": "The Kofun period began in the 3rd century AD, and the Yamato kingship took shape during it; the source data leaves the Japanese islands blank, so the AD 500 extent is used as an approximation.",
   "source": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%9D%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
+  "year": 300,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Jin",
+  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
+  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
  },
  {
   "year": 400,
@@ -241,6 +277,15 @@
   "note": "古坟时代始于公元 3 世纪，大和一带的王权在此期间形成；原数据缺日本列岛，近似取公元 500 年的范围。",
   "noteEn": "The Kofun period began in the 3rd century AD, and the Yamato kingship took shape during it; the source data leaves the Japanese islands blank, so the AD 500 extent is used as an approximation.",
   "source": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%9D%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
+  "year": 400,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Jin",
+  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
+  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
  },
  {
   "year": 500,
@@ -387,6 +432,24 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%AA%81%E9%AA%91%E6%96%BD"
  },
  {
+  "year": 700,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Tang Empire",
+  "note": "南朝梁在海南岛设崖州，唐设琼、崖、振、儋、万安五州；原数据将海南岛单列，此处并入。",
+  "noteEn": "The Liang dynasty set up Yazhou on Hainan Island, and the Tang had five prefectures there: Qiong, Ya, Zhen, Dan and Wan'an; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
+  "year": 800,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Tang Empire",
+  "note": "南朝梁在海南岛设崖州，唐设琼、崖、振、儋、万安五州；原数据将海南岛单列，此处并入。",
+  "noteEn": "The Liang dynasty set up Yazhou on Hainan Island, and the Tang had five prefectures there: Qiong, Ya, Zhen, Dan and Wan'an; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
   "year": 900,
   "op": "rename",
   "target": "Uyghurs",
@@ -414,6 +477,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%BD%92%E4%B9%89%E5%86%9B"
  },
  {
+  "year": 900,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Tang Empire",
+  "note": "南朝梁在海南岛设崖州，唐设琼、崖、振、儋、万安五州；原数据将海南岛单列，此处并入。",
+  "noteEn": "The Liang dynasty set up Yazhou on Hainan Island, and the Tang had five prefectures there: Qiong, Ya, Zhen, Dan and Wan'an; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
   "year": 1000,
   "op": "rename",
   "target": "Nan Chao",
@@ -421,6 +493,15 @@
   "note": "南诏于 902 年灭亡，937 年起云南为大理国。",
   "noteEn": "Nanzhao fell in 902; from 937 Yunnan was the Dali Kingdom.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%90%86%E5%9B%BD"
+ },
+ {
+  "year": 1000,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Song Empire",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
   "year": 1100,
@@ -448,6 +529,15 @@
   "note": "高丽于 936 年统一朝鲜半岛；原数据 1100 年只绘半岛北部，南部留白。空白处借用 1200 年的高丽范围补足。",
   "noteEn": "Goryeo unified the Korean Peninsula in 936; the source data for 1100 draws only the north and leaves the south blank. The blank part is filled from the 1200 extent of Goryeo.",
   "source": "https://zh.wikipedia.org/wiki/%E9%AB%98%E4%B8%BD"
+ },
+ {
+  "year": 1100,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Song Empire",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
   "year": 1200,
@@ -540,6 +630,24 @@
   "source": "https://zh.wikipedia.org/wiki/%E8%92%82%E4%BA%9A%E7%93%A6%E7%BA%B3%E7%A7%91"
  },
  {
+  "year": 1200,
+  "op": "rename",
+  "target": "Buyid dynasty",
+  "result": "Kashmir",
+  "note": "原数据把克什米尔谷地与印度河上游一带误标为布韦希王朝；当地在洛哈拉王朝（1003—约 1171 年）之后由武帕提婆家族统治。",
+  "noteEn": "The source data mislabels the Vale of Kashmir and the upper Indus as the Buyid dynasty; after the Lohara dynasty (1003-c. 1171) Kashmir was ruled by the house of Vuppadeva.",
+  "source": "https://en.wikipedia.org/wiki/Lohara_dynasty"
+ },
+ {
+  "year": 1200,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Southern Song",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
   "year": 1279,
   "op": "merge",
   "target": "Tibet",
@@ -565,6 +673,15 @@
   "note": "东爪哇的信诃沙里王国于 1222 年取代谏义里，至 1292 年。",
   "noteEn": "In East Java the kingdom of Singhasari replaced Kediri in 1222 and lasted until 1292.",
   "source": "https://zh.wikipedia.org/wiki/%E4%BF%A1%E8%AF%83%E6%B2%99%E9%87%8C"
+ },
+ {
+  "year": 1279,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Great Khanate",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
   "year": 1300,
@@ -610,6 +727,15 @@
   "note": "朱罗王朝亡于 13 世纪，其地为潘地亚王朝所并。",
   "noteEn": "The Chola dynasty ended in the 13th century and its lands passed to the Pandyas.",
   "source": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E7%BD%97%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 1300,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Great Khanate",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
   "year": 1400,
@@ -727,6 +853,15 @@
   "note": "罗姆苏丹国于 14 世纪初解体，安纳托利亚分属诸贝伊国。",
   "noteEn": "The Sultanate of Rum broke up in the early 14th century and Anatolia was divided among beyliks.",
   "source": "https://zh.wikipedia.org/wiki/%E5%AE%89%E7%BA%B3%E6%89%98%E5%88%A9%E4%BA%9A%E8%AF%B8%E8%B4%9D%E4%BC%8A%E5%9B%BD"
+ },
+ {
+  "year": 1400,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Ming Empire",
+  "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
+  "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
   "year": 1492,
@@ -2376,8 +2511,8 @@
   "op": "synthetic",
   "target": "基于 1206 年",
   "result": "合成切片",
-  "note": "大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金。范围取 1206 年各政权多边形之并。",
-  "noteEn": "The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The extent is the union of the 1206 polygons of these polities.",
+  "note": "大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金；古尔王朝已于 1215 年为花剌子模所灭，其地随之并入。范围取 1206 年各政权多边形之并。",
+  "noteEn": "The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The Ghurid dynasty had fallen to the Khwarazmians in 1215, and its lands are included. The extent is the union of the 1206 polygons of these polities.",
   "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E9%87%91%E6%88%98%E4%BA%89"
  },
  {

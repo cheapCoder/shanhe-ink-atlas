@@ -9,6 +9,8 @@ export const zh = {
   app_loading: '研墨中',
   app_failed: '地图没有取到，请看看网络是否通畅',
   app_retry: '重试',
+  app_broken: '画面出了点差错，重新载入即可，仍会回到此处',
+  app_reload: '重新载入',
   part_failed: '这一页没有取到，请看看网络是否通畅',
   app_seal: '千秋',
   app_stats: '疆域切片 {s} 幅 · 大事 {e} 则 · 人物 {f} 位 · 行迹 {w} 站 · 战役 {b} 场',
@@ -238,6 +240,8 @@ export const zh = {
   data_op_borrow: '借用',
   data_op_land: '补缺',
   data_op_transfer: '划归',
+  data_op_draw: '改绘',
+  data_op_view: '单列',
   data_op_synthetic: '补绘',
   data_wiki: '维基百科',
 

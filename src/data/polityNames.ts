@@ -63,7 +63,7 @@ const SOUTH_ASIA: Record<string, string> = {
   'Hindu states': '印度教诸国', 'Rajput Clans and Small States': '拉杰普特诸邦', 'Gurjara Pratihara': '普腊蒂哈腊王朝', Pratiharas: '普腊蒂哈腊王朝',
   Palas: '波罗王朝', Banas: '巴纳王朝', Somvamsis: '月亮王朝', Chauhans: '乔汉王朝', Solankis: '索兰基王朝', Paramas: '帕拉马拉王朝',
   Chandellas: '昌德拉王朝', Klachuris: '卡拉丘里王朝', Senas: '犀那王朝', 'Rajput kingdoms': '拉杰普特诸国', 'Sultanate of Delhi': '德里苏丹国',
-  'minor Hindu kingdoms': '印度教小国', Orissa: '奥里萨', 'Kashmir and Ladakh': '克什米尔与拉达克', Vijayanagara: '毗奢耶那伽罗',
+  'minor Hindu kingdoms': '印度教小国', Orissa: '奥里萨', 'Kashmir and Ladakh': '克什米尔与拉达克', Kashmir: '克什米尔', Hainan: '海南岛', Vijayanagara: '毗奢耶那伽罗',
   Bengal: '孟加拉', Gujarat: '古吉拉特', Gondwana: '冈德瓦纳', Berar: '贝拉尔', Ahmadnagar: '艾哈迈德讷格尔', Bijapur: '比贾布尔',
   Golkonda: '戈尔康达', Golconda: '戈尔康达', Punjab: '旁遮普', Rajastan: '拉贾斯坦', Rajputana: '拉贾斯坦', Multan: '木尔坦', Sind: '信德',
   Sindh: '信德', 'Kingdom of Sind': '信德', 'Soomra Emirate': '苏姆拉王朝', 'Islamic states': '伊斯兰诸国', 'Islamic and Hindu states': '伊斯兰与印度教诸国',
