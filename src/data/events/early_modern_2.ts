@@ -554,4 +554,32 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     },
     lineage: 'china', zoom: 5, wiki: { zh: '红楼梦', en: 'Dream of the Red Chamber' },
   },
+  {
+    id: 'cabral-brazil',
+    title: { zh: '卡布拉尔抵达巴西', en: 'Cabral reaches Brazil' },
+    year: 1500, date: '1500-04-22',
+    place: { zh: '塞古罗港附近（今巴西巴伊亚州）', en: 'Near Porto Seguro (Bahia, Brazil)' },
+    coord: [-39.06, -16.45],
+    category: 'exploration', sprite: 'galleon', importance: 2,
+    summary: {
+      zh: '达·伽马开通印度航路的次年，葡萄牙派卡布拉尔率13艘船、约1500人前往印度。船队向西远远驶入大西洋，1500年4月22日停泊在一座山前，命名为帕斯夸尔山，两天后又北上停在塞古罗港。卡布拉尔宣布这片土地归葡萄牙所有，随后继续驶往印度。当地的原住民由此开始面对欧洲人的到来。',
+      en: 'A year after da Gama opened the sea route to India, Portugal sent Pedro Alvares Cabral east with 13 ships and some 1,500 men. The fleet swung far out into the western Atlantic and on 22 April 1500 anchored off a hill that he named Monte Pascoal. Two days later it found shelter to the north at Porto Seguro. Cabral claimed the land for Portugal and then sailed on to India.',
+    },
+    lineage: 'brazil', zoom: 3.4,
+    wiki: { zh: '佩德罗·阿尔瓦雷斯·卡布拉尔', en: 'Pedro Álvares Cabral' },
+  },
+  {
+    id: 'portuguese-restoration',
+    title: { zh: '葡萄牙恢复独立', en: 'Portugal restores its independence' },
+    year: 1640, date: '1640-12-01',
+    place: { zh: '里斯本（葡萄牙）', en: 'Lisbon (Portugal)' },
+    coord: [-9.139, 38.711],
+    category: 'politics', sprite: 'flag', importance: 2,
+    summary: {
+      zh: '自1580年起，葡萄牙王位一直由西班牙的哈布斯堡王室兼领。1640年12月1日，一批贵族趁西班牙受困于三十年战争和加泰罗尼亚起义，在里斯本发动政变，拘禁女总督，拥立布拉干萨公爵为国王，是为若昂四世。两国断断续续打了28年，西班牙终于在1668年的《里斯本条约》中承认布拉干萨王朝。',
+      en: 'Since 1580 the Spanish Habsburgs had also worn the crown of Portugal. On 1 December 1640, with Spain tied down by the Thirty Years\' War and a revolt in Catalonia, a group of nobles seized power in Lisbon, imprisoned the vicereine and acclaimed the Duke of Braganza as King John IV. The two countries fought on and off for 28 years, until Spain recognised the new dynasty in the Treaty of Lisbon of 1668.',
+    },
+    lineage: 'portugal', zoom: 4,
+    wiki: { zh: '葡萄牙王政復辟戰爭', en: 'Portuguese Restoration War' },
+  },
 ];

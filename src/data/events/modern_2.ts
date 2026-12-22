@@ -516,4 +516,32 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     },
     zoom: 3.2, wiki: { zh: '西班牙流感', en: 'Spanish flu' },
   },
+  {
+    id: 'portuguese-court-rio',
+    title: { zh: '葡萄牙王室迁到里约热内卢', en: 'Portuguese court moves to Rio de Janeiro' },
+    year: 1808, date: '1808-03-07',
+    place: { zh: '里约热内卢（巴西）', en: 'Rio de Janeiro (Brazil)' },
+    coord: [-43.18, -22.9],
+    category: 'politics', sprite: 'galleon', importance: 2,
+    summary: {
+      zh: '1807年11月底，拿破仑的军队逼近里斯本，摄政王若昂带着王室、朝臣近万人登船，在英国军舰护航下渡海前往巴西，1808年3月7日驶入瓜纳巴拉湾。此后13年，里约热内卢成为葡萄牙帝国的首都，港口向友好国家开放，又陆续设立印刷所、银行、医学校与植物园，为巴西日后的独立铺下道路。',
+      en: 'In late November 1807, with Napoleon\'s army closing in on Lisbon, Prince Regent John boarded ship with the royal family and court, nearly 10,000 people in all. Escorted by British warships, he entered Guanabara Bay on 7 March 1808. For 13 years Rio was the capital of the Portuguese empire. Its ports opened to friendly nations, and it gained a printing press, a bank, a medical school and a botanical garden: early steps towards independence.',
+    },
+    lineage: 'brazil', zoom: 3.4,
+    wiki: { zh: '葡萄牙王室播遷巴西', en: 'Transfer of the Portuguese court to Brazil' },
+  },
+  {
+    id: 'brazil-golden-law',
+    title: { zh: '巴西废除奴隶制', en: 'Brazil abolishes slavery' },
+    year: 1888, date: '1888-05-13',
+    place: { zh: '里约热内卢（巴西）', en: 'Rio de Janeiro (Brazil)' },
+    coord: [-43.175, -22.905],
+    category: 'politics', sprite: 'scroll', importance: 2,
+    summary: {
+      zh: '巴西皇帝佩德罗二世在欧洲期间，摄政的伊莎贝尔公主于1888年5月13日签署《黄金法》，废除奴隶制。在此之前，1871年的法律使奴隶所生的子女成为自由人，1885年的法律又解放了年满60岁的奴隶。被强行运往美洲的非洲奴隶约有四成被送到巴西，巴西也是美洲最后一个废除奴隶制的国家。',
+      en: 'While Emperor Pedro II was in Europe, his daughter Isabel, acting as regent, signed the Golden Law on 13 May 1888 and abolished slavery in Brazil. A law of 1871 had already freed children born to enslaved mothers, and another of 1885 had freed slaves who reached the age of 60. Some 40 percent of the Africans forcibly brought to the Americas were taken to Brazil, which was the last country in the Americas to end slavery.',
+    },
+    lineage: 'brazil', zoom: 3.4,
+    wiki: { zh: '巴西的奴隶制', en: 'Lei Áurea' },
+  },
 ];

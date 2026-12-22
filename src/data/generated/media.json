@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T13:31:31.708Z",
+ "generatedAt": "2026-12-22T14:53:43.315Z",
  "events": {
   "cuneiform-writing": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%A5%94%E5%BD%A2%E6%96%87%E5%AD%97",
@@ -2026,6 +2026,21 @@
    "sourceFile": "Wang_Anshi.jpg",
    "thumb": "images/events/wang-anshi-reforms.thumb.webp"
   },
+  "hanoi-temple-of-literature": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%B2%B3%E5%86%85%E6%96%87%E5%BA%99",
+   "enUrl": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+   "wikidata": "Q1202019",
+   "zhTitle": "河内文庙",
+   "enTitle": "Temple of Literature, Hanoi",
+   "image": "images/events/hanoi-temple-of-literature.webp",
+   "width": 760,
+   "height": 355,
+   "credit": "Chuoibk",
+   "license": "CC BY-SA 3.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature_(cropped).jpg",
+   "sourceFile": "Hanoi_Temple_of_Literature_(cropped).jpg",
+   "thumb": "images/events/hanoi-temple-of-literature.thumb.webp"
+  },
   "battle-of-manzikert": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%9B%BC%E9%BD%90%E5%88%BB%E5%B0%94%E7%89%B9%E6%88%98%E5%BD%B9",
    "enUrl": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
@@ -2176,6 +2191,21 @@
    "sourceFile": "Angkor_Wat.jpg",
    "thumb": "images/events/angkor-wat.thumb.webp"
   },
+  "jayavarman-vii-angkor-thom": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E5%90%B3%E5%93%A5",
+   "enUrl": "https://en.wikipedia.org/wiki/Angkor_Thom",
+   "wikidata": "Q223665",
+   "zhTitle": "大吳哥",
+   "enTitle": "Angkor Thom",
+   "image": "images/events/jayavarman-vii-angkor-thom.webp",
+   "width": 760,
+   "height": 507,
+   "credit": "Supanut Arunoprayote",
+   "license": "CC BY 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Angkor_Thom_(II).jpg",
+   "sourceFile": "Angkor_Thom_(II).jpg",
+   "thumb": "images/events/jayavarman-vii-angkor-thom.thumb.webp"
+  },
   "saladin-jerusalem": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7%E5%9B%B4%E5%9F%8E%E6%88%98_(1187%E5%B9%B4)",
    "enUrl": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)",
@@ -2266,6 +2296,51 @@
    "sourceFile": "Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg",
    "thumb": "images/events/magna-carta.thumb.webp"
   },
+  "siege-of-bukhara": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E4%B8%8D%E8%8A%B1%E5%89%8C%E4%B9%8B%E6%88%98",
+   "enUrl": "https://en.wikipedia.org/wiki/Siege_of_Bukhara",
+   "wikidata": "Q110970851",
+   "zhTitle": "不花剌之战",
+   "enTitle": "Siege of Bukhara",
+   "image": "images/events/siege-of-bukhara.webp",
+   "width": 598,
+   "height": 950,
+   "credit": "museum.ganjoor.net",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Genghis_Khan%27s_sermon_to_the_people_of_Bukhara.jpg",
+   "sourceFile": "Genghis_Khan's_sermon_to_the_people_of_Bukhara.jpg",
+   "thumb": "images/events/siege-of-bukhara.thumb.webp"
+  },
+  "karakorum-capital": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%93%88%E6%8B%89%E5%92%8C%E6%9E%97",
+   "enUrl": "https://en.wikipedia.org/wiki/Karakorum",
+   "wikidata": "Q62677",
+   "zhTitle": "哈拉和林",
+   "enTitle": "Karakorum",
+   "image": "images/events/karakorum-capital.webp",
+   "width": 760,
+   "height": 428,
+   "credit": "Brücke-Osteuropa",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Karakorum_Modell_2.jpg",
+   "sourceFile": "Karakorum_Modell_2.jpg",
+   "thumb": "images/events/karakorum-capital.thumb.webp"
+  },
+  "battle-of-kirina": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E9%A9%AC%E9%87%8C%E5%B8%9D%E5%9B%BD",
+   "enUrl": "https://en.wikipedia.org/wiki/Battle_of_Kirina",
+   "wikidata": "Q1319855",
+   "zhTitle": "马里帝国",
+   "enTitle": "Battle of Kirina",
+   "image": "images/events/battle-of-kirina.webp",
+   "width": 760,
+   "height": 494,
+   "credit": "François-Edmond Fortier (1862-1928)",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Koulikoro_et_le_Niger_(AOF).jpg",
+   "sourceFile": "Koulikoro_et_le_Niger_(AOF).jpg",
+   "thumb": "images/events/battle-of-kirina.thumb.webp"
+  },
   "sukhothai-founding": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E7%B4%A0%E5%8F%AF%E6%B3%B0%E6%AD%B7%E5%8F%B2%E5%85%AC%E5%9C%92",
    "enUrl": "https://en.wikipedia.org/wiki/Sukhothai_Historical_Park",
@@ -2280,6 +2355,21 @@
    "filePage": "https://commons.wikimedia.org/wiki/File:Wat_srichum_03.jpg",
    "sourceFile": "Wat_srichum_03.jpg",
    "thumb": "images/events/sukhothai-founding.thumb.webp"
+  },
+  "battle-of-mohi": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E7%A9%86%E5%B8%8C%E4%B9%8B%E6%88%B0",
+   "enUrl": "https://en.wikipedia.org/wiki/Battle_of_Mohi",
+   "wikidata": "Q705874",
+   "zhTitle": "穆希之戰",
+   "enTitle": "Battle of Mohi",
+   "image": "images/events/battle-of-mohi.webp",
+   "width": 760,
+   "height": 462,
+   "credit": "illumination",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Battle_of_Mohi_1241.PNG",
+   "sourceFile": "Battle_of_Mohi_1241.PNG",
+   "thumb": "images/events/battle-of-mohi.thumb.webp"
   },
   "moai-of-rapa-nui": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%91%A9%E8%89%BE%E7%9F%B3%E5%83%8F",
@@ -2310,6 +2400,21 @@
    "filePage": "https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg",
    "sourceFile": "Tripitaka_Koreana_02.jpg",
    "thumb": "images/events/tripitaka-koreana.thumb.webp"
+  },
+  "rubruck-mongke": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E9%B2%81%E4%B8%8D%E9%B2%81%E4%B9%9E",
+   "enUrl": "https://en.wikipedia.org/wiki/William_of_Rubruck",
+   "wikidata": "Q316083",
+   "zhTitle": "鲁不鲁乞",
+   "enTitle": "William of Rubruck",
+   "image": "images/events/rubruck-mongke.webp",
+   "width": 760,
+   "height": 537,
+   "credit": "Unknown artistUnknown artist",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:William_of_Rubruck_Corpus_Christi_MS_066A_fol_67r_detail.jpg",
+   "sourceFile": "William_of_Rubruck_Corpus_Christi_MS_066A_fol_67r_detail.jpg",
+   "thumb": "images/events/rubruck-mongke.thumb.webp"
   },
   "samalas-eruption": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/1257%E5%B9%B4%E8%96%A9%E9%A6%AC%E6%8B%89%E6%96%AF%E7%81%AB%E5%B1%B1%E7%88%86%E7%99%BC",
@@ -2566,6 +2671,21 @@
    "sourceFile": "Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg",
    "thumb": "images/events/great-zimbabwe.thumb.webp"
   },
+  "ayutthaya-founding": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E9%98%BF%E7%91%9C%E9%99%80%E8%80%B6%E7%8E%8B%E5%9B%BD",
+   "enUrl": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+   "wikidata": "Q841364",
+   "zhTitle": "阿瑜陀耶王国",
+   "enTitle": "Ayutthaya Kingdom",
+   "image": "images/events/ayutthaya-founding.webp",
+   "width": 760,
+   "height": 694,
+   "credit": "Simon de La Loubère (1642-1729)",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Ayutthaya_City_Map_(Siam)_by_Loubere_1691.jpg",
+   "sourceFile": "Ayutthaya_City_Map_(Siam)_by_Loubere_1691.jpg",
+   "thumb": "images/events/ayutthaya-founding.thumb.webp"
+  },
   "hanseatic-diet-1356": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%B1%89%E8%90%A8%E5%90%8C%E7%9B%9F",
    "enUrl": "https://en.wikipedia.org/wiki/Hanseatic_League",
@@ -2610,6 +2730,21 @@
    "filePage": "https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg",
    "sourceFile": "Jikji_pages.jpg",
    "thumb": "images/events/jikji.thumb.webp"
+  },
+  "kalmar-union": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%8D%A1%E5%B0%94%E9%A9%AC%E8%81%94%E7%9B%9F",
+   "enUrl": "https://en.wikipedia.org/wiki/Kalmar_Union",
+   "wikidata": "Q62623",
+   "zhTitle": "卡尔马联盟",
+   "enTitle": "Kalmar Union",
+   "image": "images/events/kalmar-union.webp",
+   "width": 604,
+   "height": 837,
+   "credit": "Jacob Truedson Demitz assisted by Emil Eikner for Ristesson",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Margaret_of_Denmark,_Norway_%26_Sweden_(1389)_effigy_2010_(2).jpg",
+   "sourceFile": "Margaret_of_Denmark,_Norway_&_Sweden_(1389)_effigy_2010_(2).jpg",
+   "thumb": "images/events/kalmar-union.thumb.webp"
   },
   "zheng-he-voyages": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E9%83%91%E5%92%8C%E4%B8%8B%E8%A5%BF%E6%B4%8B",
@@ -2895,6 +3030,21 @@
    "filePage": "https://commons.wikimedia.org/wiki/File:Ignoto_portoghese,_ritratto_di_un_cavaliere_dell%27ordine_di_cristo,_1525-50_ca._02.jpg",
    "sourceFile": "Ignoto_portoghese,_ritratto_di_un_cavaliere_dell'ordine_di_cristo,_1525-50_ca._02.jpg",
    "thumb": "images/events/da-gama-india.thumb.webp"
+  },
+  "cabral-brazil": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E4%BD%A9%E5%BE%B7%E7%BD%97%C2%B7%E9%98%BF%E5%B0%94%E7%93%A6%E9%9B%B7%E6%96%AF%C2%B7%E5%8D%A1%E5%B8%83%E6%8B%89%E5%B0%94",
+   "enUrl": "https://en.wikipedia.org/wiki/Pedro_%C3%81lvares_Cabral",
+   "wikidata": "Q174432",
+   "zhTitle": "佩德罗·阿尔瓦雷斯·卡布拉尔",
+   "enTitle": "Pedro Álvares Cabral",
+   "image": "images/events/cabral-brazil.webp",
+   "width": 760,
+   "height": 492,
+   "credit": "Oscar Pereira da Silva",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Desembarque_de_Pedro_%C3%81lvares_Cabral_em_Porto_Seguro_em_1500_by_Oscar_Pereira_da_Silva_(1865%E2%80%931939).jpg",
+   "sourceFile": "Desembarque_de_Pedro_Álvares_Cabral_em_Porto_Seguro_em_1500_by_Oscar_Pereira_da_Silva_(1865–1939).jpg",
+   "thumb": "images/events/cabral-brazil.thumb.webp"
   },
   "safavid-founding": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E8%96%A9%E9%9D%9E%E5%B8%9D%E5%9C%8B",
@@ -3616,6 +3766,21 @@
    "sourceFile": "DejimaInNagasakiBay.jpg",
    "thumb": "images/events/sakoku-edicts.thumb.webp"
   },
+  "portuguese-restoration": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E8%91%A1%E8%90%84%E7%89%99%E7%8E%8B%E6%94%BF%E5%BE%A9%E8%BE%9F%E6%88%B0%E7%88%AD",
+   "enUrl": "https://en.wikipedia.org/wiki/Portuguese_Restoration_War",
+   "wikidata": "Q1501724",
+   "zhTitle": "葡萄牙王政復辟戰爭",
+   "enTitle": "Portuguese Restoration War",
+   "image": "images/events/portuguese-restoration.webp",
+   "width": 760,
+   "height": 583,
+   "credit": "",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Johannes_der_vierte_K%C3%B6nig_zu_Portugal_und_Algarbe_etc,_ca_1650.png",
+   "sourceFile": "Johannes_der_vierte_König_zu_Portugal_und_Algarbe_etc,_ca_1650.png",
+   "thumb": "images/events/portuguese-restoration.thumb.webp"
+  },
   "night-watch": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%A4%9C%E5%B7%A1",
    "enUrl": "https://en.wikipedia.org/wiki/The_Night_Watch",
@@ -4276,6 +4441,21 @@
    "sourceFile": "Jean_Jacques_Dessalines.jpg",
    "thumb": "images/events/haitian-independence.thumb.webp"
   },
+  "portuguese-court-rio": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E8%91%A1%E8%90%84%E7%89%99%E7%8E%8B%E5%AE%A4%E6%92%AD%E9%81%B7%E5%B7%B4%E8%A5%BF",
+   "enUrl": "https://en.wikipedia.org/wiki/Transfer_of_the_Portuguese_court_to_Brazil",
+   "wikidata": "Q2670007",
+   "zhTitle": "葡萄牙王室播遷巴西",
+   "enTitle": "Transfer of the Portuguese court to Brazil",
+   "image": "images/events/portuguese-court-rio.webp",
+   "width": 760,
+   "height": 538,
+   "credit": "Nicolas-Louis-Albert Delerive",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Embarque_da_Fam%C3%ADlia_Real_para_o_Brasil_-_Nicolas-Louis-Albert_Delerive,_attrib._(Museu_Nacional_dos_Coches).png",
+   "sourceFile": "Embarque_da_Família_Real_para_o_Brasil_-_Nicolas-Louis-Albert_Delerive,_attrib._(Museu_Nacional_dos_Coches).png",
+   "thumb": "images/events/portuguese-court-rio.thumb.webp"
+  },
   "grito-de-dolores": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%A4%9A%E6%B4%9B%E9%9B%B7%E6%96%AF%E5%91%BC%E5%A3%B0",
    "enUrl": "https://en.wikipedia.org/wiki/Grito_de_Dolores",
@@ -4845,6 +5025,21 @@
    "filePage": "https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg",
    "sourceFile": "Albert_Edelfelt_-_Louis_Pasteur_-_1885.jpg",
    "thumb": "images/events/pasteur-rabies-vaccine.thumb.webp"
+  },
+  "brazil-golden-law": {
+   "zhUrl": "https://zh.wikipedia.org/zh-cn/%E5%B7%B4%E8%A5%BF%E7%9A%84%E5%A5%B4%E9%9A%B6%E5%88%B6",
+   "enUrl": "https://en.wikipedia.org/wiki/Lei_%C3%81urea",
+   "wikidata": "Q1519167",
+   "zhTitle": "巴西的奴隶制",
+   "enTitle": "Lei Áurea",
+   "image": "images/events/brazil-golden-law.webp",
+   "width": 760,
+   "height": 411,
+   "credit": "Antônio Luiz Ferreira (????-c.1906)",
+   "license": "Public domain",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Missa_17_maio_1888.jpg",
+   "sourceFile": "Missa_17_maio_1888.jpg",
+   "thumb": "images/events/brazil-golden-law.thumb.webp"
   },
   "starry-night": {
    "zhUrl": "https://zh.wikipedia.org/zh-cn/%E6%98%9F%E5%A4%9C",
