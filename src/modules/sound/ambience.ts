@@ -28,6 +28,28 @@ const MODES: Record<Region, Mode> = {
   far: { root: 45, scale: [0, 3, 5, 7, 10], bright: 0.62, sustain: 1.5, drone: 0.35, flute: 0.15, rest: [2.4, 5] },
 };
 
+// 大事停驻时的点缀：磬、大钟、战鼓、闷雷
+export type Accent = 'chime' | 'bell' | 'drum' | 'rumble';
+
+// 泛音：相对基音的倍数、音量、余音秒数
+type Partial3 = [ratio: number, gain: number, decay: number];
+const CHIME: Partial3[] = [
+  [1, 0.2, 2.6],
+  [2.76, 0.09, 1.5],
+  [5.4, 0.04, 0.8],
+];
+const BELL: Partial3[] = [
+  [0.5, 0.12, 6],
+  [1, 0.17, 5],
+  [1.19, 0.08, 4],
+  [2, 0.07, 3],
+  [2.74, 0.04, 2],
+  [3.76, 0.02, 1.2],
+];
+
+// 备好的弦音最多留这么多根，够两三个地域轮换
+const STRING_LIMIT = 72;
+
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 
 // 可复现的随机数：离线检查时同一种子得到同一段音乐
@@ -136,16 +158,28 @@ export class Ambience {
     while (this.nextPhrase < until) this.nextPhrase = this.phrase(Math.max(this.nextPhrase, now + 0.05));
   }
 
-  // 大事停驻时的一声磬：三个不成整数比的泛音，各自衰减，音高取当前调式的主音或五度
-  chime() {
+  // 大事停驻时的一记点缀：战事擂三通低鼓，宗教撞一声大钟，灾异是一阵闷雷，其余敲一声磬
+  accent(kind: Accent) {
+    const t = this.ctx.currentTime + 0.02;
+    const fifth = this.rand() < 0.5 ? 0 : 7;
+    if (kind === 'drum') [0, 0.42, 0.74].forEach((at, i) => this.drum(t + at, [0.5, 0.34, 0.62][i]));
+    else if (kind === 'rumble') this.rumble(t);
+    else if (kind === 'bell') this.strike(hz(this.mode.root - 12 + fifth), t, BELL);
+    else this.strike(hz(this.mode.root + 12 + fifth), t, CHIME);
+  }
+
+  // 空闲时预先生成一根弦：弦的振动要逐点计算，临到弹奏才算会占住主线程。返回是否还有未备好的
+  warm(): boolean {
+    const n = this.mode.scale.length;
+    for (let d = 0; d <= n * 3; d++) if (!this.has(this.freq(d))) return this.string(this.freq(d)) !== null;
+    const low = hz(this.mode.root - 12);
+    return !this.has(low) && this.string(low) !== null;
+  }
+
+  // 钟磬一类：若干不成整数比的泛音，各自衰减
+  private strike(base: number, t: number, partials: Partial3[]) {
     const { ctx } = this;
-    const t = ctx.currentTime + 0.02;
-    const base = hz(this.mode.root + 12 + (this.rand() < 0.5 ? 0 : 7));
-    [
-      [1, 0.2, 2.6],
-      [2.76, 0.09, 1.5],
-      [5.4, 0.04, 0.8],
-    ].forEach(([ratio, gain, decay]) => {
+    partials.forEach(([ratio, gain, decay]) => {
       const osc = ctx.createOscillator();
       osc.frequency.value = base * ratio;
       const g = ctx.createGain();
@@ -158,6 +192,55 @@ export class Ambience {
       osc.start(t);
       osc.stop(t + decay + 0.05);
     });
+  }
+
+  // 大鼓：音高由高急坠到低的正弦，开头带一点鼓槌触皮的噪声
+  private drum(t: number, level: number) {
+    const { ctx } = this;
+    const osc = ctx.createOscillator();
+    osc.frequency.setValueAtTime(118, t);
+    osc.frequency.exponentialRampToValueAtTime(52, t + 0.16);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(level, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    osc.connect(g);
+    osc.start(t);
+    osc.stop(t + 0.95);
+    const skin = ctx.createBufferSource();
+    skin.buffer = this.noise();
+    const tone = ctx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.value = 700;
+    const s = ctx.createGain();
+    s.gain.setValueAtTime(level * 0.3, t);
+    s.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    skin.connect(tone).connect(s).connect(g);
+    skin.start(t, this.rand() * 0.5, 0.12);
+    g.connect(this.dry);
+    g.connect(this.wet);
+  }
+
+  // 闷雷：低通滤过的噪声缓起缓落
+  private rumble(t: number) {
+    const { ctx } = this;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise();
+    src.loop = true;
+    const tone = ctx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.setValueAtTime(70, t);
+    tone.frequency.linearRampToValueAtTime(190, t + 0.7);
+    tone.frequency.linearRampToValueAtTime(60, t + 3);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.9, t + 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+    src.connect(tone).connect(g);
+    g.connect(this.dry);
+    g.connect(this.wet);
+    src.start(t);
+    src.stop(t + 3.3);
   }
 
   private freq(degree: number): number {
@@ -237,13 +320,21 @@ export class Ambience {
     src.start(t);
   }
 
+  private stringKey(freq: number): { period: number; key: string } {
+    const period = Math.max(8, Math.round(this.ctx.sampleRate / freq));
+    return { period, key: `${period}|${this.mode.bright}|${this.mode.sustain}` };
+  }
+
+  private has(freq: number): boolean {
+    return this.plucks.has(this.stringKey(freq).key);
+  }
+
   // 弦的一次振动（Karplus–Strong）：一小段噪声在延迟线里往复、逐圈被平均滤波磨圆，听来就是拨弦。
   // 缓冲按整数周期生成，再用播放速率校准到准确音高
   private string(freq: number): { buffer: AudioBuffer; rate: number } {
     const { ctx, mode } = this;
     const sr = ctx.sampleRate;
-    const period = Math.max(8, Math.round(sr / freq));
-    const key = `${period}|${mode.bright}|${mode.sustain}`;
+    const { period, key } = this.stringKey(freq);
     // 延迟线每圈做一次相邻两点的平均，等效周期是 period - 0.5 个采样
     const rate = (freq * (period - 0.5)) / sr;
     const hit = this.plucks.get(key);
@@ -285,7 +376,7 @@ export class Ambience {
     const tail = Math.floor(sr * 0.12);
     for (let i = 0; i < tail; i++) out[length - 1 - i] *= i / tail;
     this.plucks.set(key, buffer);
-    if (this.plucks.size > 40) this.plucks.delete(this.plucks.keys().next().value as string);
+    if (this.plucks.size > STRING_LIMIT) this.plucks.delete(this.plucks.keys().next().value as string);
     return { buffer, rate };
   }
 

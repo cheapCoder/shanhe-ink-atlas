@@ -11,7 +11,7 @@ import { FULL_RUN_SECONDS, tToYear, yearToT } from '@/modules/time_line/timeScal
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { haversineKm, legLonLats } from '@/modules/figure_route/geometry';
 import { framePhase } from '@/modules/battle_map/framing';
-import { playChime } from '@/modules/sound/useAmbience';
+import { playAccent } from '@/modules/sound/useAmbience';
 import { currentPlan, dwellMs, LEG_SECONDS, paceOf, readSeconds } from './tour';
 
 type State = ReturnType<typeof useAtlas.getState>;
@@ -55,7 +55,7 @@ export function presentEvent(e: HistoryEvent, hold: boolean, fly = true) {
   if (hold) {
     // 手动翻页时一直停着，等读者点“继续”
     s.setHold(s.tourManual ? Infinity : performance.now() + dwellMs(e, s.speed));
-    playChime();
+    playAccent(e.category);
   }
 }
 

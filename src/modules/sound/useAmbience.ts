@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
 import { useAtlas } from '@/store/useAtlas';
 import { getMapEngine } from '@/modules/map_view/mapBus';
-import { Ambience, regionAt } from './ambience';
+import type { EventCategory } from '@/types';
+import { Ambience, regionAt, type Accent } from './ambience';
 import { Track, trackUrl } from './track';
 
 let ambience: Ambience | null = null;
 let context: AudioContext | null = null;
 let track: Track | null = null;
 
-// 配置了外部音轨时只放这段音频，不再合成散板，大事停驻时也不敲磬
+// 配置了外部音轨时只放这段音频，不再合成散板，大事停驻时也没有点缀
 const TRACK_URL = trackUrl(import.meta.env.VITE_BGM_URL);
 const TRACK_VOLUME = 0.6;
 
@@ -26,9 +27,11 @@ function ensure(): Ambience | null {
   return ambience;
 }
 
-// 大事停驻时敲一声磬（配乐开着时）
-export function playChime() {
-  if (ambience?.audible && context?.state === 'running') ambience.chime();
+const ACCENTS: Partial<Record<EventCategory, Accent>> = { war: 'drum', religion: 'bell', disaster: 'rumble' };
+
+// 大事停驻时按类别点缀一声（配乐开着时）
+export function playAccent(category: EventCategory) {
+  if (ambience?.audible && context?.state === 'running') ambience.accent(ACCENTS[category] ?? 'chime');
 }
 
 const VOLUME = 0.7;
@@ -55,6 +58,8 @@ export function useAmbience() {
       const center = view ? engine.lonlatAt([view.width / 2, view.height / 2]) : null;
       if (engine && center) a.setRegion(regionAt(center[0], center[1], engine.zoomLevel));
       a.schedule(context.currentTime + AHEAD_SECONDS);
+      // 趁空闲每次备一根弦
+      (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 60)))(() => a.warm());
     };
     const wake = () => {
       const a = ensure();
