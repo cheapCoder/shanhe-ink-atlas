@@ -57,16 +57,27 @@
   transition: opacity 0.3s, transform 0.3s;
 }
 
-.event-marker.is-3 .event-marker__label,
+.event-marker.is-3:not(.is-quiet) .event-marker__label,
 .event-marker.is-active .event-marker__label,
 .event-marker:hover .event-marker__label {
   opacity: 1;
   transform: none;
 }
 
+/* 当前大事的题签垫一条纸底，免得与底图上的国名叠在一起 */
 .event-marker.is-active .event-marker__label {
-  font-size: 20px;
+  top: -15px;
+  left: 16px;
+  padding: 0 14px 0 8px;
+  font-size: 19px;
+  line-height: 30px;
   color: var(--cinnabar-deep);
+  background: linear-gradient(90deg, rgba(250, 244, 231, 0.94) 82%, rgba(250, 244, 231, 0));
+}
+
+/* 悬停的题签压在其他印记之上 */
+.event-marker:hover {
+  z-index: 3;
 }
 
 .event-marker__ripple {

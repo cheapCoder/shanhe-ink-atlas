@@ -86,6 +86,7 @@ export const zh = {
   panel_image: '图片',
   panel_anonymous: '佚名',
   panel_figures: '相关人物',
+  panel_meanwhile: '同一时期的世界',
   panel_events: '相关事件',
   panel_place: '地点',
   panel_time: '时间',
@@ -219,6 +220,27 @@ export const zh = {
   data_wiki: '维基百科',
 
   hint_keys: '空格 播放/暂停 · ← → 切换大事 · 滚轮 缩放',
+
+  // 检索
+  find_title: '检索（/ 或 Ctrl+K）',
+  find_glyph: '寻',
+  find_placeholder: '人物、大事、地名、朝代或年份',
+  find_keys: '↑ ↓ 选择 · 回车前往 · Esc 收起',
+  find_year: '年份',
+  find_year_hint: '看这一年的天下疆域',
+  find_nations: '国家与朝代',
+  find_figures: '人物',
+  find_events: '大事',
+  find_battles: '战役与专题',
+  find_stops: '到过此地的人',
+  find_stop_title: '{name}在{place}',
+  find_today: '历史上的今天',
+  find_random: '随手翻翻',
+  find_glyph_year: '年',
+  find_glyph_nation: '国',
+  find_glyph_figure: '人',
+  find_glyph_battle: '役',
+  find_glyph_stop: '迹',
 } as const;
 
 export type LocaleKey = keyof typeof zh;

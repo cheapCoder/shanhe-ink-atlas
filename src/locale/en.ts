@@ -87,6 +87,7 @@ export const en: Record<LocaleKey, string> = {
   panel_image: 'Image',
   panel_anonymous: 'Unknown author',
   panel_figures: 'People',
+  panel_meanwhile: 'Meanwhile, elsewhere',
   panel_events: 'Related events',
   panel_place: 'Where',
   panel_time: 'When',
@@ -221,4 +222,25 @@ export const en: Record<LocaleKey, string> = {
   data_wiki: 'Wikipedia',
 
   hint_keys: 'Space play/pause · ← → previous/next · scroll to zoom',
+
+  // 检索
+  find_title: 'Search (/ or Ctrl+K)',
+  find_glyph: '寻',
+  find_placeholder: 'People, events, places, dynasties or a year',
+  find_keys: '↑ ↓ to choose · Enter to go · Esc to close',
+  find_year: 'Year',
+  find_year_hint: 'See the world map of that year',
+  find_nations: 'Nations and dynasties',
+  find_figures: 'People',
+  find_events: 'Events',
+  find_battles: 'Campaigns and themes',
+  find_stops: 'Who came here',
+  find_stop_title: '{name} in {place}',
+  find_today: 'On this day',
+  find_random: 'Leaf through',
+  find_glyph_year: '年',
+  find_glyph_nation: '国',
+  find_glyph_figure: '人',
+  find_glyph_battle: '役',
+  find_glyph_stop: '迹',
 };

@@ -34,32 +34,36 @@ export function SoundToggle({ className = '' }: { className?: string }) {
   );
 }
 
-// 右上角模式切换：书法字签，选中者下方以一笔浓墨示意；其右是配乐、语言与数据说明三枚小印
+// 右上角模式切换：书法字签，选中者下方以一笔浓墨示意；其右是检索、配乐、语言与数据说明几枚小印
 export default function ModeTabs() {
   const mode = useAtlas((s) => s.mode);
   const setMode = useAtlas((s) => s.setMode);
   const setPanelOpen = useAtlas((s) => s.setPanelOpen);
   const setNotesOpen = useAtlas((s) => s.setNotesOpen);
+  const setFinderOpen = useAtlas((s) => s.setFinderOpen);
 
   return (
     <nav className="mode-tabs" aria-label={t('mode_label')}>
       <span className="mode-tabs__row">
-      {MODES.map((m) => (
-        <button
-          key={m.mode}
-          className={`mode-tabs__tab${mode === m.mode ? ' is-active' : ''}`}
-          title={t(m.hint)}
-          aria-current={mode === m.mode ? 'page' : undefined}
-          onClick={() => {
-            setMode(m.mode);
-            setPanelOpen(true);
-          }}
-        >
-          {t(m.key)}
-        </button>
-      ))}
+        {MODES.map((m) => (
+          <button
+            key={m.mode}
+            className={`mode-tabs__tab${mode === m.mode ? ' is-active' : ''}`}
+            title={t(m.hint)}
+            aria-current={mode === m.mode ? 'page' : undefined}
+            onClick={() => {
+              setMode(m.mode);
+              setPanelOpen(true);
+            }}
+          >
+            {t(m.key)}
+          </button>
+        ))}
       </span>
       <span className="mode-tabs__tools">
+        <button className="tool-seal seal" title={t('find_title')} aria-label={t('find_title')} onClick={() => setFinderOpen(true)}>
+          {t('find_glyph')}
+        </button>
         <SoundToggle />
         <LangToggle />
         <button className="tool-seal seal" title={t('data_title')} aria-label={t('data_title')} onClick={() => setNotesOpen(true)}>

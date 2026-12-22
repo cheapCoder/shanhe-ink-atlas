@@ -9,6 +9,7 @@ import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import ImageCredit from './ImageCredit';
+import Meanwhile from './Meanwhile';
 import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
 import './detailPanel.css';
@@ -18,7 +19,7 @@ function dateLine(e: HistoryEvent) {
   return `${e.approx ? t('year_approx') : ''}${when}`;
 }
 
-// 大事详情：动画题图、纪年地点、配图、讲解、相关人物与参考资料
+// 大事详情：纪年地点、配图（没有配图时用动画题图）、讲解、相关人物、同一时期的世界与参考资料
 export default function EventCard({ event }: { event: HistoryEvent }) {
   const openFigure = useAtlas((s) => s.openFigure);
   const setMode = useAtlas((s) => s.setMode);
@@ -32,9 +33,12 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
 
   return (
     <article className="event-card">
-      <div className="event-card__hero">
-        <InkSprite kind={event.sprite} size={150} />
-      </div>
+      {/* 有配图时不再另放题图：同一个动画已在地图上演着，省下的高度让讲解少滚一屏 */}
+      {!img && (
+        <div className="event-card__hero">
+          <InkSprite kind={event.sprite} size={150} />
+        </div>
+      )}
       <header className="event-card__head">
         {cat && (
           <span className="event-card__cat seal" title={t(cat.key)}>
@@ -89,6 +93,8 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
           </div>
         </>
       )}
+
+      <Meanwhile event={event} />
 
       <h3 className="panel-section">{t('panel_sources')}</h3>
       <SourceLinks wiki={event.wiki} media={media} />

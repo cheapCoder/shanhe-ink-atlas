@@ -370,3 +370,47 @@
     margin-top: 4px;
   }
 }
+
+/* 同一时期的世界 */
+.meanwhile {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meanwhile button {
+  display: grid;
+  grid-template-columns: 22px minmax(44px, auto) 1fr;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 6px;
+  text-align: left;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.meanwhile button:hover {
+  background: rgba(178, 58, 43, 0.08);
+}
+
+.meanwhile .seal {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.meanwhile b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.meanwhile span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-1);
+}

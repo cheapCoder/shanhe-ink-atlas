@@ -40,13 +40,22 @@ function step(dir: 1 | -1) {
   if (next) presentEvent(next, false);
 }
 
-// 键盘：空格播放/暂停，左右方向键切换，Esc 收起详情
+// 键盘：空格播放/暂停，左右方向键切换，/ 或 Ctrl+K 检索，Esc 收起详情
 export function useHotkeys() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       const s = useAtlas.getState();
       if (!s.started) return;
+      // Ctrl/⌘ + K 随处可用，“/”只在没有输入框时
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        return s.setFinderOpen(!s.finderOpen);
+      }
+      if (s.finderOpen || (e.target as HTMLElement).closest('input, textarea, select')) return;
+      if (e.key === '/') {
+        e.preventDefault();
+        return s.setFinderOpen(true);
+      }
       if (e.code === 'Space') {
         e.preventDefault();
         s.togglePlay();

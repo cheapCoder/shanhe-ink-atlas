@@ -5,6 +5,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { project } from '@/modules/map_view/engine/projection';
+import { useRestView } from '@/modules/map_view/useMapState';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
@@ -24,10 +25,31 @@ const EVENT_T = new Map(EVENTS.map((e) => [e.id, yearToT(e.year)]));
 // 同时浮现的印记不宜过多：按重要度与时间远近取前几则
 const MAX_MARKERS = 9;
 
-function Marker({ e, active, fade }: { e: HistoryEvent; active: boolean; fade: number }) {
+// 题签的大致占地（像素）：印章左缘到题签末字
+const labelBox = (e: HistoryEvent, active: boolean): [number, number] => {
+  const wide = [...tx(e.title)].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 16 : 7.6), 0);
+  return [24 + wide * (active ? 1.25 : 1), active ? 32 : 24];
+};
+
+// 相邻的大事题签会互相压住：按重要度依次落笔，与先落的印章、题签相碰的只留印章，悬停时才现出题签
+function crowded(list: { e: HistoryEvent; active: boolean }[], k: number): Set<string> {
+  const taken: [x: number, y: number, w: number, h: number][] = [];
+  const hit = (x: number, y: number, w: number, h: number) => taken.some(([a, b, c, d]) => x < a + c && a < x + w && y < b + d && b < y + h);
+  const out = new Set<string>();
+  for (const { e, active } of list) {
+    const [x, y] = project(e.coord).map((v) => v * k);
+    const [w, h] = labelBox(e, active);
+    const labelled = active || e.importance === 3;
+    if (labelled && hit(x - 12, y - h / 2, w, h)) out.add(e.id);
+    taken.push(labelled && !out.has(e.id) ? [x - 12, y - h / 2, w, h] : [x - 12, y - 12, 24, 24]);
+  }
+  return out;
+}
+
+function Marker({ e, active, fade, quiet }: { e: HistoryEvent; active: boolean; fade: number; quiet: boolean }) {
   const cat = CATEGORY_BY_ID.get(e.category);
   return (
-    <Anchor at={project(e.coord)} className={`event-marker is-${e.importance}${active ? ' is-active' : ''}`} opacity={active ? 1 : fade}>
+    <Anchor at={project(e.coord)} className={`event-marker is-${e.importance}${active ? ' is-active' : ''}${quiet ? ' is-quiet' : ''}`} opacity={active ? 1 : fade}>
       {active && <span className="event-marker__ripple" />}
       {active && (
         <span className="event-marker__sprite">
@@ -63,6 +85,9 @@ export default function MapOverlay() {
         .slice(0, MAX_MARKERS)
     : [];
 
+  const view = useRestView();
+  const quiet = crowded(markers, view?.k ?? 1);
+
   const head = figure ? routeHead(figure, routeStep) : null;
   const flip = head ? Math.abs(head.angle) > Math.PI / 2 : false;
   // 停在站点上时，在行进精灵旁题一行“年份 · 所为何事”
@@ -72,7 +97,7 @@ export default function MapOverlay() {
   return (
     <div className="map-overlay">
       {markers.map((m) => (
-        <Marker key={m.e.id} e={m.e} active={m.active} fade={m.fade} />
+        <Marker key={m.e.id} e={m.e} active={m.active} fade={m.fade} quiet={quiet.has(m.e.id)} />
       ))}
       {battle && <BattleSites battle={battle} />}
       {figure && head && (
