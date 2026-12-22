@@ -12,7 +12,7 @@ import { easeCubicInOut } from 'd3-ease';
 import type { Lang, LonLat, SnapshotMeta } from '@/types';
 import { BASE_H, BASE_W, fitView, project, toBase, unproject, type View } from './projection';
 import { SnapshotStore, type Polity, type Snapshot } from './snapshots';
-import { Studio, type Priority } from './studio';
+import { Studio, type Picture, type Priority } from './studio';
 import { LabelSheet, Sheet } from './sheets';
 import { paintPaper } from './paper';
 import { CHINA_SEA_SINCE, drawHover } from './render';
@@ -241,6 +241,57 @@ export class MapEngine {
     const { width, height } = this.focusSize();
     const k = Math.min((width * 0.8) / Math.max(1, box[2] - box[0]), (height * 0.78) / Math.max(1, box[3] - box[1]));
     this.flyToBase((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, Math.min(maxZoom, Math.max(1, k / this.fitK())), duration);
+  }
+
+  // 另画一幅静止的画（画片用）：年代、高亮、标注与眼前相同，尺寸与取景自定。
+  // focus 为要框住的范围或居中的一点（基准平面坐标），省略时沿用眼前的取景
+  async still(size: { width: number; height: number; dpr: number }, focus: { box?: [number, number, number, number] | null; at?: [number, number] }, painters: FxPainter[] = []): Promise<{ canvas: HTMLCanvasElement; view: View } | null> {
+    const snap = this.snap;
+    if (!snap) return null;
+    const { left, top } = this.insets();
+    const seen = this.focusSize();
+    // 纵览全图时竖幅装不下整个世界，以欧亚非为中心
+    let [cx, cy] = focus.at ?? (this.zoomLevel < 1.4 ? project(HOME_CENTER) : toBase(this.view, [left + seen.width / 2, top + seen.height / 2]));
+    // 画片与屏幕的宽高比不同：取两个方向缩放比的几何平均，既不过于空旷也不裁得太紧
+    let k = this.view.k * Math.sqrt((size.width * size.height) / (seen.width * seen.height));
+    const box = focus.box;
+    if (box) {
+      [cx, cy] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+      k = Math.min((size.width * 0.84) / Math.max(1, box[2] - box[0]), (size.height * 0.8) / Math.max(1, box[3] - box[1]), fitView(size.width, size.height, 0, 0).k * 28);
+    }
+    // 世界的高度至少铺满画面，免得上下露出大片白纸
+    k = Math.max(k, size.height / BASE_H);
+    const y = Math.min(0, Math.max(size.height - BASE_H * k, size.height / 2 - cy * k));
+    const view: View = { ...size, k, x: Math.round(size.width / 2 - cx * k), y: Math.round(y) };
+    const scheme = this.scheme();
+    const key = `${lookOf(snap.year, scheme)}|${viewKey(view)}`;
+    const picture = await new Promise<Picture | null>((resolve) => {
+      const look = () => {
+        const done = this.studio.take(key);
+        if (done) finish(done);
+        else this.order(snap, scheme, 'now', view);
+      };
+      const finish = (p: Picture | null) => {
+        window.clearTimeout(timer);
+        off();
+        resolve(p);
+      };
+      const timer = window.setTimeout(() => finish(null), 15000);
+      const off = this.studio.subscribe(look);
+      look();
+    });
+    if (!picture) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(size.width * size.dpr);
+    canvas.height = Math.round(size.height * size.dpr);
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(picture, 0, 0);
+    if ('close' in picture) picture.close();
+    for (const step of this.writeLabels(ctx, snap, view)) void step;
+    const now = performance.now();
+    for (const p of painters) p(ctx, view, now);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    return { canvas, view };
   }
 
   get zoomLevel(): number {

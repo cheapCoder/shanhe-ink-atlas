@@ -65,6 +65,7 @@ interface AtlasState extends Prefs {
   ready: boolean;
   notesOpen: boolean;
   finderOpen: boolean;
+  shareOpen: boolean;
   panelOpen: boolean;
   // 窄屏上底部挂轴是否收拢成一条
   sheetFolded: boolean;
@@ -93,6 +94,7 @@ interface AtlasState extends Prefs {
   start: () => void;
   setReady: (ready: boolean) => void;
   setNotesOpen: (open: boolean) => void;
+  setShareOpen: (shareOpen: boolean) => void;
   setFinderOpen: (open: boolean) => void;
   setPanelOpen: (open: boolean) => void;
   setSheetFolded: (folded: boolean) => void;
@@ -121,6 +123,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   ready: false,
   notesOpen: false,
   finderOpen: false,
+  shareOpen: false,
   panelOpen: true,
   sheetFolded: false,
   setYear: (year) => set({ year: clampYear(year) }),
@@ -149,6 +152,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   setReady: (ready) => set({ ready }),
   setNotesOpen: (notesOpen) => set({ notesOpen }),
   setFinderOpen: (finderOpen) => set({ finderOpen }),
+  setShareOpen: (shareOpen) => set({ shareOpen }),
   setPanelOpen: (panelOpen) => set({ panelOpen }),
   setSheetFolded: (sheetFolded) => set({ sheetFolded }),
 }));

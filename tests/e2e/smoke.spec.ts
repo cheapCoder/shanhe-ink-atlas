@@ -78,3 +78,16 @@ test('手机：标签、挂轴与导览选单都在屏内', async ({ browser }) 
   expect(menu!.x + menu!.width).toBeLessThanOrEqual(390);
   expect(errors).toEqual([]);
 });
+
+test('分享：画出画片，链接指向当前画面', async ({ page }) => {
+  const errors = await open(page, 'zh', 'f=xuanzang&s=3');
+  await expect(page.locator('.figure-card .panel-title')).toHaveText('玄奘');
+  await page.getByRole('button', { name: '分享此刻的画面' }).click();
+  await expect(page.locator('.share__link')).toHaveValue(/\?lang=zh#m=figure&f=xuanzang&s=3$/);
+  const card = page.locator('.share__card img');
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  expect(await card.evaluate((el: HTMLImageElement) => [el.naturalWidth, el.naturalHeight])).toEqual([2160, 2880]);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.share')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

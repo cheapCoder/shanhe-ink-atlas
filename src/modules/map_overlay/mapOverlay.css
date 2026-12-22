@@ -252,27 +252,9 @@
   }
 }
 
-.map-controls button.is-done {
-  color: var(--paper-light);
-  background: var(--cinnabar);
-}
-
 .map-controls button:last-of-type {
   font-family: var(--font-brush);
   font-size: 16px;
-}
-
-.map-controls__toast {
-  position: absolute;
-  right: 44px;
-  bottom: 4px;
-  padding: 4px 10px;
-  font-size: 12.5px;
-  white-space: nowrap;
-  color: var(--paper-light);
-  background: var(--ink-1);
-  border-radius: 2px;
-  animation: caption-in 0.3s var(--ease-ink) both;
 }
 
 /* 右侧挂轴展开时，缩放与分享按钮移到挂轴左边 */

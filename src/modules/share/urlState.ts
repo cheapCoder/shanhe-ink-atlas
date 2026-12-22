@@ -9,6 +9,7 @@ import { isRoute } from '@/modules/playback/tour';
 import { startRoute } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
 import type { Mode } from '@/types';
+import { getLang } from '@/locale';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 
 const MODES: Mode[] = ['overview', 'territory', 'figure', 'battle', 'events'];
@@ -83,7 +84,7 @@ function apply(link: Link) {
   } else if (link.year !== undefined) s.setYear(link.year);
 }
 
-function serialize(): string {
+export function serialize(): string {
   const s = useAtlas.getState();
   const p = new URLSearchParams();
   if (s.mode !== 'overview') p.set('m', s.mode);
@@ -133,3 +134,6 @@ export function useUrlState() {
     };
   }, [started]);
 }
+
+// 当前画面的完整链接：带上语言，朋友打开时与自己看到的一致
+export const shareUrl = () => `${location.origin}${location.pathname}?lang=${getLang()}#${serialize()}`;

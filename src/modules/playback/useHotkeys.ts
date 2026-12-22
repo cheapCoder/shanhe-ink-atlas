@@ -51,7 +51,7 @@ export function useHotkeys() {
         e.preventDefault();
         return s.setFinderOpen(!s.finderOpen);
       }
-      if (s.finderOpen || (e.target as HTMLElement).closest('input, textarea, select')) return;
+      if (s.finderOpen || s.shareOpen || (e.target as HTMLElement).closest('input, textarea, select')) return;
       if (e.key === '/') {
         e.preventDefault();
         return s.setFinderOpen(true);

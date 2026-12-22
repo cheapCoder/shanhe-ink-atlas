@@ -113,11 +113,12 @@ export function textWidth(ctx: CanvasRenderingContext2D, text: string, font: str
 // 地名去掉括注：“帝丘（卫国都城）”只标“帝丘”
 const shortPlace = (s: string) => s.replace(/\s*[（(].*?[）)]/g, '').trim();
 
-export function makeRoutePainter(figure: Figure): FxPainter {
+// progress 省略时随读者所在的站点；画片上传入末站，画出一生全程
+export function makeRoutePainter(figure: Figure, progress = () => useAtlas.getState().routeStep): FxPainter {
   const legs = routeLegs(figure);
   const stations = figure.route.map((w) => project(w.coord));
   return (ctx, view) => {
-    const step = Math.min(useAtlas.getState().routeStep, figure.route.length - 1);
+    const step = Math.min(progress(), figure.route.length - 1);
     const current = Math.floor(step + 1e-6);
     const family = labelFont(getLang());
     ctx.save();

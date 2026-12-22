@@ -12,6 +12,7 @@ import HoverTip from '@/modules/map_overlay/HoverTip';
 import MapControls from '@/modules/map_overlay/MapControls';
 import IntroScreen from '@/modules/intro/IntroScreen';
 import Finder from '@/modules/finder/Finder';
+import ShareSheet from '@/modules/share/ShareSheet';
 import DataNotes from '@/modules/data_notes/DataNotes';
 import { useLocale } from '@/locale';
 import { loadProse, useProseVersion } from '@/data/prose';
@@ -54,6 +55,7 @@ export default function App() {
         <Timeline />
         <DataNotes />
         <Finder />
+        <ShareSheet />
         <IntroScreen />
       </Fragment>
     </div>

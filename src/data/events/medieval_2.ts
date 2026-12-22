@@ -25,7 +25,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [28.95, 41.02],
     category: 'economy', sprite: 'camel', importance: 1,
     summary: {
-      zh: '东罗马长期依赖波斯转手的中国生丝。据史家普罗科匹厄斯记述，6世纪中叶有僧侣向查士丁尼一世献策，从东方带回蚕卵；相传蚕卵就藏在中空的手杖里。此后拜占庭有了自己的养蚕业和丝织业，由皇家作坊专营，并在数百年间主导欧洲的丝绸生产。',
+      zh: '东罗马长期依赖波斯转手的中国生丝。据史家普罗科匹厄斯记述，6世纪中叶有僧侣向查士丁尼一世献策，从东方带回蚕卵；相传蚕卵就藏在中空的手杖里。此后拜占庭得以自产生丝，丝织业由皇家作坊专营，并在数百年间主导欧洲的丝绸生产。',
       en: 'The Eastern Roman Empire had long depended on Chinese raw silk resold by Persian merchants. According to the historian Procopius, in the mid-6th century monks offered to bring silkworm eggs from the East for Justinian I; tradition has it that they hid them in hollow canes. Byzantium then raised its own silk, made it an imperial monopoly, and dominated silk production in Europe for centuries.',
     },
     lineage: 'rome', zoom: 4.5,
@@ -39,8 +39,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [72.25, 25.0],
     category: 'science', sprite: 'scroll', importance: 2,
     summary: {
-      zh: '628年，印度数学家、天文学家婆罗摩笈多写成《婆罗摩历算书》，全书以诗体写就，不用任何数学符号。书中把零当作一个数，又以“财产”与“债务”比喻正数和负数，给出了它们的加减乘除法则，还清楚地表述了一元二次方程的求根方法。印度的数字与算法后来经阿拉伯学者传向西方。',
-      en: 'In 628 the Indian mathematician and astronomer Brahmagupta completed the Brahmasphutasiddhanta, composed entirely in verse and without any mathematical notation. It treats zero as a number in its own right, gives rules for calculating with positive and negative numbers, which he calls fortunes and debts, and clearly describes how to solve quadratic equations. Indian numerals and methods later travelled west through scholars writing in Arabic.',
+      zh: '628年，印度数学家、天文学家婆罗摩笈多写成《婆罗摩历算书》，全书以诗体写就。书中把零当作一个数，又以“财产”与“债务”比喻正数和负数，给出了它们的加减乘除法则，还清楚地表述了一元二次方程的求根方法。印度的数字与算法后来经阿拉伯学者传向西方。',
+      en: 'In 628 the Indian mathematician and astronomer Brahmagupta completed the Brahmasphutasiddhanta, composed entirely in verse. It treats zero as a number in its own right, gives rules for calculating with positive and negative numbers, which he calls fortunes and debts, and clearly describes how to solve quadratic equations. Indian numerals and methods later travelled west through scholars writing in Arabic.',
     },
     lineage: 'india',
     wiki: { zh: '婆罗摩笈多', en: 'Brahmagupta' },
@@ -53,8 +53,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [129.22, 35.84],
     category: 'politics', sprite: 'seal', importance: 2,
     summary: {
-      zh: '新罗与唐朝结盟，先后灭百济（660年）和高句丽（668年），随后双方又起战事。676年战争结束，唐朝将安东都护府迁往辽东，新罗据有大同江至元山湾以南之地，三国鼎立的时代告终。此后两百多年间佛教与艺术兴盛，庆州的佛国寺、石窟庵都始建于8世纪，935年新罗归于高丽。',
-      en: 'Allied with Tang China, Silla overcame Baekje in 660 and Goguryeo in 668, after which the two allies went to war with each other. When the fighting ended in 676 the Tang moved its Protectorate General to Pacify the East to Liaodong, and Silla held the land south of the Taedong River, closing the Three Kingdoms period. Buddhist art flourished until Silla gave way to Goryeo in 935; the temple of Bulguksa dates from this age.',
+      zh: '新罗与唐朝结盟，先后灭百济（660年）和高句丽（668年），随后双方又起战事。676年战争结束，唐朝将安东都护府迁往辽东，新罗据有大同江至元山湾以南之地，三国鼎立的时代告终。此后两百多年间佛教与艺术兴盛，庆州的佛国寺、石窟庵都兴建于8世纪中叶，935年新罗归于高丽。',
+      en: 'Allied with Tang China, Silla overcame Baekje in 660 and Goguryeo in 668, after which the two allies went to war with each other. When the fighting ended in 676 the Tang moved its Protectorate General to Pacify the East to Liaodong, and Silla held the land south of the Taedong River, closing the Three Kingdoms period. Buddhist art flourished, and the temple of Bulguksa and the Seokguram grotto at Gyeongju were built in the mid-8th century. Silla gave way to Goryeo in 935.',
     },
     lineage: 'korea', zoom: 4.5,
     wiki: { zh: '统一新罗', en: 'Unified Silla' },
@@ -67,8 +67,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [-92.046, 17.484],
     category: 'culture', sprite: 'pyramid', importance: 1,
     summary: {
-      zh: '玛雅城邦帕伦克的国王巴加尔12岁即位，在位68年，营建了城中许多宫殿与神庙。683年他去世后，葬在铭文神庙的金字塔之下，由其子完成全部工程。1952年，考古学家打通被碎石填塞的阶梯，发现了墓室，雕刻繁复的巨大石棺盖与玉石面具从此闻名于世。',
-      en: 'Pakal became king of the Maya city-state of Palenque at the age of 12 and reigned for 68 years, raising many of its palaces and temples. When he died in 683 he was laid beneath the pyramid of the Temple of the Inscriptions, which his son completed. In 1952 archaeologists cleared a stairway packed with rubble and reached the burial chamber, with its great carved sarcophagus lid and a mask of jade mosaic.',
+      zh: '玛雅城邦帕伦克的国王巴加尔12岁即位，在位68年，兴建或扩建了城中许多重要建筑。683年他去世后，葬在铭文神庙的金字塔之下，由其子完成全部工程。1952年，考古学家打通被碎石填塞的阶梯，发现了墓室，雕刻繁复的巨大石棺盖与玉石面具从此闻名于世。',
+      en: 'Pakal became king of the Maya city-state of Palenque at the age of 12 and reigned for 68 years, building or enlarging some of its most notable monuments. When he died in 683 he was laid beneath the pyramid of the Temple of the Inscriptions, which his son completed. In 1952 archaeologists cleared a stairway packed with rubble and reached the burial chamber, with its great carved sarcophagus lid and a mask of jade mosaic.',
     },
     lineage: 'mexico', zoom: 4,
     wiki: { zh: '帕伦克考古区', en: 'Palenque' },
@@ -81,8 +81,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [-1.802, 55.68],
     category: 'war', sprite: 'ship', importance: 2,
     summary: {
-      zh: '793年6月，北欧海盗乘船突袭英格兰东北海岸的潮汐岛林迪斯法恩，洗劫岛上635年创建的修道院，修士或被杀或被掳为奴。身在查理曼宫廷的学者阿尔琴闻讯，写信表达震惊。这次袭击通常被视为维京时代的开端，此后两百多年间，长船的踪迹遍及欧洲沿海与内河。',
-      en: "In June 793 Norse raiders descended on the tidal island of Lindisfarne off northeastern England. They plundered its monastery, founded in 635, and killed its monks or carried them off as slaves. The news shocked Christian Europe, and the scholar Alcuin wrote of his dismay from Charlemagne's court. The raid is usually taken as the start of the Viking Age, when longships ranged along Europe's coasts and rivers for more than two centuries.",
+      zh: '793年6月，北欧海盗乘船突袭英格兰东北海岸的潮汐岛林迪斯法恩，洗劫岛上约634年创建的修道院，修士或被杀或被掳为奴。身在查理曼宫廷的学者阿尔琴闻讯，写信表达震惊。这次袭击通常被视为维京时代的开端，此后两百多年间，长船的踪迹遍及欧洲沿海与内河。',
+      en: "In June 793 Norse raiders descended on the tidal island of Lindisfarne off northeastern England. They plundered its monastery, founded around 634, and killed its monks or carried them off as slaves. The news shocked Christian Europe, and the scholar Alcuin wrote of his dismay from Charlemagne's court. The raid is usually taken as the start of the Viking Age, when longships ranged along Europe's coasts and rivers for more than two centuries.",
     },
     lineage: 'britain', zoom: 4,
     wiki: { zh: '林迪斯法恩', en: 'Lindisfarne' },
@@ -102,6 +102,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     wiki: { zh: '荔枝山国家公园', en: 'Phnom Kulen National Park' },
   },
   {
+    // 来源：译稿换等重黄金之说出自13世纪伊本·艾比·乌赛比亚的医家传记，见 R. Kruk, Early Arabic Translators, Their Methods and Problems
     id: 'house-of-wisdom',
     title: { zh: '巴格达智慧宫与翻译运动', en: 'House of Wisdom and the translation movement' },
     year: 830, approx: true,
@@ -124,7 +125,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     category: 'war', sprite: 'ship', importance: 2,
     summary: {
       zh: '五代时，南汉出兵静海军（今越南北部）。938年冬，当地将领吴权在白藤江口的河床上密植包铁木桩，趁涨潮诱敌舰深入，待潮水退去、战船触桩受困时发起反攻，南汉主之子刘弘操战死。次年吴权称王，建都古螺。后世通常把这一战看作越南走向自主建国的转折点。',
-      en: "During China's Five Dynasties period the Southern Han sent a fleet against the Jinghai Circuit, in what is now northern Vietnam. In late 938 the local commander Ngo Quyen had iron-tipped stakes planted in the bed of the Bach Dang River, lured the ships in at high tide and struck as the ebb left them caught on the stakes; the Southern Han ruler's son was killed. Ngo Quyen took the title of king the next year, and the battle is commonly seen as a turning point towards a separate Vietnamese state.",
+      en: "During China's Five Dynasties period the Southern Han sent a fleet against the Jinghai Circuit, in what is now northern Vietnam. In late 938 the local commander Ngo Quyen had iron-tipped stakes planted in the bed of the Bach Dang River, lured the ships in at high tide and struck as the ebb left them caught on the stakes; the Southern Han ruler's son was killed. Ngo Quyen took the title of king the next year, and the battle is commonly seen as a turning point on the road to a self-governing Vietnamese state.",
     },
     lineage: 'vietnam', zoom: 4.5,
     wiki: { zh: '白藤江之战 (938年)', en: 'Battle of Bạch Đằng (938)' },
@@ -291,8 +292,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [11.343, 44.494],
     category: 'culture', sprite: 'scroll', importance: 3,
     summary: {
-      zh: '约1088年，法学教师开始在博洛尼亚授课，各地学子慕名而来，研读重新受到重视的罗马法。12世纪末，学生组成行会（universitas）自聘教师、维护权益，“大学”一词即由此而来。它是世界上持续办学时间最长的大学，彼特拉克、哥白尼都曾在此求学，其制度为欧洲各地的大学所借鉴。',
-      en: 'Around 1088 teachers of law began to lecture at Bologna, drawing students from across Europe to study the newly revived texts of Roman law. By the late 12th century the students had formed guilds, each called a universitas, to hire teachers and protect their interests; the word "university" comes from this usage. It is the oldest university in continuous operation. Petrarch and Copernicus studied there, and its model influenced universities across Europe.',
+      zh: '约1088年，法学教师开始在博洛尼亚授课，各地学子慕名而来，研读重新受到重视的罗马法。12世纪末，学生组成行会（universitas）自聘教师、维护权益，“大学”一词即由此而来。它通常被视为世界上持续办学时间最长的大学，彼特拉克、哥白尼都曾在此求学，其制度为欧洲各地的大学所借鉴。',
+      en: 'Around 1088 teachers of law began to lecture at Bologna, drawing students from across Europe to study the newly revived texts of Roman law. By the late 12th century the students had formed guilds, each called a universitas, to hire teachers and protect their interests; the word "university" comes from this usage. It is widely regarded as the oldest university in continuous operation. Petrarch and Copernicus studied there, and its model influenced universities across Europe.',
     },
     lineage: 'italy', zoom: 4,
     wiki: { zh: '博洛尼亚大学', en: 'University of Bologna' },
@@ -347,13 +348,14 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [39.043, 12.033],
     category: 'religion', sprite: 'temple', importance: 1,
     summary: {
-      zh: '12世纪末至13世纪初，埃塞俄比亚扎格维王朝国王拉利贝拉在海拔约2500米的高原上主持开凿11座教堂。工匠从地面向下凿出整块岩石，再雕琢门窗、内部空间，圣乔治教堂的平面是一个规整的十字。相传工程历时24年，意在再造一座“新耶路撒冷”。这里至今仍是埃塞俄比亚正教的朝圣地。',
+      zh: '一般认为，12世纪末至13世纪初，埃塞俄比亚扎格维王朝国王拉利贝拉在海拔约2500米的高原上主持开凿了11座教堂。工匠从地面向下凿出整块岩石，再雕琢门窗、内部空间，圣乔治教堂的平面是一个规整的十字。相传工程历时24年，意在再造一座“新耶路撒冷”。这里至今仍是埃塞俄比亚正教的朝圣地。',
       en: "In the late 12th and early 13th centuries King Lalibela of Ethiopia's Zagwe dynasty is credited with having 11 churches cut from the rock of a highland plateau some 2,500 metres above sea level. Masons dug down around solid blocks and then hollowed them out; the Church of Saint George forms a perfect cross. According to tradition the work took 24 years and was meant to recreate Jerusalem. Lalibela remains a place of pilgrimage for Ethiopian Orthodox Christians.",
     },
     lineage: 'ethiopia', zoom: 4,
     wiki: { zh: '拉利贝拉岩石教堂', en: 'Rock-Hewn Churches, Lalibela' },
   },
   {
+    // 来源：“水里有鱼，田里有稻”引自兰甘亨碑原文，见泰文维基文库《暹罗碑铭集》第一卷第一号碑
     id: 'sukhothai-founding',
     title: { zh: '素可泰王国建立', en: 'Founding of the Sukhothai Kingdom' },
     year: 1238,
@@ -375,13 +377,14 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [-109.286, -27.124],
     category: 'culture', sprite: 'pyramid', importance: 1,
     summary: {
-      zh: '约1250年至1500年间，太平洋孤岛拉帕努伊上的波利尼西亚人用火山凝灰岩雕出近900尊巨大人像，称为“摩艾”。石像代表被神化的祖先，头部约占全高的八分之三。数百尊被运离拉诺拉拉库采石场，立在海边石台上，多面向岛内；近半数仍留在采石场，搬运方法至今众说纷纭。',
-      en: 'Between about 1250 and 1500 the Polynesian people of remote Rapa Nui carved nearly 900 giant figures, the moai, from volcanic tuff. They represent deified ancestors, and their heads take up about three-eighths of their height. Hundreds were moved from the quarry at Rano Raraku and raised on stone platforms around the coast, most of them looking inland. Almost half never left the quarry, and how the statues were transported is still debated.',
+      zh: '约1250年至1500年间，太平洋孤岛拉帕努伊上的波利尼西亚人用火山凝灰岩雕出900多尊巨大人像，称为“摩艾”。石像代表被神化的祖先，头部约占全高的八分之三。数百尊被运离拉诺拉拉库采石场，立在海边石台上，多面向岛内；近半数仍留在采石场，搬运方法至今众说纷纭。',
+      en: 'Between about 1250 and 1500 the Polynesian people of remote Rapa Nui carved more than 900 giant figures, the moai, from volcanic tuff. They represent deified ancestors, and their heads take up about three-eighths of their height. Hundreds were moved from the quarry at Rano Raraku and raised on stone platforms around the coast, most of them looking inland. Almost half never left the quarry, and how the statues were transported is still debated.',
     },
     zoom: 4,
     wiki: { zh: '摩艾石像', en: 'Moai' },
   },
   {
+    // 来源：历时16年、1251年告成据《韩国民族文化大百科》「海印寺大藏经」条（雕版本身完成于1248年）
     id: 'tripitaka-koreana',
     title: { zh: '《高丽大藏经》刻成', en: 'Tripitaka Koreana completed' },
     year: 1251,
@@ -389,7 +392,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [128.099, 35.802],
     category: 'religion', sprite: 'printing', importance: 1,
     summary: {
-      zh: '早年所刻的大藏经版毁于蒙古战火后，高丽王朝祈求佛力护国，用16年时间重新刻经，至1251年完成。经版共8.1万余块，刻有汉字约5200万个，又称“八万大藏经”，以宋、契丹和高丽旧藏互相校勘，是现存最完整的早期汉文大藏经之一。经版自1398年起存放在海印寺，至今完好。',
+      zh: '早年所刻的大藏经版毁于蒙古战火后，高丽王朝祈求佛力护国，用16年时间重新刻经，至1251年完成。经版共8.1万余块，刻有汉字约5200万个，又称“八万大藏经”，以宋、契丹和高丽旧藏互相校勘，是现存最早的完整汉文大藏经版本。经版自1398年起存放在海印寺，至今完好。',
       en: 'After an earlier set of printing blocks was lost in the Mongol invasions, the Goryeo court had the Buddhist canon carved again as a prayer for protection, and finished the work in 1251 after 16 years. More than 81,000 wooden blocks bear some 52 million Chinese characters, collated from Song, Khitan and older Korean editions. It is the oldest intact version of the Chinese Buddhist canon, and has been housed at the temple of Haeinsa since 1398.',
     },
     lineage: 'korea', zoom: 4.5,
@@ -403,7 +406,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [116.408, -8.41],
     category: 'disaster', sprite: 'volcano', importance: 1,
     summary: {
-      zh: '1257年，印度尼西亚龙目岛的萨马拉斯火山猛烈喷发，强度估计达7级，是近1万年来最大的喷发之一。火山碎屑流掩埋了岛上的都城帕马坦，火山灰飘落到340公里外的爪哇。喷入高空的气溶胶遮蔽阳光，使全球气温连降数年，多地歉收。两极冰芯早已留下痕迹，但喷发源头到2013年才被确认。',
+      zh: '1257年，印度尼西亚龙目岛的萨马拉斯火山猛烈喷发，强度估计达7级，是近1万年来最大的喷发之一。火山碎屑流掩埋了岛上的都城帕马坦，火山灰飘落到340公里外的爪哇。喷入高空的气溶胶遮蔽阳光，使全球气候变冷达数年之久，多地歉收。两极冰芯早已留下痕迹，但喷发源头到2013年才被确认。',
       en: 'In 1257 the volcano Samalas on Lombok erupted with an estimated explosivity index of 7, among the largest eruptions of the past 10,000 years. Pyroclastic flows buried Pamatan, the capital of a local kingdom, and ash fell as far as 340 kilometres away on Java. Aerosols dimmed the sun and cooled the climate for several years, bringing failed harvests in many lands. Polar ice cores had long recorded the event, but its source was identified only in 2013.',
     },
     zoom: 4,
@@ -446,8 +449,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [130.333, 33.625],
     category: 'war', sprite: 'ship', importance: 2,
     summary: {
-      zh: '忽必烈在1274年首征日本未果后，于1281年再派两路大军渡海，据载兵力约14万。镰仓武士凭借博多湾沿岸预先修筑的石垒抵抗，元军迟迟未能立足。8月中旬台风连刮两天，大半战船沉没，远征失败。日本人称这场风暴为“神风”，蒙古的扩张在东方就此止步。',
-      en: 'After a first expedition in 1274 failed, Kublai Khan sent two fleets against Japan in 1281, said to have carried about 140,000 men. Kamakura warriors held them off from stone walls built in advance along Hakata Bay. In mid-August a typhoon raged for two days and sank most of the ships, ending the campaign. The Japanese called the storm kamikaze, the "divine wind", and it marked a limit to Mongol expansion in the east.',
+      zh: '忽必烈在1274年首征日本未果后，于1281年再派两路大军渡海，据载兵力约14万。镰仓武士凭借博多湾沿岸预先修筑的石垒抵抗，元军迟迟未能立足。8月中旬台风连刮两天，大半战船沉没，远征失败。日本人称这场风暴为“神风”，此后元朝未再出兵日本。',
+      en: 'After a first expedition in 1274 failed, Kublai Khan sent two fleets against Japan in 1281, said to have carried about 140,000 men. Kamakura warriors held them off from stone walls built in advance along Hakata Bay. In mid-August a typhoon raged for two days and sank most of the ships, ending the campaign. The Japanese called the storm kamikaze, the "divine wind", and the Yuan never attacked Japan again.',
     },
     figures: ['kublai-khan'], lineage: 'japan', zoom: 4.5,
     wiki: { zh: '元日战争', en: 'Mongol invasions of Japan' },
@@ -460,8 +463,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [112.391, -7.542],
     category: 'politics', sprite: 'crown', importance: 1,
     summary: {
-      zh: '1293年，忽必烈派出的2万余元军登陆爪哇时，当地王位已被谏义里的贾亚卡特望夺取。王婿罗登·韦查耶借元军之力击败对手，随即反戈将元军逐出，建立满者伯夷王朝。14世纪中叶国势最盛，1365年的《爪哇史颂》列举了从苏门答腊到新几内亚的98处属国，一般认为它是东南亚最后一个主要的印度教-佛教帝国。',
-      en: "When Kublai Khan's expedition of more than 20,000 men landed on Java in 1293, the throne had already been seized by Jayakatwang of Kediri. Raden Wijaya, son-in-law of the slain king, used the Yuan army to defeat him, then turned on his allies, drove them out and founded Majapahit. The kingdom peaked in the mid-14th century, when the poem Nagarakretagama listed 98 tributaries from Sumatra to New Guinea. It was the last major Hindu-Buddhist empire of the region.",
+      zh: '1293年，忽必烈派出的2万余元军登陆爪哇时，当地王位已被谏义里的贾亚卡特望夺取。王婿罗登·韦查耶借元军之力击败对手，随即反戈将元军逐出，建立满者伯夷王朝。14世纪中叶国势最盛，1365年的《爪哇史颂》列举了从苏门答腊到新几内亚的98处属国。它是东南亚最后几个主要的印度教-佛教帝国之一。',
+      en: "When Kublai Khan's expedition of more than 20,000 men landed on Java in 1293, the throne had already been seized by Jayakatwang of Kediri. Raden Wijaya, son-in-law of the slain king, used the Yuan army to defeat him, then turned on his allies, drove them out and founded Majapahit. The kingdom peaked in the mid-14th century, when the poem Nagarakretagama listed 98 tributaries from Sumatra to New Guinea. It was one of the last major Hindu-Buddhist empires of the region.",
     },
     zoom: 4,
     wiki: { zh: '罗登·韦查耶', en: 'Raden Wijaya' },
@@ -502,8 +505,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [-79.074, -8.106],
     category: 'culture', sprite: 'wall', importance: 1,
     summary: {
-      zh: '昌昌是奇穆王国的都城，坐落在秘鲁北部干旱的海岸沙漠，占地约20平方公里，估计可容3万人，是前哥伦布时期南美洲最大的城市。城中十座高墙环绕的城堡全用土坯筑成，设有仓库、水池和墓葬台，居民引河水灌溉。奇穆王国后来控制了约1000公里的海岸，约1470年被印加帝国征服。',
-      en: 'Chan Chan, capital of the kingdom of Chimor, stood in the dry coastal desert of northern Peru. Covering about 20 square kilometres and home to an estimated 30,000 people, it was the largest city of pre-Columbian South America. Its ten high-walled compounds of adobe held storerooms, reservoirs and burial platforms, and canals brought river water to the fields. Chimor came to rule some 1,000 kilometres of coast before the Incas conquered it around 1470.',
+      zh: '昌昌是奇穆王国的都城，坐落在秘鲁北部干旱的海岸沙漠，占地约20平方公里，估计有4万至6万居民，是美洲最大的土坯城遗址。城中有十座高墙环绕的城堡，设有仓库、水池和墓葬台，居民引河水灌溉。奇穆王国后来控制了约1000公里的海岸，约1470年被印加帝国征服。',
+      en: 'Chan Chan, capital of the kingdom of Chimor, stood in the dry coastal desert of northern Peru. Covering about 20 square kilometres and home to an estimated 40,000 to 60,000 people, it is the largest adobe city in the Americas. Its ten high-walled compounds held storerooms, reservoirs and burial platforms, and canals brought river water to the fields. Chimor came to rule some 1,000 kilometres of coast before the Incas conquered it around 1470.',
     },
     lineage: 'peru', zoom: 4,
     wiki: { zh: '昌昌', en: 'Chan Chan' },
@@ -544,8 +547,8 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     coord: [10.686, 53.87],
     category: 'economy', sprite: 'ship', importance: 2,
     summary: {
-      zh: '1356年，北德意志各商业城市的代表在吕贝克集会，通常认为这是汉萨同盟的首次全体会议，标志着它由商人团体发展为城市联盟。它先后联结近200座城镇，在伦敦、布鲁日、卑尔根和诺夫哥罗德设立商站，柯克船满载鲱鱼、谷物、毛皮、蜂蜡和呢绒往来于北海与波罗的海，数百年间主导着北欧的海上贸易。',
-      en: 'In 1356 delegates of the trading cities of northern Germany met at Lubeck in what is usually counted as the first general diet of the Hansa, which was growing from an association of merchants into a league of towns. It came to link nearly 200 settlements and kept trading posts in London, Bruges, Bergen and Novgorod. Its cogs carried herring, grain, furs, wax and cloth across the North Sea and the Baltic, and it dominated the maritime trade of northern Europe for centuries.',
+      zh: '1356年，北德意志各商业城市的代表在吕贝克集会，这常被视为汉萨同盟的首次全体会议，标志着它由商人团体发展为城市联盟。它先后联结近200座城镇，在伦敦、布鲁日、卑尔根和诺夫哥罗德设立商站，柯克船满载鲱鱼、谷物、毛皮、蜂蜡和呢绒往来于北海与波罗的海，数百年间主导着北欧的海上贸易。',
+      en: 'In 1356 delegates of the trading cities of northern Germany met at Lubeck in what is often counted as the first general diet of the Hansa, which was growing from an association of merchants into a league of towns. It came to link nearly 200 settlements and kept trading posts in London, Bruges, Bergen and Novgorod. Its cogs carried herring, grain, furs, wax and cloth across the North Sea and the Baltic, and it dominated the maritime trade of northern Europe for centuries.',
     },
     lineage: 'germany', zoom: 4,
     wiki: { zh: '汉萨同盟', en: 'Hanseatic League' },
@@ -607,6 +610,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     wiki: { zh: '休达', en: 'Ceuta' },
   },
   {
+    // 来源：弧仪半径（40.04米）据 Dictionary of Scientific Biography「Ulugh Beg」条
     id: 'ulugh-beg-observatory',
     title: { zh: '兀鲁伯在撒马尔罕建成天文台', en: "Ulugh Beg's observatory at Samarkand" },
     year: 1429, approx: true,
@@ -621,6 +625,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     wiki: { zh: '兀鲁伯', en: 'Ulugh Beg' },
   },
   {
+    // 来源：以牛牵引的升降机据达·芬奇博物馆（Museo Leonardiano, Vinci）「Three-speed winch」介绍
     id: 'florence-cathedral-dome',
     title: { zh: '佛罗伦萨大教堂穹顶落成', en: "Brunelleschi's dome crowns Florence Cathedral" },
     year: 1436,
