@@ -1,5 +1,6 @@
 // 年代切片仓库：索引查询、按需加载（拉取与解码在后台线程）、LRU 缓存与预取
 import type { Correction, SnapshotMeta } from '@/types';
+import { dataFile } from '@/utils/dataFile';
 import { getCenter, type Box, type Center } from './projection';
 import { politicalColors } from './colors';
 
@@ -68,7 +69,7 @@ export interface BordersIndex {
   snapshots: SnapshotMeta[];
 }
 
-const url = (p: string) => `${import.meta.env.BASE_URL}data/borders/${p}`;
+const url = (p: string) => dataFile(`borders/${p}`);
 const CACHE_SIZE = 10;
 
 export const snapshotUrl = (meta: SnapshotMeta) => new URL(url(meta.file), location.href).href;

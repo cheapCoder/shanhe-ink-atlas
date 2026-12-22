@@ -1,5 +1,6 @@
 // 海陆掩膜：判断行迹上的一点是在陆上还是海上。0.2 度一格，看人物时才载入（十余 KB）
 import type { LonLat } from '@/types';
+import { dataFile } from '@/utils/dataFile';
 
 let mask: { land: Uint8Array; w: number; h: number } | null = null;
 let loading: Promise<void> | null = null;
@@ -7,7 +8,7 @@ let loading: Promise<void> | null = null;
 export function loadShore(): Promise<void> {
   loading ??= (async () => {
     try {
-      const bitmap = await createImageBitmap(await (await fetch(`${import.meta.env.BASE_URL}data/base/landmask.png`)).blob());
+      const bitmap = await createImageBitmap(await (await fetch(dataFile('base/landmask.png'))).blob());
       const c = document.createElement('canvas');
       c.width = bitmap.width;
       c.height = bitmap.height;

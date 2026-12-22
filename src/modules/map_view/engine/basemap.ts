@@ -4,6 +4,7 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, LineString, MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { geoArea } from 'd3-geo';
 import { BASE_H, BASE_W, RELIEF_LON, centerLon, project, toPath2D, unproject } from './projection';
+import { DATA_ROOT, dataFile } from '@/utils/dataFile';
 import { LodPath } from './lod';
 import { ctxOf, makeCanvas, type AnyCanvas } from './surface';
 
@@ -45,10 +46,10 @@ export interface Basemap {
 }
 
 // 数据目录的绝对地址：后台线程里没有页面的相对路径基准，由调用方传入
-export const dataRoot = (): string => new URL(`${import.meta.env.BASE_URL}data/`, self.location.href).href;
+export const dataRoot = (): string => new URL(DATA_ROOT, self.location.href).href;
 
 async function loadTopo<P extends GeoJsonProperties>(root: string, file: string): Promise<FeatureCollection<Geometry, P>> {
-  const topo = (await (await fetch(root + file)).json()) as Topology;
+  const topo = (await (await fetch(dataFile(file, root))).json()) as Topology;
   const key = Object.keys(topo.objects)[0];
   return feature(topo, topo.objects[key] as GeometryCollection<P>) as unknown as FeatureCollection<Geometry, P>;
 }
@@ -136,7 +137,7 @@ function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): A
 
 async function loadChinaSea(root: string): Promise<ChinaSea | null> {
   try {
-    const data = (await (await fetch(root + 'base/china_sea.json')).json()) as ChinaSeaData;
+    const data = (await (await fetch(dataFile('base/china_sea.json', root))).json()) as ChinaSeaData;
     return {
       dashes: toPath2D({ type: 'MultiLineString', coordinates: data.dashes }),
       islands: data.islands.map(project),
@@ -153,7 +154,7 @@ export async function loadBasemap(root: string, textureWidth: number): Promise<B
     loadTopo<GeoJsonProperties>(root, 'base/land.json'),
     loadTopo<{ n: string }>(root, 'base/lakes.json'),
     loadTopo<{ n?: string; r: number }>(root, 'base/rivers.json'),
-    loadImage(root + 'base/relief.webp'),
+    loadImage(dataFile('base/relief.webp', root)),
     loadChinaSea(root),
   ]);
   const byRank = Array.from({ length: 7 }, () => [] as Feature<Geometry, { n?: string; r: number }>[]);
