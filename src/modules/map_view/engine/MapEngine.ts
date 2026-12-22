@@ -10,7 +10,7 @@ import { select } from 'd3-selection';
 import { interpolateZoom } from 'd3-interpolate';
 import { easeCubicInOut } from 'd3-ease';
 import type { Lang, LonLat, SnapshotMeta } from '@/types';
-import { BASE_H, BASE_W, fitView, project, toBase, unproject, type View } from './projection';
+import { BASE_H, BASE_W, fitView, getCenter, project, toBase, unproject, type Center, type View } from './projection';
 import { SnapshotStore, type Polity, type Snapshot } from './snapshots';
 import { Studio, type Picture, type Priority } from './studio';
 import { LabelSheet, Sheet } from './sheets';
@@ -53,7 +53,8 @@ const FRAME = { top: 70, bottom: 150 };
 const NARROW_PX = 760;
 const NARROW_ZOOM = 1.45;
 
-const HOME_CENTER: LonLat = [85, 8];
+// 竖屏装不下整个世界时居中的地点
+const HOME_CENTER: Record<Center, LonLat> = { pacific: [85, 8], atlantic: [22, 14] };
 const HOME_MAX_ZOOM = 3.2;
 
 // 选中某国时其余政权退淡到的不透明度
@@ -232,7 +233,8 @@ export class MapEngine {
     let box: [number, number, number, number] | null = null;
     for (const p of this.snap.polities) {
       if (h(p.name, p.subj, this.snap.meta.year) !== 1) continue;
-      box = box ? [Math.min(box[0], p.bbox[0]), Math.min(box[1], p.bbox[1]), Math.max(box[2], p.bbox[2]), Math.max(box[3], p.bbox[3])] : [...p.bbox];
+      const f = p.frame;
+      box = box ? [Math.min(box[0], f[0]), Math.min(box[1], f[1]), Math.max(box[2], f[2]), Math.max(box[3], f[3])] : [...f];
     }
     return box;
   }
@@ -251,7 +253,7 @@ export class MapEngine {
     const { left, top } = this.insets();
     const seen = this.focusSize();
     // 纵览全图时竖幅装不下整个世界，以欧亚非为中心
-    let [cx, cy] = focus.at ?? (this.zoomLevel < 1.4 ? project(HOME_CENTER) : toBase(this.view, [left + seen.width / 2, top + seen.height / 2]));
+    let [cx, cy] = focus.at ?? (this.zoomLevel < 1.4 ? project(HOME_CENTER[getCenter()]) : toBase(this.view, [left + seen.width / 2, top + seen.height / 2]));
     // 画片与屏幕的宽高比不同：取两个方向缩放比的几何平均，既不过于空旷也不裁得太紧
     let k = this.view.k * Math.sqrt((size.width * size.height) / (seen.width * seen.height));
     const box = focus.box;
@@ -377,6 +379,13 @@ export class MapEngine {
     this.flyToBase(...toBase(this.view, [width / 2, height / 2]), (this.view.k * factor) / this.fitK(), 450);
   }
 
+  // 未被面板遮住的画面中央与缩放倍数：重建地图后据此回到原处
+  get focus(): { at: LonLat | null; zoom: number } {
+    const { left, top } = this.insets();
+    const { width, height } = this.focusSize();
+    return { at: this.lonlatAt([left + width / 2, top + height / 2]), zoom: this.zoomLevel };
+  }
+
   lonlatAt(screen: [number, number]): LonLat | null {
     return unproject(toBase(this.view, screen));
   }
@@ -427,7 +436,7 @@ export class MapEngine {
     const { top, bottom } = FRAME;
     const fill = (height - top - bottom) / BASE_H / fitView(width, height, top, bottom).k;
     if (fill < 1.3) return [BASE_W / 2, BASE_H / 2, 1];
-    const [cx, cy] = project(HOME_CENTER);
+    const [cx, cy] = project(HOME_CENTER[getCenter()]);
     return [cx, cy, Math.min(HOME_MAX_ZOOM, fill * 0.97)];
   }
 

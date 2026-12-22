@@ -1,5 +1,5 @@
 // 人物路线画笔：在特效画布上绘制一生行迹。全程先以淡墨细点勾出走向，
-// 已走过的路程用一笔一笔的墨线（陆上浓墨、起笔重收笔轻，海上花青虚线）盖在上面，并标出站点与地名
+// 已走过的路程用一笔一笔的墨线（陆上浓墨、起笔重收笔轻，海上花青虚线，空中一线细点）盖在上面，并标出站点与地名
 import type { Figure } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
 import { getLang, tx } from '@/locale';
@@ -139,6 +139,16 @@ export function makeRoutePainter(figure: Figure, progress = () => useAtlas.getSt
       if (frac <= 0) return;
       const limit = leg.length * frac;
       const runs = legRuns(leg);
+      if (leg.air) {
+        ctx.setLineDash([0.1, 6]);
+        ctx.strokeStyle = 'rgba(52, 82, 108, 0.95)';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        sliceParts(leg, 0, limit, view).forEach((part) => tracePath(ctx, part.pts));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        return;
+      }
       runs.forEach((run, r) => {
         if (run.from >= limit) return;
         const parts = sliceParts(leg, run.from, Math.min(run.to, limit), view);

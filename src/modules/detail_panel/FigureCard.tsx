@@ -7,7 +7,7 @@ import { figureMedia, imageUrl, waypointMedia, wikiLinks } from '@/data/media';
 import { formatRange, formatYearShort } from '@/utils/year';
 import { frameLeg, presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
-import ImageCredit from './ImageCredit';
+import MediaFigure from './MediaFigure';
 import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
 import './detailPanel.css';
@@ -23,12 +23,7 @@ function StationDetail({ point }: { point: Waypoint }) {
   return (
     <div className="station">
       {point.detail && <p className="station__text">{tx(point.detail)}</p>}
-      {img && (
-        <figure className="panel-figure station__figure">
-          <img src={img} alt={tx(point.place)} loading="lazy" width={media?.width} height={media?.height} />
-          <ImageCredit media={media} />
-        </figure>
-      )}
+      <MediaFigure media={media} alt={tx(point.place)} className="station__figure" />
       {(event || more) && (
         <p className="station__links">
           {event && (

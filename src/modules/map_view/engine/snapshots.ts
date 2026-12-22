@@ -1,6 +1,6 @@
 // 年代切片仓库：索引查询、按需加载（拉取与解码在后台线程）、LRU 缓存与预取
 import type { Correction, SnapshotMeta } from '@/types';
-import type { Box } from './projection';
+import { getCenter, type Box, type Center } from './projection';
 import { politicalColors } from './colors';
 
 export interface PolityProps {
@@ -25,6 +25,8 @@ export interface Polity {
   // 首次用到时才由路径串构造：换切片的那一帧不必为上千个政权逐一解析路径
   readonly path: Path2D;
   bbox: [number, number, number, number];
+  // 取景用的范围：疆土被地图左右边缘切开时，只框住主体部分
+  frame: [number, number, number, number];
   color: number;
 }
 
@@ -55,6 +57,7 @@ export interface DecodedSnapshot {
 export interface DecodeRequest {
   id: number;
   url: string;
+  center: Center;
 }
 
 export type DecodeResponse = { id: number; data: DecodedSnapshot } | { id: number; error: string };
@@ -139,7 +142,7 @@ export class SnapshotStore {
     const id = ++this.seq;
     return new Promise((resolve, reject) => {
       this.jobs.set(id, { resolve, reject });
-      this.worker!.postMessage({ id, url: href } satisfies DecodeRequest);
+      this.worker!.postMessage({ id, url: href, center: getCenter() } satisfies DecodeRequest);
     });
   }
 

@@ -12,6 +12,23 @@ const path = geoPath(projection);
 const GRID_X = 32;
 const GRID_Y = 16;
 
+// 跨在地图左右边缘上的疆土（如阿留申群岛之于美国），包围盒横贯全图，取景会退到看世界。
+// 这时只取其中的大块：逐块算范围，舍去本身就跨边的和零星小岛
+function frameOf(f: Feature<Polygon | MultiPolygon, PolityProps>, bbox: Box): Box {
+  if (bbox[2] - bbox[0] < BASE_W * 0.8) return bbox;
+  const g = f.geometry;
+  const parts = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((coordinates) => {
+    const part = { type: 'Polygon', coordinates } as const;
+    const [[x0, y0], [x1, y1]] = path.bounds(part);
+    return { area: path.area(part), box: [x0, y0, x1, y1] as Box };
+  });
+  const whole = parts.filter((p) => p.box[2] - p.box[0] < BASE_W * 0.6);
+  const most = Math.max(0, ...whole.map((p) => p.area));
+  const main = whole.filter((p) => p.area > most * 0.08).map((p) => p.box);
+  if (!main.length) return bbox;
+  return main.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+}
+
 function toPolity(f: Feature<Polygon | MultiPolygon, PolityProps>): DecodedPolity {
   const p = f.properties;
   const [[x0, y0], [x1, y1]] = path.bounds(f);
@@ -25,6 +42,7 @@ function toPolity(f: Feature<Polygon | MultiPolygon, PolityProps>): DecodedPolit
     r: p.r ?? 0,
     d: path(f) ?? '',
     bbox: [x0, y0, x1, y1],
+    frame: frameOf(f, [x0, y0, x1, y1]),
   };
 }
 

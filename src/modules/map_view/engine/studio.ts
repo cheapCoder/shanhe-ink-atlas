@@ -6,7 +6,7 @@ import { snapshotUrl } from './snapshots';
 import { Painter, type Highlight, type PaintJob, type PlaceLabels } from './painter';
 import type { PaintRequest, PaintResponse } from './paintWorker';
 import type { AnyCanvas } from './surface';
-import type { View } from './projection';
+import { getCenter, type View } from './projection';
 
 export type Picture = ImageBitmap | AnyCanvas;
 
@@ -92,7 +92,7 @@ export class Studio {
         else this.skip();
       };
       const width = worldWidth(this.viewportWidth, this.dpr);
-      this.post({ type: 'init', root: dataRoot(), worldWidth: width, textureWidth: this.viewportWidth > 1000 ? 4096 : 2048 });
+      this.post({ type: 'init', root: dataRoot(), center: getCenter(), worldWidth: width, textureWidth: this.viewportWidth > 1000 ? 4096 : 2048 });
     });
   }
 

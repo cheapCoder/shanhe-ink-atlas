@@ -127,7 +127,8 @@ export const IMAGE_OVERRIDES = {
   },
   // 人物：键为人物 id
   figures: {
-
+    'vasco-da-gama': 'D. Vasco da Gama (Livro de Lisuarte de Abreu).jpg',
+    'xu-xiake': 'Xu Xiake.png',
   },
   // 行迹站点、战役与战局阶段：键为英文条目名
   topics: {
@@ -152,5 +153,19 @@ export const IMAGE_OVERRIDES = {
     'Battle of Jingxing': 'Ye River at Weizhou, Jingxing, Shijiazhuang (20241104085145).jpg',
     'Battle of Verdun': 'Bataille de Verdun 1916.jpg',
     'Hindenburg Line': 'Hindenburg line Bullecourt.jpg',
+    'Newtonian telescope': 'Newton telescope replica 1668.jpg',
+    '1st National Congress of the Kuomintang': '20250222 Site of the First National Congress of Kuomintang 01.jpg',
+    'Sharpeville massacre': 'Sharpeville Massacre Graves, Phelindaba Cemetery, Sharpeville, Vereeniging, South Africa.jpg',
+    'French invasion of Egypt and Syria': 'Leon Cogniet - L Expedition D Egypte Sous Les Ordres De Bonaparte.jpg',
+    'Turpan water system': '2017-07-23 Turpan Karez Folk Park 24 anagoria.jpg',
+    'Indian South Africans': 'Natal Indian Congress.jpg',
+    'Hunan First Normal University': 'Site of Hunan First Normal University, 2018-09-27 01.jpg',
+    Sunspot: 'Sunspots recorded by Galileo (iau1508a).jpg',
+    Gongyi: '伊洛河风景图.jpg',
+    Tongyeong: 'Korea-Tongyeong Port-Turtle ship replica-01.jpg',
+    'Goheung County': 'Korea-Goheung-Geumtapsa 5705-07.JPG',
+    Kannur: 'Kannur-Fort-22.jpg',
+    Quelimane: 'COLLECTIE TROPENMUSEUM Kerk TMnr 60033897.jpg',
+    Antioch: null,
   },
 };

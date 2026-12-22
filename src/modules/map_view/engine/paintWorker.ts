@@ -1,8 +1,9 @@
 // 画师线程：按次序作画，画好以位图送回主线程（移交所有权，不复制）
+import { setCenter, type Center } from './projection';
 import { Painter, type PaintJob, type PlaceLabels } from './painter';
 
 export type PaintRequest =
-  | { type: 'init'; root: string; worldWidth: number; textureWidth: number }
+  | { type: 'init'; root: string; center: Center; worldWidth: number; textureWidth: number }
   | { type: 'paint'; id: number; job: PaintJob };
 
 export type PaintResponse =
@@ -16,6 +17,7 @@ const painter = new Painter();
 self.onmessage = async ({ data }: MessageEvent<PaintRequest>) => {
   try {
     if (data.type === 'init') {
+      setCenter(data.center);
       post({ type: 'ready', labels: await painter.init(data.root, data.worldWidth, data.textureWidth) });
       return;
     }

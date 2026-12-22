@@ -6,6 +6,7 @@ import { FIGURES } from '@/data/figures';
 import { figureMedia, thumbUrl } from '@/data/media';
 import { formatYearShort } from '@/utils/year';
 import { getMapEngine } from '@/modules/map_view/mapBus';
+import { useReveal } from '@/modules/common/useReveal';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import './sidePanel.css';
 
@@ -24,6 +25,7 @@ const REGIONS: { id: Region; key: LocaleKey }[] = [
 export default function FigureList() {
   const figureId = useAtlas((s) => s.figureId);
   const { openFigure, setYear } = useAtlas.getState();
+  const listRef = useReveal<HTMLUListElement>(figureId);
   const [region, setRegion] = useState<Region | null>(null);
   const [query, setQuery] = useState('');
   const regions = useMemo(() => REGIONS.filter((r) => FIGURES.some((f) => f.region === r.id)), []);
@@ -61,7 +63,7 @@ export default function FigureList() {
         ))}
       </div>
       {list.length === 0 && <p className="side-list__empty">{t('events_empty')}</p>}
-      <ul className="figure-list">
+      <ul className="figure-list" ref={listRef}>
         {list.map((f) => {
           const img = thumbUrl(figureMedia(f.id));
           return (

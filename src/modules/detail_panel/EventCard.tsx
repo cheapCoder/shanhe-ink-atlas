@@ -8,7 +8,7 @@ import { formatDated, formatRange } from '@/utils/year';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
-import ImageCredit from './ImageCredit';
+import MediaFigure from './MediaFigure';
 import Meanwhile from './Meanwhile';
 import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
@@ -59,12 +59,7 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
         </span>
         {cat && <span>{t(cat.key)}</span>}
       </p>
-      {img && (
-        <figure className="panel-figure">
-          <img src={img} alt={tx(event.title)} loading="lazy" width={media?.width} height={media?.height} />
-          <ImageCredit media={media} />
-        </figure>
-      )}
+      <MediaFigure media={media} alt={tx(event.title)} />
       <p className="panel-text">{tx(event.summary)}</p>
       <TourHold />
 

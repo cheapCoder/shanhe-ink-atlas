@@ -54,6 +54,7 @@ export interface Waypoint {
   detail?: Text;
   via?: LonLat[];
   sea?: boolean;
+  air?: boolean;
   event?: string;
   wiki?: WikiRef;
 }

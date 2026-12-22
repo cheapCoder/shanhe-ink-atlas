@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Lang } from '@/types';
 import { MapEngine, type EnginePolicy } from './engine/MapEngine';
+import { getCenter, setCenter } from './engine/projection';
 import { CINNABAR } from './engine/palette';
 import { setMapEngine } from './mapBus';
 import { useAtlas } from '@/store/useAtlas';
@@ -10,6 +11,7 @@ import { RIVER_EN, SEA_LABEL_EN } from '@/data/geoNames';
 import { LINEAGES, LINEAGE_BY_ID } from '@/data/lineages';
 import { levelOf } from '@/modules/territory/lineage';
 import { useHover } from '@/store/useHover';
+import { useCenter } from '@/store/useCenter';
 import './mapView.css';
 
 // 战役模式下各政权设色一律退淡，让战线与攻势浮在上面
@@ -31,6 +33,9 @@ const namingFor = (lang: Lang): Pick<EnginePolicy, 'lang' | 'nameOf' | 'placeNam
 
 export default function MapView() {
   const ref = useRef<HTMLDivElement>(null);
+  const center = useCenter((s) => s.center);
+  // 换居中方式要重建引擎，记下之前看着哪里
+  const seen = useRef<MapEngine['focus'] | null>(null);
 
   useEffect(() => {
     const { lineageId, mode } = useAtlas.getState();
@@ -52,6 +57,8 @@ export default function MapView() {
       },
     );
     setMapEngine(engine);
+    const { at, zoom } = seen.current ?? { at: null, zoom: 1 };
+    if (at && zoom > 1.25) engine.flyTo(at, zoom / (window.innerWidth < 760 ? 1.45 : 1), 0);
     if (import.meta.env.DEV) Object.assign(window, { __atlas: { engine, store: useAtlas } });
     void engine.init(useAtlas.getState().year).then(() => {
       void engine.setYear(useAtlas.getState().year);
@@ -65,12 +72,17 @@ export default function MapView() {
       if (s.lang !== prev.lang) engine.setPolicy(namingFor(s.lang));
     });
     return () => {
+      // 此时投影可能已换了中心：退回原先那一种，才能换算出眼前的经纬度
+      const now = getCenter();
+      setCenter(center);
+      seen.current = engine.focus;
+      setCenter(now);
       unsub();
       unsubLang();
       setMapEngine(null);
       engine.destroy();
     };
-  }, []);
+  }, [center]);
 
   return <div className="map-view" ref={ref} />;
 }

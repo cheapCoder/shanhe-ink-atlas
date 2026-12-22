@@ -119,6 +119,7 @@ function checkFigure(f, known) {
     else text(at, 'detail', p.detail, { zh: [28, 150], en: [14, 85] });
     for (const v of p.via ?? []) coord(at, 'via', v);
     if (p.sea !== undefined && typeof p.sea !== 'boolean') err(at, 'sea 应为布尔值');
+    if (p.air !== undefined && (p.air !== true || p.sea || p.year < 1783)) err(at, 'air 只能写 true，不与 sea 并用，且不早于 1783 年（首次载人飞行）');
     if (p.event !== undefined && !known.events.has(p.event)) (partial ? warn : err)(at, `event 引用了不存在的大事 ${p.event}`);
     wiki(at, p.wiki, false);
     if (i > 0 && Array.isArray(p.coord) && Array.isArray(f.route[i - 1].coord)) {

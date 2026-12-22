@@ -67,6 +67,26 @@ test('切换语言：内容与界面一起换', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('世界图居中：英文默认大西洋，可改为太平洋并记住选择', async ({ page }) => {
+  const errors = await open(page, 'en', 'm=figure&f=columbus&s=13');
+  await page.getByRole('button', { name: 'Centre the map on the Pacific' }).click();
+  await expect(page.getByRole('button', { name: 'Centre the map on the Atlantic' })).toBeVisible();
+  await expect.poll(() => page.locator('.map-stack canvas').count()).toBeGreaterThan(0);
+  expect(await page.evaluate(() => localStorage.getItem('shanhe.center'))).toBe('pacific');
+  await expect(page.locator('.figure-card__route .is-current')).toContainText('Isabela');
+  expect(errors).toEqual([]);
+});
+
+test('配图：点开放大，按 Esc 只合上图片', async ({ page }) => {
+  const errors = await open(page, 'zh', 'e=qin-unification');
+  await page.locator('.event-card .panel-figure__open').click();
+  await expect(page.locator('.lightbox')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.lightbox')).toHaveCount(0);
+  await expect(page.locator('.event-card')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('手机：标签、挂轴与导览选单都在屏内', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const errors = await open(page, 'zh', 'e=qin-unification');

@@ -3,7 +3,7 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, LineString, MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { geoArea } from 'd3-geo';
-import { BASE_H, BASE_W, project, toPath2D } from './projection';
+import { BASE_H, BASE_W, RELIEF_LON, centerLon, project, toPath2D, unproject } from './projection';
 import { LodPath } from './lod';
 import { ctxOf, makeCanvas, type AnyCanvas } from './surface';
 
@@ -93,6 +93,28 @@ function largeLand(land: FeatureCollection<Geometry, GeoJsonProperties>): LodPat
   return new LodPath({ type: 'MultiPolygon', coordinates: polygons });
 }
 
+// 晕渲图按太平洋居中烘焙。这种投影同一行里横坐标与经度成正比，换一种居中方式只需把每一行循环平移
+function recenter(relief: ImageBitmap): ImageBitmap | AnyCanvas {
+  const lon = centerLon();
+  if (lon === RELIEF_LON) return relief;
+  const { width, height } = relief;
+  const c = makeCanvas(width, height);
+  const ctx = ctxOf(c);
+  const mid = width / 2;
+  for (let y = 0; y < height; y++) {
+    const lat = unproject([BASE_W / 2, ((y + 0.5) * BASE_H) / height])?.[1];
+    if (lat === undefined) continue;
+    // 这一行自中央经线到边缘的宽度
+    const half = ((project([lon + 179.99, lat])[0] - BASE_W / 2) * width) / BASE_W;
+    const shift = (((RELIEF_LON - lon) / 180) * half) % (half * 2);
+    // 移出右缘的一截补到左缘
+    const kept = half * 2 - shift;
+    ctx.drawImage(relief, mid - half, y, kept, 1, mid - half + shift, y, kept, 1);
+    ctx.drawImage(relief, mid - half + kept, y, shift, 1, mid - half, y, shift, 1);
+  }
+  return c;
+}
+
 // 陆地淡彩与山体墨色只在加载时合成一次，之后每帧只需一次贴图
 function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): AnyCanvas {
   const c = makeCanvas(width, Math.round((width * BASE_H) / BASE_W));
@@ -106,7 +128,7 @@ function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): A
     ctx.save();
     ctx.clip(land);
     ctx.globalAlpha = 0.62;
-    ctx.drawImage(relief, 0, 0, BASE_W, BASE_H);
+    ctx.drawImage(recenter(relief), 0, 0, BASE_W, BASE_H);
     ctx.restore();
   }
   return c;

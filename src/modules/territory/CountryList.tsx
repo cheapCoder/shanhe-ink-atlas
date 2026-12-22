@@ -3,6 +3,7 @@ import { t, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { LINEAGE_BY_ID, LINEAGE_GROUPS } from '@/data/lineages';
 import { formatYearShort } from '@/utils/year';
+import { useReveal } from '@/modules/common/useReveal';
 import { useEngine } from '@/modules/map_view/useMapState';
 import { bestYear, levelOf, lineageSpan } from './lineage';
 import './territory.css';
@@ -12,6 +13,7 @@ export default function CountryList() {
   const lineageId = useAtlas((s) => s.lineageId);
   const { openLineage, setYear } = useAtlas.getState();
   const engine = useEngine();
+  const listRef = useReveal<HTMLUListElement>(lineageId);
 
   const peakYear = (id: string): number | null => (engine ? bestYear(LINEAGE_BY_ID.get(id)!, engine.store.areas, engine.store.list.map((m) => m.year)) : null);
 
@@ -36,7 +38,7 @@ export default function CountryList() {
   return (
     <section className="country-list">
       <h2 className="panel-section country-list__title">{t('country_list')}</h2>
-      <ul>
+      <ul ref={listRef}>
         {LINEAGE_GROUPS.map((g) => (
           <li key={g.name.en}>
             <h3 className="country-list__group">{tx(g.name)}</h3>

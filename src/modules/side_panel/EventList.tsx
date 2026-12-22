@@ -5,6 +5,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { formatYear } from '@/utils/year';
 import { CATEGORIES } from '@/modules/common/categories';
+import { useReveal } from '@/modules/common/useReveal';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import './sidePanel.css';
 
@@ -12,6 +13,7 @@ import './sidePanel.css';
 export default function EventList() {
   const eventId = useAtlas((s) => s.eventId);
   const setPlaying = useAtlas((s) => s.setPlaying);
+  const listRef = useReveal<HTMLUListElement>(eventId);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<EventCategory | null>(null);
   const [major, setMajor] = useState(false);
@@ -49,7 +51,7 @@ export default function EventList() {
         </button>
       </div>
       {list.length === 0 && <p className="side-list__empty">{t('events_empty')}</p>}
-      <ul className="event-list">
+      <ul className="event-list" ref={listRef}>
         {list.map((e) => (
           <li key={e.id}>
             <button

@@ -3,13 +3,14 @@
 // 有中间点（via）的路段以样条顺滑地穿过各点；越过地图左右边缘的路段仍按大圆线分段绘制。
 import { geoDistance, geoInterpolate } from 'd3-geo';
 import type { Figure, LonLat, Waypoint } from '@/types';
-import { BASE_W, project, unproject } from '@/modules/map_view/engine/projection';
+import { BASE_W, getCenter, project, unproject } from '@/modules/map_view/engine/projection';
 import { onLand, shoreReady } from './shore';
 
 type Pt = [number, number];
 
 export interface Leg {
   sea: boolean;
+  air: boolean;
   parts: Pt[][];
   cum: number[][];
   length: number;
@@ -107,16 +108,18 @@ function buildLeg(a: Waypoint, b: Waypoint): Leg {
       return length;
     }),
   );
-  return { sea: !!b.sea, parts, cum, length };
+  return { sea: !!b.sea, air: !!b.air, parts, cum, length };
 }
 
 const cache = new Map<string, Leg[]>();
 
 export function routeLegs(f: Figure): Leg[] {
-  const hit = cache.get(f.id);
+  // 坐标随居中方式而变，两种各存一份
+  const key = `${getCenter()}|${f.id}`;
+  const hit = cache.get(key);
   if (hit) return hit;
   const legs = f.route.slice(1).map((b, i) => buildLeg(f.route[i], b));
-  cache.set(f.id, legs);
+  cache.set(key, legs);
   return legs;
 }
 

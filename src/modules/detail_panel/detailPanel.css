@@ -221,7 +221,7 @@
   box-shadow: 0 0 0 1.5px var(--cinnabar), 0 0 0 5px rgba(178, 58, 43, 0.15);
 }
 
-.figure-card__route button {
+.figure-card__route li > button {
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 1px 8px;
@@ -231,11 +231,11 @@
   border-radius: 2px;
 }
 
-.figure-card__route button:hover {
+.figure-card__route li > button:hover {
   background: rgba(178, 58, 43, 0.05);
 }
 
-.figure-card__route li.is-current button {
+.figure-card__route li.is-current > button {
   background: rgba(178, 58, 43, 0.08);
 }
 

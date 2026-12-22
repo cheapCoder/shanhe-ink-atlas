@@ -9,7 +9,7 @@ import { formatDated, formatMonth, formatRange } from '@/utils/year';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
-import ImageCredit from '@/modules/detail_panel/ImageCredit';
+import MediaFigure from '@/modules/detail_panel/MediaFigure';
 import SourceLinks from '@/modules/detail_panel/SourceLinks';
 import TourHold from '@/modules/detail_panel/TourHold';
 import { SITE_KINDS, sideClass } from './sites';
@@ -62,18 +62,12 @@ function PhaseDetail({ phase }: { phase: BattlePhase }) {
   const siteFocus = useAtlas((s) => s.siteFocus);
   const { setSiteFocus, setMode } = useAtlas.getState();
   const media = phaseMedia(phase);
-  const img = imageUrl(media);
   const links = wikiLinks(phase.wiki);
   const more = getLang() === 'zh' ? links.zh : links.en;
   return (
     <div className="station battle-phase">
       <p className="station__text">{tx(phase.detail)}</p>
-      {img && (
-        <figure className="panel-figure station__figure">
-          <img src={img} alt={tx(phase.title)} loading="lazy" width={media?.width} height={media?.height} />
-          <ImageCredit media={media} />
-        </figure>
-      )}
+      <MediaFigure media={media} alt={tx(phase.title)} className="station__figure" />
       {!!phase.sites?.length && (
         <>
           <h4 className="battle-phase__head">{t('battle_sites')}</h4>

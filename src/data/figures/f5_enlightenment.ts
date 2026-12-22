@@ -715,7 +715,7 @@ export const FIGURES_ENLIGHTENMENT: Figure[] = [
       w(1815, -4.14, 50.34,
         ['普利茅斯湾（英格兰）', '向英国投降，在普利茅斯得知流放地', '拿破仑退到罗什福尔，想乘船逃往美洲，但港口被英国军舰封锁。7月15日，他在埃克斯岛外登上英国军舰“柏勒洛丰”号投降，被押到英格兰南岸。成群的看客乘小船围观，他在船上得知自己将被流放到圣赫勒拿岛。'],
         ['Plymouth Sound (England)', 'Surrenders to the British and learns his fate off Plymouth', 'Napoleon fell back to Rochefort hoping to sail for America, but British warships blockaded the port. On 15 July, off the Île d\'Aix, he gave himself up aboard HMS Bellerophon and was carried to the south coast of England. Sightseers crowded round in small boats, and on board he learned that he was to be exiled to St Helena.'],
-        { sea: true, via: [[2.35, 48.86], [-1.17, 46.01], [-2.5, 46.3], [-5.2, 47.6], [-5.5, 48.5], [-5.0, 49.6]], wiki: { zh: '伊勒代克斯', en: "Île-d'Aix" } }),
+        { sea: true, via: [[2.35, 48.86], [-1.17, 46.01], [-2.5, 46.3], [-5.2, 47.6], [-5.5, 48.5], [-5, 49.6]], wiki: { zh: '伊勒代克斯', en: "Île-d'Aix" } }),
       w(1815, -5.72, -15.97,
         ['圣赫勒拿岛', '被流放南大西洋孤岛', '拿破仑被转到“诺森伯兰”号上，航行两个多月，10月到达南大西洋的英属圣赫勒拿岛。这座火山岛离最近的非洲海岸也有近2000公里，英国派重兵把守。他被安置在岛上潮湿多风的朗伍德庄园，向随从口述回忆录。'],
         ['St Helena', 'Exiled to a remote island in the South Atlantic', 'Transferred to HMS Northumberland, Napoleon reached the British island of St Helena in the South Atlantic in October after a voyage of more than two months. The volcanic island lies nearly 2,000 kilometres from the nearest African coast and was heavily garrisoned. He was lodged at damp, windswept Longwood House, where he dictated his memoirs to his companions.'],

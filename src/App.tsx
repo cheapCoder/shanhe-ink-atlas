@@ -15,6 +15,7 @@ import Finder from '@/modules/finder/Finder';
 import ShareSheet from '@/modules/share/ShareSheet';
 import DataNotes from '@/modules/data_notes/DataNotes';
 import { useLocale } from '@/locale';
+import { useCenter } from '@/store/useCenter';
 import { loadProse, useProseVersion } from '@/data/prose';
 import { usePlayback } from '@/modules/playback/usePlayback';
 import { useHotkeys } from '@/modules/playback/useHotkeys';
@@ -28,6 +29,7 @@ import { useAmbience } from '@/modules/sound/useAmbience';
 
 export default function App() {
   const lang = useLocale((s) => s.lang);
+  const center = useCenter((s) => s.center);
   // 长文与配图到达后整个界面重绘一次
   useProseVersion();
   useEffect(() => void loadProse(lang), [lang]);
@@ -44,10 +46,13 @@ export default function App() {
     <div className={`app app--${lang}`}>
       <InkDefs />
       <MapView />
-      {/* 切换语言时界面整体重挂，各处文案随之更新；地图引擎不在其内，只换标注 */}
-      <Fragment key={lang}>
+      {/* 贴在地图上的题签按投影坐标摆放，换居中方式时重挂 */}
+      <Fragment key={`${lang}-${center}`}>
         <MapOverlay />
         <HoverTip />
+      </Fragment>
+      {/* 切换语言时界面整体重挂，各处文案随之更新；地图引擎不在其内，只换标注 */}
+      <Fragment key={lang}>
         <TitleSeal />
         <YearBanner />
         <ModeTabs />
