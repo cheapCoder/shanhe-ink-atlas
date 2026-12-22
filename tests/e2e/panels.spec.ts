@@ -156,6 +156,11 @@ test('数据说明中英文都打得开，校勘逐条列出，不露代码', as
     await expect(rows.filter({ hasText: name }).first()).toBeVisible();
     const text = (await rows.allInnerTexts()).join('\n');
     expect(text).not.toContain('undefined');
+    // 窄屏里理由也看得到，且不横向越界
+    await page.setViewportSize({ width: 360, height: 740 });
+    await expect(rows.first().locator('td').nth(3)).toBeVisible();
+    expect(await page.locator('.notes__sheet').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    await page.setViewportSize({ width: 1280, height: 800 });
     // 处理方式一栏都有译名，不露 draw、splitByLine 之类的代码
     const ops = new Set(await rows.locator('td:nth-child(2)').allInnerTexts());
     for (const op of ops) expect(op).toMatch(lang === 'en' ? /^[A-Z][a-z]+$/ : /^[\u4e00-\u9fff]+$/);

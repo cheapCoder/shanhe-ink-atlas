@@ -120,8 +120,41 @@
     grid-template-columns: 1fr;
   }
 
-  .notes__table th:nth-child(4),
-  .notes__table td:nth-child(4) {
+  .notes__sheet {
+    padding: 22px 20px 28px;
+  }
+
+  /* 窄屏排不下五栏：每条自成一段，上行年份、方式、对象与出处，下行理由 */
+  .notes__table,
+  .notes__table tbody {
+    display: block;
+  }
+
+  .notes__table thead {
     display: none;
+  }
+
+  .notes__table tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 2px 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(70, 58, 44, 0.14);
+  }
+
+  .notes__table td {
+    min-width: 0;
+    padding: 0;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .notes__table td:nth-child(3) {
+    color: var(--ink-1);
+  }
+
+  .notes__table td:nth-child(4) {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }
