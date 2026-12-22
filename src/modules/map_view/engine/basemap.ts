@@ -14,11 +14,18 @@ export interface RiverLabel {
   rank: number;
 }
 
+// 南海诸岛地名：缩放达到 minK 后标注
+export interface SeaLabel {
+  name: string;
+  at: [number, number];
+  minK: number;
+}
+
 // 南海断续线、岛礁墨点与地名，坐标均已投影到基准平面
 export interface ChinaSea {
   dashes: Path2D;
   islands: [number, number][];
-  labels: { name: string; at: [number, number]; minK: number }[];
+  labels: SeaLabel[];
 }
 
 interface ChinaSeaData {

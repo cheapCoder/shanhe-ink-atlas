@@ -15,6 +15,13 @@ export function useRoutePainter() {
   useEffect(() => {
     const figure = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
     if (!engine || !figure) return;
-    return engine.addPainter(makeRoutePainter(figure));
+    const remove = engine.addPainter(makeRoutePainter(figure));
+    const unsub = useAtlas.subscribe((s, prev) => {
+      if (s.routeStep !== prev.routeStep) engine.kick();
+    });
+    return () => {
+      unsub();
+      remove();
+    };
   }, [engine, mode, figureId, lang]);
 }

@@ -1,16 +1,16 @@
 // 各图层的绘制函数：所有路径都在基准平面坐标中，线宽等屏幕尺寸需除以 k。
-// 这些函数同时用于主线程的清晰图层与后台线程的整幅世界代理纹理，因此只依赖通用的二维上下文
+// 由画师（painter）调用，可能运行在后台线程，因此只依赖通用的二维上下文
 import { geoGraticule10 } from 'd3-geo';
 import { BASE_H, BASE_W, applyView, intersects, spherePath, toPath2D, viewBox, type Box, type View } from './projection';
 import type { Basemap, ChinaSea } from './basemap';
-import { CINNABAR, INK, PIGMENTS, WATER_INK, deepen, rgba } from './palette';
+import { INK, PIGMENTS, WATER_INK, deepen, rgba } from './palette';
 import { WASH_SIZE, WASH_TILE_BASE, washTile } from './wash';
 import { ctxOf, makeCanvas, type AnyCanvas, type Ctx2D } from './surface';
 
-// full：静止时的清晰画质；fast：没有代理纹理时交互中的应急画质；proxy：后台线程绘制整幅世界代理纹理
-export type Quality = 'full' | 'fast' | 'proxy';
+// full：按视图精绘的一屏；world：镜头移动时贴图用的整幅世界，省去政权的内侧晕边
+export type Quality = 'full' | 'world';
 
-// 绘制所需的政权与切片信息（主线程的 Snapshot 与后台线程的简化结构都满足）
+// 绘制所需的政权与切片信息
 export interface PolityShape {
   index: number;
   name: string;
@@ -41,15 +41,14 @@ export function clear(ctx: Ctx2D) {
 const CULTURE_RE = /(hunter|gatherer|tribes|peoples|nomad|culture|farmers|pastoral|forag|chiefdom|cultures|neolithic|aboriginal|amerindian|homo |neanderthal|bantu|khoisan|semites|dravidians|austronesians|papuans|inuit|sámi|saami|samis)/i;
 export const isCulture = (name: string) => CULTURE_RE.test(name);
 
-export function drawBase(ctx: Ctx2D, view: View, base: Basemap, quality: Quality) {
+export function drawBase(ctx: Ctx2D, view: View, base: Basemap) {
   const k = view.k;
   clear(ctx);
   applyView(ctx, view);
 
   // 海面留白，只在近岸以花青淡淡晕开，再勾几道水纹（半分辨率绘制后放大，降低描边与模糊的开销）
 
-  // 近岸水纹较费时：交互中的快速画质省去；代理纹理在后台线程画一次，飞行时海岸也不会忽隐忽现
-  if (quality !== 'fast') drawSea(ctx, view, base);
+  drawSea(ctx, view, base);
 
   if (base.landTexture) ctx.drawImage(base.landTexture, 0, 0, BASE_W, BASE_H);
 
@@ -65,7 +64,7 @@ export function drawBase(ctx: Ctx2D, view: View, base: Basemap, quality: Quality
   ctx.save();
   ctx.strokeStyle = 'rgba(70, 58, 44, 0.1)';
   ctx.lineWidth = 10 / k;
-  if (quality !== 'fast') ctx.filter = 'blur(5px)';
+  ctx.filter = 'blur(5px)';
   ctx.stroke(getSphere());
   ctx.filter = 'none';
   ctx.strokeStyle = 'rgba(52, 44, 36, 0.38)';
@@ -142,8 +141,6 @@ function washPattern(ctx: Ctx2D, hex: string, alpha: number): CanvasPattern | st
   return p;
 }
 
-const washOf = (ctx: Ctx2D, hex: string, alpha: number, quality: Quality) => (quality === 'fast' ? rgba(hex, alpha) : washPattern(ctx, hex, alpha));
-
 // 晕边：在多边形内侧叠几道由宽到窄的描边，模拟颜料在纸上向边缘聚集
 function edgeWash(ctx: Ctx2D, path: Path2D, hex: string, k: number) {
   ctx.save();
@@ -178,7 +175,7 @@ export function drawPolities(ctx: Ctx2D, view: View, base: Basemap, snap: Snapsh
   const visible = snap.polities.filter((p) => intersects(box, p.bbox));
   for (const p of visible) {
     if (p.bbox[2] - p.bbox[0] < minScreen && p.bbox[3] - p.bbox[1] < minScreen) continue;
-    ctx.fillStyle = washOf(ctx, PIGMENTS[p.color] ?? PIGMENTS[0], isCulture(p.name) ? 0.13 : 0.3, quality);
+    ctx.fillStyle = washPattern(ctx, PIGMENTS[p.color] ?? PIGMENTS[0], isCulture(p.name) ? 0.13 : 0.3);
     ctx.fill(p.path);
   }
   ctx.globalCompositeOperation = 'source-over';
@@ -217,7 +214,7 @@ export function drawHighlight(ctx: Ctx2D, view: View, base: Basemap, snap: Snaps
   const line = deepen(color, 0.25);
   const lit = [...levels].map(([i, level]) => ({ p: snap.polities[i], level })).filter(({ p }) => p && intersects(box, p.bbox));
   for (const { p, level } of lit) {
-    ctx.fillStyle = washOf(ctx, color, level === 1 ? 0.42 : 0.2, quality);
+    ctx.fillStyle = washPattern(ctx, color, level === 1 ? 0.42 : 0.2);
     ctx.fill(p.path);
   }
   if (quality === 'full') for (const { p } of lit) edgeWash(ctx, p.path, edge, k);
@@ -300,5 +297,3 @@ export function drawHover(ctx: Ctx2D, view: View, path: Path2D | null, color = I
   ctx.stroke(path);
   ctx.restore();
 }
-
-export { CINNABAR };

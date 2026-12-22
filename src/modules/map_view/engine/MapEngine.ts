@@ -1,24 +1,22 @@
-// 地图引擎：宣纸层 + 合成地图层 + 特效层。
+// 地图引擎：宣纸层 + 画幅叠层 + 标注层 + 特效层。
 //
-// 静止时显示按当前视图精绘的“清晰图层”。镜头一动到清晰图层盖不住视口（飞行、拖拽、缩放），
-// 就换上后台线程预先画好的“整幅世界代理纹理”：每帧只是把这张位图贴到当前视图，不再重绘矢量，
-// 因此飞行的流畅度与政权数量、海岸线复杂度无关；停稳后为新视图重绘清晰图层，再淡入。
-// 浏览器不支持所需能力时退回旧办法：缓存图层的位图变换 + 偏离过多时快速重绘
+// 主线程不画任何地图矢量。后台画师（studio / painter）产出两种位图：整幅世界一张，按当前视图精绘的清晰画一张。
+// 静止时显示清晰画；镜头一动就换上整幅世界，每帧只改画布的 CSS 变换，由浏览器的合成器完成贴图，
+// 因此飞行的流畅度与政权数量、海岸线复杂度、屏幕大小都无关。起飞的同时，后台已在精绘目的地那一屏，
+// 镜头接近时淡入，落地的一刻不需要再画什么。换年代、换高亮也是两张画之间的淡入淡出。
+// 后台线程不可用时由主线程作画：没有整幅世界，镜头移动中只平移缩放旧画，停稳后重画
 import { zoom, zoomIdentity, type ZoomBehavior, type D3ZoomEvent } from 'd3-zoom';
 import { select } from 'd3-selection';
 import { interpolateZoom } from 'd3-interpolate';
 import { easeCubicInOut } from 'd3-ease';
 import type { Lang, LonLat, SnapshotMeta } from '@/types';
 import { BASE_H, BASE_W, fitView, project, toBase, unproject, type View } from './projection';
-import { dataRoot, loadBasemap, type Basemap } from './basemap';
 import { SnapshotStore, type Polity, type Snapshot } from './snapshots';
-import { ProxySource, type ProxyHighlight } from './proxies';
+import { Studio, type Priority } from './studio';
+import { LabelSheet, Sheet } from './sheets';
 import { paintPaper } from './paper';
-import { CINNABAR, PIGMENTS } from './palette';
-import { warmWashTiles } from './wash';
-import { CHINA_SEA_SINCE, drawBase, drawHighlight, drawHover, drawPolities, drawWater, type Quality } from './render';
+import { CHINA_SEA_SINCE, drawHover } from './render';
 import { drawLabels, drawRiverLabels, drawSeaLabels, labelFont, layoutLabels, resetLabelMetrics } from './labels';
-import { Layer, composeLayer, near } from './layer';
 
 export interface EnginePolicy {
   lang: Lang;
@@ -27,7 +25,7 @@ export interface EnginePolicy {
   placeName: (zh: string) => string | null;
   labelEpoch: (snapshotYear: number, year: number) => string;
   highlight: ((name: string, subj: string | undefined, year: number) => 0 | 1 | 2) | null;
-  // 高亮方案的标识（如国家谱系 id）：同一切片在不同高亮方案下各有一张代理纹理
+  // 高亮方案的标识（如国家谱系 id）：同一切片在不同高亮方案下各是一幅画
   highlightKey: string | null;
   highlightColor: string;
 }
@@ -37,7 +35,6 @@ export interface EngineEvents {
   onHover?: (p: Polity | null, snap: SnapshotMeta | null, screen: [number, number]) => void;
   onClick?: (p: Polity | null, lonlat: LonLat | null) => void;
   onSnapshot?: (meta: SnapshotMeta) => void;
-  onReady?: () => void;
 }
 
 export type FxPainter = (ctx: CanvasRenderingContext2D, view: View, now: number) => boolean;
@@ -49,55 +46,33 @@ export interface Padding {
   bottom: number;
 }
 
-const FADE_MS = 900;
 const HOME_CENTER: LonLat = [85, 8];
 const HOME_MAX_ZOOM = 3.2;
 
-// 选中某国时其余政权退淡到的不透明度，及其过渡时长
+// 选中某国时其余政权退淡到的不透明度
 const DIM = 0.42;
-const DIM_MS = 260;
 
-// 清晰图层让位给代理纹理、以及停稳后重新淡入的时长
-const CROSS_OUT_MS = 170;
-const CROSS_IN_MS = 240;
-const LABEL_FADE_MS = 220;
+// 两幅画交替的时长：换年代慢慢晕开，换高亮次之，同一画面的清晰图与世界图之间最快
+const FADE_YEAR_MS = 900;
+const FADE_SCHEME_MS = 360;
+const FADE_FOCUS_MS = 180;
+const FADE_LABEL_MS = 200;
 
+// 清晰画四周多画出的余量（视口宽高的比例）：小幅拖动时不必换图
+const OVERSCAN = 0.12;
 
-// 起飞前等当前切片的代理纹理、飞行中换切片前等新切片的代理纹理，最多各等这么久
-const FLIGHT_WAIT_MS = 360;
-const SWAP_WAIT_MS = 480;
+const MAX_SHEETS = 6;
 
-const approach = (value: number, target: number, step: number) => (value < target ? Math.min(target, value + step) : Math.max(target, value - step));
+// 每帧用于书写标注的时间上限
+const WRITE_MS = 4;
 
-// 一张年代切片的全部图层：政权设色、高亮与标注（清晰图层），以及它的整幅世界代理纹理
-class Slot {
-  snap: Snapshot | null = null;
-  readonly pol = new Layer();
-  readonly hl = new Layer();
-  readonly lab = new Layer();
-  world: ImageBitmap | null = null;
-  worldKey: string | null = null;
-  levels: Map<number, 1 | 2> | null = null;
-  levelsEpoch = -1;
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  assign(snap: Snapshot) {
-    this.snap = snap;
-    this.pol.reset();
-    this.hl.reset();
-    this.lab.reset();
-    this.levelsEpoch = -1;
-  }
-
-  show(bitmap: ImageBitmap, key: string) {
-    this.world?.close();
-    this.world = bitmap;
-    this.worldKey = key;
-  }
-}
+type Level = NonNullable<EnginePolicy['highlight']>;
 
 interface Scheme {
   key: string;
-  level: NonNullable<EnginePolicy['highlight']>;
+  level: Level;
 }
 
 interface Flight {
@@ -107,20 +82,37 @@ interface Flight {
   dest: View;
 }
 
+const lookOf = (year: number, scheme: Scheme | null) => `${year}|${scheme?.key ?? ''}`;
+const yearOfLook = (look: string) => look.split('|')[0];
+const viewKey = (v: View) => `${v.k}|${v.x}|${v.y}|${v.width}|${v.height}|${v.dpr}`;
+
+// 视图向四周扩出余量：画布更大，画面上同一地点的屏幕位置不变
+function overscan(v: View): View {
+  const mx = Math.round(v.width * OVERSCAN);
+  const my = Math.round(v.height * OVERSCAN);
+  return { ...v, x: v.x + mx, y: v.y + my, width: v.width + mx * 2, height: v.height + my * 2 };
+}
+
 export class MapEngine {
   readonly store = new SnapshotStore();
-  readonly proxies = new ProxySource();
   view: View = { k: 1, x: 0, y: 0, width: 1, height: 1, dpr: 1 };
   padding: Padding = { left: 0, right: 0, top: 70, bottom: 150 };
+  private studio: Studio;
   private paper = document.createElement('canvas');
-  private canvas = document.createElement('canvas');
+  private stack = document.createElement('div');
   private fx = document.createElement('canvas');
-  private base: Basemap | null = null;
-  private baseLayer = new Layer();
-  private waterLayer = new Layer(false);
-  // [淡出中的前一张, 当前]
-  private slots: [Slot, Slot] = [new Slot(), new Slot()];
-  private fadeStart = 0;
+  private fxCtx: CanvasRenderingContext2D;
+  private fxDirty = false;
+  private sheets: Sheet[] = [];
+  // 正在（或即将）完全显示的画幅
+  private front: Sheet | null = null;
+  private fadeMs = FADE_FOCUS_MS;
+  // 是否有两张以上画幅同时可见：只在这时启用相加混合，平时省去一次离屏合成
+  private mixing = false;
+  private labels: [LabelSheet, LabelSheet];
+  private snap: Snapshot | null = null;
+  private levels: Map<number, 1 | 2> | null = null;
+  private levelsKey = '';
   private year = 0;
   private hover: Polity | null = null;
   private zoomer: ZoomBehavior<HTMLCanvasElement, unknown>;
@@ -129,35 +121,30 @@ export class MapEngine {
   private interacting = false;
   private idleTimer = 0;
   private flight: Flight | null = null;
-  private queued: { cx: number; cy: number; zoomLevel: number; duration: number; deadline: number } | null = null;
   private painters = new Set<FxPainter>();
   private viewListeners = new Set<(v: View) => void>();
   private snapshotListeners = new Set<(meta: SnapshotMeta) => void>();
   private loadToken = 0;
   private labelEpoch = '';
-  private policyEpoch = 0;
-  // 图层每重绘一次加一；与视图、淡入进度等一起构成“画面是否有变”的判据
-  private renderEpoch = 0;
-  private composed = '';
-  private dim = 1;
-  private crispAlpha = 1;
-  private labelAlpha = 1;
+  // 语言、译名或字体变化后加一，标注据此重写
+  private labelRevision = 0;
   private resizeObserver: ResizeObserver;
-  private unsubscribeProxies: () => void;
   private destroyed = false;
+  private firstPicture: (() => void) | null = null;
 
   constructor(private container: HTMLElement, private policy: EnginePolicy, private events: EngineEvents = {}) {
-    for (const [c, cls] of [[this.paper, 'paper'], [this.canvas, 'map'], [this.fx, 'fx']] as const) {
-      c.className = `map-canvas map-canvas--${cls}`;
-      container.appendChild(c);
-    }
+    this.paper.className = 'map-canvas map-canvas--paper';
+    this.stack.className = 'map-stack';
+    this.fx.className = 'map-canvas map-canvas--fx';
+    const labelBox = document.createElement('div');
+    labelBox.className = 'map-labels';
+    container.append(this.paper, this.stack, labelBox, this.fx);
+    this.labels = [new LabelSheet(labelBox), new LabelSheet(labelBox)];
+    this.fxCtx = this.fx.getContext('2d')!;
     this.zoomer = zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([0.2, 40])
       .on('start', (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
-        if (e.sourceEvent) {
-          this.flight = null;
-          this.queued = null;
-        }
+        if (e.sourceEvent) this.flight = null;
         this.interacting = true;
       })
       .on('zoom', (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
@@ -177,21 +164,19 @@ export class MapEngine {
     this.fx.addEventListener('pointermove', this.handleMove);
     this.fx.addEventListener('pointerleave', () => this.setHover(null, [0, 0]));
     this.fx.addEventListener('click', this.handleClick);
-    this.unsubscribeProxies = this.proxies.subscribe(this.kick);
     this.resizeObserver = new ResizeObserver(() => this.resize());
-    this.resizeObserver.observe(container);
     this.resize(true);
+    this.resizeObserver.observe(container);
+    this.studio = new Studio(this.view.width, this.view.dpr);
+    this.studio.subscribe(this.kick);
   }
 
-  async init() {
-    this.proxies.start(this.view.width, this.view.dpr);
-    const [base] = await Promise.all([loadBasemap(dataRoot(), window.innerWidth > 1000 ? 4096 : 2048), this.store.init()]);
-    this.base = base;
-    warmWashTiles(PIGMENTS, [0.3, 0.13]);
-    warmWashTiles([CINNABAR], [0.42, 0.2]);
-    await this.loadFonts('黄河长江');
-    await this.setYear(this.year, true);
-    this.events.onReady?.();
+  // 首屏的清晰画画好即可开卷
+  async init(year: number) {
+    const drawn = new Promise<void>((resolve) => (this.firstPicture = resolve));
+    await Promise.all([this.studio.open(), this.store.init()]);
+    await this.setYear(year);
+    await drawn;
   }
 
   destroy() {
@@ -199,28 +184,23 @@ export class MapEngine {
     cancelAnimationFrame(this.raf);
     window.clearTimeout(this.idleTimer);
     this.resizeObserver.disconnect();
-    this.unsubscribeProxies();
-    this.proxies.destroy();
+    this.studio.close();
     this.store.destroy();
     this.container.replaceChildren();
   }
 
-  // 换国家高亮只影响高亮层、标注层与合成时的退淡，政权设色层不必重绘
   setPolicy(policy: Partial<EnginePolicy>) {
     const langChanged = policy.lang !== undefined && policy.lang !== this.policy.lang;
     this.policy = { ...this.policy, ...policy };
-    this.policyEpoch++;
-    for (const slot of this.slots) {
-      slot.hl.invalidate();
-      slot.lab.invalidate();
-    }
+    this.levelsKey = '';
     if (langChanged) {
-      resetLabelMetrics();
-      void this.loadFonts('Abc').then(() => {
+      const rewrite = () => {
         resetLabelMetrics();
-        this.slots.forEach((s) => s.lab.invalidate());
+        this.labelRevision++;
         this.kick();
-      });
+      };
+      rewrite();
+      void this.loadFonts(this.snap ? this.labelText(this.snap) : 'Abc').then(rewrite);
     }
     this.kick();
   }
@@ -239,12 +219,11 @@ export class MapEngine {
 
   // 当前切片中高亮政权（一级）的范围，基准平面坐标
   highlightBounds(): [number, number, number, number] | null {
-    const snap = this.current;
     const h = this.policy.highlight;
-    if (!snap || !h) return null;
+    if (!this.snap || !h) return null;
     let box: [number, number, number, number] | null = null;
-    for (const p of snap.polities) {
-      if (h(p.name, p.subj, snap.meta.year) !== 1) continue;
+    for (const p of this.snap.polities) {
+      if (h(p.name, p.subj, this.snap.meta.year) !== 1) continue;
       box = box ? [Math.min(box[0], p.bbox[0]), Math.min(box[1], p.bbox[1]), Math.max(box[2], p.bbox[2]), Math.max(box[3], p.bbox[3])] : [...p.bbox];
     }
     return box;
@@ -269,23 +248,20 @@ export class MapEngine {
     };
   }
 
-  // 提前备好某一年生效的切片及其代理纹理（如鼠标移到某国条目上时），可指定届时要用的高亮方案
-  prefetchYear(year: number, scheme?: { key: string; level: NonNullable<EnginePolicy['highlight']> }) {
+  // 提前备好某一年生效的切片及其整幅世界（如鼠标移到某国条目上时），可指定届时要用的高亮方案
+  prefetchYear(year: number, scheme?: { key: string; level: Level }) {
     if (this.store.index) this.prefetch(this.store.metaFor(year), scheme ?? this.scheme());
   }
 
-  // 切换年份：若生效的切片变化则加载并淡入
-  async setYear(year: number, immediate = false) {
+  // 切换年份：若生效的切片变化则加载，画好后淡入
+  async setYear(year: number) {
     this.year = year;
     if (!this.store.index || this.destroyed) return;
     const meta = this.store.metaFor(year);
-    this.prefetch(this.store.nextMeta(meta));
-    const cur = this.slots[1];
-    if (cur.snap?.meta.year === meta.year) {
-      const epoch = this.policy.labelEpoch(meta.year, year);
+    const epoch = this.policy.labelEpoch(meta.year, year);
+    if (this.snap?.meta.year === meta.year) {
       if (epoch !== this.labelEpoch) {
         this.labelEpoch = epoch;
-        cur.lab.invalidate();
         this.kick();
       }
       return;
@@ -293,34 +269,27 @@ export class MapEngine {
     const token = ++this.loadToken;
     const snap = await this.store.load(meta);
     if (token !== this.loadToken || this.destroyed) return;
-    const key = this.requestProxy(snap, true, this.scheme());
     await this.loadFonts(this.labelText(snap));
-    if (token !== this.loadToken) return;
-    // 正在飞行时等新切片的代理纹理到了再换，免得半途退回逐帧重绘
-    if ((this.flight || this.queued) && this.proxies.active) {
-      await this.proxies.wait(key, SWAP_WAIT_MS);
-      if (token !== this.loadToken || this.destroyed) return;
-    }
-    this.slots.reverse();
-    this.slots[1].assign(snap);
-    if (immediate) this.slots[0].snap = null;
+    if (token !== this.loadToken || this.destroyed) return;
+    this.snap = snap;
+    this.levelsKey = '';
     this.labelEpoch = this.policy.labelEpoch(meta.year, this.year);
-    this.fadeStart = performance.now();
     this.events.onSnapshot?.(meta);
     this.snapshotListeners.forEach((l) => l(meta));
     this.kick();
+    this.prefetch(this.store.nextMeta(meta), this.scheme());
   }
 
   subscribeSnapshot(cb: (meta: SnapshotMeta) => void) {
     this.snapshotListeners.add(cb);
-    if (this.current) cb(this.current.meta);
+    if (this.snap) cb(this.snap.meta);
     return () => {
       this.snapshotListeners.delete(cb);
     };
   }
 
   get snapshot(): Snapshot | null {
-    return this.current;
+    return this.snap;
   }
 
   // 飞行到经纬度：zoom 为相对“全图适配”的倍数
@@ -353,25 +322,17 @@ export class MapEngine {
     return unproject(toBase(this.view, screen));
   }
 
-  private get current(): Snapshot | null {
-    return this.slots[1].snap;
-  }
-
   // 当前的高亮方案
   private scheme(): Scheme | null {
     const { highlight, highlightKey } = this.policy;
     return highlight && highlightKey ? { key: highlightKey, level: highlight } : null;
   }
 
-  private proxyKey(snap: Snapshot, scheme: Scheme | null = this.scheme()) {
-    return `${snap.year}|${scheme?.key ?? ''}`;
-  }
-
-  // 向后台线程索取某张切片在某高亮方案下的整幅世界位图，返回其标识
-  private requestProxy(snap: Snapshot, urgent: boolean, scheme: Scheme | null): string {
-    const key = this.proxyKey(snap, scheme);
-    if (!this.proxies.active) return key;
-    let highlight: ProxyHighlight | null = null;
+  // 向画室预订一幅画；view 省略为整幅世界
+  private order(snap: Snapshot, scheme: Scheme | null, priority: Priority, view?: View): string {
+    const look = lookOf(snap.year, scheme);
+    const key = view ? `${look}|${viewKey(view)}` : look;
+    let highlight = null;
     if (scheme) {
       const levels: [number, 1 | 2][] = [];
       for (const p of snap.polities) {
@@ -380,20 +341,26 @@ export class MapEngine {
       }
       highlight = { levels, color: this.policy.highlightColor, dim: DIM };
     }
-    this.proxies.request(key, snap.meta, urgent, highlight);
+    this.studio.order(key, snap.meta, highlight, priority, view);
     return key;
   }
 
-  private prefetch(meta: SnapshotMeta | null, scheme: Scheme | null = this.scheme()) {
+  private prefetch(meta: SnapshotMeta | null, scheme: Scheme | null) {
     if (!meta) return;
-    const go = () => void this.store.load(meta).then((snap) => this.requestProxy(snap, false, scheme));
+    const go = () =>
+      void this.store.load(meta).then((snap) => {
+        const look = lookOf(snap.year, scheme);
+        if (!this.destroyed && !this.sheets.some((s) => s.filled && !s.view && s.look === look)) this.order(snap, scheme, 'later');
+      });
     if (this.store.has(meta)) go();
     else (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200)))(go);
   }
 
   private loadFonts(text: string) {
     const lang = this.policy.lang;
-    return document.fonts.load(`${lang === 'zh' ? '' : '500 '}20px ${labelFont(lang)}`, text).catch(() => undefined);
+    const loading = document.fonts.load(`${lang === 'zh' ? '' : '500 '}20px ${labelFont(lang)}`, text).catch(() => undefined);
+    // 字体迟迟不到时不耽误换图，标注先用后备字体
+    return Promise.race([loading, new Promise((r) => window.setTimeout(r, 1200))]);
   }
 
   // 起始视图：竖屏时全图按宽度适配会过小，改为放大到填满可用高度，横向以欧亚大陆为中心
@@ -411,21 +378,10 @@ export class MapEngine {
 
   private focusSize() {
     const { left, right, top, bottom } = this.padding;
-    return { width: this.view.width - left - right, height: this.view.height - top - bottom };
+    return { width: Math.max(80, this.view.width - left - right), height: Math.max(80, this.view.height - top - bottom) };
   }
 
-  // 当前切片的代理纹理还没到时，先等一小会儿再起飞：整段飞行就都能交给合成器
   private flyToBase(cx: number, cy: number, zoomLevel: number, duration: number) {
-    if (this.proxies.active && this.current && !this.proxyReady()) {
-      this.queued = { cx, cy, zoomLevel, duration, deadline: performance.now() + FLIGHT_WAIT_MS };
-      this.kick();
-      return;
-    }
-    this.queued = null;
-    this.beginFlight(cx, cy, zoomLevel, duration);
-  }
-
-  private beginFlight(cx: number, cy: number, zoomLevel: number, duration: number) {
     const { left, top } = this.padding;
     const { width, height } = this.focusSize();
     const k1 = this.fitK() * zoomLevel;
@@ -433,14 +389,16 @@ export class MapEngine {
     const cx0 = (left + width / 2 - cur.x) / cur.k;
     const cy0 = (top + height / 2 - cur.y) / cur.k;
     const interp = interpolateZoom([cx0, cy0, width / cur.k], [cx, cy, width / k1]);
-    const d = Math.max(300, Math.min(duration * 1.4, Math.max(duration, interp.duration * 0.9)));
+    const d = reducedMotion() ? 0 : Math.max(300, Math.min(duration * 1.4, Math.max(duration, interp.duration * 0.9)));
     const toView = (t: number): [number, number, number] => {
       const [x, y, w] = interp(t);
       const k = width / w;
       return [k, left + width / 2 - x * k, top + height / 2 - y * k];
     };
     const [k, x, y] = toView(1);
-    this.flight = { start: performance.now(), duration: d, interp: toView, dest: { ...cur, k, x, y } };
+    // 落点取整到设备像素，停稳后清晰画与屏幕像素一一对应
+    const snapTo = (n: number) => Math.round(n * cur.dpr) / cur.dpr;
+    this.flight = { start: performance.now(), duration: d, interp: toView, dest: { ...cur, k, x: snapTo(x), y: snapTo(y) } };
     this.interacting = true;
     this.kick();
   }
@@ -451,14 +409,11 @@ export class MapEngine {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, rect.width);
     const height = Math.max(1, rect.height);
-    for (const c of [this.canvas, this.fx]) {
-      c.width = Math.round(width * dpr);
-      c.height = Math.round(height * dpr);
-    }
-    paintPaper(this.paper, width, height, dpr);
-    // 画布尺寸一改内容即被清空，须重新合成
-    this.composed = '';
     const prev = this.view;
+    if (!first && prev.width === width && prev.height === height && prev.dpr === dpr) return;
+    this.fx.width = Math.round(width * dpr);
+    this.fx.height = Math.round(height * dpr);
+    paintPaper(this.paper, width, height, dpr);
     const { top, bottom } = this.padding;
     const fit = fitView(width, height, top, bottom);
     let next = { k: fit.k, x: fit.x, y: fit.y };
@@ -473,7 +428,6 @@ export class MapEngine {
       next = { k, x: width / 2 - center[0] * k, y: (top + height - bottom) / 2 - center[1] * k };
     }
     this.flight = null;
-    this.queued = null;
     this.view = { ...prev, width, height, dpr, ...next };
     // 显式给出视口范围：默认的 extent 每次变换都读 clientWidth，飞行中逐帧触发强制同步布局
     this.zoomer
@@ -481,28 +435,7 @@ export class MapEngine {
       .scaleExtent([fit.k * 0.8, fit.k * 30])
       .translateExtent([[-BASE_W * 0.3, -BASE_H * 0.4], [BASE_W * 1.3, BASE_H * 1.4]]);
     select(this.fx).call(this.zoomer.transform, zoomIdentity.translate(next.x, next.y).scale(next.k));
-    this.invalidate();
-  }
-
-  private invalidate() {
-    for (const l of [this.baseLayer, this.waterLayer, ...this.slots.flatMap((s) => [s.pol, s.hl, s.lab])]) l.invalidate();
     this.kick();
-  }
-
-  private levelsOf(slot: Slot): Map<number, 1 | 2> | null {
-    const h = this.policy.highlight;
-    const snap = slot.snap;
-    if (!h || !snap) return null;
-    if (slot.levelsEpoch !== this.policyEpoch) {
-      const map = new Map<number, 1 | 2>();
-      for (const p of snap.polities) {
-        const level = h(p.name, p.subj, snap.meta.year);
-        if (level) map.set(p.index, level);
-      }
-      slot.levels = map;
-      slot.levelsEpoch = this.policyEpoch;
-    }
-    return slot.levels;
   }
 
   private labelText(snap: Snapshot) {
@@ -514,46 +447,16 @@ export class MapEngine {
     if (!this.raf && !this.destroyed) this.raf = requestAnimationFrame(this.frame);
   };
 
-  private proxied(slot: Slot): boolean {
-    return !!slot.snap && slot.world !== null && slot.worldKey === this.proxyKey(slot.snap);
-  }
-
-  // 代理纹理是否足以承担当前画面：当前切片在当前高亮方案下的位图已就位，且退淡的过渡已完成
-  private proxyReady(): boolean {
-    return this.proxies.active && this.proxied(this.slots[1]) && this.dim === (this.policy.highlight ? DIM : 1);
-  }
-
-  // 把后台线程送达的位图移交给显示画布；缺的再去要
-  private adoptProxies() {
-    if (!this.proxies.active) return;
-    this.slots.forEach((slot, i) => {
-      if (!slot.snap || this.proxied(slot)) return;
-      const key = this.proxyKey(slot.snap);
-      const bitmap = this.proxies.take(key);
-      if (bitmap) slot.show(bitmap, key);
-      else if (i === 1) this.requestProxy(slot.snap, true, this.scheme());
-    });
-  }
-
   private frame = (now: number) => {
     this.raf = 0;
-    const base = this.base;
-    if (!base) return;
     const dt = Math.min(80, now - (this.lastFrame || now));
     this.lastFrame = now;
     let busy = false;
 
-    if (this.queued) {
-      if (this.proxyReady() || now >= this.queued.deadline) {
-        const q = this.queued;
-        this.queued = null;
-        this.beginFlight(q.cx, q.cy, q.zoomLevel, q.duration);
-      } else busy = true;
-    }
-
     if (this.flight) {
-      const t = Math.min(1, (now - this.flight.start) / this.flight.duration);
-      const [k, x, y] = this.flight.interp(easeCubicInOut(t));
+      const { start, duration, interp, dest } = this.flight;
+      const t = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
+      const [k, x, y] = t >= 1 ? [dest.k, dest.x, dest.y] : interp(easeCubicInOut(t));
       select(this.fx).call(this.zoomer.transform, zoomIdentity.translate(x, y).scale(k));
       if (t >= 1) {
         this.flight = null;
@@ -562,147 +465,152 @@ export class MapEngine {
       busy = true;
     }
 
-    const v = this.view;
-    const [prev, cur] = this.slots;
-    let fade = 1;
-    if (prev.snap) {
-      fade = Math.min(1, (now - this.fadeStart) / FADE_MS);
-      if (fade >= 1) prev.snap = null;
-      else busy = true;
+    this.arrange(now);
+    if (this.crossfade(dt)) busy = true;
+    if (this.tendLabels(dt)) busy = true;
+    const mixing = this.sheets.filter((s) => s.weight > 0).length > 1;
+    if (mixing !== this.mixing) {
+      this.mixing = mixing;
+      this.stack.classList.toggle('is-mixing', mixing);
     }
-    const dimTarget = this.policy.highlight ? DIM : 1;
-    if (this.dim !== dimTarget) {
-      this.dim = approach(this.dim, dimTarget, (dt / DIM_MS) * (1 - DIM));
-      busy = true;
-    }
-
-    this.adoptProxies();
-    const proxy = this.proxyReady();
-    const moving = this.interacting;
-
-    // 有代理纹理时，清晰图层等镜头停稳后再重绘：重绘再慢也只发生在画面静止的时候
-    if (this.upkeep(base, v, moving, proxy, fade)) busy = true;
-
-    // 清晰图层的去留：各层都已画好且盖得住当前视口就显示，否则让位给代理纹理
-
-    const lit = this.policy.highlight !== null;
-    const covers = [this.baseLayer, this.waterLayer, cur.pol, ...(lit ? [cur.hl] : [])].every((l) => near(l.view, v, 0.72, 1.45, 0.006));
-    if (!proxy) this.crispAlpha = 1;
-    else {
-      const want = covers ? 1 : 0;
-      this.crispAlpha = approach(this.crispAlpha, want, dt / (want ? CROSS_IN_MS : CROSS_OUT_MS));
-      if (this.crispAlpha !== want) busy = true;
-    }
-    // 标注随视图排布：偏离不多时跟着位图平移缩放，偏离多了就淡出，停稳重排后再淡入
-    const labelWant = !proxy || near(cur.lab.view, v, 0.8, 1.25, 0.2) ? 1 : 0;
-    this.labelAlpha = approach(this.labelAlpha, labelWant, dt / LABEL_FADE_MS);
-    if (this.labelAlpha !== labelWant) busy = true;
-
-    // 地图画面没有变化时不必重新合成（例如只有特效层上的路线在动）
-    const state = `${v.k}|${v.x}|${v.y}|${v.width}|${v.height}|${fade}|${this.dim}|${this.crispAlpha}|${this.labelAlpha}|${proxy}|${this.renderEpoch}|${this.policyEpoch}|${cur.worldKey}|${prev.worldKey}|${cur.snap?.year}|${prev.snap?.year}`;
-    if (state !== this.composed) {
-      this.composed = state;
-      this.compose(v, fade, proxy);
-    }
+    for (const s of this.sheets) s.apply(this.view);
+    for (const l of this.labels) l.apply(this.view);
     if (this.drawFx(now)) busy = true;
     if (busy || this.interacting) this.kick();
+    else this.lastFrame = 0;
   };
 
-  // 维护各图层：每帧至多重绘一层，把开销摊到多帧。返回是否还有待办
-  private upkeep(base: Basemap, v: View, moving: boolean, proxy: boolean, fade: number): boolean {
-    if (moving && proxy) return false;
-    const [prev, cur] = this.slots;
-    // 没有代理纹理而镜头在动：沿用缓存位图，偏离过多时以快速画质应急重绘
-    const quality: Quality = moving ? 'fast' : 'full';
-    const jobs: { layer: Layer; draw: (ctx: CanvasRenderingContext2D) => void }[] = [];
-    const add = (layer: Layer, draw: (ctx: CanvasRenderingContext2D) => void) => jobs.push({ layer, draw });
-    const snap = cur.snap;
-    const levels = this.levelsOf(cur);
+  // 收画、订画，并选定当前该显示哪一幅
+  private arrange(now: number) {
+    const snap = this.snap;
+    if (!snap) return;
+    const scheme = this.scheme();
+    const look = lookOf(snap.year, scheme);
+    const flight = this.flight;
+    const v = this.view;
 
-    // 高亮是疆域模式的主角，排在最前；标注排在底图之前：底图的近岸水纹最费时，先让地名出来
-
-    if (snap && levels) add(cur.hl, (ctx) => drawHighlight(ctx, v, base, snap, levels, this.policy.highlightColor, quality));
-    if (snap) add(cur.pol, (ctx) => drawPolities(ctx, v, base, snap, quality));
-    add(this.waterLayer, (ctx) => drawWater(ctx, v, base));
-    if (snap) add(cur.lab, (ctx) => this.drawLabelLayer(ctx, cur, snap, base, v, quality));
-    add(this.baseLayer, (ctx) => drawBase(ctx, v, base, quality));
-    if (prev.snap && fade < 1 && !moving) {
-      const old = prev.snap;
-      add(prev.pol, (ctx) => drawPolities(ctx, v, base, old, quality));
+    // 整幅世界：飞行与拖动全靠它，眼下静止时也要备着
+    if (this.studio.panoramic && !this.sheets.some((s) => s.look === look && s.filled && !s.view)) {
+      const key = this.order(snap, scheme, flight || this.interacting ? 'now' : 'next');
+      const picture = this.studio.take(key);
+      if (picture) this.hang(picture, look, null);
     }
 
-    const due = jobs.filter((j) => j.layer.needsRender(v, moving, quality));
-    if (due.length) {
-      due[0].layer.render(v, quality, due[0].draw);
-      this.renderEpoch++;
+    // 清晰画：飞行时画目的地那一屏，静止时画眼前这一屏；手动拖动、缩放途中不画
+    const target = flight ? flight.dest : this.interacting ? null : v;
+    if (target && !this.sheets.some((s) => s.look === look && s.exact(target))) {
+      const wide = overscan(target);
+      const key = this.order(snap, scheme, flight ? 'next' : 'now', wide);
+      const picture = this.studio.take(key);
+      if (picture) {
+        this.hang(picture, look, wide);
+        this.firstPicture?.();
+        this.firstPicture = null;
+      }
     }
-    return due.length > 1;
+
+    // 起飞后尽早换成整幅世界，趁镜头还没怎么动时完成交替；接近落点时换回清晰画
+    const leaving = flight !== null && now - flight.start < flight.duration * 0.5;
+    const usable = (s: Sheet) => s.filled && s.covers(v, this.interacting && !flight ? 0.02 : 0) && !(leaving && !s.covers(flight.dest));
+    const world = (l: string) => this.sheets.find((s) => s.filled && !s.view && s.look === l);
+    const crisp = (l: string) => this.sheets.filter((s) => s.look === l && s.view && usable(s)).sort((a, b) => Math.abs(Math.log(a.view!.k / v.k)) - Math.abs(Math.log(b.view!.k / v.k)))[0];
+    const shown = this.front?.look ?? look;
+    const pick = crisp(look) ?? world(look) ?? crisp(shown) ?? world(shown) ?? this.front ?? this.sheets.find((s) => s.filled) ?? null;
+    if (pick && pick !== this.front) {
+      const from = this.front;
+      this.fadeMs = !from ? 0 : from.look === pick.look ? FADE_FOCUS_MS : yearOfLook(from.look) === yearOfLook(pick.look) ? FADE_SCHEME_MS : FADE_YEAR_MS;
+      this.front = pick;
+    }
   }
 
-  private drawLabelLayer(ctx: CanvasRenderingContext2D, slot: Slot, snap: Snapshot, base: Basemap, at: View, quality: Quality) {
+  // 把画好的画挂上一张空闲的画布：先用空的，再用旧年代、旧高亮的，最后才动用当前画面的旧视图
+  private hang(picture: Parameters<Sheet['show']>[0], look: string, view: View | null) {
+    const idle = this.sheets.filter((s) => s !== this.front && s.weight === 0);
+    const stale = idle.filter((s) => s.look !== look);
+    let sheet = idle.find((s) => !s.filled) ?? stale.find((s) => s.view) ?? (view ? idle.find((s) => s.view) : undefined);
+    if (!sheet && this.sheets.length < MAX_SHEETS) {
+      sheet = new Sheet(this.stack);
+      this.sheets.push(sheet);
+    }
+    // 实在没有空闲的画布：占用权重最低的一张
+    sheet ??= stale[0] ?? idle.find((s) => s.view) ?? this.sheets.filter((s) => s !== this.front).sort((a, b) => a.weight - b.weight)[0];
+    sheet.weight = 0;
+    sheet.show(picture, look, view);
+  }
+
+  // 各画幅的权重：当前画幅渐增至 1，其余按比例让出，权重之和恒为 1
+  private crossfade(dt: number): boolean {
+    const front = this.front;
+    if (!front || front.weight >= 1) return false;
+    const before = front.weight;
+    front.weight = this.fadeMs ? Math.min(1, before + dt / this.fadeMs) : 1;
+    const rest = this.sheets.filter((s) => s !== front && s.weight > 0);
+    if (!rest.length) front.weight = 1;
+    const sum = rest.reduce((a, s) => a + s.weight, 0);
+    for (const s of rest) s.weight = front.weight >= 1 ? 0 : (s.weight / sum) * (1 - front.weight);
+    return front.weight < 1;
+  }
+
+  private highlightLevels(snap: Snapshot): Map<number, 1 | 2> | null {
+    const scheme = this.scheme();
+    if (!scheme) return null;
+    const key = lookOf(snap.year, scheme);
+    if (this.levelsKey !== key) {
+      this.levels = new Map();
+      for (const p of snap.polities) {
+        const level = scheme.level(p.name, p.subj, snap.meta.year);
+        if (level) this.levels.set(p.index, level);
+      }
+      this.levelsKey = key;
+    }
+    return this.levels;
+  }
+
+  // 标注：为目的地（或眼前）的视图写好一张，靠近时淡入；旧的一张随镜头远去而淡出。
+  // 换年代、换高亮时等新画开始显现再换字，免得字先于图
+  private tendLabels(dt: number): boolean {
+    const snap = this.snap;
+    if (!snap) return false;
+    const look = lookOf(snap.year, this.scheme());
+    const text = `${look}|${this.labelEpoch}|${this.policy.lang}|${this.labelRevision}|`;
+    const target = this.flight ? this.flight.dest : this.interacting ? null : this.view;
+    const wanted = target && text + viewKey(target);
+    const [a, b] = this.labels;
+    const written = () => !wanted || a.key === wanted || b.key === wanted;
+    if (target && wanted && !written()) {
+      const back = this.labels.find((l) => l.writing === wanted) ?? (a.alpha <= b.alpha ? a : b);
+      if (back.alpha === 0) back.write(wanted, target, this.flight ? WRITE_MS : WRITE_MS * 2, (ctx) => this.writeLabels(ctx, snap, target));
+    }
+    const settled = !this.front || this.front.look === look;
+    const off = (l: LabelSheet) => Math.abs(Math.log((l.view?.k ?? 1) / this.view.k));
+    const best = this.labels.filter((l) => l.near(this.view) && (settled ? l.key.startsWith(text) : l.alpha > 0)).sort((x, y) => off(x) - off(y))[0];
+    let busy = !written();
+    for (const l of this.labels) {
+      const want = l === best ? 1 : 0;
+      if (l.alpha === want) continue;
+      l.alpha = want ? Math.min(1, l.alpha + dt / FADE_LABEL_MS) : Math.max(0, l.alpha - dt / FADE_LABEL_MS);
+      busy = true;
+    }
+    return busy;
+  }
+
+  private *writeLabels(ctx: CanvasRenderingContext2D, snap: Snapshot, at: View): Generator<void> {
     const { lang, placeName } = this.policy;
-    const specs = layoutLabels(snap, at, lang, (n) => this.policy.nameOf(n, snap.meta.year, this.year), this.levelsOf(slot));
-    drawRiverLabels(ctx, base.riverLabels, at, lang, placeName);
-    if (base.chinaSea && snap.year >= CHINA_SEA_SINCE) drawSeaLabels(ctx, base.chinaSea, at, lang, placeName);
-    drawLabels(ctx, specs, at.dpr, quality === 'full');
+    const specs = layoutLabels(snap, at, lang, (n) => this.policy.nameOf(n, snap.meta.year, this.year), this.highlightLevels(snap));
+    yield;
+    yield* drawRiverLabels(ctx, this.studio.labels.rivers, at, lang, placeName);
+    if (snap.year >= CHINA_SEA_SINCE) yield* drawSeaLabels(ctx, this.studio.labels.sea, at, lang, placeName);
+    yield* drawLabels(ctx, specs, at.dpr);
   }
 
-  // 合成一帧。清晰图层与代理纹理按权重相加（权重之和恒为 1），交叉淡入淡出时画面不会忽明忽暗
-  private compose(v: View, fade: number, proxy: boolean) {
-    const ctx = this.canvas.getContext('2d')!;
-    const [prev, cur] = this.slots;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    const fading = prev.snap !== null && fade < 1;
-    const a = proxy ? this.crispAlpha : 1;
-
-    if (a > 0) {
-      composeLayer(ctx, this.baseLayer, v, 1);
-      if (fading) composeLayer(ctx, prev.pol, v, (1 - fade) * this.dim);
-      composeLayer(ctx, cur.pol, v, (fading ? fade : 1) * this.dim);
-      composeLayer(ctx, this.waterLayer, v, 1);
-      // 高亮像一层朱砂淡彩罩在画上：以正片叠底合成，河流与海岸线仍透出来
-      if (this.policy.highlight) {
-        ctx.globalCompositeOperation = 'multiply';
-        if (fading) composeLayer(ctx, prev.hl, v, 1 - fade);
-        composeLayer(ctx, cur.hl, v, fading ? fade : 1);
-      }
-      if (a < 1) {
-        // 把已画的清晰图层整体乘以 a
-        ctx.globalCompositeOperation = 'destination-in';
-        ctx.fillStyle = `rgba(0, 0, 0, ${a})`;
-        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-      }
-    }
-
-    // 代理纹理已含退淡与高亮；清晰图层不显示时不必相加，直接铺上去更省
-
-    if (proxy && a < 1) {
-      const weight = 1 - a;
-      const prevShare = fading && this.proxied(prev) ? 1 - fade : 0;
-      ctx.globalCompositeOperation = a > 0 || prevShare > 0 ? 'lighter' : 'source-over';
-      ctx.setTransform(v.k * v.dpr, 0, 0, v.k * v.dpr, v.x * v.dpr, v.y * v.dpr);
-      const paint = (bitmap: ImageBitmap | null, alpha: number) => {
-        if (!bitmap || alpha <= 0.002) return;
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(bitmap, 0, 0, BASE_W, BASE_H);
-      };
-      paint(prev.world, weight * prevShare);
-      paint(cur.world, weight * (1 - prevShare));
-      ctx.globalAlpha = 1;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-    }
-
-    ctx.globalCompositeOperation = 'source-over';
-    if (fading) composeLayer(ctx, prev.lab, v, this.labelAlpha * (1 - fade));
-    composeLayer(ctx, cur.lab, v, this.labelAlpha * (fading ? fade : 1));
-  }
-
+  // 特效层：悬停勾边、人物路线与战线。没有东西可画时不碰画布，免得每帧上传一整屏空像素
   private drawFx(now: number): boolean {
-    const ctx = this.fx.getContext('2d')!;
+    const active = this.hover !== null || this.painters.size > 0;
+    if (!active && !this.fxDirty) return false;
+    const ctx = this.fxCtx;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.fx.width, this.fx.height);
+    this.fxDirty = active;
     drawHover(ctx, this.view, this.hover?.path ?? null);
     let more = false;
     for (const p of this.painters) if (p(ctx, this.view, now)) more = true;
@@ -710,31 +618,29 @@ export class MapEngine {
   }
 
   private pick(screen: [number, number]): Polity | null {
-    const snap = this.current;
-    if (!snap) return null;
+    if (!this.snap) return null;
     const [bx, by] = toBase(this.view, screen);
-    const ctx = this.fx.getContext('2d')!;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.fxCtx.setTransform(1, 0, 0, 1, 0, 0);
     let best: Polity | null = null;
-    for (const p of snap.polities) {
+    for (const p of this.snap.polities) {
       if (bx < p.bbox[0] || bx > p.bbox[2] || by < p.bbox[1] || by > p.bbox[3]) continue;
-      if (ctx.isPointInPath(p.path, bx, by) && (!best || p.area < best.area)) best = p;
+      if ((!best || p.area < best.area) && this.fxCtx.isPointInPath(p.path, bx, by)) best = p;
     }
     return best;
   }
 
   private setHover(p: Polity | null, screen: [number, number]) {
     if (p === this.hover) {
-      if (p) this.events.onHover?.(p, this.current?.meta ?? null, screen);
+      if (p) this.events.onHover?.(p, this.snap?.meta ?? null, screen);
       return;
     }
     this.hover = p;
-    this.events.onHover?.(p, this.current?.meta ?? null, screen);
+    this.events.onHover?.(p, this.snap?.meta ?? null, screen);
     this.kick();
   }
 
   private handleMove = (e: PointerEvent) => {
-    if (e.buttons) return;
+    if (e.buttons || this.flight) return;
     const r = this.fx.getBoundingClientRect();
     const screen: [number, number] = [e.clientX - r.left, e.clientY - r.top];
     this.setHover(this.pick(screen), screen);

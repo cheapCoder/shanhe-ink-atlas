@@ -3,7 +3,7 @@
 import type { Lang } from '@/types';
 import type { View } from './projection';
 import type { Snapshot } from './snapshots';
-import type { ChinaSea, RiverLabel } from './basemap';
+import type { RiverLabel, SeaLabel } from './basemap';
 import { isCulture } from './render';
 
 export interface LabelSpec {
@@ -132,13 +132,12 @@ interface Sprite {
   oy: number;
 }
 
-// 标注位图缓存：同一（文字、字号、透明度、高亮、衬底）只光栅化一次，重排时直接贴图。
+// 标注位图缓存：同一（文字、字号、透明度、高亮）只光栅化一次，重排时直接贴图。
 // 毛笔字字形繁复，逐字光栅化是标注重绘的主要开销，大量字号还会挤占字形缓存
 const SPRITE_LIMIT = 600;
 const sprites = new Map<string, Sprite>();
 
-// halo：纸色衬底描边
-function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: number, y: number, halo: boolean) {
+function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: number, y: number) {
   const latin = s.font !== LABEL_FONT;
   ctx.font = `${latin && s.culture ? 'italic ' : ''}${latin ? '500 ' : ''}${s.size.toFixed(1)}px ${s.font}`;
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${s.spacing.toFixed(1)}px`;
@@ -147,19 +146,18 @@ function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: num
   const step = s.height / s.lines.length;
   s.lines.forEach((line, i) => {
     const ly = y + (i - (s.lines.length - 1) / 2) * step;
-    if (halo) {
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = `rgba(243, 236, 222, ${s.alpha * 0.8})`;
-      ctx.lineWidth = Math.max(2.5, s.size * 0.2);
-      ctx.strokeText(line, x + s.spacing / 2, ly);
-    }
+    // 纸色衬底描边
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = `rgba(243, 236, 222, ${s.alpha * 0.8})`;
+    ctx.lineWidth = Math.max(2.5, s.size * 0.2);
+    ctx.strokeText(line, x + s.spacing / 2, ly);
     ctx.fillStyle = s.lit ? `rgba(122, 30, 20, ${s.alpha})` : `rgba(24, 21, 18, ${s.alpha})`;
     ctx.fillText(line, x + s.spacing / 2, ly);
   });
 }
 
-function labelSprite(s: LabelSpec, dpr: number, halo: boolean): Sprite {
-  const key = `${s.lines.join('\n')}|${s.size}|${s.alpha}|${s.lit}|${halo}|${dpr}|${s.font.length}`;
+function labelSprite(s: LabelSpec, dpr: number): Sprite {
+  const key = `${s.lines.join('\n')}|${s.size}|${s.alpha}|${s.lit}|${dpr}|${s.font.length}`;
   const hit = sprites.get(key);
   if (hit) {
     sprites.delete(key);
@@ -172,7 +170,7 @@ function labelSprite(s: LabelSpec, dpr: number, halo: boolean): Sprite {
   const canvas = new OffscreenCanvas(Math.ceil(w * dpr), Math.ceil(h * dpr));
   const ctx = canvas.getContext('2d')!;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  paintLabel(ctx, s, w / 2, h / 2, halo);
+  paintLabel(ctx, s, w / 2, h / 2);
   const sprite = { image: canvas.transferToImageBitmap(), ox: (w / 2) * dpr, oy: (h / 2) * dpr };
   sprites.set(key, sprite);
   if (sprites.size > SPRITE_LIMIT) {
@@ -183,21 +181,20 @@ function labelSprite(s: LabelSpec, dpr: number, halo: boolean): Sprite {
   return sprite;
 }
 
-// halo：衬底描边比填充贵得多，交互中省去，静止后补上
-export function drawLabels(ctx: CanvasRenderingContext2D, specs: LabelSpec[], dpr: number, halo = true) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+// 以下几个书写函数都是生成器，每写好一条就让出一次：毛笔字光栅化较慢，
+// 由调用方按时间配额分在若干帧里写完，一次写几十条也不会占住一整帧
+export function* drawLabels(ctx: CanvasRenderingContext2D, specs: LabelSpec[], dpr: number): Generator<void> {
   for (const s of specs) {
-    const { image, ox, oy } = labelSprite(s, dpr, halo);
+    const { image, ox, oy } = labelSprite(s, dpr);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(image, Math.round(s.x * dpr - ox), Math.round(s.y * dpr - oy));
+    yield;
   }
 }
 
 // 河流名：缩放到一定程度后沿河道方向书写，等级高者先出现
-export function drawRiverLabels(ctx: CanvasRenderingContext2D, labels: RiverLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null) {
+export function* drawRiverLabels(ctx: CanvasRenderingContext2D, labels: RiverLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null): Generator<void> {
   if (view.k < 0.9) return;
-  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
   const maxRank = view.k > 3 ? 6 : view.k > 1.8 ? 4 : 2;
   const latin = lang !== 'zh';
   for (const l of labels) {
@@ -209,17 +206,21 @@ export function drawRiverLabels(ctx: CanvasRenderingContext2D, labels: RiverLabe
     if (x < 0 || y < 0 || x > view.width || y > view.height) continue;
     const size = snapSize(Math.min(17, 10 + view.k * 1.4));
     ctx.save();
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.translate(x, y);
     ctx.rotate(l.angle);
     ctx.font = `${latin ? 'italic 500 ' : ''}${size.toFixed(1)}px ${labelFont(lang)}`;
     ctx.fillStyle = 'rgba(52, 76, 86, 0.78)';
     ctx.fillText(name, 0, -size * 0.75);
     ctx.restore();
+    yield;
   }
 }
 
 // 南海诸岛地名：放大后标注
-export function drawSeaLabels(ctx: CanvasRenderingContext2D, sea: ChinaSea, view: View, lang: Lang, nameOf: (zh: string) => string | null) {
+export function* drawSeaLabels(ctx: CanvasRenderingContext2D, labels: SeaLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null): Generator<void> {
   const k = view.k;
   ctx.save();
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
@@ -230,7 +231,7 @@ export function drawSeaLabels(ctx: CanvasRenderingContext2D, sea: ChinaSea, view
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = 'rgba(243, 236, 222, 0.8)';
   ctx.fillStyle = 'rgba(31, 29, 26, 0.72)';
-  for (const l of sea.labels) {
+  for (const l of labels) {
     if (k < l.minK) continue;
     const name = nameOf(l.name);
     if (!name) continue;
@@ -241,4 +242,5 @@ export function drawSeaLabels(ctx: CanvasRenderingContext2D, sea: ChinaSea, view
     ctx.fillText(name, x, y);
   }
   ctx.restore();
+  yield;
 }

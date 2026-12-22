@@ -19,3 +19,28 @@
 .map-canvas--fx:active {
   cursor: grabbing;
 }
+
+/* 画幅叠层：各画布只改变换与透明度，由合成器贴图；交替时按权重相加，亮度恒定 */
+.map-stack,
+.map-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.map-stack.is-mixing {
+  isolation: isolate;
+}
+
+.map-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.map-stack.is-mixing .map-sheet {
+  mix-blend-mode: plus-lighter;
+}

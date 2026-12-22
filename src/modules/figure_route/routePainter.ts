@@ -116,7 +116,7 @@ const shortPlace = (s: string) => s.replace(/\s*[（(].*?[）)]/g, '').trim();
 export function makeRoutePainter(figure: Figure): FxPainter {
   const legs = routeLegs(figure);
   const stations = figure.route.map((w) => project(w.coord));
-  return (ctx, view, now) => {
+  return (ctx, view) => {
     const step = Math.min(useAtlas.getState().routeStep, figure.route.length - 1);
     const current = Math.floor(step + 1e-6);
     const family = labelFont(getLang());
@@ -199,13 +199,6 @@ export function makeRoutePainter(figure: Figure): FxPainter {
       ctx.lineWidth = 1.6;
       ctx.strokeStyle = isCurrent ? '#8c2a1e' : 'rgba(26, 22, 18, 0.85)';
       ctx.stroke();
-      if (isCurrent) {
-        const r = 8 + ((now / 70) % 14);
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(178, 58, 43, ${Math.max(0, 0.5 - (r - 8) / 28)})`;
-        ctx.stroke();
-      }
       const key = `${w.coord[0]},${w.coord[1]}`;
       if (labeled.has(key)) continue;
       labeled.add(key);
@@ -235,7 +228,8 @@ export function makeRoutePainter(figure: Figure): FxPainter {
       ctx.fillText(text, lx, ly);
     }
     ctx.restore();
-    return true;
+    // 画面只随镜头与行程变化，自身不动：由订阅者在行程推进时唤起重绘
+    return false;
   };
 }
 

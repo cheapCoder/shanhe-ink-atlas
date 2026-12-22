@@ -116,6 +116,18 @@
   will-change: transform;
 }
 
+/* 当前站点的朱色涟漪 */
+.route-head__ring {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(178, 58, 43, 0.6);
+  animation: marker-ripple 1.8s ease-out infinite;
+}
+
 .route-head > span {
   position: absolute;
   left: -37px;

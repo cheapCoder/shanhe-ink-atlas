@@ -53,8 +53,8 @@ export default function MapView() {
     );
     setMapEngine(engine);
     if (import.meta.env.DEV) Object.assign(window, { __atlas: { engine, store: useAtlas } });
-    void engine.init().then(async () => {
-      await engine.setYear(useAtlas.getState().year, true);
+    void engine.init(useAtlas.getState().year).then(() => {
+      void engine.setYear(useAtlas.getState().year);
       useAtlas.getState().setReady(true);
     });
     const unsub = useAtlas.subscribe((s, prev) => {
