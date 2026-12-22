@@ -155,6 +155,42 @@ export const KOREAN_WAR: Battle = {
 - **年表**（`src/data/chronology.ts`）：时间轴上该国的朝代或政体，依通行年表。
 - 牵涉领土、主权与族群归属的处理先在 issue 里讨论，见 README 的合规说明。
 
+## 疆域校勘
+
+各年代的政权轮廓取自 historical-basemaps，与通行史实不符之处在 `scripts/borders_fixes.mjs` 里逐条修正。一条修正写明年份、做法、中英文理由与出处，读者会在“数据说明”的校勘记里看到：
+
+```js
+{
+  year: 1100, op: 'rename', from: 'Kingdom of Sukhotai', to: 'Thai',
+  // 原数据错在哪里、史实如何；noteEn 与之对应，只用 ASCII 字符
+  note: '素可泰王国建于 1238 年；1100 年当地为泰人诸部，尚未立国。',
+  noteEn: 'The Sukhothai Kingdom was founded in 1238; ...',
+  source: zhwiki('素可泰王国'),
+}
+```
+
+| `op` | 用处 | 其他字段 |
+| --- | --- | --- |
+| `rename` | 改正错置的政权名 | `from` `to` |
+| `merge` | 被单列的一地并入所属政权 | `from` `into` |
+| `splitByLine` | 沿一条分界线（或一个方框）切成两方 | `target`，`line` 与 `side`（或 `box`），线内归 `a`、其余归 `b` |
+| `borrow` | 借另一年代的轮廓，从 `within` 境内划出；省略 `within` 时只填空白 | `from`（年份）`source_name` `name`，可加 `skip` `subject` |
+| `claimLand` / `draw` | 按示意范围补绘；前者只填空白，后者不论原先属谁 | `land` `area` `into`，可加 `subject` |
+
+写好后把条目施加到现有切片，再逐项检查：
+
+```bash
+npm run data:raw            # 只需一次：下载 Natural Earth 等原始数据
+npm run data:patch          # 只施加新写的条目，别处原样不动
+npm run data:check          # 几何是否完好
+npm run test                # 若干城市在若干年代的归属
+```
+
+- 切片里的政权名要在 `src/data/polityNames.ts` 有中英文写法；属于某国谱系的，同时登记进 `src/data/lineages.ts`。
+- 范围只是示意的，在 `note` 里说明。轮廓宁可借用相近年代的，不要凭空勾画细致的边界。
+- 改动后在 `tests/unit/borders.test.ts` 的归属表里添一行，写上年份、城市坐标与应属的政权。
+- 牵涉中国领土、边界与主权的，先开 issue 讨论。
+
 ## 核实史实
 
 ```bash

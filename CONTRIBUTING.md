@@ -29,6 +29,7 @@ Everything a reader sees is bilingual. Each text field is `{ zh, en }`, and both
 | Themed tours | `src/data/tours.ts` |
 | Per-nation chronologies (the timeline row) | `src/data/chronology.ts` |
 | Nations and civilizations | `src/data/lineages.ts` |
+| Corrections to historical borders | `scripts/borders_fixes.mjs`, applied with `npm run data:patch` (see the content guide) |
 | Interface strings | `src/locale/zh.ts`, `src/locale/en.ts` |
 | English names of polities, rivers and islands | `src/data/polityNames.ts`, `src/data/geoNames.ts` |
 
