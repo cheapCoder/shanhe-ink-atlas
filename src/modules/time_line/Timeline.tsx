@@ -39,6 +39,9 @@ function cellLabel(d: Period, width: number): string {
   return short && fits(short) ? short : '';
 }
 
+// 按下后移动超过这段距离才算拖动
+const DRAG_PX = 4;
+
 export default function Timeline() {
   const track = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{ x: number; year: number } | null>(null);
@@ -94,17 +97,29 @@ export default function Timeline() {
     return { x: clientX - r.left, year: tToYear((clientX - r.left) / r.width) };
   };
 
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('.timeline__event')) return;
+  // 按在大事的印记上，未移动算点开，移动了就是拖年份——游标停着的地方往往正有一枚印记
+  const press = useRef<{ x: number; dragging: boolean } | null>(null);
+  const drag = (e: PointerEvent<HTMLDivElement>) => {
+    press.current!.dragging = true;
     track.current!.setPointerCapture(e.pointerId);
     setPlaying(false);
     setYear(yearAt(e.clientX).year);
   };
 
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    press.current = null;
+    if (e.button !== 0) return;
+    press.current = { x: e.clientX, dragging: false };
+    if (!(e.target as HTMLElement).closest('.timeline__event')) drag(e);
+  };
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const h = yearAt(e.clientX);
     setHover(h);
-    if (e.buttons === 1 && track.current!.hasPointerCapture(e.pointerId)) setYear(h.year);
+    const p = press.current;
+    if (e.buttons !== 1 || !p) return;
+    if (p.dragging) setYear(h.year);
+    else if (Math.abs(e.clientX - p.x) > DRAG_PX) drag(e);
   };
 
   return (
@@ -133,7 +148,7 @@ export default function Timeline() {
         <ChronoPicker lane />
       </div>
 
-      <div className="timeline__track" ref={track} onPointerDown={onDown} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+      <div className="timeline__track" ref={track} onPointerDown={onDown} onPointerMove={onMove} onPointerLeave={() => setHover(null)} onClickCapture={(e) => press.current?.dragging && e.stopPropagation()}>
         {WORLD_ERAS.map((era) => (
           <div key={era.from} className="timeline__era" style={{ left: pct(era.from), width: `calc(${pct(era.to)} - ${pct(era.from)})`, background: era.tint }}>
             <span>{tx(era.name)}</span>
@@ -163,6 +178,8 @@ export default function Timeline() {
             style={{ left: pct(e.year) }}
             title={`${formatYear(e.year)} · ${tx(e.title)}`}
             aria-label={`${formatYear(e.year)} ${tx(e.title)}`}
+            // 印记有数百枚，键盘用左右键逐则翻看，不必一一经过
+            tabIndex={-1}
             onClick={() => presentEvent(e, false)}
           />
         ))}

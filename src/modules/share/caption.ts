@@ -18,7 +18,7 @@ import { makeBattlePainter } from '@/modules/battle_map/battlePainter';
 import { phaseFocus } from '@/modules/battle_map/geometry';
 import { areaSeries, lineageSpan } from '@/modules/territory/lineage';
 import { yearToT } from '@/modules/time_line/timeScale';
-import { formatArea, formatDated, formatRange, formatYear, formatYearShort } from '@/utils/year';
+import { formatArea, formatDated, formatLife, formatRange, formatWhen, formatYear, formatYearShort } from '@/utils/year';
 import type { Link } from './urlState';
 
 export interface Caption {
@@ -43,11 +43,11 @@ const text = (x: Text | undefined) => (x ? tx(x) : '');
 const ofEvent = (e: HistoryEvent): Caption => ({
   glyph: t(CATEGORY_BY_ID.get(e.category)!.glyph),
   title: tx(e.title),
-  line: join(e.date ? formatDated(e.year, e.date) : formatRange(e.year, e.endYear), tx(e.place)),
+  line: join(formatWhen(e), tx(e.place)),
   body: text(e.summary),
 });
 
-const ofFigure = (f: Figure): Caption => ({ glyph: t('find_glyph_figure'), title: tx(f.name), line: join(formatRange(f.birth, f.death), tx(f.title)), body: text(f.summary) });
+const ofFigure = (f: Figure): Caption => ({ glyph: t('find_glyph_figure'), title: tx(f.name), line: join(formatLife(f), tx(f.title)), body: text(f.summary) });
 
 // 链接所指的条目：展卷之前先告诉读者将去往哪里
 export function captionOf(link: Readonly<Link>): Caption | null {

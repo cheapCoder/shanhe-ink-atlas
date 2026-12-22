@@ -3,7 +3,7 @@ import type { HistoryEvent } from '@/types';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { eventMedia, figureMedia, imageUrl, thumbUrl } from '@/data/media';
-import { formatDated, formatRange } from '@/utils/year';
+import { formatWhen } from '@/utils/year';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { goFigure } from '@/modules/figure_route/goFigure';
 import { presentEvent } from '@/modules/playback/usePlayback';
@@ -13,11 +13,6 @@ import Meanwhile from './Meanwhile';
 import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
 import './detailPanel.css';
-
-function dateLine(e: HistoryEvent) {
-  const when = e.endYear ? formatRange(e.year, e.endYear) : formatDated(e.year, e.date);
-  return `${e.approx ? t('year_approx') : ''}${when}`;
-}
 
 // 大事详情：纪年地点、配图（没有配图时用动画题图）、讲解、相关人物、同一时期的世界与参考资料
 export default function EventCard({ event }: { event: HistoryEvent }) {
@@ -50,7 +45,7 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
       </header>
       <p className="panel-meta">
         <span>
-          {t('panel_time')} <b>{dateLine(event)}</b>
+          {t('panel_time')} <b>{formatWhen(event)}</b>
         </span>
         <span>
           {t('panel_place')} <b>{tx(event.place)}</b>

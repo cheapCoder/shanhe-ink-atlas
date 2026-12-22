@@ -21,6 +21,8 @@ function Sheet() {
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef(document.activeElement as HTMLElement | null);
   const link = useMemo(shareUrl, []);
+  const [shown, setShown] = useState(link);
+  const box = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setPlaying(false);
@@ -50,20 +52,26 @@ function Sheet() {
   }, []);
 
   const copy = async (what: 'link' | 'embed') => {
+    const text = what === 'link' ? link : embedCode(link, `${currentScene().title} · ${t('app_title')}`);
     try {
-      await navigator.clipboard.writeText(what === 'link' ? link : embedCode(link, `${currentScene().title} · ${t('app_title')}`));
-      setCopied(what);
-      window.setTimeout(() => setCopied(null), 1800);
+      await navigator.clipboard.writeText(text);
     } catch {
-      // 剪贴板不可用时，下方的链接可以手动选取
+      // 不许写剪贴板时（非 HTTPS、应用内浏览器），把文字放进下方的框里选中，改用旧接口；再不行读者可以自己复制
+      setShown(text);
+      await new Promise(requestAnimationFrame);
+      box.current?.focus();
+      box.current?.select();
+      if (!document.execCommand('copy')) return;
     }
+    setCopied(what);
+    window.setTimeout(() => setCopied(null), 1800);
   };
   const ready = typeof card === 'object' ? card : null;
   const canSend = ready !== null && !!navigator.canShare?.({ files: [ready.file] });
 
   return (
     <div className="share" onPointerDown={(e) => e.target === e.currentTarget && setShareOpen(false)}>
-      <div className="share__sheet" role="dialog" aria-modal="true" aria-label={t('share_title')} onKeyDown={(e) => e.key === 'Escape' && setShareOpen(false)}>
+      <div className="share__sheet" role="dialog" aria-modal="true" aria-label={t('share_title')} tabIndex={-1} onKeyDown={(e) => e.key === 'Escape' && setShareOpen(false)}>
         <div className="share__card" aria-live="polite">
           {ready ? <img src={ready.url} alt={t('share_title')} /> : <p className={card === 'painting' ? 'is-painting' : ''}>{t(card === 'failed' ? 'share_failed' : 'share_painting')}</p>}
         </div>
@@ -90,7 +98,7 @@ function Sheet() {
           <button className="ink-button ink-button--ghost" onClick={() => void copy('embed')}>
             {copied === 'embed' ? `✓ ${t('share_embed_copied')}` : t('share_embed')}
           </button>
-          <input className="share__link latin" readOnly value={link} aria-label={t('share_copy')} onFocus={(e) => e.target.select()} />
+          <input ref={box} className="share__link latin" readOnly value={shown} aria-label={t('share_copy')} onFocus={(e) => e.target.select()} />
         </div>
         <button ref={close} className="scroll-panel__close share__close" aria-label={t('share_close')} onClick={() => setShareOpen(false)}>
           ×

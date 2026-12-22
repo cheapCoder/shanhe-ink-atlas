@@ -32,6 +32,21 @@ describe('检索', () => {
     expect(keys('tang').some((k) => k.startsWith('l:china:'))).toBe(true);
   });
 
+  it('认得朝代的习惯叫法', () => {
+    const nations = (q: string) => search(q).filter((h) => h.group === 'find_nations').map((h) => h.title);
+    for (const [q, name] of [['唐朝', '唐'], ['秦朝', '秦'], ['大清', '清'], ['元代', '元'], ['汉朝', '西汉'], ['宋朝', '南宋'], ['明朝', '明']]) expect(nations(q)).toContain(name);
+    expect(nations('明朝').some((x) => x.includes('文明'))).toBe(false);
+    expect(nations('古代')).toEqual([]);
+  });
+
+  it('西文简称与拆开的词也找得到，短词不从字中间匹配', () => {
+    expect(keys('usa')[0]).toBe('l:usa');
+    expect(keys('uk')[0]).toBe('l:britain');
+    expect(keys('uk').some((k) => k.includes('timbuktu'))).toBe(false);
+    expect(keys('WWII')).toContain('e:world-war-two');
+    expect(keys('battle stalingrad')).toContain('e:battle-of-stalingrad');
+  });
+
   it('地名能找到到过那里的人', () => {
     expect(keys('撒马尔罕').some((k) => k.startsWith('w:'))).toBe(true);
   });

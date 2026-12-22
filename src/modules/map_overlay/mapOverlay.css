@@ -314,3 +314,10 @@
     max-width: 150px;
   }
 }
+
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
+  .app:not(.app--embed):has(.scroll-panel) .map-controls {
+    right: calc(56% + 6px);
+    bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+  }
+}

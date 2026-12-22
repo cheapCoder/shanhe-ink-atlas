@@ -80,6 +80,22 @@ export function startRoute(routeId: string) {
   }
 }
 
+// 放大看图等时候让导览原地等着，返回的函数恢复原状：停驻的接着计时，行进中的接着走
+export function holdStill(): () => void {
+  const s = useAtlas.getState();
+  if (!s.playing) return () => undefined;
+  if (s.holdUntil === null) {
+    s.setPlaying(false);
+    return () => useAtlas.getState().setPlaying(true);
+  }
+  const left = s.holdUntil - performance.now();
+  useAtlas.setState({ holdUntil: Infinity });
+  return () => {
+    const { playing, holdUntil } = useAtlas.getState();
+    if (playing && holdUntil === Infinity) useAtlas.setState({ holdUntil: performance.now() + Math.max(left, 1500) });
+  };
+}
+
 // 路线上与当前画面相邻的一站
 function neighbour(s: State, dir: 1 | -1): HistoryEvent | undefined {
   const { stops } = currentPlan();

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '@/locale';
 import type { MediaInfo } from '@/types';
 import { imageUrl } from '@/data/media';
+import { useAtlas } from '@/store/useAtlas';
+import { holdStill } from '@/modules/playback/usePlayback';
 import ImageCredit from './ImageCredit';
 
 interface Props {
@@ -17,7 +19,15 @@ export default function MediaFigure({ media, alt, className = '' }: Props) {
   const img = imageUrl(media);
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
+    if (!open) return;
+    dialog.current?.showModal();
+    const panel = dialog.current?.closest('.scroll-panel');
+    const resume = holdStill();
+    return () => {
+      resume();
+      // 大图盖住面板期间，鼠标移出面板收不到通知；合上后按鼠标此刻的位置重定要不要顺延
+      window.setTimeout(() => useAtlas.getState().setHoldPaused(matchMedia('(hover: hover)').matches && !!panel?.matches(':hover')), 50);
+    };
   }, [open]);
 
   if (!img) return null;

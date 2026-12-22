@@ -36,19 +36,61 @@ export const fold = (s: string) =>
     .toLowerCase()
     .trim();
 
-// 匹配得分：整名 > 词首 > 名中 > 别的字段；不匹配为 0
+// 通行的简称 → 站内的写法
+const ALIASES: Record<string, string> = {
+  usa: 'united states',
+  us: 'united states',
+  america: 'united states',
+  uk: 'britain',
+  england: 'britain',
+  ussr: '苏联',
+  prc: '中华人民共和国',
+  wwi: '第一次世界大战',
+  ww1: '第一次世界大战',
+  一战: '第一次世界大战',
+  wwii: '第二次世界大战',
+  ww2: '第二次世界大战',
+  二战: '第二次世界大战',
+};
+
+const LATIN = /^[a-z0-9 .'-]+$/;
+
+// 一个词在一段文字里的位置：1 整段即是，0.8 开头，0.7 词首，0.6 词中；没有为 0。
+// 三个字母以内的西文词只认词首，免得 uk 找出 Timbuktu
+function place(s: string, q: string): number {
+  if (s === q) return 1;
+  if (s.startsWith(q)) return 0.8;
+  const latin = LATIN.test(q);
+  for (let i = s.indexOf(q); i > 0; i = s.indexOf(q, i + 1)) {
+    if (/[^a-z0-9]/.test(s[i - 1])) return 0.7;
+    if (!latin || q.length > 3) return 0.6;
+  }
+  return 0;
+}
+
+// 几个西文词可以不相连、不按次序，但每个都要以词首出现
+function everyWord(s: string, q: string): boolean {
+  const words = LATIN.test(q) ? q.split(/\s+/) : [];
+  return words.length > 1 && words.every((w) => place(s, w) >= 0.7);
+}
+
+// 匹配得分：整名 > 名首 > 词首 > 名中 > 各词俱在 > 别的字段；不匹配为 0
 function score(q: string, names: Text[], others: Text[] = []): number {
   let best = 0;
-  for (const name of names) {
-    for (const s of [fold(name.zh), fold(name.en)]) {
-      if (s === q) best = Math.max(best, 100);
-      else if (s.startsWith(q)) best = Math.max(best, 80);
-      else if (s.includes(` ${q}`)) best = Math.max(best, 70);
-      else if (s.includes(q)) best = Math.max(best, 60);
-    }
+  for (const word of ALIASES[q] ? [q, ALIASES[q]] : [q]) {
+    for (const s of names.flatMap((n) => [fold(n.zh), fold(n.en)])) best = Math.max(best, place(s, word) * 100 || (everyWord(s, word) ? 55 : 0));
+    if (!best && others.flatMap((o) => [fold(o.zh), fold(o.en)]).some((s) => place(s, word) || everyWord(s, word))) best = 30;
   }
-  if (!best && others.some((o) => fold(o.zh).includes(q) || fold(o.en).includes(q))) best = 30;
   return best;
+}
+
+// 朝代的习惯叫法：唐朝、明代、大宋 → 唐、明、北宋与南宋
+function dynastyScore(q: string, label: Text): number {
+  const n = score(q, [label]);
+  const bare = q.match(/^大?([^古近现当时年后]{1,3}?)(?:王朝|朝|代)$/)?.[1] ?? q.match(/^大([^朝代]{1,2})$/)?.[1];
+  if (n || !bare) return n;
+  if (label.zh === bare) return 95;
+  return new RegExp(`(^|[东西南北前后·、与])${bare}($|[·、与（])`).test(label.zh) ? 75 : 0;
 }
 
 // “前221”“公元前221年”“221 BC”“1492”“AD 79” → 年份
@@ -126,8 +168,9 @@ export function search(raw: string): Hit[] {
     if (n) nations.push({ n, hit: { key: `l:${l.id}`, group: 'find_nations', glyph: t('find_glyph_nation'), title: tx(l.name), meta: formatRange(l.members[0].from, l.members[l.members.length - 1].to), go: () => goLineage(l.id) } });
     const seen = new Set<string>();
     for (const m of l.members) {
-      const k = score(q, [m.label]);
-      if (!k || seen.has(m.label.en)) continue;
+      const k = dynastyScore(q, m.label);
+      // 与国名同名的一代不重复列出
+      if (!k || seen.has(m.label.en) || (n && m.label.en === l.name.en)) continue;
       seen.add(m.label.en);
       nations.push({ n: k - 5, hit: { key: `l:${l.id}:${m.from}`, group: 'find_nations', glyph: t('find_glyph_nation'), title: tx(m.label), meta: `${tx(l.name)} · ${formatYear(m.from)}`, go: () => goLineage(l.id, m.from) } });
     }

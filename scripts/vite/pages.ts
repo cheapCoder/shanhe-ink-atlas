@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
 import type { Lang, MediaInfo, Text } from '../../src/types.ts';
 import type { EntryKind } from '../../src/utils/permalink.ts';
+import { approxText, rangeText, yearText } from '../../src/utils/yearText.ts';
 import { zh } from '../../src/locale/zh.ts';
 import { en } from '../../src/locale/en.ts';
 
@@ -25,9 +26,6 @@ interface Entry {
 
 const both = (fn: (l: Lang) => string): Text => ({ zh: fn('zh'), en: fn('en') });
 
-const year = (y: number, l: Lang) => (l === 'zh' ? (y < 0 ? `公元前${-y}年` : `${y}年`) : y < 0 ? `${-y} BCE` : y < 1000 ? `${y} CE` : `${y}`);
-const span = (a: number, b: number | undefined, l: Lang) => (b === undefined || b === a ? year(a, l) : l === 'zh' ? `${year(a, l).replace(/年$/, '')}—${year(b, l)}` : `${year(a, l)} – ${year(b, l)}`);
-
 async function collect(): Promise<Entry[]> {
   const [{ EVENTS, EVENT_BY_ID }, { FIGURES }, { BATTLES }, { LINEAGES }, { TOURS }] = await Promise.all([
     import('../../src/data/events/index.ts'),
@@ -38,14 +36,14 @@ async function collect(): Promise<Entry[]> {
   ]);
   const media = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/data/generated/media.json'), 'utf8')) as Record<'events' | 'figures' | 'topics', Record<string, MediaInfo>>;
   return [
-    ...EVENTS.map((e): Entry => ({ kind: 'event', id: e.id, title: e.title, line: both((l) => `${span(e.year, e.endYear, l)} · ${e.place[l]}`), body: e.summary, image: media.events[e.id]?.image })),
-    ...FIGURES.map((f): Entry => ({ kind: 'figure', id: f.id, title: f.name, line: both((l) => `${span(f.birth, f.death, l)} · ${f.title[l]}`), body: f.summary, image: media.figures[f.id]?.image })),
-    ...BATTLES.map((b): Entry => ({ kind: 'battle', id: b.id, title: b.name, line: both((l) => `${span(b.from, b.to, l)} · ${b.place[l]}`), body: b.summary, image: media.topics[b.wiki.en]?.image })),
+    ...EVENTS.map((e): Entry => ({ kind: 'event', id: e.id, title: e.title, line: both((l) => `${approxText(e.approx, l)}${rangeText(e.year, e.endYear, l)} · ${e.place[l]}`), body: e.summary, image: media.events[e.id]?.image })),
+    ...FIGURES.map((f): Entry => ({ kind: 'figure', id: f.id, title: f.name, line: both((l) => `${approxText(f.approx, l)}${rangeText(f.birth, f.death, l)} · ${f.title[l]}`), body: f.summary, image: media.figures[f.id]?.image })),
+    ...BATTLES.map((b): Entry => ({ kind: 'battle', id: b.id, title: b.name, line: both((l) => `${rangeText(b.from, b.to, l)} · ${b.place[l]}`), body: b.summary, image: media.topics[b.wiki.en]?.image })),
     ...LINEAGES.map((n): Entry => ({
       kind: 'nation',
       id: n.id,
       title: both((l) => (l === 'zh' ? `${n.name.zh}：历代疆域` : `${n.name.en}: borders through the ages`)),
-      line: both((l) => `${year(n.members[0].from, l)} — ${n.members[n.members.length - 1].to >= 2000 ? UI[l].country_now : year(n.members[n.members.length - 1].to, l)}`),
+      line: both((l) => `${yearText(n.members[0].from, l)} — ${n.members[n.members.length - 1].to >= 2000 ? UI[l].country_now : yearText(n.members[n.members.length - 1].to, l)}`),
       body: both((l) => [...new Set(n.members.map((m) => m.label[l]))].join(l === 'zh' ? '、' : ', ') + (n.note ? `${l === 'zh' ? '。' : '. '}${n.note[l]}` : '')),
     })),
     ...TOURS.map((r): Entry => ({ kind: 'tour', id: r.id, title: r.name, line: r.note, body: both((l) => r.events.map((id) => EVENT_BY_ID.get(id)?.title[l]).filter(Boolean).join(l === 'zh' ? '、' : ', ')), image: media.events[r.events[0]]?.image })),

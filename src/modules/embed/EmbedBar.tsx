@@ -47,6 +47,9 @@ export default function EmbedBar() {
         target="_blank"
         rel="noopener"
         title={t('embed_open')}
+        // 中键、右键与回车打开的，也要是眼前的画面
+        onPointerDown={(e) => (e.currentTarget.href = shareUrl())}
+        onFocus={(e) => (e.currentTarget.href = shareUrl())}
         onClick={(e) => {
           e.currentTarget.href = shareUrl();
           useAtlas.getState().setPlaying(false);

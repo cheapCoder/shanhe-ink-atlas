@@ -205,7 +205,12 @@ export async function recordFilm(canvas: HTMLCanvasElement, lineage: Lineage, po
     for (let i = 0; i < points.length && !signal.aborted; i++) {
       const last = i === points.length - 1;
       let upcoming: HTMLCanvasElement | null | undefined = last ? null : undefined;
-      if (!last) void shot(i + 1).then((c) => (upcoming = c));
+      // 取不到下一幅时以空画面收场，不让放映一直等下去
+      if (!last)
+        void shot(i + 1).then(
+          (c) => (upcoming = c),
+          () => (upcoming = null),
+        );
       await play((elapsed) => {
         paintFrame(ctx, stage, i, stage.from ? ease(Math.min(1, elapsed / FADE_MS)) : 1);
         return elapsed < (last ? LAST_MS : hold) || upcoming === undefined;

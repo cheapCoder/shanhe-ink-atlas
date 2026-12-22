@@ -48,6 +48,7 @@ export default function FilmSheet({ lineage, points, onClose }: { lineage: Linea
         role="dialog"
         aria-modal="true"
         aria-label={t('film_title')}
+        tabIndex={-1}
         onKeyDown={(e) => {
           e.stopPropagation();
           if (e.key === 'Escape') onClose();

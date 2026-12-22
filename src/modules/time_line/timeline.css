@@ -48,6 +48,7 @@
 
 .timeline__speeds {
   display: flex;
+  flex: none;
   border: 1px solid rgba(70, 58, 44, 0.35);
   border-radius: 2px;
   overflow: hidden;
@@ -268,6 +269,8 @@
   font-family: var(--font-latin);
   font-size: 13px;
   white-space: nowrap;
+  pointer-events: auto;
+  cursor: ew-resize;
 }
 
 .timeline__hover {

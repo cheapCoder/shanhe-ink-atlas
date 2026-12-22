@@ -254,9 +254,7 @@
 
 .battle-site__card {
   position: absolute;
-  left: 18px;
   top: -14px;
-  width: 230px;
   padding: 8px 11px 10px;
   pointer-events: auto;
   font-size: 12.5px;
@@ -269,9 +267,8 @@
   z-index: 2;
 }
 
-.battle-site.is-card-flip .battle-site__card {
-  left: auto;
-  right: 18px;
+.battle-site__card.is-below {
+  top: 18px;
 }
 
 .battle-site__card b {

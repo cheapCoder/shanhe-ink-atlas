@@ -42,8 +42,14 @@
   font-size: 14px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .film__screen {
-    width: min(300px, 74vw, calc((100dvh - 300px) * 0.8));
+    width: min(300px, 74vw, max(180px, calc((100dvh - 300px) * 0.8)));
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .film__screen {
+    width: calc((100dvh - 48px) * 0.8);
   }
 }

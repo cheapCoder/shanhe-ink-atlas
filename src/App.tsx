@@ -1,6 +1,7 @@
-import { Fragment, Suspense, lazy, useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import MapView from '@/modules/map_view/MapView';
 import InkDefs from '@/modules/common/InkDefs';
+import { lazyPart } from '@/modules/common/lazyPart';
 import TitleSeal from '@/modules/title_bar/TitleSeal';
 import YearBanner from '@/modules/title_bar/YearBanner';
 import ModeTabs from '@/modules/title_bar/ModeTabs';
@@ -25,11 +26,11 @@ import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
 import { useUrlState } from '@/modules/share/urlState';
 import { useDocTitle } from '@/modules/share/useDocTitle';
 import { useAmbience } from '@/modules/sound/useAmbience';
-import { useQuiz } from '@/modules/quiz/useQuiz';
+import { leaveQuiz, useQuiz } from '@/modules/quiz/useQuiz';
 import EmbedBar from '@/modules/embed/EmbedBar';
 import { EMBED } from '@/modules/embed/embed';
 
-const QuizPanel = lazy(() => import('@/modules/quiz/QuizPanel'));
+const QuizPanel = lazyPart(() => import('@/modules/quiz/QuizPanel'));
 
 export default function App() {
   const lang = useLocale((s) => s.lang);
@@ -60,9 +61,7 @@ export default function App() {
         {EMBED ? <EmbedBar /> : <TitleSeal />}
         {/* “识年”答题时收起一切会透露年份的界面 */}
         {quiz ? (
-          <Suspense>
-            <QuizPanel />
-          </Suspense>
+          <QuizPanel onGiveUp={() => leaveQuiz()} />
         ) : (
           <>
             <YearBanner />

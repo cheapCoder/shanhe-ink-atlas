@@ -1,6 +1,7 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { getLang, t, tx } from '@/locale';
 import type { Lineage } from '@/types';
+import { lazyPart } from '@/modules/common/lazyPart';
 import { useAtlas } from '@/store/useAtlas';
 import { formatArea, formatYear } from '@/utils/year';
 import { useEngine, useSnapshotMeta } from '@/modules/map_view/useMapState';
@@ -8,7 +9,7 @@ import AreaChart from './AreaChart';
 import { areaSeries } from './lineage';
 import './territory.css';
 
-const FilmSheet = lazy(() => import('@/modules/film/FilmSheet'));
+const FilmSheet = lazyPart(() => import('@/modules/film/FilmSheet'));
 // 浏览器能否录制画布；不能时不显示入口
 const CAN_FILM = typeof MediaRecorder !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype;
 
@@ -69,9 +70,7 @@ export default function CountryCard({ lineage }: { lineage: Lineage }) {
         )}
       </div>
       {filming && (
-        <Suspense>
-          <FilmSheet lineage={lineage} points={points} onClose={() => setFilming(false)} />
-        </Suspense>
+        <FilmSheet lineage={lineage} points={points} onClose={() => setFilming(false)} onGiveUp={() => setFilming(false)} />
       )}
 
       <ol className="country-card__periods">

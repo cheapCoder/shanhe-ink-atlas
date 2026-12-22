@@ -4,6 +4,9 @@ import { useAtlas } from '@/store/useAtlas';
 import { search, suggestions, type Hit } from './search';
 import './finder.css';
 
+// 输入法正在处理的按键。Safari 先结束选字再发出这次回车，只能凭键码认出
+const IME_KEY = 229;
+
 // 检索框：一卷横幅自上垂下，边写边找；上下键选择，回车前往
 export default function Finder() {
   const open = useAtlas((s) => s.finderOpen);
@@ -38,7 +41,7 @@ function Sheet() {
   };
   const onKey = (e: KeyboardEvent) => {
     // 输入法选字时的回车与方向键不算
-    if (e.nativeEvent.isComposing) return;
+    if (e.nativeEvent.isComposing || e.keyCode === IME_KEY) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       setAt((i) => (hits.length ? (i + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length : 0));
@@ -53,7 +56,7 @@ function Sheet() {
 
   return (
     <div className="finder" onPointerDown={(e) => e.target === e.currentTarget && setFinderOpen(false)}>
-      <div className="finder__sheet" role="dialog" aria-modal="true" aria-label={t('find_title')} onKeyDown={onKey}>
+      <div className="finder__sheet" role="dialog" aria-modal="true" aria-label={t('find_title')} tabIndex={-1} onKeyDown={onKey} onFocus={(e) => e.target === e.currentTarget && input.current?.focus()}>
         <div className="finder__bar">
           <span className="seal finder__seal">{t('find_glyph')}</span>
           <input

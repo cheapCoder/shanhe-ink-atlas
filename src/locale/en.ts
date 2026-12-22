@@ -10,6 +10,7 @@ export const en: Record<LocaleKey, string> = {
   app_loading: 'Grinding ink',
   app_failed: 'The map could not be loaded. Please check your connection.',
   app_retry: 'Retry',
+  part_failed: 'This page could not be loaded. Please check your connection.',
   app_seal: '千秋',
   app_stats: '{s} border snapshots · {e} events · {f} lives · {w} stops along the way · {b} wars',
   app_hint: 'Press Enter to start the guided tour. Pause, drag the timeline or switch modes at any time.',

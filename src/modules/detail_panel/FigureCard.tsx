@@ -4,7 +4,7 @@ import type { Figure, Waypoint } from '@/types';
 import { scrollWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { figureMedia, imageUrl, waypointMedia, wikiLinks } from '@/data/media';
-import { formatRange, formatYearShort } from '@/utils/year';
+import { formatLife, formatYearShort } from '@/utils/year';
 import { frameLeg, presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import MediaFigure from './MediaFigure';
@@ -82,7 +82,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
       </header>
       <p className="panel-meta">
         <span>
-          {t('figure_life')} <b>{`${figure.approx ? t('year_approx') : ''}${formatRange(figure.birth, figure.death)}`}</b>
+          {t('figure_life')} <b>{formatLife(figure)}</b>
         </span>
         <span>
           {t('figure_identity')} <b>{tx(figure.title)}</b>

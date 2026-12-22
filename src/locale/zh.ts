@@ -9,6 +9,7 @@ export const zh = {
   app_loading: '研墨中',
   app_failed: '地图没有取到，请看看网络是否通畅',
   app_retry: '重试',
+  part_failed: '这一页没有取到，请看看网络是否通畅',
   app_seal: '千秋',
   app_stats: '疆域切片 {s} 幅 · 大事 {e} 则 · 人物 {f} 位 · 行迹 {w} 站 · 战役 {b} 场',
   app_hint: '点击“展卷”开始自动导览，可随时暂停、拖动时间轴或切换模式',
