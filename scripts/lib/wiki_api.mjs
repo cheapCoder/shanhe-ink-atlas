@@ -52,7 +52,7 @@ export async function getJson(url, { force = false } = {}) {
       if (res.status === 429 || res.status >= 500) return { wait: Math.min(65000, Number(res.headers.get('retry-after')) * 1000 || 4000 * 1.6 ** attempt) };
       if (!res.ok) throw new Error(`${res.status} ${url.slice(0, 200)}`);
       const data = await res.json();
-      if (data.error?.code === 'maxlag' || data.error?.code === 'ratelimited') return { wait: 6000 };
+      if (['maxlag', 'ratelimited', 'cirrussearch-too-busy-error'].includes(data.error?.code)) return { wait: 6000 };
       if (data.error) throw new Error(`${data.error.code}: ${data.error.info}`);
       fs.writeFileSync(file, JSON.stringify(data));
       await sleep(GAP_MS);

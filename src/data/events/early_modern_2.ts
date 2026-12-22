@@ -34,8 +34,8 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '佛罗伦萨领主广场', en: 'Piazza della Signoria, Florence' },
     coord: [11.256, 43.7695], category: 'culture', sprite: 'temple', importance: 2,
     summary: {
-      zh: '1501年，26岁的米开朗基罗接下一块被前人凿过、搁置数十年的巨型大理石，三年后将其雕成5.17米高的《大卫》。雕像由约40人花了四天，从作坊运到不远处的领主广场，1504年9月8日揭幕。佛罗伦萨人把这位迎战巨人的少年视为共和国自由的象征，它也成为文艺复兴雕塑的代表作。',
-      en: 'In 1501 the 26-year-old Michelangelo took on a huge block of marble that earlier sculptors had begun and left idle for decades. Three years later it had become David, 5.17 metres tall. Some 40 men needed four days to haul the statue the short distance from the workshop to the Piazza della Signoria, where it was unveiled on 8 September 1504. Florentines saw in the youth who faced a giant a symbol of their republic\'s liberty, and it remains the emblem of Renaissance sculpture.',
+      zh: '1501年，26岁的米开朗基罗接下一块被前人凿过、搁置数十年的巨型大理石，三年后将其雕成5.17米高的《大卫》。雕像由四十多人花了四天，从作坊运到不远处的领主广场，1504年9月8日揭幕。佛罗伦萨人把这位迎战巨人的少年视为共和国自由的象征，它也成为文艺复兴雕塑的代表作。',
+      en: 'In 1501 the 26-year-old Michelangelo took on a huge block of marble that earlier sculptors had begun and left idle for decades. Three years later it had become David, 5.17 metres tall. More than 40 men needed four days to haul the statue the short distance from the workshop to the Piazza della Signoria, where it was unveiled on 8 September 1504. Florentines saw in the youth who faced a giant a symbol of their republic\'s liberty, and it remains the emblem of Renaissance sculpture.',
     },
     lineage: 'italy', zoom: 5, wiki: { zh: '大衛像', en: 'David (Michelangelo)' },
   },
@@ -71,8 +71,8 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '斯特兰奈斯', en: 'Strängnäs, Sweden' },
     coord: [17.033, 59.367], category: 'politics', sprite: 'crown', importance: 1,
     summary: {
-      zh: '1520年11月，丹麦国王克里斯蒂安二世在斯德哥尔摩处死八十余名瑞典贵族和教士，古斯塔夫·瓦萨的父亲也在其中。古斯塔夫逃往达拉纳，率农民起兵，相传他曾滑雪穿越林海，今日90公里的瓦萨滑雪赛即由此得名。1523年6月6日他当选国王，瑞典脱离卡尔马联盟而独立，这一天后来成为瑞典国庆日。',
-      en: 'In November 1520 Christian II of Denmark had more than 80 Swedish nobles and churchmen executed in Stockholm, among them Gustav Vasa\'s father. Gustav fled to Dalarna and raised the peasants in revolt; according to tradition he escaped through the forests on skis, a flight commemorated by the 90-kilometre Vasaloppet race. On 6 June 1523 he was elected king and Sweden left the Kalmar Union for good. The date is now Sweden\'s National Day.',
+      zh: '1520年11月，丹麦国王克里斯蒂安二世在斯德哥尔摩处死八十余名瑞典贵族、教士和市民，古斯塔夫·瓦萨的父亲也在其中。古斯塔夫逃往达拉纳，率农民起兵，相传他曾滑雪穿越林海，今日90公里的瓦萨滑雪赛即由此得名。1523年6月6日他当选国王，瑞典脱离卡尔马联盟而独立，这一天后来成为瑞典国庆日。',
+      en: 'In November 1520 Christian II of Denmark had more than 80 Swedish nobles, churchmen and townsmen executed in Stockholm, among them Gustav Vasa\'s father. Gustav fled to Dalarna and raised the peasants in revolt; according to tradition he escaped through the forests on skis, a flight commemorated by the 90-kilometre Vasaloppet race. On 6 June 1523 he was elected king and Sweden left the Kalmar Union for good. The date is now Sweden\'s National Day.',
     },
     lineage: 'sweden', zoom: 4.5, wiki: { zh: '古斯塔夫·瓦萨', en: 'Gustav Vasa' },
   },
@@ -169,8 +169,8 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '海牙', en: 'The Hague' },
     coord: [4.313, 52.08], category: 'politics', sprite: 'flag', importance: 2,
     summary: {
-      zh: '西班牙国王腓力二世对尼德兰课以重税、镇压新教，激起1568年开始的荷兰起义。1581年7月26日，北方各省在海牙签署《誓绝法案》，宣布君主若压迫臣民、侵犯其固有权利，臣民便可弃绝之，腓力二世因此丧失统治权。这实为荷兰的独立宣言。战事断续延续到1648年，西班牙才正式承认荷兰共和国独立。',
-      en: 'Heavy taxation and the persecution of Protestants under Philip II of Spain provoked the Dutch Revolt, which began in 1568. On 26 July 1581 the northern provinces signed the Act of Abjuration at The Hague, declaring that a prince who oppressed his subjects and violated their ancient rights could be forsaken, and that Philip had therefore forfeited his rule. It was in effect a Dutch declaration of independence. War continued on and off until 1648, when Spain formally recognised the Dutch Republic.',
+      zh: '西班牙国王腓力二世对尼德兰课以重税、镇压新教，激起1568年开始的荷兰起义。1581年7月26日，起义各省在海牙签署《誓绝法案》，宣布君主若压迫臣民、侵犯其固有权利，臣民便可弃绝之，腓力二世因此丧失统治权。这实为荷兰的独立宣言。战事断续延续到1648年，西班牙才正式承认荷兰共和国独立。',
+      en: 'Heavy taxation and the persecution of Protestants under Philip II of Spain provoked the Dutch Revolt, which began in 1568. On 26 July 1581 the rebellious provinces signed the Act of Abjuration at The Hague, declaring that a prince who oppressed his subjects and violated their ancient rights could be forsaken, and that Philip had therefore forfeited his rule. It was in effect a Dutch declaration of independence. War continued on and off until 1648, when Spain formally recognised the Dutch Republic.',
     },
     lineage: 'netherlands', zoom: 5, wiki: { zh: '荷兰独立宣言', en: 'Act of Abjuration' },
   },
@@ -255,8 +255,8 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '阿姆斯特丹', en: 'Amsterdam' },
     coord: [4.893, 52.371], category: 'economy', sprite: 'steam', importance: 3,
     summary: {
-      zh: '1602年荷兰东印度公司向公众招股，股票可以转手，买卖日渐频繁。1611年，建筑师亨德里克·德·凯泽设计的交易所在阿姆斯特丹启用，商人聚集在露天庭院里买卖货物与股票，远期交易、期权、卖空等手法陆续出现。阿姆斯特丹由此成为17世纪的欧洲金融中心，这里通常被视为世界上第一个现代证券交易所。',
-      en: 'When the Dutch East India Company offered its shares to the public in 1602, they could be resold, and a lively trade in them sprang up. In 1611 an exchange building designed by Hendrick de Keyser opened in Amsterdam, where merchants gathered in the open courtyard to deal in goods and shares; forward contracts, options and short selling all soon appeared. Amsterdam became the financial centre of 17th-century Europe, and its market is generally regarded as the first modern stock exchange.',
+      zh: '1602年荷兰东印度公司向公众招股，股票可以转手，买卖日渐频繁。1611年，建筑师亨德里克·德·凯泽设计的交易所在阿姆斯特丹启用，商人聚集在露天庭院里买卖货物与股票，当时的股市已有远期交易、卖空、期权等手法。阿姆斯特丹由此成为17世纪的欧洲金融中心，这里通常被视为世界上第一个现代证券交易所。',
+      en: 'When the Dutch East India Company offered its shares to the public in 1602, they could be resold, and a lively trade in them sprang up. In 1611 an exchange building designed by Hendrick de Keyser opened in Amsterdam, where merchants gathered in the open courtyard to deal in goods and shares; forward contracts, short selling and options were all in use in the early Amsterdam market. Amsterdam became the financial centre of 17th-century Europe, and its market is generally regarded as the first modern stock exchange.',
     },
     lineage: 'netherlands', zoom: 5, wiki: { zh: '阿姆斯特丹泛欧交易所', en: 'Euronext Amsterdam' },
   },
@@ -267,7 +267,7 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '江阴（徐霞客故里）', en: 'Jiangyin, Jiangsu' },
     coord: [120.285, 31.92], category: 'exploration', sprite: 'walker', importance: 1,
     summary: {
-      zh: '1636年，年近五十的徐霞客从家乡江阴出发，经浙江、江西、湖广、广西、贵州抵达云南，途中数遇盗匪、几度绝粮，1640年才返乡，次年去世。他逐日记下见闻，细察西南的溶洞与峰林，并论证金沙江是长江的上源。友人将遗稿整理成60余万字的《徐霞客游记》，书中对喀斯特地貌的系统记述领先于时代。',
+      zh: '1636年，年近五十的徐霞客从家乡江阴出发，经浙江、江西、湖广、广西、贵州抵达云南，途中数遇盗匪、几度绝粮，1640年才返乡，次年去世。他逐日记下见闻，细察西南的溶洞与峰林，并论证金沙江是长江的上源。友人将遗稿整理成约60万字的《徐霞客游记》，书中对喀斯特地貌的系统记述领先于时代。',
       en: 'In 1636 Xu Xiake, nearly fifty, left his home in Jiangyin and made his way through Zhejiang, Jiangxi, Huguang, Guangxi and Guizhou to Yunnan. He was robbed several times and more than once ran out of food, and came home only in 1640, a year before his death. Day by day he recorded what he saw, studied the caves and karst peaks of the southwest, and argued that the Jinsha River was the upper course of the Yangtze. Friends edited his diaries, a landmark in the description of karst.',
     },
     lineage: 'china', zoom: 3.5, wiki: { zh: '徐霞客', en: 'Xu Xiake' },
@@ -414,7 +414,7 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '乌普萨拉（瑞典）', en: 'Uppsala, Sweden' },
     coord: [17.645, 59.858], category: 'science', sprite: 'printing', importance: 2,
     summary: {
-      zh: '1753年5月，瑞典乌普萨拉大学教授林奈出版两卷本《植物种志》，收录当时所知的植物5900多种，每种都用“属名加种名”两个拉丁词命名，取代了过去冗长的描述式名称。1758年，他又在《自然系统》第10版中将双名法用于动物，并给人类定名“智人”。这套命名法沿用至今，成为全世界生物学家的共同语言。',
+      zh: '1753年5月，瑞典乌普萨拉大学教授林奈出版两卷本《植物种志》，收录他所知的植物5900多种，每种都用“属名加种名”两个拉丁词命名，取代了过去冗长的描述式名称。1758年，他又在《自然系统》第10版中将双名法用于动物，并给人类定名“智人”。这套命名法沿用至今，成为全世界生物学家的共同语言。',
       en: 'In May 1753 Carl Linnaeus, professor at Uppsala in Sweden, published the two volumes of Species Plantarum. It listed more than 5,900 plants, all those known to him, and gave each a two-word Latin name of genus and species in place of the long descriptive phrases used before. In the tenth edition of Systema Naturae in 1758 he extended the method to animals and named our own species Homo sapiens. Binomial names have been the common language of biologists ever since.',
     },
     lineage: 'sweden', zoom: 4.5, wiki: { zh: '植物种志', en: 'Species Plantarum' },
@@ -432,14 +432,15 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     lineage: 'thailand', zoom: 4.5, wiki: { zh: '大城 (泰国)', en: 'Phra Nakhon Si Ayutthaya (city)' },
   },
   {
+    // 来源：抵达人数，中文维基百科「渥巴锡」（引 Perdue, China Marches West）作66073人，《清史稿》卷五百二十三作“存七万余众”
     id: 'torghut-return',
     title: { zh: '土尔扈特部东归', en: 'Return of the Torghuts' },
     year: 1771,
     place: { zh: '伊犁（今新疆）', en: 'Ili, Xinjiang' },
     coord: [81.32, 43.92], category: 'politics', sprite: 'horse', importance: 2,
     summary: {
-      zh: '蒙古土尔扈特部17世纪初西迁至伏尔加河下游，后不堪沙俄的压迫与征兵。1771年1月，首领渥巴锡率约17万人启程东归故土，一路冲破哥萨克追击，又历严寒、饥饿与疾疫，历时约半年，行程万里，抵达伊犁时仅余6.6万余人。清廷拨给牛羊、粮食、衣物，划定牧地妥善安置，乾隆帝在承德接见渥巴锡，封为卓里克图汗。',
-      en: 'The Mongol Torghuts had migrated to the lower Volga in the early 17th century and came to suffer under tsarist Russian pressure and conscription. In January 1771 their leader Ubashi set out with about 170,000 people to return to their homeland. Pursued by Cossacks and beset by cold, hunger and disease, they travelled thousands of kilometres for some six months, and only about 66,000 reached Ili. The Qing court supplied livestock, grain and clothing and assigned them pastures, and the Qianlong Emperor received Ubashi at Chengde.',
+      zh: '蒙古土尔扈特部17世纪初西迁至伏尔加河下游，后不堪沙俄的压迫与征兵。1771年1月，首领渥巴锡率约17万人启程东归故土，一路冲破哥萨克追击，又历严寒、饥饿与疾疫，历时约半年，行程万里，抵达伊犁时仅余六七万人。清廷拨给牛羊、粮食、衣物，划定牧地妥善安置，乾隆帝在承德接见渥巴锡，封为卓里克图汗。',
+      en: 'The Mongol Torghuts had migrated to the lower Volga in the early 17th century and came to suffer under tsarist Russian pressure and conscription. In January 1771 their leader Ubashi set out with about 170,000 people to return to their homeland. Pursued by Cossacks and beset by cold, hunger and disease, they travelled thousands of kilometres for some six months, and only some 66,000 to 70,000 reached Ili. The Qing court supplied livestock, grain and clothing and assigned them pastures, and the Qianlong Emperor received Ubashi at Chengde.',
     },
     lineage: 'china', zoom: 3, wiki: { zh: '渥巴锡', en: 'Ubashi Khan' },
   },
@@ -462,12 +463,13 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '华沙', en: 'Warsaw' },
     coord: [21.012, 52.23], category: 'politics', sprite: 'scroll', importance: 2,
     summary: {
-      zh: '18世纪，波兰立陶宛联邦因贵族可一票否决议案而国事瘫痪。1772年8月5日，俄国、普鲁士、奥地利首次议定瓜分其领土。波兰人力图自强，1791年5月3日颁布欧洲最早的成文宪法之一，但俄、普于1793年再度瓜分。1795年柯斯丘什科起义失败后，三国分尽余土，波兰从地图上消失123年，至1918年才复国。',
+      zh: '18世纪，波兰立陶宛联邦因贵族可一票否决议案而国事瘫痪。1772年8月5日，俄国、普鲁士、奥地利首次议定瓜分其领土。波兰人力图自强，1791年5月3日颁布欧洲最早的成文宪法之一，但俄、普于1793年再度瓜分。柯斯丘什科起义失败后，三国1795年分尽余土，波兰从地图上消失123年，至1918年才复国。',
       en: 'In the 18th century the Polish-Lithuanian Commonwealth was paralysed by a rule that let a single deputy veto legislation. On 5 August 1772 Russia, Prussia and Austria agreed to take the first slices of its territory. The Poles responded with reform and on 3 May 1791 adopted one of Europe\'s earliest written constitutions, but Russia and Prussia helped themselves again in 1793. In 1795, after the defeat of Kościuszko\'s uprising, the three powers divided what was left. Poland vanished from the map for 123 years, until 1918.',
     },
     lineage: 'poland', zoom: 4, wiki: { zh: '瓜分波蘭', en: 'Partitions of Poland' },
   },
   {
+    // 来源：制针工场的数字见《国富论》第一篇第一章
     id: 'wealth-of-nations',
     title: { zh: '亚当·斯密《国富论》出版', en: 'Adam Smith publishes The Wealth of Nations' },
     year: 1776, date: '1776-03-09',
@@ -486,8 +488,8 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     place: { zh: '廷塔（今秘鲁库斯科大区）', en: 'Tinta, Cusco, Peru' },
     coord: [-71.406, -14.144], category: 'war', sprite: 'flag', importance: 2,
     summary: {
-      zh: '1780年11月4日，印加王室后裔何塞·孔多尔坎基在廷塔扣押西班牙地方官，自称图帕克·阿马鲁二世，号召废除强迫原住民下矿的“米塔”劳役和苛税。起义席卷安第斯山区，波及今玻利维亚和阿根廷北部。1781年5月18日，他兵败后在库斯科被处死，余部坚持到1783年。他后来成为拉丁美洲反抗殖民统治的象征。',
-      en: 'On 4 November 1780 José Gabriel Condorcanqui, a descendant of the Inca royal house, seized the Spanish governor at Tinta and, as Túpac Amaru II, called for an end to the mita, which forced indigenous people into the mines, and to oppressive taxes. The revolt swept the Andes from Peru into what are now Bolivia and northern Argentina. Defeated and captured, he was put to death in Cusco on 18 May 1781, though his followers fought on until 1783. He became a symbol of Latin American resistance to colonial rule.',
+      zh: '1780年11月4日，自称印加王室后裔的何塞·孔多尔坎基在廷塔扣押西班牙地方官，以图帕克·阿马鲁二世之名号召废除强迫原住民下矿的“米塔”劳役和苛税。起义席卷安第斯山区，波及今玻利维亚和阿根廷北部。1781年5月18日，他兵败，在库斯科被处死，余部坚持到1783年。他日后成为拉丁美洲反抗殖民统治的象征。',
+      en: 'On 4 November 1780 José Gabriel Condorcanqui, who claimed Inca royal descent, seized the Spanish governor at Tinta and, as Túpac Amaru II, called for an end to the mita, which forced indigenous people into the mines, and to oppressive taxes. The revolt swept the Andes from Peru into what are now Bolivia and northern Argentina. Defeated and captured, he was put to death in Cusco on 18 May 1781, though his followers fought on until 1783. He became a symbol of Latin American resistance to colonial rule.',
     },
     lineage: 'peru', zoom: 4, wiki: { zh: '何塞·加夫列尔·孔多尔坎基', en: 'Túpac Amaru II' },
   },

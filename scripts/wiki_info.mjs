@@ -3,6 +3,7 @@
 //       node scripts/wiki_info.mjs --search "关键词"                     按关键词找英文条目名（加 --zh 找中文条目名）
 //       node scripts/wiki_info.mjs --full "条目名" [--grep "正则"]        读条目全文；带 --grep 时只列出命中的句子，用来逐条核实细节
 //       node scripts/wiki_info.mjs --images "条目名"                      列出条目用到的 Commons 图片及许可，供 media_overrides.mjs 指定
+//       node scripts/wiki_info.mjs --commons "关键词|关键词"               在 Commons 里按关键词找图，列出许可与尺寸
 import { getJson, lookupFiles, lookupPages } from './lib/wiki_api.mjs';
 
 const args = process.argv.slice(2);
@@ -35,6 +36,17 @@ if (flags.has('--search')) {
     }
     const sentences = text.split(lang === 'zh' ? /(?<=[。！？\n])/ : /(?<=[.!?])\s+|\n+/).filter((x) => pattern.test(x));
     console.log(sentences.slice(0, 14).map((x) => `  · ${x.trim().slice(0, 600)}`).join('\n') || '  （未命中）');
+  }
+} else if (flags.has('--commons')) {
+  for (const q of terms) {
+    const data = await getJson(`https://commons.wikimedia.org/w/api.php?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', list: 'search', srnamespace: '6', srsearch: `${q} filetype:bitmap`, srlimit: '12', srprop: '' })}`);
+    const names = (data.query?.search ?? []).map((x) => x.title.replace(/^File:/, ''));
+    const files = await lookupFiles(names, 800);
+    console.log(`== ${q}：${names.length} 张`);
+    for (const n of names) {
+      const f = files.get(n);
+      if (f) console.log(`  ${f.free === false ? '✗' : '✓'} ${n} ｜ ${f.license ?? '-'} ｜ ${f.width ?? '?'}×${f.height ?? '?'}`);
+    }
   }
 } else if (flags.has('--images')) {
   for (const title of terms) {

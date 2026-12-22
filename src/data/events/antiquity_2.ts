@@ -4,6 +4,7 @@ import type { HistoryEvent } from '../../types.ts';
 // 讲解文字依据所列维基百科条目及其引用的史料撰写；传说与传统纪年均在文中点明。
 export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
   {
+    // 来源：新华网2026年12月15日《文明探源丨40年两探反山，良渚又有新发现》（反山墓地玉器数）
     id: 'liangzhu-city',
     title: { zh: '良渚古城与水利工程', en: 'Liangzhu city and its waterworks' },
     year: -3000, approx: true,
@@ -11,8 +12,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [119.991, 30.396],
     category: 'culture', sprite: 'wall', importance: 2,
     summary: {
-      zh: '约公元前3300年至前2300年，今杭州余杭一带建有良渚古城。内城面积约300公顷，城墙宽20至60米；城西北筑有多条水坝，控制范围约100平方公里，是世界上已知最早的大型水利工程之一。1986年发掘的反山墓地出土玉器3000多件。2019年，良渚古城遗址列入《世界遗产名录》，是中华五千年文明史的重要实证。',
-      en: 'From about 3300 to 2300 BCE a walled city stood at Liangzhu, in what is now Hangzhou. Its inner city covered some 300 hectares behind walls 20 to 60 metres wide, and dams to the north-west controlled an area of about 100 square kilometres, among the earliest large-scale waterworks known. The Fanshan cemetery, dug in 1986, yielded more than 3,000 jades. Listed as World Heritage in 2019, the site is key evidence for the five-thousand-year history of Chinese civilisation.',
+      zh: '约公元前3300年至前2300年，今杭州余杭一带建有良渚古城。内城面积约300公顷，城墙宽20至60米；城西北筑有多条水坝，控制范围约100平方公里，是世界上已知最早的大型水利工程之一。1986年发现的反山贵族墓地出土玉器1100多件（组）。2019年，良渚古城遗址列入《世界遗产名录》，是中华五千年文明史的重要实证。',
+      en: 'From about 3300 to 2300 BCE a walled city stood at Liangzhu, in what is now Hangzhou. Its inner city covered some 300 hectares behind walls 20 to 60 metres wide, and dams to the north-west controlled an area of about 100 square kilometres, among the earliest large-scale waterworks known. The elite cemetery at Fanshan, found in 1986, yielded more than 1,100 jade items and sets. Listed as World Heritage in 2019, the site is key evidence for the five-thousand-year history of Chinese civilisation.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '良渚遗址', en: 'Archaeological ruins of Liangzhu City' },
@@ -108,8 +109,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [30.896, 27.645],
     category: 'religion', sprite: 'temple', importance: 2,
     summary: {
-      zh: '约公元前14世纪中叶，法老阿蒙霍特普四世独尊日轮神阿吞，在位第5年改名埃赫那吞（又译阿肯那顿），并在底比斯与孟斐斯之间另建新都，即今阿玛尔纳。他去世后，图坦卡蒙恢复旧神崇拜，新都遭到废弃，他本人也被后世王表除名。1887年以来，当地陆续发现382块泥板文书，记录了埃及与西亚各国的外交往来。',
-      en: 'In the mid-14th century BCE the pharaoh Amenhotep IV raised the Aten, the disc of the sun, above all other gods. In his fifth year he took the name Akhenaten and founded a new capital, now Amarna, between Thebes and Memphis. After his death Tutankhamun restored the old cults, the city was abandoned, and later king lists left Akhenaten out. From 1887 onwards 382 clay tablets came to light there, many of them letters between Egypt and the states of western Asia.',
+      zh: '约公元前14世纪中叶，法老阿蒙霍特普四世独尊日轮神阿吞，在位第5年改名埃赫那吞（又译阿肯那顿），并在底比斯与孟斐斯之间另建新都，即今阿玛尔纳。他去世后，图坦卡蒙恢复旧神崇拜，新都遭到废弃，他本人也被后世王表除名。1887年以来，当地陆续发现382块泥板文书，其中多为埃及与西亚各国往来的书信。',
+      en: 'In the mid-14th century BCE the pharaoh Amenhotep IV raised the Aten, the disc of the sun, above all other gods. In his fifth year he took the name Akhenaten and founded a new capital, now Amarna, between Thebes and Memphis. After his death Tutankhamun restored the old cults, the city was abandoned, and later king lists left Akhenaten out. From 1887 onwards 382 clay tablets came to light there, most of them letters between Egypt and the states of western Asia.',
     },
     lineage: 'egypt',
     wiki: { zh: '阿肯那顿', en: 'Akhenaten' },
@@ -122,8 +123,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [36.51, 34.57],
     category: 'war', sprite: 'horse', importance: 2,
     summary: {
-      zh: '公元前1274年，埃及法老拉美西斯二世与赫梯国王穆瓦塔里二世在奥龙特斯河畔的卡迭石交战。据估计双方投入战车五六千辆，可能是史上规模最大的战车战，也是最早有战术细节记载的会战。战事未分胜负，拉美西斯却在神庙墙上大书胜绩。约公元前1259年两国订立和约，双方文本都留存至今，联合国总部陈列有它的复制件。',
-      en: 'In 1274 BCE Ramesses II of Egypt fought the Hittite king Muwatalli II at Kadesh on the Orontes. With perhaps 5,000 to 6,000 chariots engaged, it may have been the largest chariot battle ever fought, and it is the earliest whose tactics are recorded in detail. Neither side won outright, though Ramesses had a victory carved on his temple walls. A peace treaty followed in about 1259 BCE; the versions of both sides survive, and a replica hangs at the United Nations headquarters.',
+      zh: '公元前1274年，埃及法老拉美西斯二世与赫梯国王穆瓦塔里二世在奥龙特斯河畔的卡迭石交战。据估计双方投入战车五六千辆，可能是史上规模最大的战车战，也是最早有战术细节记载的会战之一。战事未分胜负，拉美西斯却在神庙墙上大书胜绩。约公元前1259年两国订立和约，双方文本都留存至今，联合国总部陈列有它的复制件。',
+      en: 'In 1274 BCE Ramesses II of Egypt fought the Hittite king Muwatalli II at Kadesh on the Orontes. With perhaps 5,000 to 6,000 chariots engaged, it may have been the largest chariot battle ever fought, and it is among the earliest whose tactics are recorded in detail. Neither side won outright, though Ramesses had a victory carved on his temple walls. A peace treaty followed in about 1259 BCE; the versions of both sides survive, and a replica hangs at the United Nations headquarters.',
     },
     lineage: 'egypt',
     wiki: { zh: '卡迭石战役', en: 'Battle of Kadesh' },
@@ -178,8 +179,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [-77.178, -9.593],
     category: 'religion', sprite: 'temple', importance: 1,
     summary: {
-      zh: '约公元前900年起，安第斯山中海拔3180米的查文德万塔尔成为周边居民聚集朝拜的宗教中心。U形神庙环抱着直径约20米的下沉式圆形广场，地下是迷宫般的石砌廊道，深处立着花岗岩石柱“兰松”，刻的是一尊长着猫科动物头的神像。遗址中还出土了可吹奏的海螺号。查文艺术风格传播甚广，被视为安第斯地区最早的大范围宗教文化潮流。',
-      en: 'From about 900 BCE people from across the region gathered to worship at Chavín de Huántar, 3,180 metres up in the Andes. A U-shaped temple embraced a sunken circular plaza some 20 metres across, and beneath it ran a maze of stone galleries. In their depths stood the Lanzón, a granite shaft carved as a deity with a feline head. Trumpets made from conch shells have also been found. The Chavín style spread widely and is seen as the first great religious and cultural movement of the Andes.',
+      zh: '约公元前900年起，安第斯山中海拔3180米的查文德万塔尔成为周边居民聚集朝拜的宗教中心。U形神庙环抱着直径约20米的下沉式圆形广场，地下是迷宫般的石砌廊道，深处立着花岗岩石柱“兰松”，刻的是一尊半人半兽、獠牙利爪的神像。遗址中还出土了海螺号。查文风格被视为安第斯地区最早广泛流行的艺术风格。',
+      en: 'From about 900 BCE people from across the region gathered to worship at Chavín de Huántar, 3,180 metres up in the Andes. A U-shaped temple embraced a sunken circular plaza some 20 metres across, and beneath it ran a maze of stone galleries. In their depths stood the Lanzón, a granite shaft carved as a deity, half human and half beast, with fangs and claws. Trumpets made from conch shells have also been found. The Chavín style is regarded as the first to spread widely in the Andes.',
     },
     lineage: 'peru',
     wiki: { zh: '查文德万塔尔', en: 'Chavín de Huántar' },
@@ -211,7 +212,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     wiki: { zh: '迦太基', en: 'Carthage' },
   },
   {
-    // 来源：司马迁《史记·周本纪》
+    // 来源：司马迁《史记·周本纪》《史记·秦本纪》（襄公以兵送周平王）；《左传·隐公六年》（“我周之东迁，晋、郑焉依”）
     id: 'king-ping-moves-east',
     title: { zh: '平王东迁', en: 'King Ping moves the Zhou capital east' },
     year: -770,
@@ -219,8 +220,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [112.43, 34.67],
     category: 'politics', sprite: 'walker', importance: 2,
     summary: {
-      zh: '公元前771年，申侯联合犬戎攻破镐京（今陕西西安附近），周幽王被杀，西周灭亡。按传统纪年，次年周平王在晋、郑等诸侯护送下东迁洛邑，史称东周。此后王室直辖的土地日渐缩小，诸侯各自为政，争霸兼并，历史进入春秋时期。东周延续五百多年，直到公元前256年为秦所灭。',
-      en: 'In 771 BCE the Marquess of Shen and the Quanrong took Haojing, near modern Xi\'an, and killed King You, ending the Western Zhou. By the traditional chronology, his successor King Ping moved east the next year to Luoyi, escorted by Jin, Zheng and other states, opening the Eastern Zhou. The royal domain shrank and regional lords competed for supremacy in what is known as the Spring and Autumn period. The dynasty lingered for over five hundred years, until Qin ended it in 256 BCE.',
+      zh: '公元前771年，申侯联合缯国与犬戎攻周，在骊山下杀死周幽王，西周灭亡。按传统纪年，次年周平王在晋、郑、秦等诸侯扶助下，由镐京（今陕西西安附近）东迁洛邑，史称东周。此后王室直辖的土地日渐缩小，诸侯各自为政，争霸兼并，历史进入春秋时期。东周延续五百多年，直到公元前256年为秦所灭。',
+      en: 'In 771 BCE the Marquess of Shen, the state of Zeng and the Quanrong attacked Zhou and killed King You below Mount Li, ending the Western Zhou. By the traditional chronology, his successor King Ping moved the next year from Haojing, near modern Xi\'an, to Luoyi in the east, backed by Jin, Zheng, Qin and other states, opening the Eastern Zhou. The royal domain shrank and regional lords vied for supremacy in the Spring and Autumn period. The dynasty lingered for over five hundred years, until Qin ended it in 256 BCE.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '周平王', en: 'King Ping of Zhou' },
@@ -247,14 +248,14 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [126.65, 35.45],
     category: 'culture', sprite: 'pyramid', importance: 1,
     summary: {
-      zh: '公元前一千纪，朝鲜半岛的居民用巨石搭建支石墓安葬死者，已知超过3.5万座，约占全世界的四成。其中高敞的442座约始于公元前7世纪，最重的盖石达225吨。这种葬俗约在公元前3世纪消失。2000年，高敞、和顺、江华三地的支石墓遗址列入《世界遗产名录》。',
-      en: 'In the first millennium BCE people on the Korean peninsula buried their dead beneath dolmens, great slabs raised on supporting stones. More than 35,000 are known, about 40 per cent of the world total. The group of 442 at Gochang dates from about the 7th century BCE, and its heaviest capstones weigh up to 225 tons. The custom died out around the 3rd century BCE. The dolmen sites of Gochang, Hwasun and Ganghwa became World Heritage in 2000.',
+      zh: '公元前一千纪，朝鲜半岛的居民用巨石搭建支石墓安葬死者，已知超过3.5万座，约占全世界的四成。其中高敞的442座约始于公元前7世纪，最重的盖石在200吨以上。这种葬俗约在公元前3世纪消失。2000年，高敞、和顺、江华三地的支石墓遗址列入《世界遗产名录》。',
+      en: 'In the first millennium BCE people on the Korean peninsula buried their dead beneath dolmens, great slabs raised on supporting stones. More than 35,000 are known, about 40 per cent of the world total. The group of 442 at Gochang dates from about the 7th century BCE, and its heaviest capstones weigh more than 200 tons. The custom died out around the 3rd century BCE. The dolmen sites of Gochang, Hwasun and Ganghwa became World Heritage in 2000.',
     },
     lineage: 'korea', zoom: 4,
     wiki: { zh: '高敞、和顺、江华支石墓遗址', en: 'Gochang, Hwasun and Ganghwa Dolmen Sites' },
   },
   {
-    // 来源：司马迁《史记·齐太公世家》《史记·管晏列传》；《论语·宪问》
+    // 来源：司马迁《史记·齐太公世家》《史记·管晏列传》；《国语·齐语》（“相地而衰征”）；《论语·宪问》
     id: 'guan-zhong-reforms',
     title: { zh: '管仲相齐', en: 'Guan Zhong becomes chief minister of Qi' },
     year: -685,
@@ -263,7 +264,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     category: 'economy', sprite: 'seal', importance: 1,
     summary: {
       zh: '公元前685年，公子小白即位，是为齐桓公。管仲曾为对手一方射中他的带钩，桓公却听从鲍叔牙的举荐，任其为相。管仲按土地好坏征税，发展渔业与盐业，后世还把盐铁官营和平抑物价归功于他。齐国由此富强，桓公成为春秋五霸之首。孔子评价：“桓公九合诸侯，不以兵车，管仲之力也。”',
-      en: 'In 685 BCE Prince Xiaobai took the throne of Qi as Duke Huan. Guan Zhong, fighting for a rival, had once shot an arrow that struck his belt buckle, yet on the advice of Bao Shuya the duke made him chief minister. Guan taxed land according to its quality and promoted fishing and salt-making; tradition also credits him with state control of salt and iron. Qi grew rich, and Duke Huan became the first of the hegemons of the Spring and Autumn period.',
+      en: 'In 685 BCE Prince Xiaobai took the throne of Qi as Duke Huan. Guan Zhong, fighting for a rival, had once shot an arrow that struck his belt buckle, yet on the advice of Bao Shuya the duke made him chief minister. Guan taxed land by quality and promoted fishing and salt-making; tradition also credits him with state control of salt and iron. Qi grew rich, and Duke Huan became the first hegemon of the age. It was thanks to Guan, said Confucius, that he rallied the lords without resort to war.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '管仲', en: 'Guan Zhong' },
@@ -314,12 +315,12 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     id: 'eclipse-of-thales',
     title: { zh: '泰勒斯日食', en: 'The eclipse of Thales' },
     year: -585, date: '-585-05-28',
-    place: { zh: '哈利斯河（今土耳其克孜勒河）', en: 'Halys River (Kizilirmak, Turkey)' },
+    place: { zh: '哈利斯河（今土耳其克孜勒河，推测地点）', en: 'Halys River (Kizilirmak, Turkey; presumed site)' },
     coord: [34.4, 39.9],
     category: 'science', sprite: 'atom', importance: 1,
     summary: {
-      zh: '据希罗多德记载，吕底亚与米底交战到第六年，一次会战中白昼忽然变成黑夜，双方大惊，随即停战议和，以哈利斯河为界并联姻。他还说，米利都的泰勒斯事先预言了这次日食，但现代学者对此多有怀疑。天文学家推算这次日食发生在公元前585年5月28日，它因此成为可以精确定年的古代事件之一。',
-      en: 'Herodotus tells how, in the sixth year of a war between the Lydians and the Medes, day suddenly turned to night in the middle of a battle. Both armies stopped fighting and made peace, with the Halys River as the border and a royal marriage to seal it. He adds that Thales of Miletus had foretold the event, which modern scholars tend to doubt. Astronomers identify it with the solar eclipse of 28 May 585 BCE, making the battle one of the few in antiquity that can be dated to the day.',
+      zh: '据希罗多德记载，吕底亚与米底交战到第六年，一次会战中白昼忽然变成黑夜，双方随即停战议和，以哈利斯河为界并联姻。他还说，米利都的泰勒斯事先预言了这次日食，但现代学者对此多有怀疑。按天文推算，一般认为它就是公元前585年5月28日的日食，这场会战因此常被举为最早可精确到日的历史事件之一，但也有学者提出别的日期。',
+      en: 'Herodotus tells how, in the sixth year of a war between the Lydians and the Medes, day suddenly turned to night in the middle of a battle. Both armies stopped and made peace, with the Halys River as the border and a royal marriage to seal it. He adds that Thales of Miletus had foretold the event, which modern scholars tend to doubt. It is usually identified with the eclipse of 28 May 585 BCE, making the battle one of the earliest events datable to the day, though other dates have been proposed.',
     },
     lineage: 'greece',
     wiki: { zh: '泰勒斯日食', en: 'Eclipse of Thales' },
@@ -346,14 +347,14 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [23.719, 37.972],
     category: 'politics', sprite: 'flag', importance: 3,
     summary: {
-      zh: '公元前508年，克里斯提尼在梭伦改革的基础上重组雅典政制：公民按居住地编为10个部落，每部落抽签选出50人，组成五百人议事会；公民大会直接议决国事，某些议题须有6000人出席。公民还可投陶片，把被视为威胁的人放逐十年。不过只有成年男性公民享有这些权利，妇女、奴隶和外邦人都被排除在外。',
-      en: 'In 508 BCE Cleisthenes, building on the earlier reforms of Solon, reorganised the government of Athens. Citizens were enrolled in ten tribes according to where they lived, and each supplied 50 members, chosen by lot, to a Council of 500. The assembly of citizens decided matters of state directly, with a quorum of 6,000 for some votes, and could exile a man thought dangerous for ten years by ostracism. Only adult male citizens took part; women, slaves and resident foreigners were excluded.',
+      zh: '公元前508年，克里斯提尼在梭伦改革的基础上重组雅典政制：公民按居住地编为10个部落，每部落出50人组成五百人议事会，后改由抽签产生；公民大会直接议决国事，某些议题须有6000人出席。公民还可投陶片，把被视为威胁的人放逐十年。不过只有成年男性公民享有这些权利，妇女、奴隶和外邦人都被排除在外。',
+      en: 'In 508 BCE Cleisthenes, building on the earlier reforms of Solon, reorganised the government of Athens. Citizens were enrolled in ten tribes according to where they lived, and each supplied 50 members, later chosen by lot, to a Council of 500. The assembly of citizens decided matters of state directly, with a quorum of 6,000 for some votes, and could exile a man thought dangerous for ten years by ostracism. Only adult male citizens took part; women, slaves and resident foreigners were excluded.',
     },
     lineage: 'greece', zoom: 4,
     wiki: { zh: '雅典式民主', en: 'Athenian democracy' },
   },
   {
-    // 来源：李维《罗马史》卷3；西塞罗《论法律》卷2第59节（幼时背诵条文）
+    // 来源：李维《罗马史》卷3第57章（刻铜公示）；狄奥多罗斯《历史丛书》卷12第26节（十二块铜表钉于元老院前的讲坛）；西塞罗《论法律》卷2第59节（幼时背诵条文）
     id: 'twelve-tables',
     title: { zh: '《十二铜表法》颁布', en: 'The Law of the Twelve Tables' },
     year: -449,
@@ -361,8 +362,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [12.485, 41.892],
     category: 'politics', sprite: 'scroll', importance: 1,
     summary: {
-      zh: '公元前449年，罗马在平民长期要求下公布成文法，据李维记载刻于铜表，立在罗马广场，使法律不再由贵族专断。条文十分具体：欠债者有30天宽限期，被拘押时镣铐不得重于15磅，每天至少供给一磅面包。原件早已失传，内容靠后人引述保存；西塞罗回忆，他小时候还要背诵这些条文。它是罗马法的基础。',
-      en: 'In 449 BCE, after long pressure from the plebeians, Rome published its laws. Livy says they were engraved on bronze and set up in the Forum, so that patricians could no longer bend custom as they pleased. The rules were concrete: a debtor had 30 days of grace, and if imprisoned he was owed a pound of bread a day, in chains of no more than 15 pounds. The originals are lost, but Cicero recalled learning them by heart as a boy. They became the foundation of Roman law.',
+      zh: '公元前449年，罗马在平民长期要求下公布成文法，据李维记载刻于铜表、公开展示，使法律不再由贵族专断。条文十分具体：欠债者有30天宽限期，被拘押时镣铐不得重于15磅，每天至少供给一磅面包。原件早已失传，内容靠后人引述保存；西塞罗回忆，他小时候还要背诵这些条文。它是罗马法的基础。',
+      en: 'In 449 BCE, after long pressure from the plebeians, Rome published its laws. Livy says they were engraved on bronze and displayed in public, so that patricians could no longer bend custom as they pleased. The rules were concrete: a debtor had 30 days of grace, and if imprisoned he was owed a pound of bread a day, in chains of no more than 15 pounds. The originals are lost, but Cicero recalled learning them by heart as a boy. They became the foundation of Roman law.',
     },
     lineage: 'rome', zoom: 5,
     wiki: { zh: '十二铜表法', en: 'Twelve Tables' },
@@ -382,6 +383,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     wiki: { zh: '帕德嫩神庙', en: 'Parthenon' },
   },
   {
+    // 来源：司马迁《史记·河渠书》；常璩《华阳国志·蜀志》（“水旱从人”）；新华网2025年9月30日《都江堰水利工程 治蜀兴川的重大战略性基础设施》（灌溉面积）
     id: 'dujiangyan',
     title: { zh: '李冰修都江堰', en: 'Li Bing builds Dujiangyan' },
     year: -256, approx: true,
@@ -389,8 +391,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [103.605, 31.002],
     category: 'economy', sprite: 'wall', importance: 2,
     summary: {
-      zh: '约公元前256年，秦国蜀郡太守李冰主持在岷江上修建都江堰。工程不筑拦河大坝，而用鱼嘴分水、飞沙堰泄洪排沙、宝瓶口控制进水；相传工匠先用火烧、再浇冷水使岩石开裂，历时8年才在山岩中凿出20米宽的水道。成都平原由此水旱从人，号称“天府”。工程至今仍灌溉5300多平方公里农田，2000年列入《世界遗产名录》。',
-      en: 'In about 256 BCE Li Bing, governor of Shu for the state of Qin, began the Dujiangyan works on the Min River. Instead of damming the river, they divide it with a levee, spill floodwater and silt over a weir, and draw irrigation water through a narrow gap. The workers are said to have cracked the rock with fire and cold water, taking eight years to cut a channel 20 metres wide. The system still irrigates more than 5,300 square kilometres and became World Heritage in 2000.',
+      zh: '约公元前256年，秦国蜀郡郡守李冰主持在岷江上修建都江堰。工程不筑拦河大坝，而用鱼嘴分水、飞沙堰泄洪排沙、宝瓶口控制进水；相传工匠用火烧水浇使岩石开裂，历时8年才凿出20米宽的水道。成都平原由此水旱从人，号称“天府”。工程至今仍灌溉农田1165万亩（约7800平方公里），2000年与青城山一同列入《世界遗产名录》。',
+      en: 'In about 256 BCE Li Bing, governor of Shu for the state of Qin, began the Dujiangyan works on the Min River. Instead of damming the river, they divide it with a levee, spill floodwater and silt over a weir, and draw irrigation water through a narrow gap. The workers are said to have cracked the rock with fire and cold water, taking eight years to cut a channel 20 metres wide. The system still irrigates some 7,800 square kilometres and became World Heritage, with Mount Qingcheng, in 2000.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '都江堰', en: 'Dujiangyan' },
@@ -421,13 +423,13 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     category: 'politics', sprite: 'seal', importance: 3,
     summary: {
       zh: '公元前202年，刘邦会合韩信、彭越等军，把项羽围困于垓下。夜里汉军四面唱起楚歌，项羽以为楚地尽失，率800余骑突围，最后在乌江边自刎，“四面楚歌”即出于此。同年刘邦称帝，国号汉，先都洛阳，不久定都长安。两汉前后延续四百余年，“汉人”“汉字”等名称都与这个朝代有关。',
-      en: 'In 202 BCE Liu Bang, joined by the armies of Han Xin and Peng Yue, surrounded his rival Xiang Yu at Gaixia. At night the Han troops sang the songs of Chu on every side, and Xiang Yu believed his homeland lost. He broke out with some 800 horsemen but took his own life by the Wu River. That year Liu Bang, a man of peasant birth, became emperor. The Han dynasty, soon ruling from Chang\'an, lasted some four centuries and gave its name to the Han people and to Chinese characters.',
+      en: 'In 202 BCE Liu Bang, joined by the armies of Han Xin and Peng Yue, surrounded his rival Xiang Yu at Gaixia. At night the Han troops sang the songs of Chu on every side, and Xiang Yu believed his homeland lost. He broke out with some 800 horsemen but took his own life at Wujiang on the Yangtze. That year Liu Bang, a man of peasant birth, became emperor. The Han dynasty, soon ruling from Chang\'an, lasted some four centuries and gave its name to the Han people and to Chinese characters.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '垓下之战', en: 'Battle of Gaixia' },
   },
   {
-    // 来源：班固《汉书·武帝纪》《汉书·董仲舒传》《汉书·儒林传》（元朔五年为博士置弟子五十人）
+    // 来源：班固《汉书·武帝纪》《汉书·董仲舒传》《汉书·儒林传》（元朔五年为博士官置弟子五十人）；范晔《后汉书·儒林列传》（太学诸生三万余人）
     id: 'emperor-wu-confucianism',
     title: { zh: '汉武帝尊崇儒术', en: 'Emperor Wu of Han promotes Confucianism' },
     year: -134,
@@ -488,7 +490,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     id: 'battle-of-teutoburg-forest',
     title: { zh: '条顿堡森林之战', en: 'Battle of the Teutoburg Forest' },
     year: 9,
-    place: { zh: '卡尔克里泽（今德国下萨克森）', en: 'Kalkriese (Lower Saxony, Germany)' },
+    place: { zh: '卡尔克里泽（今德国下萨克森，推定战场）', en: 'Kalkriese (probable site; Lower Saxony, Germany)' },
     coord: [8.129, 52.408],
     category: 'war', sprite: 'battle', importance: 2,
     summary: {
@@ -521,8 +523,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [47.578, 30.895],
     category: 'exploration', sprite: 'camel', importance: 1,
     summary: {
-      zh: '97年，东汉西域都护班超派甘英出使大秦（罗马）。甘英从龟兹（今新疆库车）西行，穿过安息，抵达条支海边。当地船人告诉他：海面辽阔，顺风也要三个月才能渡过，风向不利则需两年，出海的人都带三年口粮。甘英于是折返。他虽未到罗马，却是史书所载东汉使者西行最远的一位，并带回了有关西方各国的见闻。',
-      en: 'In 97 CE Ban Chao, Protector General of the Western Regions under the Eastern Han, sent Gan Ying as envoy to Daqin, the Roman Empire. From Qiuci, now Kuqa in Xinjiang, he travelled west across Parthia to the sea at Tiaozhi. Sailors there told him that the crossing took three months with good winds and up to two years without, and that travellers packed food for three years. He turned back, but no Han envoy is recorded as having gone further west, and he brought home reports of distant lands.',
+      zh: '97年，东汉西域都护班超派甘英出使大秦（罗马）。甘英从龟兹（今新疆库车）西行，穿过安息，抵达条支海边（具体位置说法不一）。当地船人告诉他：海面辽阔，顺风也要三个月才能渡过，风向不利则需两年，出海的人都带三年口粮。甘英于是折返。他虽未到罗马，却是史书所载东汉使者西行最远的一位，并带回了有关西方各国的见闻。',
+      en: 'In 97 CE Ban Chao, Protector General of the Western Regions under the Eastern Han, sent Gan Ying as envoy to Daqin, the Roman Empire. From Qiuci, now Kuqa in Xinjiang, he travelled west across Parthia to the sea at Tiaozhi, whose location is disputed. Sailors there told him that the crossing took three months with good winds and up to two years without, and that travellers packed food for three years. He turned back, but no Han envoy is recorded as having gone further west, and he brought home reports of distant lands.',
     },
     lineage: 'china',
     wiki: { zh: '甘英', en: 'Gan Ying' },
@@ -561,12 +563,12 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     id: 'himiko-embassy',
     title: { zh: '卑弥呼遣使曹魏', en: 'Himiko sends envoys to Wei' },
     year: 239, approx: true,
-    place: { zh: '邪马台国（一说在今日本奈良）', en: 'Yamatai (possibly Nara, Japan)' },
+    place: { zh: '邪马台国（今日本奈良一带或九州北部）', en: 'Yamatai (around Nara or in northern Kyushu, Japan)' },
     coord: [135.84, 34.54],
     category: 'politics', sprite: 'seal', importance: 1,
     summary: {
-      zh: '239年（一作238年），倭国邪马台女王卑弥呼派使者到曹魏都城洛阳朝贡。魏帝封她为“亲魏倭王”，赐金印紫绶和铜镜百枚。据《三国志》记载，约30个小国奉她为共主，她深居宫中，以侍女千人侍奉，很少露面。日本现存最早的史书成于8世纪，因此中国史籍成为了解这位女王的主要依据。邪马台的位置至今未有定论。',
-      en: 'In 239, or 238 by another reading, Himiko, queen of Yamatai in Japan, sent envoys with tribute to the Wei court at Luoyang. The Wei emperor named her "Queen of Wa Friendly to Wei" and gave her a gold seal and a hundred bronze mirrors. The Records of the Three Kingdoms says that some 30 small states accepted her as overlord and that she lived in seclusion, attended by a thousand maidservants. It is the main source on her life. Where Yamatai lay is still disputed.',
+      zh: '239年（一作238年），倭国邪马台女王卑弥呼派使者到曹魏都城洛阳朝贡。魏帝封她为“亲魏倭王”，赐金印紫绶和铜镜百枚。据《三国志》记载，倭地与魏往来的约有30国，各国连年相攻后共立她为王；她以侍女千人侍奉，很少露面。日本现存最早的史书成于8世纪，因此中国史籍成为了解这位女王的主要依据。邪马台的位置至今未有定论。',
+      en: 'In 239, or 238 by another reading, Himiko, queen of Yamatai in Japan, sent envoys with tribute to the Wei court at Luoyang. The Wei emperor named her "Queen of Wa Friendly to Wei" and gave her a gold seal and a hundred bronze mirrors. The Records of the Three Kingdoms, the main source on her life, says that some 30 Japanese states had dealings with Wei, that after years of war they made her queen, and that she was seldom seen, attended by a thousand maidservants. Where Yamatai lay is still disputed.',
     },
     lineage: 'japan', zoom: 4,
     wiki: { zh: '卑弥呼', en: 'Himiko' },
@@ -594,8 +596,8 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     coord: [120.496, 29.929],
     category: 'culture', sprite: 'scroll', importance: 1,
     summary: {
-      zh: '353年农历三月初三，王羲之与谢安等42人在会稽兰亭聚会。众人列坐曲水两旁，酒杯漂到谁面前，谁便饮酒赋诗，共得诗37首。王羲之为诗集作序，全文324字，其中21个“之”字写法各不相同，后世誉为“天下第一行书”。相传真迹随唐太宗葬入昭陵，今天所见都是摹本与临本，以冯承素的神龙本最为知名。',
-      en: 'On the third day of the third lunar month in 353 Wang Xizhi, Xie An and others, 42 in all, met at the Orchid Pavilion. They sat along a winding stream, and whoever a floating wine cup reached drank and composed a verse; 37 poems were made. Wang\'s preface to them, 324 characters in which the word "zhi" appears 21 times, each written differently, is the most celebrated work of Chinese calligraphy. The original is said to lie in the tomb of Emperor Taizong of Tang; only copies survive.',
+      zh: '353年农历三月初三，王羲之与谢安等42人在会稽兰亭聚会。众人列坐曲水两旁，酒杯漂到谁面前，谁便饮酒赋诗，共得诗37首。王羲之为诗集作序，全文324字，其中20个“之”字写法各不相同，后世誉为“天下第一行书”。相传真迹随唐太宗葬入昭陵，今天所见都是摹本与临本，以冯承素的神龙本最为知名。',
+      en: 'On the third day of the third lunar month in 353 Wang Xizhi, Xie An and others, 42 in all, met at the Orchid Pavilion. They sat along a winding stream, and whoever a floating wine cup reached drank and composed a verse; 37 poems were made. Wang\'s preface to them, 324 characters in which the word "zhi" appears 20 times, each written differently, is the most celebrated work of Chinese calligraphy. The original is said to lie in the tomb of Emperor Taizong of Tang; only copies survive.',
     },
     lineage: 'china', zoom: 4,
     wiki: { zh: '兰亭集序', en: 'Lantingji Xu' },
@@ -629,7 +631,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     wiki: { zh: '阿德里安堡战役', en: 'Battle of Adrianople' },
   },
   {
-    // 来源：魏收《魏书·高祖纪》
+    // 来源：魏收《魏书·高祖纪》《魏书·李冲传》（洛阳霖雨、群臣谏止南伐）《魏书·咸阳王禧传》（三十岁以下改说汉语）
     id: 'xiaowen-moves-capital',
     title: { zh: '北魏孝文帝迁都洛阳', en: 'Emperor Xiaowen moves the Northern Wei capital to Luoyang' },
     year: 494,

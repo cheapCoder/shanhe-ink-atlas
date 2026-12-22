@@ -76,6 +76,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'usa', zoom: 4, wiki: { zh: '爱德文·哈勃', en: 'Edwin Hubble' },
   },
   {
+    // 来源：出土日期与化石失踪经过据央视网《北京猿人头盖骨发现90周年：丢失的化石在哪里？》（2019年11月30日）
     id: 'peking-man-skull',
     title: { zh: '北京猿人头盖骨出土', en: 'Discovery of the Peking Man skull' },
     year: 1929, date: '1929-12-02',
@@ -478,7 +479,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'britain', zoom: 4, wiki: { zh: '多利', en: 'Dolly (sheep)' },
   },
   {
-    // 来源：中国于1999年加入、承担1%测序任务及“唯一的发展中国家”，据中国科学院《国际人类基因组计划1％基因组测序项目》
+    // 来源：中国于1999年加入、承担1%测序任务及“唯一的发展中国家”，据新华网2021年6月28日《破译“生命天书”二十年 中国基因组研究跻身世界前列》
     id: 'human-genome-project',
     title: { zh: '人类基因组计划完成', en: 'Completion of the Human Genome Project' },
     year: 2003, date: '2003-04-14',
@@ -491,6 +492,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     zoom: 5, wiki: { zh: '人类基因组计划', en: 'Human Genome Project' },
   },
   {
+    // 来源：里程、海拔与冻土数字据新华社《青藏铁路全线胜利建成通车》（2006年7月）
     id: 'qinghai-xizang-railway',
     title: { zh: '青藏铁路全线通车', en: 'Opening of the Qinghai-Xizang Railway' },
     year: 2006, date: '2006-07-01',
@@ -527,7 +529,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'korea', zoom: 4, wiki: { zh: 'AlphaGo李世乭五番棋', en: 'AlphaGo versus Lee Sedol' },
   },
   {
-    // 来源：着陆经过据新华社2019年1月3日电；中继星轨道据国防部网站《“鹊桥”中继星成功进入距月球约6.5万公里的Halo轨道》；棉花种子发芽据中国政府网2019年1月15日消息
+    // 来源：着陆经过据新华社2019年1月3日电；中继星轨道据国防部网站《“鹊桥”中继星成功进入距月球约6.5万公里的Halo轨道》；棉花种子发芽据人民日报海外版《中国演绎太空生命传奇》（2019年1月19日）
     id: 'chang-e-4',
     title: { zh: '嫦娥四号着陆月球背面', en: 'Chang\'e 4 lands on the far side of the Moon' },
     year: 2019, date: '2019-01-03',
