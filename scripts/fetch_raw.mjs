@@ -26,7 +26,7 @@ const RELIEF_ZIP = 'https://naciscdn.org/naturalearth/50m/raster/SR_50M.zip';
 async function download(url, file) {
   if (fs.existsSync(file)) return false;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const res = await fetch(url, { headers: { 'User-Agent': 'shanhe-moshi-data-pipeline' } });
+  const res = await fetch(url, { headers: { 'User-Agent': 'history-atlas-build/2.0 (static content build script)' } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   return true;
@@ -40,7 +40,7 @@ async function fetchAll(jobs, label) {
 
 // historical-basemaps：按仓库目录列出全部 world_*.geojson
 
-const listing = await fetch(BASEMAPS_API, { headers: { 'User-Agent': 'shanhe-moshi-data-pipeline' } }).then((r) => r.json());
+const listing = await fetch(BASEMAPS_API, { headers: { 'User-Agent': 'history-atlas-build/2.0 (static content build script)' } }).then((r) => r.json());
 const basemaps = listing.map((f) => f.name).filter((n) => /^world_(bc)?\d+\.geojson$/.test(n));
 await fetchAll(basemaps.map((n) => [BASEMAPS_RAW + n, path.join(root, 'basemaps', n)]), 'historical-basemaps');
 

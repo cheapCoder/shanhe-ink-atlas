@@ -11,3 +11,4 @@ scripts/_*.mjs
 
 test-results
 playwright-report
+*.tsbuildinfo

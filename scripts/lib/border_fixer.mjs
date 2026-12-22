@@ -125,8 +125,8 @@ export async function applyFixes(year, feats, fixes, { raw, corrected }) {
         const piece = fix.skip ? difference(shared, boxMask(fix.skip)) : shared;
         within.geom = difference(within.geom, piece);
         within.fixed = true;
-        put(feats, fix.name, piece, { prec: 1 });
-      } else put(feats, fix.name, blankPart(feats, donor.geom, fix.name), { prec: 1 });
+        put(feats, fix.name, piece, { prec: 1, subj: fix.subject ?? null });
+      } else put(feats, fix.name, blankPart(feats, donor.geom, fix.name), { prec: 1, subj: fix.subject ?? null });
     }
     // 中国视角数据中某国在 within 境内的部分改归 into；两套海岸线、边界线之间的碎片不算
     if (fix.op === 'view') {

@@ -69,6 +69,12 @@ describe('近现代切片', () => {
       [1600, '库斯科', [-71.97, -13.5], 'Viceroyalty of Peru'],
       [1644, '江户', [139.7, 35.75], 'Tokugawa shogunate'],
       [1700, '累西腓', [-35.2, -8.1], 'Portuguese Brazil'],
+      [-200, '福冈', [130.5, 33.5], 'Yayoi'],
+      [1100, '庆州', [129.2, 35.85], 'Korea'],
+      [1783, '开罗', [31.2, 30], 'Egypt'],
+      [1878, '萨洛尼卡', [23, 40.7], 'Ottoman Empire'],
+      [1878, '克里特', [24.6, 35.25], 'Ottoman Empire'],
+      [1914, '第比利斯', [44.8, 41.7], 'Russian Empire'],
     ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
   });
 

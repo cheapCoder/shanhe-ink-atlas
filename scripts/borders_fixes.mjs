@@ -344,6 +344,68 @@ export const fixes = [
     noteEn: 'Golconda was annexed by the Mughals in 1687; from 1724 its lands were held by the Nizam\'s state of Hyderabad.',
     source: zhwiki('海得拉巴土邦'),
   },
+  ...['Azerbaijan', 'Armenia', 'Georgia'].map((from) => ({
+    year: 1914, op: 'merge', from, into: 'Russian Empire',
+    note: '1914 年外高加索属俄罗斯帝国，格鲁吉亚、亚美尼亚、阿塞拜疆至 1918 年方宣布独立；原数据已将三国单列。',
+    noteEn: 'In 1914 the South Caucasus belonged to the Russian Empire; Georgia, Armenia and Azerbaijan did not declare independence until 1918. The source data already lists the three separately.',
+    source: zhwiki('外高加索民主联邦共和国'),
+  })),
+  {
+    year: 1100, op: 'borrow', from: 1200, source_name: 'Goryeo', name: 'Korea',
+    note: '高丽于 936 年统一朝鲜半岛；原数据 1100 年只绘半岛北部，南部留白。空白处借用 1200 年的高丽范围补足。',
+    noteEn: 'Goryeo unified the Korean Peninsula in 936; the source data for 1100 draws only the north and leaves the south blank. The blank part is filled from the 1200 extent of Goryeo.',
+    source: zhwiki('高丽'),
+  },
+  ...[-323, -300, -200, -100, -1].map((year) => ({
+    year, op: 'borrow', from: -400, source_name: 'Yayoi', name: 'Yayoi',
+    note: '日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。',
+    noteEn: 'The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.',
+    source: zhwiki('弥生时代'),
+  })),
+  {
+    year: 200, op: 'borrow', from: 100, source_name: 'Yayoi', name: 'Yayoi',
+    note: '弥生时代延续到公元 3 世纪中叶；原数据公元 200 年缺日本列岛，沿用公元 100 年的范围。',
+    noteEn: 'The Yayoi period lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank in 200, so the AD 100 extent is carried forward.',
+    source: zhwiki('弥生时代'),
+  },
+  ...[300, 400].map((year) => ({
+    year, op: 'borrow', from: 500, source_name: 'Yamato', name: 'Yamato',
+    note: '古坟时代始于公元 3 世纪，大和一带的王权在此期间形成；原数据缺日本列岛，近似取公元 500 年的范围。',
+    noteEn: 'The Kofun period began in the 3rd century AD, and the Yamato kingship took shape during it; the source data leaves the Japanese islands blank, so the AD 500 extent is used as an approximation.',
+    source: zhwiki('古坟时代'),
+  })),
+  ...[1878, 1880].flatMap((year) => [
+    ...['Greece', 'Bulgaria'].map((from) => ({
+      year, op: 'merge', from, into: 'Ottoman Empire',
+      note: '原数据把马其顿、色雷斯、阿尔巴尼亚乃至克里特岛分归希腊与保加利亚；依 1878 年《柏林条约》，这些地方仍属奥斯曼帝国。先并回奥斯曼，再按下面两条划出两国。',
+      noteEn: 'The source data divides Macedonia, Thrace, Albania and even Crete between Greece and Bulgaria; under the 1878 Treaty of Berlin they remained Ottoman. The two countries are first merged back into the Ottoman Empire and then separated by the entries below.',
+      source: zhwiki('1878年柏林條約'),
+    })),
+    {
+      year, op: 'borrow', from: 1900, source_name: 'Bulgaria', within: 'Ottoman Empire', name: 'Bulgaria', subject: 'Ottoman Empire',
+      note: '1878 年《柏林条约》设立保加利亚公国，名义上臣属奥斯曼帝国。借用 1900 年的范围（示意）。',
+      noteEn: 'The 1878 Treaty of Berlin created the Principality of Bulgaria under nominal Ottoman suzerainty. The 1900 extent is borrowed (schematic).',
+      source: zhwiki('1878年柏林條約'),
+    },
+    {
+      year, op: 'borrow', from: 1900, source_name: 'Greece', within: 'Ottoman Empire', name: 'Greece', skip: [20, 39.1, 23.3, 41],
+      note: '希腊的范围取 1900 年轮廓，扣除 1881 年才由奥斯曼割让的色萨利（示意）。',
+      noteEn: 'The extent of Greece follows the 1900 outline without Thessaly, which the Ottomans ceded only in 1881 (schematic).',
+      source: 'https://en.wikipedia.org/wiki/Convention_of_Constantinople_(1881)',
+    },
+    {
+      year, op: 'borrow', from: 1900, source_name: 'Greece', name: 'Greece',
+      note: '原数据缺伯罗奔尼撒半岛南部与爱琴海诸岛，空白处以 1900 年的希腊范围补足。',
+      noteEn: 'The source data omits the southern Peloponnese and the Aegean islands; the blank parts are filled from the 1900 extent of Greece.',
+      source: zhwiki('1878年柏林條約'),
+    },
+  ]),
+  ...[1783, 1800].map((year) => ({
+    year, op: 'borrow', from: 1715, source_name: 'Egypt', within: 'Ottoman Empire', name: 'Egypt', subject: 'Ottoman Empire',
+    note: '1517 年起埃及为奥斯曼帝国行省，实权多在马穆鲁克手中。原数据 1715、1815 年单列埃及而这两幅并入奥斯曼，现统一单列并注明所属。',
+    noteEn: 'Egypt was an Ottoman province from 1517, with real power largely in the hands of the Mamluks. The source data lists Egypt separately in 1715 and 1815 but not in these two slices; it is now listed throughout, with its suzerain noted.',
+    source: zhwiki('埃及省'),
+  })),
   {
     year: 300, op: 'rename', from: 'Parthian Empire', to: 'Sasanian Empire',
     note: '萨珊王朝于 224 年推翻安息，公元 300 年波斯为萨珊王朝统治。',

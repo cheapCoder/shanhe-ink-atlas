@@ -82,19 +82,19 @@
   {
    "year": -323,
    "file": "-323.json",
-   "count": 68,
+   "count": 69,
    "synthetic": false
   },
   {
    "year": -300,
    "file": "-300.json",
-   "count": 73,
+   "count": 74,
    "synthetic": false
   },
   {
    "year": -221,
    "file": "-221.json",
-   "count": 71,
+   "count": 72,
    "synthetic": true,
    "base": -300,
    "note": "公元前 221 年秦灭六国。秦朝疆域近似取西汉初年汉、南越、闽越范围之并（秦亡后南越、闽越方才自立），其余地区沿用公元前 300 年数据。",
@@ -104,19 +104,19 @@
   {
    "year": -200,
    "file": "-200.json",
-   "count": 86,
+   "count": 87,
    "synthetic": false
   },
   {
    "year": -100,
    "file": "-100.json",
-   "count": 82,
+   "count": 83,
    "synthetic": false
   },
   {
    "year": -1,
    "file": "-1.json",
-   "count": 80,
+   "count": 81,
    "synthetic": false
   },
   {
@@ -128,19 +128,19 @@
   {
    "year": 200,
    "file": "200.json",
-   "count": 69,
+   "count": 70,
    "synthetic": false
   },
   {
    "year": 300,
    "file": "300.json",
-   "count": 71,
+   "count": 72,
    "synthetic": false
   },
   {
    "year": 400,
    "file": "400.json",
-   "count": 79,
+   "count": 80,
    "synthetic": false
   },
   {
@@ -304,13 +304,13 @@
   {
    "year": 1783,
    "file": "1783.json",
-   "count": 546,
+   "count": 547,
    "synthetic": false
   },
   {
    "year": 1800,
    "file": "1800.json",
-   "count": 545,
+   "count": 546,
    "synthetic": false
   },
   {
@@ -350,7 +350,7 @@
   {
    "year": 1914,
    "file": "1914.json",
-   "count": 138,
+   "count": 135,
    "synthetic": false
   },
   {

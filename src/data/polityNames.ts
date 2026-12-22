@@ -563,6 +563,19 @@ const BY_YEAR: Record<string, [number, number, string, string][]> = {
   France: [[1279, 1783, '法兰西王国', 'Kingdom of France'], [1800, 1815, '法兰西帝国', 'French Empire']],
   // 独立或更名之前的称谓：底图在早期切片里提前用了今名，起讫依各国维基百科条目
   'Kingdom of Brazil': [[1822, 1889, '巴西帝国', 'Empire of Brazil'], [1890, 1912, '巴西', 'Brazil']],
+  Laos: [[1492, 1700, '澜沧王国', 'Lan Xang'], [1893, 1953, '法属老挝', 'French Laos']],
+  Philippines: [[1492, 1564, '菲律宾群岛诸邦', 'Philippine polities'], [1565, 1897, '西属菲律宾', 'Spanish Philippines'], [1898, 1945, '美属菲律宾', 'Philippines (US)']],
+  'Papua New Guinea': [[1492, 1883, '巴布亚人', 'Papuans'], [1884, 1913, '英属与德属新几内亚', 'British and German New Guinea'], [1914, 1974, '澳管新几内亚', 'Papua and New Guinea (Australia)']],
+  India: [[1783, 1783, '英国东印度公司', 'East India Company'], [1878, 1946, '英属印度', 'British India']],
+  Haiti: [[1715, 1803, '法属圣多明各', 'Saint-Domingue']],
+  Canada: [[1783, 1866, '英属北美', 'British North America']],
+  Senegal: [[1530, 1815, '塞内冈比亚诸邦', 'Senegambian states']],
+  Somalia: [[1815, 1815, '索马里诸苏丹国', 'Somali sultanates']],
+  Rwanda: [[1815, 1912, '卢旺达王国', 'Kingdom of Rwanda']],
+  Burundi: [[1815, 1912, '布隆迪王国', 'Kingdom of Burundi']],
+  Moldova: [[1300, 1900, '摩尔达维亚', 'Moldavia']],
+  Lithuania: [[1279, 1368, '立陶宛大公国', 'Grand Duchy of Lithuania']],
+  Finland: [[1914, 1916, '芬兰大公国', 'Grand Duchy of Finland']],
   Zaire: [[1945, 1959, '比属刚果', 'Belgian Congo'], [1960, 1970, '刚果（利奥波德维尔）', 'Congo (Leopoldville)'], [1971, 1996, '扎伊尔', 'Zaire'], [1997, 2010, '刚果（金）', 'DR Congo']],
   'Tanzania, United Republic of': [[1920, 1963, '坦噶尼喀', 'Tanganyika']],
   Zambia: [[1914, 1963, '北罗得西亚', 'Northern Rhodesia']],
@@ -594,7 +607,6 @@ const BY_YEAR: Record<string, [number, number, string, string][]> = {
 const BY_YEAR_EN: Record<string, [number, number, string][]> = {
   Korea: [[1392, 1896, 'Joseon']],
   Burma: [[1989, 2010, 'Myanmar']],
-  Moldova: [[1300, 1900, 'Moldavia']],
 };
 
 // 两幅切片之间发生的朝代更替：几何沿用切片，名称按当前年份显示（年份区间含两端）
@@ -641,6 +653,7 @@ const LIVE: { snapshot: number; name: string; from: number; to: number; label: s
   { snapshot: 1400, name: 'Byzantine Empire', from: 1453, to: 1491, label: '奥斯曼帝国', labelEn: 'Ottoman Empire' },
   { snapshot: 1600, name: 'Japan (Warring States)', from: 1603, to: 1643, label: '江户幕府', labelEn: 'Tokugawa Shogunate' },
   { snapshot: 1650, name: 'Post-Ming Warlords', from: 1662, to: 1699, label: '清（三藩）', labelEn: 'Qing (Three Feudatories)' },
+  { snapshot: 1914, name: 'Finland', from: 1917, to: 1919, label: '芬兰', labelEn: 'Finland' },
   { snapshot: 1914, name: 'Russian Empire', from: 1917, to: 1919, label: '苏俄', labelEn: 'Soviet Russia' },
   { snapshot: 1914, name: 'German Empire', from: 1919, to: 1919, label: '魏玛德国', labelEn: 'Weimar Germany' },
   { snapshot: 1960, name: 'USSR', from: 1991, to: 1993, label: '俄罗斯', labelEn: 'Russia' },

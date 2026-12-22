@@ -1,5 +1,32 @@
 [
  {
+  "year": -323,
+  "op": "borrow",
+  "target": -400,
+  "result": "Yayoi",
+  "note": "日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。",
+  "noteEn": "The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
+  "year": -300,
+  "op": "borrow",
+  "target": -400,
+  "result": "Yayoi",
+  "note": "日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。",
+  "noteEn": "The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
+  "year": -200,
+  "op": "borrow",
+  "target": -400,
+  "result": "Yayoi",
+  "note": "日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。",
+  "noteEn": "The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
   "year": -100,
   "op": "merge",
   "target": "Nan-Yue",
@@ -72,6 +99,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%AE%89%E6%81%AF%E5%B8%9D%E5%9B%BD"
  },
  {
+  "year": -100,
+  "op": "borrow",
+  "target": -400,
+  "result": "Yayoi",
+  "note": "日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。",
+  "noteEn": "The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
   "year": -1,
   "op": "borrow",
   "target": 100,
@@ -97,6 +133,15 @@
   "note": "公元前 60 年西汉统一西域，设西域都护府管理其地，东汉沿置，公元 123 年改为西域长史府；原数据于此留白。只绘天山以南与天山北麓东段，范围为示意。",
   "noteEn": "In 60 BC the Western Han unified the Western Regions and set up the Protectorate of the Western Regions to govern them; the Eastern Han restored it and in AD 123 replaced it with the office of the Chief Official. The source data leaves the area blank. Only the lands south of the Tianshan and the eastern part of its northern foothills are drawn, schematically.",
   "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
+ },
+ {
+  "year": -1,
+  "op": "borrow",
+  "target": -400,
+  "result": "Yayoi",
+  "note": "日本的弥生时代延续到公元 3 世纪中叶；原数据在公元前 400 年与公元 100 年之间缺日本列岛，沿用公元前 400 年的范围。",
+  "noteEn": "The Yayoi period in Japan lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank between 400 BC and AD 100, so the 400 BC extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
  },
  {
   "year": 100,
@@ -126,6 +171,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E6%95%A6%E7%85%8C%E9%83%A1"
  },
  {
+  "year": 200,
+  "op": "borrow",
+  "target": 100,
+  "result": "Yayoi",
+  "note": "弥生时代延续到公元 3 世纪中叶；原数据公元 200 年缺日本列岛，沿用公元 100 年的范围。",
+  "noteEn": "The Yayoi period lasted until the mid-3rd century AD; the source data leaves the Japanese islands blank in 200, so the AD 100 extent is carried forward.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
+ },
+ {
   "year": 300,
   "op": "rename",
   "target": "Parthian Empire",
@@ -142,6 +196,15 @@
   "note": "敦煌为西汉所置河西四郡之一，此后历代沿置郡、镇或州，原数据于此留白。补绘范围为示意。",
   "noteEn": "Dunhuang was one of the four Hexi commanderies set up by the Western Han and was kept as a commandery, garrison or prefecture by later dynasties; the source data leaves it blank. The extent drawn here is schematic.",
   "source": "https://zh.wikipedia.org/wiki/%E6%95%A6%E7%85%8C%E9%83%A1"
+ },
+ {
+  "year": 300,
+  "op": "borrow",
+  "target": 500,
+  "result": "Yamato",
+  "note": "古坟时代始于公元 3 世纪，大和一带的王权在此期间形成；原数据缺日本列岛，近似取公元 500 年的范围。",
+  "noteEn": "The Kofun period began in the 3rd century AD, and the Yamato kingship took shape during it; the source data leaves the Japanese islands blank, so the AD 500 extent is used as an approximation.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%9D%9F%E6%97%B6%E4%BB%A3"
  },
  {
   "year": 400,
@@ -169,6 +232,15 @@
   "note": "乐浪、带方二郡于 313 年为高句丽所据，公元 400 年平壤一带属高句丽；原数据将其划入十六国。借用公元 500 年高句丽的范围改正（示意）。",
   "noteEn": "Goguryeo took over the Lelang and Daifang commanderies in 313, so in AD 400 the area around Pyongyang belonged to Goguryeo; the source data assigns it to the Sixteen Kingdoms. The Goguryeo extent of AD 500 is borrowed to correct it (schematic).",
   "source": "https://zh.wikipedia.org/wiki/%E6%B1%89%E5%9B%9B%E9%83%A1"
+ },
+ {
+  "year": 400,
+  "op": "borrow",
+  "target": 500,
+  "result": "Yamato",
+  "note": "古坟时代始于公元 3 世纪，大和一带的王权在此期间形成；原数据缺日本列岛，近似取公元 500 年的范围。",
+  "noteEn": "The Kofun period began in the 3rd century AD, and the Yamato kingship took shape during it; the source data leaves the Japanese islands blank, so the AD 500 extent is used as an approximation.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%9D%9F%E6%97%B6%E4%BB%A3"
  },
  {
   "year": 500,
@@ -367,6 +439,15 @@
   "note": "素可泰王国建于 1238 年；1100 年当地为泰人诸部，尚未立国。",
   "noteEn": "The Sukhothai Kingdom was founded in 1238; in 1100 the area was home to Tai peoples who had yet to found that state.",
   "source": "https://zh.wikipedia.org/wiki/%E7%B4%A0%E5%8F%AF%E6%B3%B0%E7%8E%8B%E5%9B%BD"
+ },
+ {
+  "year": 1100,
+  "op": "borrow",
+  "target": 1200,
+  "result": "Korea",
+  "note": "高丽于 936 年统一朝鲜半岛；原数据 1100 年只绘半岛北部，南部留白。空白处借用 1200 年的高丽范围补足。",
+  "noteEn": "Goryeo unified the Korean Peninsula in 936; the source data for 1100 draws only the north and leaves the south blank. The blank part is filled from the 1200 extent of Goryeo.",
+  "source": "https://zh.wikipedia.org/wiki/%E9%AB%98%E4%B8%BD"
  },
  {
   "year": 1200,
@@ -1197,6 +1278,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%BE%97%E6%8B%89%E5%B7%B4%E5%9C%9F%E9%82%A6"
  },
  {
+  "year": 1783,
+  "op": "borrow",
+  "target": 1715,
+  "result": "Egypt",
+  "note": "1517 年起埃及为奥斯曼帝国行省，实权多在马穆鲁克手中。原数据 1715、1815 年单列埃及而这两幅并入奥斯曼，现统一单列并注明所属。",
+  "noteEn": "Egypt was an Ottoman province from 1517, with real power largely in the hands of the Mamluks. The source data lists Egypt separately in 1715 and 1815 but not in these two slices; it is now listed throughout, with its suzerain noted.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%8F%8A%E7%9C%81"
+ },
+ {
   "year": 1800,
   "op": "merge",
   "target": "Hong Kong",
@@ -1249,6 +1339,15 @@
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
   "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1800,
+  "op": "borrow",
+  "target": 1715,
+  "result": "Egypt",
+  "note": "1517 年起埃及为奥斯曼帝国行省，实权多在马穆鲁克手中。原数据 1715、1815 年单列埃及而这两幅并入奥斯曼，现统一单列并注明所属。",
+  "noteEn": "Egypt was an Ottoman province from 1517, with real power largely in the hands of the Mamluks. The source data lists Egypt separately in 1715 and 1815 but not in these two slices; it is now listed throughout, with its suzerain noted.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%8F%8A%E7%9C%81"
  },
  {
   "year": 1815,
@@ -1359,6 +1458,51 @@
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
+  "year": 1878,
+  "op": "merge",
+  "target": "Greece",
+  "result": "Ottoman Empire",
+  "note": "原数据把马其顿、色雷斯、阿尔巴尼亚乃至克里特岛分归希腊与保加利亚；依 1878 年《柏林条约》，这些地方仍属奥斯曼帝国。先并回奥斯曼，再按下面两条划出两国。",
+  "noteEn": "The source data divides Macedonia, Thrace, Albania and even Crete between Greece and Bulgaria; under the 1878 Treaty of Berlin they remained Ottoman. The two countries are first merged back into the Ottoman Empire and then separated by the entries below.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1878,
+  "op": "merge",
+  "target": "Bulgaria",
+  "result": "Ottoman Empire",
+  "note": "原数据把马其顿、色雷斯、阿尔巴尼亚乃至克里特岛分归希腊与保加利亚；依 1878 年《柏林条约》，这些地方仍属奥斯曼帝国。先并回奥斯曼，再按下面两条划出两国。",
+  "noteEn": "The source data divides Macedonia, Thrace, Albania and even Crete between Greece and Bulgaria; under the 1878 Treaty of Berlin they remained Ottoman. The two countries are first merged back into the Ottoman Empire and then separated by the entries below.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1878,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Bulgaria",
+  "note": "1878 年《柏林条约》设立保加利亚公国，名义上臣属奥斯曼帝国。借用 1900 年的范围（示意）。",
+  "noteEn": "The 1878 Treaty of Berlin created the Principality of Bulgaria under nominal Ottoman suzerainty. The 1900 extent is borrowed (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1878,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Greece",
+  "note": "希腊的范围取 1900 年轮廓，扣除 1881 年才由奥斯曼割让的色萨利（示意）。",
+  "noteEn": "The extent of Greece follows the 1900 outline without Thessaly, which the Ottomans ceded only in 1881 (schematic).",
+  "source": "https://en.wikipedia.org/wiki/Convention_of_Constantinople_(1881)"
+ },
+ {
+  "year": 1878,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Greece",
+  "note": "原数据缺伯罗奔尼撒半岛南部与爱琴海诸岛，空白处以 1900 年的希腊范围补足。",
+  "noteEn": "The source data omits the southern Peloponnese and the Aegean islands; the blank parts are filled from the 1900 extent of Greece.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
   "year": 1880,
   "op": "merge",
   "target": "Taiwan",
@@ -1393,6 +1537,51 @@
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
   "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1880,
+  "op": "merge",
+  "target": "Greece",
+  "result": "Ottoman Empire",
+  "note": "原数据把马其顿、色雷斯、阿尔巴尼亚乃至克里特岛分归希腊与保加利亚；依 1878 年《柏林条约》，这些地方仍属奥斯曼帝国。先并回奥斯曼，再按下面两条划出两国。",
+  "noteEn": "The source data divides Macedonia, Thrace, Albania and even Crete between Greece and Bulgaria; under the 1878 Treaty of Berlin they remained Ottoman. The two countries are first merged back into the Ottoman Empire and then separated by the entries below.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1880,
+  "op": "merge",
+  "target": "Bulgaria",
+  "result": "Ottoman Empire",
+  "note": "原数据把马其顿、色雷斯、阿尔巴尼亚乃至克里特岛分归希腊与保加利亚；依 1878 年《柏林条约》，这些地方仍属奥斯曼帝国。先并回奥斯曼，再按下面两条划出两国。",
+  "noteEn": "The source data divides Macedonia, Thrace, Albania and even Crete between Greece and Bulgaria; under the 1878 Treaty of Berlin they remained Ottoman. The two countries are first merged back into the Ottoman Empire and then separated by the entries below.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1880,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Bulgaria",
+  "note": "1878 年《柏林条约》设立保加利亚公国，名义上臣属奥斯曼帝国。借用 1900 年的范围（示意）。",
+  "noteEn": "The 1878 Treaty of Berlin created the Principality of Bulgaria under nominal Ottoman suzerainty. The 1900 extent is borrowed (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
+ },
+ {
+  "year": 1880,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Greece",
+  "note": "希腊的范围取 1900 年轮廓，扣除 1881 年才由奥斯曼割让的色萨利（示意）。",
+  "noteEn": "The extent of Greece follows the 1900 outline without Thessaly, which the Ottomans ceded only in 1881 (schematic).",
+  "source": "https://en.wikipedia.org/wiki/Convention_of_Constantinople_(1881)"
+ },
+ {
+  "year": 1880,
+  "op": "borrow",
+  "target": 1900,
+  "result": "Greece",
+  "note": "原数据缺伯罗奔尼撒半岛南部与爱琴海诸岛，空白处以 1900 年的希腊范围补足。",
+  "noteEn": "The source data omits the southern Peloponnese and the Aegean islands; the blank parts are filled from the 1900 extent of Greece.",
+  "source": "https://zh.wikipedia.org/wiki/1878%E5%B9%B4%E6%9F%8F%E6%9E%97%E6%A2%9D%E7%B4%84"
  },
  {
   "year": 1900,
@@ -1492,6 +1681,33 @@
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
   "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1914,
+  "op": "merge",
+  "target": "Azerbaijan",
+  "result": "Russian Empire",
+  "note": "1914 年外高加索属俄罗斯帝国，格鲁吉亚、亚美尼亚、阿塞拜疆至 1918 年方宣布独立；原数据已将三国单列。",
+  "noteEn": "In 1914 the South Caucasus belonged to the Russian Empire; Georgia, Armenia and Azerbaijan did not declare independence until 1918. The source data already lists the three separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E6%B0%91%E4%B8%BB%E8%81%94%E9%82%A6%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1914,
+  "op": "merge",
+  "target": "Armenia",
+  "result": "Russian Empire",
+  "note": "1914 年外高加索属俄罗斯帝国，格鲁吉亚、亚美尼亚、阿塞拜疆至 1918 年方宣布独立；原数据已将三国单列。",
+  "noteEn": "In 1914 the South Caucasus belonged to the Russian Empire; Georgia, Armenia and Azerbaijan did not declare independence until 1918. The source data already lists the three separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E6%B0%91%E4%B8%BB%E8%81%94%E9%82%A6%E5%85%B1%E5%92%8C%E5%9B%BD"
+ },
+ {
+  "year": 1914,
+  "op": "merge",
+  "target": "Georgia",
+  "result": "Russian Empire",
+  "note": "1914 年外高加索属俄罗斯帝国，格鲁吉亚、亚美尼亚、阿塞拜疆至 1918 年方宣布独立；原数据已将三国单列。",
+  "noteEn": "In 1914 the South Caucasus belonged to the Russian Empire; Georgia, Armenia and Azerbaijan did not declare independence until 1918. The source data already lists the three separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E9%AB%98%E5%8A%A0%E7%B4%A2%E6%B0%91%E4%B8%BB%E8%81%94%E9%82%A6%E5%85%B1%E5%92%8C%E5%9B%BD"
  },
  {
   "year": 1920,
