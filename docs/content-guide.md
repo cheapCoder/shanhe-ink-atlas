@@ -46,7 +46,7 @@ English summary: events live in `src/data/events/*.ts`, figures and their journe
   - `3` 改变世界或一个大文明格局的转折点（导览“精要”档会停驻，全库约占两成）；
   - `2` 重要的大事（约四成）；
   - `1` 值得一记的事件（约四成）。
-- `sprite`（水墨小动画，选最贴切的一个）：`battle` 交战 · `horse` 骑兵远征 · `cannon` 火炮与近代战争 · `fire` 焚毁、起义、动乱 · `mushroom` 核爆 · `ship` 航海 · `camel` 商旅、沙漠 · `walker` 行脚、长征 · `rocket` 航天 · `seal` 开国、立制 · `crown` 加冕、帝国 · `flag` 独立、革命、建政 · `scroll` 典籍、条约、思想 · `printing` 印刷、出版 · `temple` 宗教与纪念性建筑 · `pyramid` 金字塔与巨石建筑 · `wall` 城墙、长城、柏林墙 · `wreath` 竞技、庆典、和平 · `steam` 工业、经济、技术 · `atom` 现代科学 · `plague` 瘟疫 · `volcano` 天灾
+- `sprite`（水墨小动画，选最贴切的一个）：`battle` 交战 · `horse` 骑兵远征 · `cannon` 火炮与近代战争 · `fire` 焚毁、起义、动乱 · `mushroom` 核爆 · `ship` 中式帆船 · `galley` 古代与中世纪的桨帆船 · `galleon` 大航海以来的三桅帆船 · `steamer` 轮船 · `airship` 飞艇 · `plane` 飞机 · `camel` 商旅、沙漠 · `walker` 行脚、长征 · `rocket` 航天 · `seal` 开国、立制 · `crown` 加冕、帝国 · `flag` 独立、革命、建政 · `scroll` 典籍、条约、思想 · `printing` 印刷、出版 · `temple` 宗教与纪念性建筑 · `pyramid` 金字塔与巨石建筑 · `wall` 城墙、长城、柏林墙 · `wreath` 竞技、庆典、和平 · `steam` 工业、经济、技术 · `atom` 现代科学 · `plague` 瘟疫 · `volcano` 天灾
 - `lineage`（事件属于某国历史时填写，时间轴据此切换到该国纪年，国别导览也由此汇集）：取 `src/data/lineages.ts` 里的 id，现有 `china` `mongol` `korea` `japan` `india` `vietnam` `khmer` `thailand` `mesopotamia` `persia` `arab` `ottoman` `greece` `rome` `britain` `france` `germany` `italy` `spain` `portugal` `netherlands` `austria` `poland` `sweden` `russia` `egypt` `ethiopia` `mali` `usa` `mexico` `peru` `brazil`
 
 ## 人物 `Figure`

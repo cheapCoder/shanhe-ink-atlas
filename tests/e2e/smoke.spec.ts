@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
 // 展卷进入；途中任何未捕获的错误都算失败
-async function open(page: Page, lang: 'zh' | 'en', hash = '') {
+async function open(page: Page, lang: 'zh' | 'en', hash = '', site = '') {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`/?lang=${lang}${hash && `#${hash}`}`);
+  await page.goto(`${site}/?lang=${lang}${hash && `#${hash}`}`);
   await page.locator('.intro__enter:not([disabled])').click();
   await expect(page.locator('.intro')).toHaveCount(0);
   return errors;
@@ -125,5 +125,12 @@ test('固定网址：条目页自带标题与正文，打开即到所指条目',
   await page.locator('.intro__enter:not([disabled])').click();
   await expect(page.locator('.timeline__whose')).toContainText('日本');
   await expect(page.locator('.year-banner__num')).toHaveText('1650');
+  expect(errors).toEqual([]);
+});
+
+test('开发服务器：打得开，讲解与配图都在', async ({ page }) => {
+  const errors = await open(page, 'zh', 'e=qin-unification', 'http://127.0.0.1:4198');
+  await expect(page.locator('.event-card .panel-text')).toContainText(/[一-鿿]{12,}/);
+  await expect(page.locator('.event-card figure img')).toBeVisible();
   expect(errors).toEqual([]);
 });

@@ -104,7 +104,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '黑船来航', en: 'Perry Expedition' },
     year: 1853, date: '1853-07-08',
     place: { zh: '浦贺（今日本神奈川县横须贺）', en: 'Uraga, Yokosuka, Japan' },
-    coord: [139.72, 35.24], category: 'politics', sprite: 'ship', importance: 2,
+    coord: [139.72, 35.24], category: 'politics', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1853年7月8日，美国海军准将佩里率四艘军舰驶入江户湾口的浦贺，递交美国总统要求开港通商的国书，日本称之为“黑船来航”。次年佩里率更大的舰队再度前来，3月31日幕府与美国签订《神奈川条约》，开放下田、箱馆两港。日本两百多年的锁国政策就此终结，幕府的统治随之动摇。',
       en: 'On 8 July 1853 Commodore Matthew Perry of the United States Navy brought four warships to Uraga, at the mouth of Edo Bay, and delivered a letter from the American president asking Japan to open its ports to trade. The Japanese call the episode the "arrival of the black ships". Perry returned with a larger squadron the next year, and on 31 March 1854 the shogunate signed the Convention of Kanagawa, opening Shimoda and Hakodate. More than two centuries of national seclusion ended, and the shogunate\'s authority was shaken.',
@@ -176,7 +176,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '苏伊士运河通航', en: 'Opening of the Suez Canal' },
     year: 1869, date: '1869-11-17',
     place: { zh: '塞得港', en: 'Port Said' },
-    coord: [32.3, 31.26], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [32.3, 31.26], category: 'economy', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1869年11月17日，由法国人雷赛布主持开凿的苏伊士运河正式通航，沟通地中海与红海，使欧洲至印度洋的航程大为缩短，深刻影响了世界贸易格局与殖民扩张。',
       en: 'On 17 November 1869 the Suez Canal, dug under the direction of the Frenchman Ferdinand de Lesseps, was formally opened to shipping. Linking the Mediterranean and the Red Sea, it greatly shortened the voyage from Europe to the Indian Ocean and had a profound effect on the pattern of world trade and on colonial expansion.',
@@ -260,7 +260,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '莱特兄弟首次飞行', en: 'Wright brothers\' first flight' },
     year: 1903, date: '1903-12-17',
     place: { zh: '基蒂霍克（美国北卡罗来纳州）', en: 'Kill Devil Hills, near Kitty Hawk, North Carolina' },
-    coord: [-75.668, 36.014], category: 'science', sprite: 'steam', importance: 2,
+    coord: [-75.668, 36.014], category: 'science', sprite: 'plane', importance: 2,
     summary: {
       zh: '1903年12月17日，奥维尔·莱特和威尔伯·莱特兄弟在北卡罗来纳州基蒂霍克附近的沙丘上试飞自制的“飞行者一号”。当天共飞行四次，首次由奥维尔驾驶，留空12秒、飞行约37米；最后一次由威尔伯驾驶，留空59秒、飞行约260米。这是人类首次实现有动力、可操纵的重于空气飞行器的持续飞行，航空时代由此开启。',
       en: 'On 17 December 1903 the brothers Orville and Wilbur Wright tested their home-built Wright Flyer on the dunes near Kitty Hawk, North Carolina. They made four flights that day: the first, with Orville at the controls, lasted 12 seconds and covered about 37 metres; the last, flown by Wilbur, lasted 59 seconds and covered about 260 metres. These were the first sustained, controlled flights of a powered heavier-than-air machine, and they opened the age of aviation.',
@@ -308,7 +308,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '巴拿马运河通航', en: 'Opening of the Panama Canal' },
     year: 1914, date: '1914-08-15',
     place: { zh: '巴拿马运河（巴拿马）', en: 'Panama Canal, Panama' },
-    coord: [-79.68, 9.08], category: 'economy', sprite: 'ship', importance: 1,
+    coord: [-79.68, 9.08], category: 'economy', sprite: 'steamer', importance: 1,
     summary: {
       zh: '1914年8月15日，轮船“安孔号”首次正式通过巴拿马运河，这条全长约80公里、沟通大西洋与太平洋的水道宣告通航。法国人曾在19世纪80年代动工开凿而失败，美国于1904年接手，历时十年建成。运河使纽约至旧金山的航程缩短约1.3万公里。运河长期由美国管理，1999年底移交巴拿马。',
       en: 'On 15 August 1914 the steamship Ancon made the first official transit of the Panama Canal, opening a waterway about 80 km long between the Atlantic and the Pacific. A French attempt in the 1880s had failed; the United States took over in 1904 and completed the canal in ten years. It shortened the sea route from New York to San Francisco by about 13,000 km. The canal was long run by the United States and was handed over to Panama at the end of 1999.',
@@ -440,7 +440,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '珍珠港事件', en: 'Attack on Pearl Harbor' },
     year: 1941, date: '1941-12-07',
     place: { zh: '珍珠港（美国夏威夷瓦胡岛）', en: 'Pearl Harbor, Oahu, Hawaii' },
-    coord: [-157.95, 21.365], category: 'war', sprite: 'ship', importance: 2,
+    coord: [-157.95, 21.365], category: 'war', sprite: 'plane', importance: 2,
     summary: {
       zh: '1941年12月7日清晨（夏威夷时间），日本海军航空母舰编队出动约350架飞机，分两波偷袭美国太平洋舰队基地珍珠港，港内8艘战列舰全部被击沉或击伤，约2400名美国人丧生。次日美国对日宣战，太平洋战争爆发；数日后德国、意大利对美宣战。美国全面参战，第二次世界大战的力量对比由此改变。',
       en: 'On the morning of 7 December 1941 (Hawaiian time) about 350 aircraft from a Japanese carrier force attacked Pearl Harbor, the base of the United States Pacific Fleet, in two waves and without warning. All eight battleships in port were sunk or damaged and about 2,400 Americans were killed. The United States declared war on Japan the next day and the Pacific War began; Germany and Italy declared war on the United States a few days later. American entry shifted the balance of forces in the Second World War.',
@@ -464,7 +464,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '诺曼底登陆', en: 'Normandy landings' },
     year: 1944, date: '1944-06-06',
     place: { zh: '诺曼底奥马哈海滩', en: 'Omaha Beach, Normandy' },
-    coord: [-0.8735, 49.3693], category: 'war', sprite: 'ship', importance: 2,
+    coord: [-0.8735, 49.3693], category: 'war', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1944年6月6日，美、英、加等盟军在法国诺曼底沿岸发动人类历史上规模最大的两栖登陆作战，开辟欧洲第二战场，加速了纳粹德国的覆灭。',
       en: 'On 6 June 1944 American, British, Canadian and other Allied forces landed on the coast of Normandy in France in the largest amphibious operation in human history. The landings opened a second front in Europe and hastened the downfall of Nazi Germany.',

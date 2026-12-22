@@ -5,7 +5,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { geoDistance } from 'd3-geo';
 
-const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath']);
+const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath', 'galley', 'galleon', 'steamer', 'airship', 'plane']);
+const VESSELS = new Set(['ship', 'galley', 'galleon', 'steamer']);
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
 const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'junction', 'treaty']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
@@ -101,6 +102,7 @@ function checkFigure(f, known) {
   if (!REGIONS.has(f.region)) err(where, `region 无效：${f.region}`);
   if (f.lineage !== undefined && !LINEAGES.has(f.lineage)) err(where, `lineage 无效：${f.lineage}`);
   if (!SPRITES.has(f.sprite)) err(where, `sprite 无效：${f.sprite}`);
+  if (f.vessel !== undefined && !VESSELS.has(f.vessel)) err(where, `vessel 无效：${f.vessel}`);
   wiki(where, f.wiki, true);
   if (!Array.isArray(f.route) || f.route.length < 5) return err(where, `route 至少 5 个站点（现有 ${f.route?.length ?? 0}）`);
   if (f.route[0].year < f.birth - 1 || f.route[0].year > f.birth + 1) warn(where, `首个站点（${f.route[0].year}）通常应是出生（${f.birth}）`);

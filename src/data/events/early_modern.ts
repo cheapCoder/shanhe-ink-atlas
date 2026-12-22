@@ -44,7 +44,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '大西洋奴隶贸易兴起', en: 'Rise of the Atlantic slave trade' },
     year: 1518,
     place: { zh: '圣多明各（伊斯帕尼奥拉岛）', en: 'Santo Domingo, Hispaniola' },
-    coord: [-69.88, 18.47], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [-69.88, 18.47], category: 'economy', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1518年，西班牙国王卡洛斯一世（即皇帝查理五世）颁发特许，准许将4000名非洲奴隶直接从非洲运往美洲殖民地，跨大西洋奴隶贸易由此成规模展开。此后三个半世纪，葡、英、法、荷等国商船从非洲运出约1250万人，其中约1070万人活着抵达美洲，被迫在种植园和矿山劳作。这一贸易深刻改变了非洲、美洲与欧洲。',
       en: 'In 1518 Charles I of Spain, the future Emperor Charles V, licensed the shipment of 4,000 enslaved Africans directly from Africa to the Spanish colonies in the Americas, and the transatlantic slave trade began to grow in scale. Over the next three and a half centuries Portuguese, British, French, Dutch and other ships carried about 12.5 million people from Africa; some 10.7 million survived the crossing to be forced to work on plantations and in mines. The trade reshaped Africa, the Americas and Europe.',
@@ -56,7 +56,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '首次环球航行', en: 'Magellan–Elcano circumnavigation' },
     year: 1519, endYear: 1522, date: '1519-09-20',
     place: { zh: '桑卢卡尔-德巴拉梅达', en: 'Sanlúcar de Barrameda, Spain' },
-    coord: [-6.35, 36.78], category: 'exploration', sprite: 'ship', importance: 3,
+    coord: [-6.35, 36.78], category: 'exploration', sprite: 'galleon', importance: 3,
     summary: {
       zh: '1519年，麦哲伦率五艘船从西班牙出发，穿过南美洲南端的海峡进入太平洋。1521年麦哲伦在菲律宾战死，埃尔卡诺率“维多利亚”号于1522年返回西班牙，完成人类首次环球航行。',
       en: 'In 1519 Ferdinand Magellan sailed from Spain with five ships, passed through the strait at the southern tip of South America and entered the Pacific. Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano brought the Victoria back to Spain in 1522, completing the first voyage around the world.',
@@ -164,7 +164,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '马尼拉大帆船贸易开通', en: 'Manila galleon trade begins' },
     year: 1565, endYear: 1815,
     place: { zh: '马尼拉（菲律宾）', en: 'Manila, Philippines' },
-    coord: [120.97, 14.59], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [120.97, 14.59], category: 'economy', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1565年，随黎牙实比远征菲律宾的修士乌尔达内塔从宿务出发，借北太平洋的西风找到东返墨西哥的航路。1571年西班牙人建马尼拉城后，大帆船几乎每年往返于马尼拉与阿卡普尔科之间，以美洲白银换取中国的丝绸、瓷器，直至1815年。这条航线首次把亚洲、美洲与欧洲的贸易连成一体。',
       en: 'In 1565 the friar and navigator Andrés de Urdaneta, sailing from Cebu with the Legazpi expedition, found the return route across the North Pacific to Mexico by riding the westerlies. After the Spanish founded Manila in 1571, galleons sailed almost every year between Manila and Acapulco until 1815, exchanging American silver for Chinese silk and porcelain. The route linked the trade of Asia, the Americas and Europe into a single system for the first time.',
@@ -188,7 +188,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '无敌舰队覆灭', en: 'Defeat of the Spanish Armada' },
     year: 1588,
     place: { zh: '格拉沃利讷外海', en: 'Off Gravelines, northern France' },
-    coord: [2.13, 51.02], category: 'war', sprite: 'ship', importance: 2,
+    coord: [2.13, 51.02], category: 'war', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1588年，西班牙国王腓力二世派遣“无敌舰队”远征英格兰，在英吉利海峡及格拉沃利讷海战中遭英国舰队重创，返航途中又在苏格兰、爱尔兰沿海遭风暴袭击，损失惨重。英格兰此后逐步崛起为海上强国。',
       en: 'In 1588 Philip II of Spain sent the Armada to invade England. Harried by the English fleet in the Channel and badly mauled off Gravelines, it sailed home around Scotland and Ireland, where storms wrecked many more ships. In the years that followed England gradually emerged as a major sea power.',
@@ -248,7 +248,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '荷兰东印度公司成立', en: 'Dutch East India Company founded' },
     year: 1602, date: '1602-03-20',
     place: { zh: '阿姆斯特丹', en: 'Amsterdam' },
-    coord: [4.9, 52.37], category: 'economy', sprite: 'ship', importance: 2, lineage: 'netherlands',
+    coord: [4.9, 52.37], category: 'economy', sprite: 'galleon', importance: 2, lineage: 'netherlands',
     summary: {
       zh: '1602年3月20日，荷兰联省议会将多家远洋贸易公司合并为联合东印度公司（VOC），授予其好望角以东的贸易垄断权，以及缔约、筑堡、宣战等权力。公司向公众募股，股份可在阿姆斯特丹转让买卖，被视为世界上第一家公开发行股票的公司。它以巴达维亚（今雅加达）为亚洲总部，主导香料贸易近两百年，1799年解散。',
       en: 'On 20 March 1602 the States General of the Dutch Republic merged several rival trading ventures into the United East India Company (VOC), granting it a monopoly on Dutch trade east of the Cape of Good Hope together with powers to make treaties, build forts and wage war. Its shares were sold to the public and traded in Amsterdam, and it is widely regarded as the first publicly traded company. From Batavia (now Jakarta) it dominated the spice trade until it was dissolved in 1799.',
@@ -260,7 +260,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '詹姆斯敦建立', en: 'Founding of Jamestown' },
     year: 1607,
     place: { zh: '詹姆斯敦（今美国弗吉尼亚州）', en: 'Jamestown, Virginia' },
-    coord: [-76.78, 37.21], category: 'exploration', sprite: 'ship', importance: 2,
+    coord: [-76.78, 37.21], category: 'exploration', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1607年5月，伦敦弗吉尼亚公司派出的一百余名移民在詹姆斯河畔建立詹姆斯敦，是英国在北美的第一个永久殖民地。殖民者起初饱受饥荒与疾病之苦，后靠种植烟草立足。1619年，殖民地召开英属北美第一个代议制议会，同年有记载的首批非洲人被运抵弗吉尼亚。1620年，“五月花”号移民又在北方建立普利茅斯殖民地。',
       en: 'In May 1607 just over a hundred settlers sent by the Virginia Company of London founded Jamestown on the James River, the first permanent English colony in North America. After early years of famine and disease the colony found its footing by growing tobacco. In 1619 it convened the first representative assembly in English America, and in the same year the first recorded Africans were brought to Virginia. In 1620 the Mayflower settlers founded Plymouth Colony further north.',
@@ -464,7 +464,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '库克抵达澳大利亚东海岸', en: 'Cook reaches the east coast of Australia' },
     year: 1770, date: '1770-04-29',
     place: { zh: '植物学湾（今悉尼南郊）', en: 'Botany Bay (south of present-day Sydney)' },
-    coord: [151.23, -34.0], category: 'exploration', sprite: 'ship', importance: 1,
+    coord: [151.23, -34.0], category: 'exploration', sprite: 'galleon', importance: 1,
     summary: {
       zh: '英国海军军官詹姆斯·库克率“奋进”号1768年出航，先赴塔希提观测金星凌日，再环绕测绘新西兰海岸。1770年4月29日，他在澳大利亚东海岸的植物学湾登陆，随后沿岸北上测绘数千公里，8月在托雷斯海峡的占有岛宣布东海岸归英王所有。此行为1788年英国“第一舰队”在悉尼湾建立流放殖民地铺平了道路。',
       en: 'The British naval officer James Cook sailed in the Endeavour in 1768, observed the transit of Venus from Tahiti and then charted the coasts of New Zealand. On 29 April 1770 he landed at Botany Bay on the east coast of Australia, went on to survey the coast northward for several thousand kilometres, and in August claimed it for the British Crown at Possession Island in Torres Strait. His voyage opened the way for the First Fleet, which founded a penal colony at Sydney Cove in 1788.',

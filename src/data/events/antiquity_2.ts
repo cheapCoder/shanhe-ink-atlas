@@ -93,7 +93,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     year: -1471, approx: true,
     place: { zh: '戴尔埃尔巴哈里（今埃及卢克索）', en: 'Deir el-Bahari (Luxor, Egypt)' },
     coord: [32.607, 25.738],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '约公元前1471年，埃及女法老哈特谢普苏特在位第9年，派船队经红海前往“蓬特之地”，带回31棵活的没药树以及乳香等珍品。航行经过刻在她位于戴尔埃尔巴哈里的神庙墙上，画面中还有蓬特的王后。蓬特的确切位置仍有争论，多认为在非洲之角一带。她死后，名字和形象曾被人从许多纪念物上凿去。',
       en: 'In about 1471 BCE, the ninth year of her reign, the female pharaoh Hatshepsut sent ships down the Red Sea to the Land of Punt. They returned with 31 live myrrh trees, frankincense and other luxuries. The voyage is carved on the walls of her temple at Deir el-Bahari, where the queen of Punt also appears. The location of Punt is still debated, though many place it around the Horn of Africa. After her death, her name and image were chiselled off many monuments.',
@@ -204,7 +204,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     year: -814, approx: true,
     place: { zh: '迦太基（今突尼斯城附近）', en: 'Carthage (near Tunis)' },
     coord: [10.323, 36.853],
-    category: 'economy', sprite: 'ship', importance: 2,
+    category: 'economy', sprite: 'galley', importance: 2,
     summary: {
       zh: '据古希腊史家蒂迈欧记载，来自推罗的腓尼基人于公元前814年建立迦太基，其名意为“新城”。相传公主狄多获准取得“一张牛皮大小”的土地，她把牛皮剪成细条，围起了整座山丘。迦太基扼守西西里与北非之间的航道，成为西地中海的贸易强国，后来建成的军港据载可停泊220艘战船。',
       en: 'The Greek historian Timaeus dated the founding of Carthage, the "New City" of Phoenicians from Tyre, to 814 BCE. According to legend, Princess Dido was granted as much land as an oxhide would cover, so she cut the hide into thin strips and encircled a whole hill. Commanding the passage between Sicily and Africa, Carthage grew into the trading power of the western Mediterranean. Its later naval harbour is said to have held 220 warships.',
@@ -289,7 +289,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     year: -600, approx: true,
     place: { zh: '红海北端（今埃及苏伊士）', en: 'Head of the Red Sea (Suez, Egypt)' },
     coord: [32.55, 29.95],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '据希罗多德记载，约公元前600年，埃及法老尼科二世派腓尼基水手从红海出发，绕非洲航行，第三年经直布罗陀海峡返回。水手每到秋天便上岸播种，收获后再启航。他们说西行时太阳在右手边，希罗多德不信，但这正是在赤道以南会看到的景象。此事仅见于这一处记载，真实性仍有争论。',
       en: 'Herodotus reports that in about 600 BCE the pharaoh Necho II sent Phoenician sailors from the Red Sea around Africa, and that they came home through the Strait of Gibraltar in the third year. Each autumn they landed, sowed grain and waited for the harvest. They claimed that as they sailed west the sun stood on their right. Herodotus did not believe it, yet that is just what is seen south of the equator. He is the only source, and historians still disagree.',
@@ -506,7 +506,7 @@ export const EVENTS_ANTIQUITY_2: HistoryEvent[] = [
     year: 60, approx: true,
     place: { zh: '阿杜利斯（今厄立特里亚）', en: 'Adulis (Eritrea)' },
     coord: [39.661, 15.264],
-    category: 'economy', sprite: 'ship', importance: 1,
+    category: 'economy', sprite: 'galley', importance: 1,
     summary: {
       zh: '约1世纪中叶，一位佚名作者用希腊文写下一部航海贸易指南，共66节，依次记述从埃及红海港口到东非、阿拉伯和印度沿岸的港口与货物。书中最早提到阿克苏姆，说当地象牙经阿杜利斯港运出；又记印度西海岸出口胡椒，并提到东方内陆有一座名叫“秦尼”（Thina）的大城，丝绸由那里运来。',
       en: 'Around the middle of the 1st century CE an unknown author wrote a guide in Greek for merchants, describing in 66 sections the ports and goods along the routes from the Red Sea harbours of Egypt to East Africa, Arabia and India. It contains the first mention of Aksum, whose ivory left through the port of Adulis. It also records pepper shipped from the west coast of India, and a great inland city in the far east called Thina, the source of silk.',

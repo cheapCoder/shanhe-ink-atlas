@@ -20,7 +20,7 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     title: { zh: '哥伦布大交换', en: 'Columbian exchange' },
     year: 1493,
     place: { zh: '拉伊莎贝拉（今多米尼加共和国）', en: 'La Isabela, Dominican Republic' },
-    coord: [-71.08, 19.887], category: 'economy', sprite: 'ship', importance: 3,
+    coord: [-71.08, 19.887], category: 'economy', sprite: 'galleon', importance: 3,
     summary: {
       zh: '1493年，哥伦布率17艘船第二次西航，把马、牛、猪等家畜带到伊斯帕尼奥拉岛。此后，玉米、马铃薯、番薯、番茄、辣椒、可可和烟草传向欧、亚、非三洲，小麦、甘蔗和牲畜传入美洲；天花等疾病也随船而来，使美洲原住民人口锐减。历史学家克罗斯比1972年称之为“哥伦布大交换”，它改变了全世界的餐桌与人口分布。',
       en: 'In 1493 Columbus sailed west a second time with 17 ships, bringing horses, cattle and pigs to Hispaniola. In the centuries that followed, maize, potatoes, sweet potatoes, tomatoes, chillies, cacao and tobacco spread to Europe, Asia and Africa, while wheat, sugar cane and livestock took root in the Americas. Smallpox and other diseases crossed as well and devastated the indigenous population. The historian Alfred Crosby named the process the Columbian exchange in 1972; it changed what the world eats and where people live.',
@@ -119,7 +119,7 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     title: { zh: '勒班陀海战', en: 'Battle of Lepanto' },
     year: 1571, date: '1571-10-07',
     place: { zh: '帕特雷湾（今希腊）', en: 'Gulf of Patras, Greece' },
-    coord: [21.25, 38.25], category: 'war', sprite: 'ship', importance: 2,
+    coord: [21.25, 38.25], category: 'war', sprite: 'galley', importance: 2,
     summary: {
       zh: '1571年10月7日，西班牙、威尼斯与教宗国等组成的神圣同盟舰队，在希腊西岸重创奥斯曼海军。双方投入450多艘战船，这是西方历史上最后一次以桨帆船为主力的大海战。奥斯曼帝国次年便重建了舰队，但在地中海的扩张势头受挫。日后写出《堂吉诃德》的塞万提斯也在此役中负伤，左手从此残废。',
       en: 'On 7 October 1571 the fleet of the Holy League, formed by Spain, Venice, the Papacy and their allies, inflicted a crushing defeat on the Ottoman navy off western Greece. More than 450 warships took part in what was the last great battle in the West fought mainly by oared galleys. The Ottomans rebuilt their fleet within a year, but their advance in the Mediterranean had been checked. Among the wounded was Miguel de Cervantes, future author of Don Quixote, who lost the use of his left hand.',

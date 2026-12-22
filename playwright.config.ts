@@ -16,6 +16,9 @@ export default defineConfig({
     trace: 'on-first-retry',
     launchOptions: existsSync(local) ? { executablePath: local } : {},
   },
-  // 测的是生产构建：长文分包、字体切片都只在构建时发生
-  webServer: { command: 'npx vite preview --port 4199 --host 127.0.0.1', url: 'http://127.0.0.1:4199', reuseExistingServer: !process.env.CI },
+  // 主要测生产构建：长文分包、字体切片都只在构建时发生；另起开发服务器，确认 npm run dev 也打得开
+  webServer: [
+    { command: 'npx vite preview --port 4199 --host 127.0.0.1', url: 'http://127.0.0.1:4199', reuseExistingServer: !process.env.CI },
+    { command: 'npx vite --port 4198 --strictPort --host 127.0.0.1', url: 'http://127.0.0.1:4198', reuseExistingServer: !process.env.CI },
+  ],
 });

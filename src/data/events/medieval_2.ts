@@ -79,7 +79,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     year: 793, date: '793-06-08',
     place: { zh: '林迪斯法恩（英格兰东北海岸）', en: 'Lindisfarne (northeast coast of England)' },
     coord: [-1.802, 55.68],
-    category: 'war', sprite: 'ship', importance: 2,
+    category: 'war', sprite: 'galley', importance: 2,
     summary: {
       zh: '793年6月，北欧海盗乘船突袭英格兰东北海岸的潮汐岛林迪斯法恩，洗劫岛上约634年创建的修道院，修士或被杀或被掳为奴。身在查理曼宫廷的学者阿尔琴闻讯，写信表达震惊。这次袭击通常被视为维京时代的开端，此后两百多年间，长船的踪迹遍及欧洲沿海与内河。',
       en: "In June 793 Norse raiders descended on the tidal island of Lindisfarne off northeastern England. They plundered its monastery, founded around 634, and killed its monks or carried them off as slaves. The news shocked Christian Europe, and the scholar Alcuin wrote of his dismay from Charlemagne's court. The raid is usually taken as the start of the Viking Age, when longships ranged along Europe's coasts and rivers for more than two centuries.",
@@ -531,7 +531,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     year: 1331,
     place: { zh: '基尔瓦（今坦桑尼亚基尔瓦基西瓦尼）', en: 'Kilwa (now Kilwa Kisiwani, Tanzania)' },
     coord: [39.513, -8.96],
-    category: 'economy', sprite: 'ship', importance: 1,
+    category: 'economy', sprite: 'galley', importance: 1,
     summary: {
       zh: '1331年，旅行家伊本·白图泰乘季风来到东非岛城基尔瓦，称赞它是最美丽、建造最精良的城市之一。基尔瓦苏丹国控制着斯瓦希里海岸的商路，以内陆的黄金和象牙换取阿拉伯和波斯的陶器、中国的瓷器。岛上以珊瑚石筑成的大清真寺当时刚刚扩建，加盖了宏大的穹顶，遗址1981年列入世界遗产。',
       en: 'In 1331 the traveller Ibn Battuta sailed on the monsoon to the East African island city of Kilwa and called it one of the finest and best-built of towns. Its sultans controlled trade along the Swahili coast, exchanging gold and ivory from the interior for Arabian and Persian pottery and Chinese porcelain. The Great Mosque, built of coral stone, had recently been extended and given a great dome. The ruins became a World Heritage Site in 1981.',
@@ -545,7 +545,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     year: 1356,
     place: { zh: '吕贝克（今德国）', en: 'Lubeck, Germany' },
     coord: [10.686, 53.87],
-    category: 'economy', sprite: 'ship', importance: 2,
+    category: 'economy', sprite: 'galley', importance: 2,
     summary: {
       zh: '1356年，北德意志各商业城市的代表在吕贝克集会，这常被视为汉萨同盟的首次全体会议，标志着它由商人团体发展为城市联盟。它先后联结近200座城镇，在伦敦、布鲁日、卑尔根和诺夫哥罗德设立商站，柯克船满载鲱鱼、谷物、毛皮、蜂蜡和呢绒往来于北海与波罗的海，数百年间主导着北欧的海上贸易。',
       en: 'In 1356 delegates of the trading cities of northern Germany met at Lubeck in what is often counted as the first general diet of the Hansa, which was growing from an association of merchants into a league of towns. It came to link nearly 200 settlements and kept trading posts in London, Bruges, Bergen and Novgorod. Its cogs carried herring, grain, furs, wax and cloth across the North Sea and the Baltic, and it dominated the maritime trade of northern Europe for centuries.',
@@ -601,7 +601,7 @@ export const EVENTS_MEDIEVAL_2: HistoryEvent[] = [
     year: 1415, date: '1415-08-21',
     place: { zh: '休达（北非直布罗陀海峡南岸）', en: 'Ceuta (North African coast, Strait of Gibraltar)' },
     coord: [-5.316, 35.888],
-    category: 'war', sprite: 'ship', importance: 2,
+    category: 'war', sprite: 'galley', importance: 2,
     summary: {
       zh: '1415年8月21日，葡萄牙国王若昂一世率舰队渡海，一天之内从摩洛哥马林王朝手中夺取北非港城休达，随征的亨利王子因功受封。这里是撒哈拉黄金商路北端的门户之一。此后亨利资助船队沿西非海岸不断南下，通常认为，葡萄牙的海外扩张就从这一战开始。休达1668年转归西班牙。',
       en: "On 21 August 1415 King John I of Portugal crossed the sea with his fleet and in a single day took the North African port of Ceuta, a northern outlet of the Saharan gold trade, from the Marinid Sultanate. His son Prince Henry, later called the Navigator, was honoured for his part and went on to sponsor voyages ever further down the coast of West Africa. The conquest is usually taken as the start of Portugal's overseas expansion. Ceuta passed to Spain in 1668.",

@@ -1,6 +1,6 @@
 import { memo, type JSX } from 'react';
 import type { SpriteKind } from '@/types';
-import { Camel, Horse, Rocket, Ship, Walker } from './SpritesMotion';
+import { Airship, Camel, Galleon, Galley, Horse, Plane, Rocket, Ship, Steamer, Walker } from './SpritesMotion';
 import { Battle, Cannon, Fire, Mushroom, Plague, Volcano } from './SpritesConflict';
 import { Printing, Pyramid, Scroll, Temple, Wall, Wreath } from './SpritesCulture';
 import { Atom, Crown, Flag, Seal, Steam } from './SpritesState';
@@ -8,6 +8,11 @@ import './sprites.css';
 
 const SPRITES: Record<SpriteKind, (props: { label?: string }) => JSX.Element> = {
   ship: Ship,
+  galley: Galley,
+  galleon: Galleon,
+  steamer: Steamer,
+  airship: Airship,
+  plane: Plane,
   horse: Horse,
   camel: Camel,
   walker: Walker,

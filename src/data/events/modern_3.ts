@@ -288,7 +288,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     title: { zh: '沉船瓦萨号出水', en: 'Raising of the warship Vasa' },
     year: 1961, date: '1961-04-24',
     place: { zh: '斯德哥尔摩港', en: 'Stockholm harbour' },
-    coord: [18.091, 59.328], category: 'culture', sprite: 'ship', importance: 1,
+    coord: [18.091, 59.328], category: 'culture', sprite: 'galleon', importance: 1,
     summary: {
       zh: '1628年8月10日，瑞典战舰瓦萨号首航，仅驶出约1300米便在斯德哥尔摩港内倾覆沉没。1956年，业余考古学者弗兰岑找到沉船，潜水员下潜1300多次，在船底淤泥中掏挖隧道、穿系钢缆。1961年4月24日，沉睡333年的瓦萨号浮出水面，船体大体完好，此后参观者已超过4500万人次。',
       en: 'On 10 August 1628 the Swedish warship Vasa, ordered by King Gustavus Adolphus, set out on her maiden voyage and sank in Stockholm harbour after only about 1,300 metres. The amateur archaeologist Anders Franzén located her in 1956. Divers made more than 1,300 dives to dig tunnels under the hull and pass lifting cables through. On 24 April 1961, after 333 years on the seabed, she broke the surface largely intact. More than 45 million people have since come to see her.',

@@ -246,7 +246,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1000, approx: true,
     place: { zh: '兰塞奥兹牧草地（加拿大纽芬兰岛）', en: "L'Anse aux Meadows, Newfoundland, Canada" },
     coord: [-55.533, 51.596],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '约公元1000年，从格陵兰出发的诺尔斯人航抵北美洲。冰岛萨迦记述莱夫·埃里克松到达一处他称作“文兰”的土地；1960年在纽芬兰岛北端发现的兰塞奥兹牧草地遗址证实了诺尔斯人的到来，2021年的树轮研究测定遗址中的木料砍伐于1021年。这处据点存在时间很短，却是欧洲人抵达美洲的最早证据，比哥伦布早近500年。',
       en: "Around the year 1000 Norse seafarers from Greenland reached North America. The Icelandic sagas tell of Leif Erikson landing in a country he called Vinland, and the site of L'Anse aux Meadows at the northern tip of Newfoundland, found in 1960, confirmed a Norse presence; a 2021 tree-ring study showed that wood there was cut in 1021. The outpost was short-lived, but it is the earliest known evidence of Europeans in the Americas, almost five centuries before Columbus.",
@@ -703,7 +703,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1492, date: '1492-10-12',
     place: { zh: '圣萨尔瓦多岛（巴哈马）', en: 'San Salvador Island, Bahamas' },
     coord: [-74.5, 24.05],
-    category: 'exploration', sprite: 'ship', importance: 3,
+    category: 'exploration', sprite: 'galleon', importance: 3,
     summary: {
       zh: '1492年10月12日，受西班牙双王资助的哥伦布船队横渡大西洋，登上巴哈马群岛中的一座岛屿并命名为圣萨尔瓦多。欧洲随之开始大规模殖民美洲，新旧大陆间的“哥伦布大交换”深刻改变了世界。',
       en: 'On 12 October 1492 the fleet of Christopher Columbus, sponsored by the Catholic Monarchs of Spain, completed its Atlantic crossing and landed on an island in the Bahamas that he named San Salvador. Large-scale European colonization of the Americas followed, and the Columbian exchange between the Old and New Worlds transformed both.',
@@ -731,7 +731,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1498, date: '1498-05-20',
     place: { zh: '卡利卡特（今科泽科德）', en: 'Calicut (now Kozhikode), India' },
     coord: [75.78, 11.25],
-    category: 'exploration', sprite: 'ship', importance: 2, lineage: 'portugal',
+    category: 'exploration', sprite: 'galleon', importance: 2, lineage: 'portugal',
     summary: {
       zh: '1498年5月，葡萄牙航海家达·伽马绕过非洲南端的好望角，横渡印度洋抵达印度卡利卡特，开辟了欧洲直航亚洲的海路，葡萄牙由此在印度洋建立起海上贸易帝国。',
       en: 'In May 1498 the Portuguese navigator Vasco da Gama, having rounded the Cape of Good Hope at the southern tip of Africa, crossed the Indian Ocean and reached Calicut in India. The voyage opened a direct sea route from Europe to Asia, and Portugal went on to build a maritime trading empire in the Indian Ocean.',

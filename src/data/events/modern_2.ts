@@ -69,7 +69,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '纳瓦里诺海战', en: 'Battle of Navarino' },
     year: 1827, date: '1827-10-20',
     place: { zh: '纳瓦里诺湾（今希腊皮洛斯）', en: 'Navarino Bay (modern Pylos), Greece' },
-    coord: [21.688, 36.936], category: 'war', sprite: 'ship', importance: 2,
+    coord: [21.688, 36.936], category: 'war', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1821年希腊人起义反抗奥斯曼统治，起义军一度濒于失败。1827年10月20日，英、法、俄三国联合舰队驶入伯罗奔尼撒半岛西岸的纳瓦里诺湾，激战约四小时，几乎全歼奥斯曼与埃及舰队，自身一舰未失。这是历史上最后一场完全由帆船进行的大海战。希腊的独立从此大势已定，1830年获得列强正式承认。',
       en: 'The Greeks rose against Ottoman rule in 1821, but by 1827 their cause was close to collapse. On 20 October that year a combined British, French and Russian fleet sailed into Navarino Bay on the west coast of the Peloponnese and in about four hours all but destroyed the Ottoman and Egyptian fleet without losing a ship. It was the last major naval battle fought entirely under sail. Greek independence was now within reach, and the powers formally recognised it in 1830.',
@@ -143,7 +143,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '加里波第千人远征', en: 'Expedition of the Thousand' },
     year: 1860, date: '1860-05-11',
     place: { zh: '马尔萨拉（意大利西西里岛）', en: 'Marsala, Sicily, Italy' },
-    coord: [12.434, 37.798], category: 'war', sprite: 'ship', importance: 2,
+    coord: [12.434, 37.798], category: 'war', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1860年5月，加里波第率约一千名身穿红衫的志愿者，分乘两艘轮船从热那亚附近出发，5月11日在西西里岛马尔萨拉登陆。这支装备简陋的队伍沿途不断壮大，数月之内推翻了统治意大利南部的两西西里王国。经公民投票，南部并入撒丁王国。1861年3月17日意大利王国宣告成立，1870年收复罗马，统一大业最终完成。',
       en: 'In May 1860 Giuseppe Garibaldi sailed from near Genoa with about a thousand red-shirted volunteers aboard two steamers, landing at Marsala in Sicily on 11 May. Poorly armed but swelled by recruits along the way, they overthrew the Kingdom of the Two Sicilies within months, and plebiscites joined the south to the Kingdom of Sardinia. The Kingdom of Italy was proclaimed on 17 March 1861, and the capture of Rome in 1870 completed the unification of the country.',
@@ -204,7 +204,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '首批幼童赴美留学', en: 'Chinese Educational Mission' },
     year: 1872, endYear: 1881,
     place: { zh: '上海', en: 'Shanghai' },
-    coord: [121.49, 31.24], category: 'culture', sprite: 'ship', importance: 1,
+    coord: [121.49, 31.24], category: 'culture', sprite: 'steamer', importance: 1,
     summary: {
       zh: '1872年8月，30名幼童从上海登船赴美，成为中国第一批官派留学生。这项计划由耶鲁大学毕业的容闳倡议，得到曾国藩、李鸿章支持，是洋务运动的一项创举。至1875年，清政府分四批派出120人，平均年龄只有12岁，寄住在美国新英格兰的家庭中。1881年学生被提前召回，其中走出了铁路工程师詹天佑、外交官唐绍仪等人。',
       en: 'In August 1872 thirty boys sailed from Shanghai for the United States as the first students sent abroad by the Chinese government. The scheme was proposed by Yung Wing, a graduate of Yale, and backed by the statesmen Zeng Guofan and Li Hongzhang. By 1875 four groups totalling 120 boys, with an average age of twelve, had gone to live with families in New England. The mission was recalled in 1881. Its members included the railway engineer Zhan Tianyou and the diplomat Tang Shaoyi.',
@@ -485,7 +485,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '泰坦尼克号沉没', en: 'Sinking of the Titanic' },
     year: 1912, date: '1912-04-15',
     place: { zh: '北大西洋（纽芬兰岛东南海域）', en: 'North Atlantic, south-east of Newfoundland' },
-    coord: [-49.947, 41.727], category: 'disaster', sprite: 'ship', importance: 1, lineage: 'britain',
+    coord: [-49.947, 41.727], category: 'disaster', sprite: 'steamer', importance: 1, lineage: 'britain',
     summary: {
       zh: '1912年4月14日深夜，当时世界最大的邮轮泰坦尼克号在首航纽约途中撞上冰山，2小时40分钟后沉没。船上有2200多人，20艘救生艇却只能容纳1178人，且多数未坐满便匆匆放下，约1500人遇难。船上8名中国乘客有6人生还。这场灾难促使各国在1914年订立《国际海上人命安全公约》，规定救生艇须能容纳船上所有人。',
       en: 'Late on 14 April 1912 the Titanic, then the largest liner afloat, struck an iceberg on her maiden voyage to New York; she sank two hours and forty minutes later. There were more than 2,200 people on board, but the 20 lifeboats had room for only 1,178, and most were lowered with empty seats. About 1,500 people died. Of the eight Chinese passengers, six survived. The disaster led to the first International Convention for the Safety of Life at Sea in 1914, which required lifeboat places for all.',

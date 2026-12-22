@@ -1,9 +1,10 @@
-// 行旅类精灵：帆船、奔马、骆驼、负笈行者、火箭。坐标系统一为 120×120
-import { useId } from 'react';
+// 行旅类精灵：各时代的船、飞艇与飞机、奔马、骆驼、负笈行者、火箭。坐标系统一为 120×120，船头朝右
+import { useId, type ReactNode } from 'react';
 
 const WAVE = 'q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0';
 
-export function Ship() {
+// 浮在水上的船身：随波起伏，近身几道水纹
+function Afloat({ children }: { children: ReactNode }) {
   const clip = `ship-clip-${useId().replace(/:/g, '')}`;
   return (
     <g className="spr-ship">
@@ -11,29 +12,141 @@ export function Ship() {
         <rect x="4" y="80" width="112" height="30" />
       </clipPath>
       <ellipse cx="60" cy="95" rx="46" ry="5" className="ink-wash" />
-      <g className="spr-ship__boat">
-        <path d="M12 74 Q22 72 30 77 L92 77 Q101 72 109 67 L101 85 Q62 97 24 88 Z" className="ink-fill" />
-        <path d="M30 77 L92 77" className="ink-stroke hair" />
-        <path d="M50 77 L49 21" className="ink-stroke" />
-        <path d="M76 77 L76 33" className="ink-stroke" />
-        <path d="M49 23 Q66 25 72 30 L71 73 L49 73 Z" className="sail" />
-        {[33, 43, 53, 63].map((y) => (
-          <path key={y} d={`M49 ${y} L71.6 ${y + 1.4}`} className="ink-stroke hair" />
-        ))}
-        <path d="M76 35 Q88 37 94 41 L93 71 L76 71 Z" className="sail" />
-        {[45, 54, 63].map((y) => (
-          <path key={y} d={`M76 ${y} L93.4 ${y + 1}`} className="ink-stroke hair" />
-        ))}
-        <path d="M49 21 L61 17 L49 13 Z" className="cinnabar-fill">
-          <animate attributeName="d" dur="1.1s" repeatCount="indefinite" values="M49 21 L61 17 L49 13 Z;M49 21 L60 19.5 L49 14 Z;M49 21 L61 17 L49 13 Z" />
-        </path>
-      </g>
+      <g className="spr-ship__boat">{children}</g>
       <g clipPath={`url(#${clip})`}>
         <g className="spr-ship__waves">
           <path d={`M-20 92 ${WAVE}`} className="ink-stroke wave" />
           <path d={`M-14 101 ${WAVE}`} className="ink-stroke wave faint" />
         </g>
       </g>
+    </g>
+  );
+}
+
+// 桅顶小旗，迎风招展
+function Pennant({ x, y }: { x: number; y: number }) {
+  const at = (tip: number, low: number) => `M${x} ${y} L${x + tip} ${y - 4 + low} L${x} ${y - 8} Z`;
+  return (
+    <path d={at(12, 0)} className="cinnabar-fill">
+      <animate attributeName="d" dur="1.1s" repeatCount="indefinite" values={`${at(12, 0)};${at(11, 2.5)};${at(12, 0)}`} />
+    </path>
+  );
+}
+
+// 中式硬帆船
+export function Ship() {
+  return (
+    <Afloat>
+      <path d="M12 74 Q22 72 30 77 L92 77 Q101 72 109 67 L101 85 Q62 97 24 88 Z" className="ink-fill" />
+      <path d="M30 77 L92 77" className="ink-stroke hair" />
+      <path d="M50 77 L49 21" className="ink-stroke" />
+      <path d="M76 77 L76 33" className="ink-stroke" />
+      <path d="M49 23 Q66 25 72 30 L71 73 L49 73 Z" className="sail" />
+      {[33, 43, 53, 63].map((y) => (
+        <path key={y} d={`M49 ${y} L71.6 ${y + 1.4}`} className="ink-stroke hair" />
+      ))}
+      <path d="M76 35 Q88 37 94 41 L93 71 L76 71 Z" className="sail" />
+      {[45, 54, 63].map((y) => (
+        <path key={y} d={`M76 ${y} L93.4 ${y + 1}`} className="ink-stroke hair" />
+      ))}
+      <Pennant x={49} y={21} />
+    </Afloat>
+  );
+}
+
+// 古代地中海与中世纪的单桅桨帆船：船尾上翘，一面横帆，舷侧列桨
+export function Galley() {
+  return (
+    <Afloat>
+      <path d="M8 58 C10 68 16 75 28 77 L92 77 L112 83 L96 88 Q58 95 28 88 C14 84 6 72 4 58 C4 52 11 50 13 55 Z" className="ink-fill" />
+      <path d="M30 81.5 L94 81.5" className="ink-stroke hair paper" />
+      <path d="M58 77 L58 20" className="ink-stroke" />
+      <path d="M33 27 L83 27" className="ink-stroke thin" />
+      <path d="M36 28 Q42 46 35 62 Q58 71 82 62 Q88 46 80 28 Z" className="sail" />
+      <path d="M46 28 Q51 47 46 65 M58 28 L58 67 M70 28 Q75 47 71 65" className="ink-stroke hair" />
+      <g className="spr-galley__oars">
+        <path d="M36 84 L28 98 M48 85 L40 99 M60 85 L52 99 M72 85 L64 99 M84 84 L76 98" className="ink-stroke thin" />
+      </g>
+      <Pennant x={58} y={20} />
+    </Afloat>
+  );
+}
+
+// 大航海以来的三桅横帆船：艉楼高耸，船首斜桅
+export function Galleon() {
+  const sails = [
+    [18, 38, 17, 15], [19, 56, 19, 15],
+    [44, 22, 20, 17], [43, 42, 24, 25],
+    [72, 30, 17, 15], [71, 48, 20, 19],
+  ];
+  return (
+    <Afloat>
+      <path d="M8 56 L26 60 L28 74 L88 74 L98 67 L104 68 L95 86 Q58 95 22 88 Q12 78 8 56 Z" className="ink-fill" />
+      <path d="M24 80 L96 79" className="ink-stroke hair paper" />
+      <path d="M26 62 L26 34 M54 74 L54 16 M80 74 L80 26" className="ink-stroke" />
+      <path d="M98 68 L117 55" className="ink-stroke" />
+      <path d="M80 28 L115 56" className="ink-stroke hair" />
+      {sails.map(([x, y, w, h]) => (
+        <path key={`${x}-${y}`} d={`M${x} ${y} L${x + w} ${y} Q${x + w + 5} ${y + h * 0.55} ${x + w + 1} ${y + h} Q${x + w / 2} ${y + h - 3} ${x - 1} ${y + h} Q${x + 4} ${y + h * 0.5} ${x} ${y} Z`} className="sail" />
+      ))}
+      <Pennant x={54} y={16} />
+    </Afloat>
+  );
+}
+
+// 近代轮船：双桅一烟囱，煤烟向后飘散
+export function Steamer() {
+  return (
+    <Afloat>
+      <g className="spr-steam__puffs">
+        <circle cx="48" cy="32" r="6" />
+        <circle cx="37" cy="26" r="8" />
+        <circle cx="22" cy="22" r="9" />
+      </g>
+      <path d="M8 70 L112 68 L103 87 Q58 93 18 87 Z" className="ink-fill" />
+      <path d="M14 78 L107 76" className="ink-stroke hair paper" />
+      <path d="M32 70 L32 60 L86 60 L86 69 Z" className="paper-fill ink-stroke thin" />
+      <path d="M42 60 L42 53 L74 53 L74 60 Z" className="paper-fill ink-stroke thin" />
+      {[38, 46, 54, 62, 70, 78].map((x) => (
+        <circle key={x} cx={x} cy="65" r="1.5" className="ink-fill" />
+      ))}
+      <path d="M52 53 L50 34 L62 34 L64 53 Z" className="ink-fill" />
+      <path d="M50.6 40 L62.6 40" className="cinnabar-stroke" />
+      <path d="M24 70 L24 30 M94 69 L94 28" className="ink-stroke thin" />
+      <path d="M24 32 L94 30 M94 30 L110 68 M24 32 L10 70" className="ink-stroke hair" />
+      <Pennant x={94} y={28} />
+    </Afloat>
+  );
+}
+
+// 飞艇
+export function Airship() {
+  return (
+    <g className="spr-aloft">
+      <path d="M22 46 L8 32 L10 52 L8 74 L22 62 Z" className="ink-fill" />
+      <path d="M14 54 C24 34 62 30 92 38 C106 42 114 48 114 54 C114 60 106 66 92 70 C62 78 24 74 14 54 Z" className="sail" />
+      <path d="M16 54 L114 54 M24 45 Q62 38 104 47 M24 63 Q62 70 104 61" className="ink-stroke hair" />
+      <path d="M58 74 L60 82 L82 82 L86 72" className="ink-fill" />
+      <path d="M36 72 L38 78 L46 78 L47 73" className="ink-fill" />
+      <path d="M9 36 L19 44 L10.5 48 Z" className="cinnabar-fill" />
+    </g>
+  );
+}
+
+// 螺旋桨飞机
+export function Plane() {
+  return (
+    <g className="spr-aloft">
+      <path d="M14 40 L26 40 L36 54 L92 52 C102 52 108 56 108 60 C108 65 100 67 90 67 L38 66 C28 65 20 60 18 54 Z" className="ink-fill" />
+      <path d="M52 62 L30 84 L42 85 L76 63 Z" className="ink-fill" />
+      <path d="M62 53 L52 38 L59 38 L80 52 Z" className="ink-wash-fill dark" />
+      <path d="M86 52 Q92 46 100 54 Z" className="paper-fill ink-stroke hair" />
+      {[46, 54, 62, 70, 78].map((x) => (
+        <circle key={x} cx={x} cy="58.5" r="1.5" className="paper-fill" />
+      ))}
+      <path d="M15 42 L25 42 L29 48 L17 49 Z" className="cinnabar-fill" />
+      <ellipse cx="110" cy="60" rx="1.6" ry="13" className="ink-wash-fill dark spr-plane__prop" />
+      <path d="M2 62 L12 62 M0 70 L16 70" className="ink-stroke hair" />
     </g>
   );
 }

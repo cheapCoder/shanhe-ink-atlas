@@ -170,7 +170,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -900, approx: true,
     place: { zh: '汤加塔布岛（汤加）', en: 'Tongatapu (Tonga)' },
     coord: [-175.14, -21.14],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '拉皮塔人以带齿印纹饰的陶器著称，约公元前1500年出现在新几内亚以东的俾斯麦群岛。他们驾驶远洋独木舟向东航行，跨越数百公里的开阔海面到达斐济，约公元前900年抵达汤加，稍后到达萨摩亚。他们是波利尼西亚人的祖先，其后裔日后陆续定居夏威夷、复活节岛和新西兰。',
       en: 'The Lapita people, known for pottery stamped with toothed patterns, appeared in the Bismarck Archipelago east of New Guinea around 1500 BCE. Sailing east in ocean-going canoes, they crossed hundreds of kilometres of open sea to Fiji, reached Tonga around 900 BCE and Samoa soon afterwards. They were the ancestors of the Polynesians, whose descendants later settled Hawaii, Easter Island and New Zealand.',
@@ -264,7 +264,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -480,
     place: { zh: '萨拉米斯海峡', en: 'Straits of Salamis' },
     coord: [23.53, 37.95],
-    category: 'war', sprite: 'ship', importance: 2, lineage: 'greece',
+    category: 'war', sprite: 'galley', importance: 2, lineage: 'greece',
     summary: {
       zh: '波斯国王薛西斯一世大举入侵希腊，雅典将领地米斯托克利诱使波斯舰队进入狭窄的萨拉米斯海峡，希腊三列桨战船以灵活战术大败敌军，扭转了希波战争的局势。',
       en: 'When Xerxes I of Persia invaded Greece in force, the Athenian commander Themistocles lured the Persian fleet into the narrow straits of Salamis. There the more manoeuvrable Greek triremes inflicted a heavy defeat on it, turning the tide of the Greco-Persian Wars.',
@@ -445,7 +445,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -31, date: '-31-09-02',
     place: { zh: '亚克兴角（希腊西海岸）', en: 'Actium (western Greece)' },
     coord: [20.7386, 38.9353],
-    category: 'war', sprite: 'ship', importance: 1,
+    category: 'war', sprite: 'galley', importance: 1,
     summary: {
       zh: '公元前31年9月2日，屋大维的舰队在部将阿格里帕指挥下，于希腊西海岸的亚克兴角外击败安东尼与埃及女王克利奥帕特拉七世的联合舰队。两人逃回亚历山大，次年屋大维攻入埃及，二人先后自杀，延续近三百年的托勒密王朝灭亡，埃及成为罗马行省。屋大维从此成为罗马世界唯一的主宰。',
       en: 'On 2 September 31 BCE the fleet of Octavian, commanded by Agrippa, defeated the combined fleet of Mark Antony and Cleopatra VII of Egypt off Actium on the west coast of Greece. The pair fled to Alexandria; when Octavian invaded Egypt the following year both took their own lives. The Ptolemaic dynasty ended after nearly three centuries, Egypt became a Roman province, and Octavian was left sole master of the Roman world.',

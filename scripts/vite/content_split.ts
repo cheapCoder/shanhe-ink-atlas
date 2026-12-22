@@ -1,7 +1,7 @@
 // 构建时拆分内容数据：讲解长文按语言各成一包，展卷之后才需要，也只下载当前语言的那一份；
 // 首屏只带标题、年代、坐标等短字段，并写成 JSON.parse 的形式，解析比等量的 JS 字面量快。
 // 素材表只留推不出来的字段（见 src/data/media_pack.ts）。
-// 开发模式不拆分，内容文件改动即时生效
+// 开发模式不拆分，内容文件改动即时生效；文本包给空的，使对它的引用仍能解析
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -21,6 +21,7 @@ const isBattle = (v: object): v is Battle => 'phases' in v && 'sides' in v;
 export default function contentSplit(): Plugin {
   const root = resolve(import.meta.dirname, '../../src/data');
   const leaves = new Map<string, string>();
+  let split = false;
   const prose: Record<Lang, Prose> = { zh: { events: {}, figures: {}, battles: {} }, en: { events: {}, figures: {}, battles: {} } };
 
   // 取走一段长文，原处留下空的双语对象，待文本包到达后填回
@@ -39,9 +40,12 @@ export default function contentSplit(): Plugin {
 
   return {
     name: 'content-split',
-    apply: 'build',
     enforce: 'pre',
+    configResolved(c) {
+      split = c.command === 'build';
+    },
     async buildStart() {
+      if (!split) return;
       for (const kind of KINDS) {
         for (const file of readdirSync(join(root, kind))) {
           const path = join(root, kind, file);
@@ -64,7 +68,7 @@ export default function contentSplit(): Plugin {
         const lang = id.slice(VIRTUAL.length + 1) as Lang;
         return `export default JSON.parse(${JSON.stringify(JSON.stringify(prose[lang]))});`;
       }
-      if (id.split('?')[0].replace(/\\/g, '/').endsWith('/data/generated/media.json')) {
+      if (split && id.split('?')[0].replace(/\\/g, '/').endsWith('/data/generated/media.json')) {
         const packed = JSON.stringify(packMedia(JSON.parse(readFileSync(id.split('?')[0], 'utf8'))));
         return { code: `export default JSON.parse(${JSON.stringify(packed)});`, moduleType: 'js' };
       }

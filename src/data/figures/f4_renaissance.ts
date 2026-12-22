@@ -970,6 +970,7 @@ export const FIGURES_RENAISSANCE: Figure[] = [
     region: 'europe',
     lineage: 'china',
     sprite: 'ship',
+    vessel: 'galleon',
     summary: {
       zh: '意大利耶稣会传教士，明末来华。他以“合儒”的方式传教，着儒服、习汉语，结交徐光启、李之藻等士大夫。他绘制的《坤舆万国全图》向中国人展示了五大洲，与徐光启合译《几何原本》，是中西文化交流史上的关键人物，也是首位获赐葬于北京的西方传教士。',
       en: "Italian Jesuit missionary who came to China in the late Ming. He presented Christianity in terms compatible with Confucianism, dressed as a Chinese scholar, mastered the classical language and befriended officials such as Xu Guangqi and Li Zhizao. His world map, the Kunyu Wanguo Quantu, showed Chinese readers the continents, and with Xu he translated the first six books of Euclid's Elements. A key figure in the exchange between China and Europe, he was the first Western missionary granted a burial place in Beijing by the emperor.",

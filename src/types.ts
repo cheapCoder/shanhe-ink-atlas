@@ -17,7 +17,7 @@ export type EventCategory = 'war' | 'politics' | 'culture' | 'science' | 'religi
 export type SpriteKind =
   | 'battle' | 'ship' | 'horse' | 'seal' | 'scroll' | 'fire' | 'wall' | 'temple' | 'crown' | 'pyramid'
   | 'steam' | 'rocket' | 'plague' | 'volcano' | 'printing' | 'atom' | 'flag' | 'walker' | 'camel' | 'cannon'
-  | 'mushroom' | 'wreath';
+  | 'mushroom' | 'wreath' | 'galley' | 'galleon' | 'steamer' | 'airship' | 'plane';
 
 export interface WikiRef {
   zh: string;
@@ -73,6 +73,8 @@ export interface Figure {
   lineage?: string;
   summary: Text;
   sprite: SpriteKind;
+  // 渡海所乘的船，省略则按年代与地域推定（见 figure_route/vehicle.ts）
+  vessel?: 'ship' | 'galley' | 'galleon' | 'steamer';
   route: Waypoint[];
   wiki: WikiRef;
 }
