@@ -20,7 +20,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '西斯廷教堂天顶画完成', en: 'Sistine Chapel ceiling completed' },
     year: 1512,
     place: { zh: '梵蒂冈西斯廷教堂', en: 'Sistine Chapel, Vatican' },
-    coord: [12.4545, 41.9029], category: 'culture', sprite: 'temple', importance: 1,
+    coord: [12.4545, 41.9029], category: 'culture', sprite: 'temple', importance: 1, lineage: 'italy',
     summary: {
       zh: '1508年，教宗儒略二世委托米开朗基罗为西斯廷教堂绘制天顶画。米开朗基罗在脚手架上工作四年，于1512年完成这幅约五百平方米的湿壁画，以《创世记》的九个场景为中心，绘有三百多个人物，其中《创造亚当》最为著名。它被视为文艺复兴盛期艺术的巅峰之作。',
       en: 'In 1508 Pope Julius II commissioned Michelangelo to paint the ceiling of the Sistine Chapel. Working on scaffolding for four years, he finished in 1512 a fresco of about 500 square metres centred on nine scenes from the Book of Genesis and peopled with more than 300 figures; the Creation of Adam is the best known. It is regarded as one of the supreme works of the High Renaissance.',
@@ -128,7 +128,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '哥白尼《天体运行论》出版', en: 'Copernicus publishes De revolutionibus' },
     year: 1543,
     place: { zh: '弗龙堡（今波兰弗龙博克）', en: 'Frombork (Frauenburg), Poland' },
-    coord: [19.68, 54.36], category: 'science', sprite: 'printing', importance: 3,
+    coord: [19.68, 54.36], category: 'science', sprite: 'printing', importance: 3, lineage: 'poland',
     summary: {
       zh: '波兰天文学家哥白尼在弗龙堡大教堂任教士期间，用数十年写成《天体运行论》，提出太阳位于中心、地球与诸行星绕日运行的日心说。此书1543年在纽伦堡印行，相传样书送到时哥白尼已在弥留之际。日心说动摇了沿用约一千四百年的托勒密地心体系，被视为近代科学革命的起点。',
       en: 'Nicolaus Copernicus, a canon of Frombork cathedral, spent decades on De revolutionibus orbium coelestium, which placed the Sun rather than the Earth at the centre and set the Earth and the planets in orbit around it. The book was printed at Nuremberg in 1543; according to tradition a copy reached him on his deathbed. Heliocentrism undermined the Ptolemaic system that had prevailed for some 1,400 years and is seen as the opening of the Scientific Revolution.',
@@ -200,7 +200,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '汤迪比战役', en: 'Battle of Tondibi' },
     year: 1591,
     place: { zh: '汤迪比（今马里加奥以北）', en: 'Tondibi (north of Gao, Mali)' },
-    coord: [-0.22, 16.65], category: 'war', sprite: 'battle', importance: 1,
+    coord: [-0.22, 16.65], category: 'war', sprite: 'battle', importance: 1, lineage: 'mali',
     summary: {
       zh: '1591年，摩洛哥萨阿德王朝苏丹曼苏尔派出约四千人的军队，由朱达尔帕夏率领穿越撒哈拉沙漠，在尼日尔河畔的汤迪比与兵力远多于己的桑海帝国军队交战。摩洛哥军凭火绳枪和火炮击溃了桑海的骑兵与步兵，随后占领加奥和廷巴克图。继加纳、马里之后称雄西非的桑海帝国由此瓦解。',
       en: 'In 1591 Ahmad al-Mansur, the Saadi sultan of Morocco, sent an army of about 4,000 men under Judar Pasha across the Sahara. At Tondibi on the Niger it met the much larger host of the Songhai Empire. Armed with arquebuses and cannon, the Moroccans routed the Songhai cavalry and infantry and went on to occupy Gao and Timbuktu. Songhai, successor to Ghana and Mali as the great empire of West Africa, broke apart.',
@@ -212,7 +212,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '万历朝鲜战争', en: 'Imjin War' },
     year: 1592, endYear: 1598,
     place: { zh: '釜山（朝鲜半岛东南端）', en: 'Busan, Korea' },
-    coord: [129.08, 35.18], category: 'war', sprite: 'battle', importance: 2,
+    coord: [129.08, 35.18], category: 'war', sprite: 'battle', importance: 2, lineage: 'korea',
     summary: {
       zh: '1592年，统一日本的丰臣秀吉派约十五万大军在釜山登陆，入侵朝鲜，不到三周即攻陷汉城。朝鲜水军将领李舜臣屡破日本水军、切断其补给，明朝也应朝鲜之请出兵援助。战事几经和谈与再战，至1598年秀吉病死、日军撤回而结束。朝鲜遭受严重破坏，明朝国力大损，丰臣政权也随之动摇。',
       en: 'In 1592 Toyotomi Hideyoshi, who had unified Japan, landed an army of some 150,000 at Busan to invade Korea, and Seoul fell within three weeks. The Korean admiral Yi Sun-sin repeatedly defeated the Japanese fleet and cut its supply lines, and Ming China sent armies to Korea\'s aid. After truce talks and a second invasion, the war ended in 1598 when Hideyoshi died and the Japanese withdrew. Korea was devastated, the Ming treasury drained and the Toyotomi regime weakened.',
@@ -248,7 +248,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '荷兰东印度公司成立', en: 'Dutch East India Company founded' },
     year: 1602, date: '1602-03-20',
     place: { zh: '阿姆斯特丹', en: 'Amsterdam' },
-    coord: [4.9, 52.37], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [4.9, 52.37], category: 'economy', sprite: 'ship', importance: 2, lineage: 'netherlands',
     summary: {
       zh: '1602年3月20日，荷兰联省议会将多家远洋贸易公司合并为联合东印度公司（VOC），授予其好望角以东的贸易垄断权，以及缔约、筑堡、宣战等权力。公司向公众募股，股份可在阿姆斯特丹转让买卖，被视为世界上第一家公开发行股票的公司。它以巴达维亚（今雅加达）为亚洲总部，主导香料贸易近两百年，1799年解散。',
       en: 'On 20 March 1602 the States General of the Dutch Republic merged several rival trading ventures into the United East India Company (VOC), granting it a monopoly on Dutch trade east of the Cape of Good Hope together with powers to make treaties, build forts and wage war. Its shares were sold to the public and traded in Amsterdam, and it is widely regarded as the first publicly traded company. From Batavia (now Jakarta) it dominated the spice trade until it was dissolved in 1799.',
@@ -272,7 +272,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '伽利略以望远镜观天', en: 'Galileo\'s telescopic discoveries' },
     year: 1610, date: '1610-03',
     place: { zh: '帕多瓦（威尼斯共和国）', en: 'Padua, Republic of Venice' },
-    coord: [11.88, 45.41], category: 'science', sprite: 'scroll', importance: 2,
+    coord: [11.88, 45.41], category: 'science', sprite: 'scroll', importance: 2, lineage: 'italy',
     summary: {
       zh: '1609年，帕多瓦大学教授伽利略听说荷兰人发明了望远镜，便自制出放大约二十倍的望远镜并指向星空。他看到月面的山脉与环形坑、银河中的无数恒星，1610年1月又发现四颗绕木星运行的卫星。同年3月，他在威尼斯出版《星际信使》公布这些发现，为哥白尼日心说提供了有力证据，也开启了望远镜天文学的时代。',
       en: 'In 1609 Galileo Galilei, a professor at Padua, heard of the telescope invented in the Netherlands, built his own magnifying about twenty times and turned it on the sky. He saw mountains and craters on the Moon and countless stars in the Milky Way, and in January 1610 found four moons circling Jupiter. He announced the discoveries that March in Sidereus Nuncius, printed in Venice, lending strong support to Copernican heliocentrism and opening the age of telescopic astronomy.',
@@ -416,7 +416,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '里斯本大地震', en: 'Lisbon earthquake' },
     year: 1755, date: '1755-11-01',
     place: { zh: '里斯本', en: 'Lisbon' },
-    coord: [-9.14, 38.71], category: 'disaster', sprite: 'volcano', importance: 1,
+    coord: [-9.14, 38.71], category: 'disaster', sprite: 'volcano', importance: 1, lineage: 'portugal',
     summary: {
       zh: '1755年11月1日诸圣节上午，里斯本遭遇强烈地震，震级估计在8.5级以上，随后的海啸与连烧数日的大火将城市大半摧毁，遇难者数以万计，海啸还波及摩洛哥沿岸并横渡大西洋。大臣卡瓦略（后封庞巴尔侯爵）主持重建，并向各教区发放问卷调查震情。这场灾难震动了欧洲思想界，伏尔泰为之作诗，近代地震学也由此萌芽。',
       en: 'On the morning of All Saints\' Day, 1 November 1755, a great earthquake, estimated at magnitude 8.5 or more, struck Lisbon. The tsunami and the fires that burned for days afterwards destroyed most of the city and killed tens of thousands; the waves also hit the Moroccan coast and crossed the Atlantic. The minister Carvalho, later Marquis of Pombal, directed the rebuilding and sent a questionnaire about the quake to every parish. The disaster shook European thought, moving Voltaire to verse, and helped give rise to seismology.',

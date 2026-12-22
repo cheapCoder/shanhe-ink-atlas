@@ -23,7 +23,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     coord: [32.6014, 25.7402], category: 'culture', sprite: 'pyramid', importance: 2,
     summary: {
       zh: '1922年11月4日，英国考古学家卡特的发掘队在帝王谷发现一级石阶，由此找到3300多年前的法老图坦卡蒙之墓。11月26日，卡特就着烛光从墓门的小孔向内窥看，同伴问他看见了什么，他答道：“是的，奇妙的东西。”墓中出土5398件文物，包括黄金面具和一具110公斤重的纯金内棺，清理工作持续了十年。',
-      en: 'On 4 November 1922 the team of the British archaeologist Howard Carter uncovered a stone step in the Valley of the Kings that led to the tomb of Tutankhamun, a pharaoh buried more than 3,300 years earlier. On 26 November Carter peered in by candlelight through a small hole; asked whether he could see anything, he replied, "Yes, wonderful things." The tomb held 5,398 objects, among them a gold mask and a 110-kilogram coffin of solid gold. Clearing it took ten years.',
+      en: 'On 4 November 1922 the team of the British archaeologist Howard Carter uncovered a stone step in the Valley of the Kings that led to the tomb of Tutankhamun, a pharaoh buried more than 3,300 years ago. On 26 November Carter peered in by candlelight through a small hole; asked whether he could see anything, he replied, "Yes, wonderful things." The tomb held 5,398 objects, among them a gold mask and a 110-kilogram coffin of solid gold. Clearing it took ten years.',
     },
     lineage: 'egypt', zoom: 4, wiki: { zh: 'KV62', en: 'Tomb of Tutankhamun' },
   },
@@ -34,8 +34,8 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     place: { zh: '圣伊尔德丰索学院（墨西哥城）', en: 'San Ildefonso College, Mexico City' },
     coord: [-99.131, 19.436], category: 'culture', sprite: 'scroll', importance: 1,
     summary: {
-      zh: '墨西哥革命之后，教育部长巴斯孔塞洛斯邀请画家在公共建筑的墙面上描绘本国历史，好让大众都能看懂。1922年，里维拉在国立预科学校（圣伊尔德丰索学院）绘制第一幅壁画《创造》，奥罗斯科、西凯罗斯等人相继加入，三人并称“壁画三杰”。印第安文明、征服与革命从此走上墨西哥的墙壁，风气延续半个多世纪。',
-      en: 'After the Mexican Revolution the education minister José Vasconcelos invited painters to depict the nation\'s history on the walls of public buildings, where everyone could see it. In 1922 Diego Rivera painted his first mural, Creation, at the National Preparatory School in the old college of San Ildefonso. José Clemente Orozco and David Alfaro Siqueiros also worked there, and the three became known as the "Big Three". Murals of indigenous civilization, conquest and revolution went on being painted across Mexico for more than half a century.',
+      zh: '墨西哥革命之后，教育部长巴斯孔塞洛斯邀请画家在公共建筑的墙面上描绘本国历史，好让大众都能看懂。1922年，里维拉在国立预科学校（圣伊尔德丰索学院）绘制第一幅壁画《创造》，奥罗斯科、西凯罗斯等人相继加入，三人并称“壁画三杰”。印第安文明、征服与革命从此走上墨西哥的墙壁，风气延续约半个世纪。',
+      en: 'After the Mexican Revolution the education minister José Vasconcelos invited painters to depict the nation\'s history on the walls of public buildings, where everyone could see it. In 1922 Diego Rivera painted his first mural, Creation, at the National Preparatory School in the old college of San Ildefonso. José Clemente Orozco and David Alfaro Siqueiros also worked there, and the three became known as the "Big Three". Murals of indigenous civilization, conquest and revolution went on being painted across Mexico for some half a century.',
     },
     lineage: 'mexico', zoom: 4, wiki: { zh: '墨西哥壁画运动', en: 'Mexican muralism' },
   },
@@ -124,6 +124,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'poland', zoom: 4, wiki: { zh: '马里安·雷耶夫斯基', en: 'Marian Rejewski' },
   },
   {
+    // 来源：事变经过与“时局转换的枢纽”之评价据中国共产党新闻网《西安事变，时局转换的枢纽》（2021年2月2日）
     id: 'xian-incident',
     title: { zh: '西安事变', en: 'Xi\'an Incident' },
     year: 1936, date: '1936-12-12',
@@ -131,7 +132,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     coord: [109.207, 34.365], category: 'politics', sprite: 'cannon', importance: 2,
     summary: {
       zh: '1936年12月12日凌晨，张学良、杨虎城在西安实行兵谏，派兵在临潼华清池扣留蒋介石，要求停止内战、联合抗日。中国共产党主张和平解决，派周恩来等赴西安参加谈判。蒋介石接受停止内战、联共抗日的主张，于12月25日获释。事变的和平解决成为时局转换的枢纽，促成了国共第二次合作和抗日民族统一战线的形成。',
-      en: 'In the early hours of 12 December 1936 Generals Zhang Xueliang and Yang Hucheng had Chiang Kai-shek seized at Huaqing Pool outside Xi\'an, demanding an end to the civil war and joint resistance to Japan. The Communist Party of China favoured a peaceful settlement and sent Zhou Enlai and others to the talks. Chiang agreed to stop the civil war and was released on 25 December. The settlement opened the way for the second cooperation between the Kuomintang and the Communist Party and a united front against Japan.',
+      en: 'In the early hours of 12 December 1936 Generals Zhang Xueliang and Yang Hucheng had Chiang Kai-shek seized at Huaqing Pool outside Xi\'an, demanding an end to the civil war and joint resistance to Japan. The Communist Party of China favoured a peaceful settlement and sent Zhou Enlai and others to the talks. Chiang agreed to stop the civil war and join with the Communists against Japan, and was released on 25 December. The settlement opened the way for the second cooperation between the Kuomintang and the Communist Party and a united front against Japan.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '西安事变', en: 'Xi\'an Incident' },
   },
@@ -142,21 +143,21 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     place: { zh: '格尔尼卡（西班牙巴斯克地区）', en: 'Guernica, Basque Country, Spain' },
     coord: [-2.678, 43.315], category: 'culture', sprite: 'fire', importance: 2,
     summary: {
-      zh: '1937年4月26日，西班牙内战期间，支持佛朗哥的纳粹德国“秃鹰军团”和意大利飞机轰炸巴斯克小镇格尔尼卡，全城几成废墟。身在巴黎的毕加索读到报道后，用35天画成高3.49米、宽7.76米的黑白灰巨作《格尔尼卡》，在当年的巴黎世界博览会上展出。这幅画成为最著名的反战作品之一，1981年才回到西班牙。',
+      zh: '1937年4月26日，西班牙内战期间，支持佛朗哥的纳粹德国“秃鹰军团”和意大利飞机轰炸巴斯克小镇格尔尼卡，全城几成废墟。身在巴黎的毕加索读到报道后，用35天画成高3.49米、宽7.76米的黑白灰巨作《格尔尼卡》，在当年的巴黎世界博览会上展出。这幅画成为最著名的反战作品之一，1981年才运抵西班牙。',
       en: 'On 26 April 1937, during the Spanish Civil War, aircraft of Nazi Germany\'s Condor Legion and of Fascist Italy, supporting Franco, bombed the Basque town of Guernica and left it in ruins. Picasso read the reports in Paris and in 35 days completed Guernica, a canvas in black, white and grey measuring 3.49 by 7.76 metres, which was shown at the Paris International Exposition that year. It became one of the most famous anti-war works of art and came to Spain only in 1981.',
     },
     lineage: 'spain', zoom: 4, wiki: { zh: '格尔尼卡 (绘画)', en: 'Guernica (Picasso)' },
   },
   {
-    // 来源：歼敌数字据《新华日报》1938年4月7日、8日报道（中文维基百科「台儿庄战役」条目引述）；中外对伤亡的估计不一，正文注明为中方报道
+    // 来源：歼敌数字据新华网《血战台儿庄 激战禹王山——徐州会战回眸》（2025年7月25日）；中外对伤亡的估计不一，正文注明为中方统计
     id: 'battle-of-taierzhuang',
     title: { zh: '台儿庄大捷', en: 'Battle of Taierzhuang' },
     year: 1938, date: '1938-04-07',
     place: { zh: '台儿庄（今山东枣庄）', en: 'Taierzhuang (now in Zaozhuang, Shandong)' },
     coord: [117.731, 34.557], category: 'war', sprite: 'cannon', importance: 1,
     summary: {
-      zh: '1938年春，日军分两路进攻徐州。3月下旬起，李宗仁指挥的中国军队在大运河畔的台儿庄与日军逐屋争夺，孙连仲部坚守城内，汤恩伯部从外围包抄。4月7日，中国军队全线反攻，日军溃退。据当时中方报道，此役歼敌1万余人，是全国抗战以来正面战场取得的重大胜利，极大鼓舞了全国军民的抗战信心。',
-      en: 'In the spring of 1938 Japanese forces advanced on Xuzhou along two routes. From late March Chinese troops under Li Zongren fought them house by house at Taierzhuang on the Grand Canal, with Sun Lianzhong\'s men holding the town while Tang Enbo\'s corps closed in from outside. On 7 April the Chinese launched a general counterattack and the Japanese retreated. Chinese reports at the time put enemy losses at more than 10,000. It was a major victory on the front-line battlefields of the War of Resistance and lifted national morale.',
+      zh: '1938年春，日军分两路进攻徐州。3月下旬起，李宗仁指挥的中国军队在大运河畔的台儿庄与日军逐屋争夺，孙连仲部坚守城内，汤恩伯部从外围包抄。4月7日，中国军队全线反攻，日军溃退。据中方统计，此役歼灭日军1万余人，是全国抗战以来正面战场取得的重大胜利，极大鼓舞了全国军民的抗战信心。',
+      en: 'In the spring of 1938 Japanese forces advanced on Xuzhou along two routes. From late March Chinese troops under Li Zongren fought them house by house at Taierzhuang on the Grand Canal, with Sun Lianzhong\'s men holding the town while Tang Enbo\'s corps closed in from outside. On 7 April the Chinese launched a general counterattack and the Japanese retreated. By the Chinese count more than 10,000 Japanese troops were put out of action. It was a major victory on the front-line battlefields of the War of Resistance and lifted national morale.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '台儿庄战役', en: 'Battle of Taierzhuang' },
   },
@@ -245,7 +246,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'italy', zoom: 4, wiki: { zh: '罗马条约', en: 'Treaty of Rome' },
   },
   {
-    // 来源：中国加入条约、成为协商国与建站的年份据国家海洋局《中国的南极事业》（2017年）
+    // 来源：中国加入条约、成为协商国的年份据外交部副部长刘振民在第40届南极条约协商会议期间的联合采访（外交部网站，2017年5月）；长城站建成年份据新华网《建站40年，一起看南极长城站的“成绩单”》（2025年2月）
     id: 'antarctic-treaty',
     title: { zh: '《南极条约》签署', en: 'Signing of the Antarctic Treaty' },
     year: 1959, date: '1959-12-01',
@@ -276,8 +277,8 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     place: { zh: '拉各斯（尼日利亚）', en: 'Lagos, Nigeria' },
     coord: [3.398, 6.445], category: 'politics', sprite: 'flag', importance: 2,
     summary: {
-      zh: '1960年，非洲有17个国家摆脱法国、英国、比利时的殖民统治获得独立，非洲独立国家由9个增至26个，这一年因此被称为“非洲年”。10月1日，非洲人口最多的尼日利亚宣告独立，巴勒瓦出任总理。12月14日，联合国大会通过《给予殖民地国家和人民独立宣言》，宣布所有人民都有自决权。殖民体系加速瓦解。',
-      en: 'In 1960 seventeen African countries won independence from French, British and Belgian rule, raising the number of independent states on the continent from nine to twenty-six, and the year became known as the Year of Africa. On 1 October Nigeria, the most populous of them, became independent with Abubakar Tafawa Balewa as prime minister. On 14 December the UN General Assembly adopted the Declaration on the Granting of Independence to Colonial Countries and Peoples, affirming the right of all peoples to self-determination.',
+      zh: '1960年，非洲有17个国家摆脱法国、英国、比利时等国的殖民统治获得独立，非洲独立国家由9个增至26个，这一年因此被称为“非洲年”。10月1日，非洲人口最多的尼日利亚宣告独立，由巴勒瓦任总理。12月14日，联合国大会通过《给予殖民地国家和人民独立宣言》，宣布所有人民都有自决权。殖民体系加速瓦解。',
+      en: 'In 1960 seventeen African countries won independence from French, British, Belgian and other colonial rule, raising the number of independent states on the continent from nine to twenty-six, and the year became known as the Year of Africa. On 1 October Nigeria, the most populous of them, became independent with Abubakar Tafawa Balewa as prime minister. On 14 December the UN General Assembly adopted the Declaration on the Granting of Independence to Colonial Countries and Peoples, affirming the right of all peoples to self-determination.',
     },
     zoom: 3.5, wiki: { zh: '非洲的非殖民化', en: 'Decolonisation of Africa' },
   },
@@ -336,8 +337,8 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     place: { zh: '格罗特舒尔医院（南非开普敦）', en: 'Groote Schuur Hospital, Cape Town' },
     coord: [18.463, -33.941], category: 'science', sprite: 'atom', importance: 2,
     summary: {
-      zh: '1967年12月3日凌晨，南非外科医生巴纳德率领30人的团队，在开普敦格罗特舒尔医院用约五个小时，把一名车祸遇难女子的心脏移植给54岁的杂货商沃什坎斯基。病人恢复神志，还能与妻子交谈，18天后因肺炎去世。巴纳德的第二位病人存活了一年半。如今全世界每年约有5000人接受心脏移植。',
-      en: 'In the early hours of 3 December 1967 the South African surgeon Christiaan Barnard and a team of thirty at Groote Schuur Hospital in Cape Town spent about five hours transplanting the heart of a young woman killed in a road accident into Louis Washkansky, a 54-year-old grocer. He regained consciousness and could talk easily with his wife, but died of pneumonia after 18 days. Barnard\'s second patient lived for a year and a half. About 5,000 heart transplants are now performed worldwide each year.',
+      zh: '1967年12月3日凌晨，南非外科医生巴纳德率领30人的团队，在开普敦格罗特舒尔医院用约五个小时，把一名车祸遇难女子的心脏移植给54岁的杂货商沃什坎斯基。病人恢复神志，还能与妻子交谈，18天后因肺炎去世。巴纳德的第二位病人存活了一年半。1983年起，环孢素广泛用于抑制排斥反应，心脏移植从此逐渐推广。',
+      en: 'In the early hours of 3 December 1967 the South African surgeon Christiaan Barnard and a team of thirty at Groote Schuur Hospital in Cape Town spent about five hours transplanting the heart of a young woman killed in a road accident into Louis Washkansky, a 54-year-old grocer. He regained consciousness and could talk easily with his wife, but died of pneumonia after 18 days. Barnard\'s second patient lived for a year and a half. Heart transplants became more widely practised after 1983, when ciclosporin came into general use to curb rejection.',
     },
     zoom: 4, wiki: { zh: '克里斯蒂安·巴纳德', en: 'Christiaan Barnard' },
   },
@@ -354,6 +355,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'usa', zoom: 4, wiki: { zh: 'ARPANET', en: 'ARPANET' },
   },
   {
+    // 来源：发射日期与卫星重量据国家航天局网站《中国第一颗人造卫星 东方红一号》
     id: 'dong-fang-hong-1',
     title: { zh: '东方红一号卫星升空', en: 'China\'s first satellite, Dong Fang Hong 1' },
     year: 1970, date: '1970-04-24',
@@ -366,18 +368,20 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'china', zoom: 3.5, wiki: { zh: '东方红一号', en: 'Dong Fang Hong 1' },
   },
   {
+    // 来源：方药数目与1971年实验结果据新华网《屠呦呦：此生执着青蒿素》（2021年6月1日）
     id: 'artemisinin-discovered',
     title: { zh: '青蒿素的发现', en: 'Discovery of artemisinin' },
     year: 1972,
     place: { zh: '北京（中医研究院中药研究所）', en: 'Institute of Chinese Materia Medica, Beijing' },
     coord: [116.42, 39.94], category: 'science', sprite: 'atom', importance: 2,
     summary: {
-      zh: '1969年，屠呦呦加入研制抗疟药物的“523”项目，带领课题组整理出640个古今方药。东晋葛洪记载青蒿浸水“绞取汁”服用，启发她改用低沸点的乙醚提取，1971年所得提取物对鼠疟的抑制率达到100%。1972年，课题组分离出青蒿素。它挽救了数百万人的生命，屠呦呦因此获得2015年诺贝尔生理学或医学奖。',
-      en: 'In 1969 Tu Youyou joined Project 523, China\'s search for new malaria drugs, and her team gathered 640 prescriptions from traditional medical sources. A fourth-century text by Ge Hong, which has sweet wormwood soaked in water and wrung out rather than boiled, led her to extract the herb with low-boiling ether. In 1971 the extract proved fully effective in infected mice, and in 1972 the team isolated artemisinin. It has saved millions of lives, and Tu shared the 2015 Nobel Prize in Physiology or Medicine.',
+      zh: '1969年，屠呦呦加入研制抗疟药物的“523”项目，带领课题组汇集2000余个方药，编成以640种中药为主的单验方集。东晋葛洪记载青蒿浸水“绞取汁”服用，启发她改用低沸点的乙醚提取，1971年所得提取物对鼠疟的抑制率达到100%。1972年，课题组分离出青蒿素。它挽救了数百万人的生命，屠呦呦因此获得2015年诺贝尔生理学或医学奖。',
+      en: 'In 1969 Tu Youyou joined Project 523, China\'s search for new malaria drugs, and her team collected some 2,000 traditional remedies and compiled a handbook based on 640 medicines. A fourth-century text by Ge Hong, which has sweet wormwood soaked in water and wrung out rather than boiled, led her to extract the herb with low-boiling ether. In 1971 the extract proved fully effective in infected mice, and in 1972 the team isolated artemisinin. It has saved millions of lives, and Tu shared the 2015 Nobel Prize in Physiology or Medicine.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '屠呦呦', en: 'Tu Youyou' },
   },
   {
+    // 来源：“三系”配套经过据新华网《1973，攻克杂交水稻难关》（2021年7月15日）
     id: 'hybrid-rice',
     title: { zh: '袁隆平与杂交水稻', en: 'Yuan Longping and hybrid rice' },
     year: 1973, date: '1973-10',
@@ -432,8 +436,8 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     place: { zh: '维尔吉纳（希腊北部，古称埃盖）', en: 'Vergina (ancient Aigai), northern Greece' },
     coord: [22.317, 40.483], category: 'culture', sprite: 'crown', importance: 1,
     summary: {
-      zh: '1977年，希腊考古学家安德罗尼科斯发掘维尔吉纳村的大土丘，找到古马其顿王陵，其中两座从未被盗。一座墓中有重约11公斤、饰有太阳纹的黄金骨匣，内藏死者遗骨和一顶由313片金橡叶、68颗金橡子组成的花冠。他认为墓主就是亚历山大大帝之父腓力二世，这一看法至今仍有争论。王陵原址现已建成博物馆。',
-      en: 'In 1977 the Greek archaeologist Manolis Andronikos dug into the Great Tumulus at Vergina and found tombs of the ancient Macedonian kings, two of them never robbed. One held a gold casket weighing about 11 kilograms and decorated with a sunburst; inside lay the bones of the dead and a wreath of 313 gold oak leaves and 68 gold acorns. He identified the occupant as Philip II, father of Alexander the Great, though this is still debated. The tombs are now preserved in place inside a museum.',
+      zh: '1977年，希腊考古学家安德罗尼科斯发掘维尔吉纳村的大土丘，找到古马其顿王陵，其中两座从未被盗。一座墓中有饰有太阳纹的黄金骨匣，内藏死者遗骨和一顶由313片金橡叶、68颗金橡子组成的花冠。他认为墓主就是亚历山大大帝之父腓力二世，这一看法至今仍有争论。王陵原址现已建成博物馆。',
+      en: 'In 1977 the Greek archaeologist Manolis Andronikos dug into the Great Tumulus at Vergina and found tombs of the ancient Macedonian kings, two of them never robbed. One held a gold casket decorated with a sunburst; inside lay the bones of the dead and a wreath of 313 gold oak leaves and 68 gold acorns. He identified the occupant as Philip II, father of Alexander the Great, though this is still debated. The tombs are now preserved in place inside a museum.',
     },
     lineage: 'greece', zoom: 4, wiki: { zh: '维尔吉纳', en: 'Vergina' },
   },
@@ -474,12 +478,12 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'britain', zoom: 4, wiki: { zh: '多利', en: 'Dolly (sheep)' },
   },
   {
-    // 来源：中国于1999年加入并承担1%测序任务，据中文维基百科「华大基因」条目及其引用资料
+    // 来源：中国于1999年加入、承担1%测序任务及“唯一的发展中国家”，据中国科学院《国际人类基因组计划1％基因组测序项目》
     id: 'human-genome-project',
     title: { zh: '人类基因组计划完成', en: 'Completion of the Human Genome Project' },
     year: 2003, date: '2003-04-14',
     place: { zh: '美国国立卫生研究院（马里兰州贝塞斯达）', en: 'National Institutes of Health, Bethesda, Maryland' },
-    coord: [-77.104, 39.002], category: 'science', sprite: 'atom', importance: 2,
+    coord: [-77.104, 39.002], category: 'science', sprite: 'atom', importance: 2, lineage: 'usa',
     summary: {
       zh: '1990年，美国发起人类基因组计划，目标是测出人类DNA约30亿个碱基对的排列次序，英、日、法、德、中等国科学家先后加入。中国1999年参与，承担1%的测序任务，是其中唯一的发展中国家。2003年4月14日，计划宣告完成，比预定提前两年，耗资约27亿美元，覆盖约92%的基因组，数据向全世界免费公开。',
       en: 'The Human Genome Project was launched by the United States in 1990 to read the roughly three billion base pairs of human DNA, and scientists from Britain, Japan, France, Germany and China joined in. China entered in 1999 and sequenced 1 per cent of the total, the only developing country to take part. On 14 April 2003 the project was declared complete, two years early and at a cost of about 2.7 billion dollars, covering some 92 per cent of the genome. The data were made freely available to all.',
@@ -523,6 +527,7 @@ export const EVENTS_MODERN_3: HistoryEvent[] = [
     lineage: 'korea', zoom: 4, wiki: { zh: 'AlphaGo李世乭五番棋', en: 'AlphaGo versus Lee Sedol' },
   },
   {
+    // 来源：着陆经过据新华社2019年1月3日电；中继星轨道据国防部网站《“鹊桥”中继星成功进入距月球约6.5万公里的Halo轨道》；棉花种子发芽据中国政府网2019年1月15日消息
     id: 'chang-e-4',
     title: { zh: '嫦娥四号着陆月球背面', en: 'Chang\'e 4 lands on the far side of the Moon' },
     year: 2019, date: '2019-01-03',

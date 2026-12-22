@@ -1,6 +1,6 @@
 import { t, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
-import { LINEAGES, LINEAGE_BY_ID } from '@/data/lineages';
+import { LINEAGE_BY_ID, LINEAGE_GROUPS } from '@/data/lineages';
 import { CHRONOLOGIES, periodAt } from '@/data/chronology';
 import { usePopover } from '@/modules/common/usePopover';
 import { useChrono } from '@/modules/time_line/useChrono';
@@ -33,7 +33,7 @@ export default function ChronoPicker({ year, lane = false }: { year?: number; la
           {label}
         </span>
       ) : (
-        <button className="chrono__label chrono__button" aria-haspopup="listbox" aria-expanded={open} title={t('chrono_pick')} onClick={() => setOpen(!open)}>
+        <button className="chrono__label chrono__button" aria-haspopup="true" aria-expanded={open} title={t('chrono_pick')} onClick={() => setOpen(!open)}>
           {label}
           <b aria-hidden="true">▾</b>
         </button>
@@ -43,16 +43,19 @@ export default function ChronoPicker({ year, lane = false }: { year?: number; la
           <button className={`chrono__follow${pinned ? '' : ' is-active'}`} aria-pressed={!pinned} onClick={() => pick(null)}>
             {t('chrono_follow')}
           </button>
-          <ul role="listbox" aria-label={t('chrono_pick')}>
-            {LINEAGES.filter((l) => CHRONOLOGIES[l.id]).map((l) => (
-              <li key={l.id} role="option" aria-selected={l.id === id}>
-                <button className={pinned && l.id === id ? 'is-active' : ''} onClick={() => pick(l.id)}>
-                  <i className="chrono__dot" style={{ background: l.color }} />
-                  {tx(l.name)}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {LINEAGE_GROUPS.map((g) => (
+            <div key={g.name.en} className="chrono__group" role="group" aria-label={tx(g.name)}>
+              <h3>{tx(g.name)}</h3>
+              {g.ids
+                .filter((k) => CHRONOLOGIES[k])
+                .map((k) => (
+                  <button key={k} aria-pressed={pinned && k === id} className={pinned && k === id ? 'is-active' : ''} onClick={() => pick(k)}>
+                    <i className="chrono__dot" style={{ background: LINEAGE_BY_ID.get(k)!.color }} />
+                    {tx(LINEAGE_BY_ID.get(k)!.name)}
+                  </button>
+                ))}
+            </div>
+          ))}
         </div>
       )}
     </span>

@@ -149,6 +149,8 @@ export interface Lineage {
   id: string;
   name: Text;
   color: string;
+  // 从列表选中时先看哪一年；省略则为本体疆域最大的一年
+  showcase?: number;
   members: LineageMember[];
   note?: Text;
 }

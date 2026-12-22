@@ -376,7 +376,7 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     title: { zh: '罗赫芬抵达复活节岛', en: 'Roggeveen reaches Easter Island' },
     year: 1722, date: '1722-04-05',
     place: { zh: '复活节岛（拉帕努伊，今属智利）', en: 'Easter Island (Rapa Nui), Chile' },
-    coord: [-109.35, -27.12], category: 'exploration', sprite: 'pyramid', importance: 1,
+    coord: [-109.35, -27.12], category: 'exploration', sprite: 'pyramid', importance: 1, lineage: 'netherlands',
     summary: {
       zh: '1722年4月5日，荷兰航海家罗赫芬在寻找传说中的南方大陆时，于复活节当天望见太平洋上一座孤岛，便以此命名。船员惊讶地看到海边立着成排的巨大石像，不解岛民如何将其竖起。这些称为“摩艾”的石像由波利尼西亚人的后裔雕成，全岛近千尊。这是拉帕努伊人与欧洲人的首次接触，登陆时船员曾开枪打死岛民。',
       en: 'On Easter Sunday, 5 April 1722, the Dutch navigator Jacob Roggeveen, searching for the fabled southern continent, sighted a lone island in the Pacific and named it after the day. His men were astonished by the rows of huge stone figures along the shore and wondered how the islanders had raised them. Nearly 1,000 of these moai, carved by the Polynesian Rapa Nui people, stand or lie on the island. It was the first contact between the islanders and Europeans, and sailors shot several of them dead during the landing.',

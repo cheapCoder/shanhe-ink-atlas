@@ -11,8 +11,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '顺化（今越南顺化市）', en: 'Hue, Vietnam' },
     coord: [107.578, 16.47], category: 'politics', sprite: 'seal', importance: 1,
     summary: {
-      zh: '1802年，阮福映击败西山朝，建立阮朝，年号嘉隆，定都顺化。他遣使向清朝请封，请求以“南越”为国号；清廷认为古代南越的疆域包括两广，不宜沿用，改定为“越南”，1804年遣使册封，“越南”自此成为国名。同年顺化皇城动工兴建，这座都城如今是世界文化遗产。',
-      en: 'In 1802 Nguyen Phuc Anh defeated the Tay Son, founded the Nguyen dynasty with the reign title Gia Long and made Hue his capital. He asked the Qing court to recognise his country as Nam Viet. The court objected that ancient Nanyue had included Guangdong and Guangxi, and settled on Viet Nam instead; its envoys invested him in 1804. Work on the Imperial City of Hue, now a World Heritage Site, began the same year.',
+      zh: '1802年，阮福映击败西山朝，建立阮朝，年号嘉隆，定都顺化。他遣使向清朝请封，请求以“南越”为国号；清廷认为古代南越的疆域包括两广，不宜沿用，1803年改定为“越南”，次年册封他为越南国王，“越南”自此成为国名。同年顺化皇城动工兴建，这座都城如今是世界文化遗产。',
+      en: 'In 1802 Nguyen Phuc Anh defeated the Tay Son, founded the Nguyen dynasty with the reign title Gia Long and made Hue his capital. He asked the Qing court to recognise his country as Nam Viet. The court objected that ancient Nanyue had included Guangdong and Guangxi, and in 1803 settled on Viet Nam instead; he was invested as king the next year. Work on the Imperial City of Hue, now a World Heritage Site, began in 1804.',
     },
     lineage: 'vietnam', zoom: 4, wiki: { zh: '顺化皇城', en: 'Imperial City of Huế' },
   },
@@ -35,8 +35,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '伊皮兰加河畔（今巴西圣保罗）', en: 'Ipiranga Brook, São Paulo, Brazil' },
     coord: [-46.617, -23.567], category: 'politics', sprite: 'flag', importance: 2,
     summary: {
-      zh: '1807年拿破仑大军入侵葡萄牙，葡萄牙王室渡海迁往巴西。1821年国王返回里斯本，留下23岁的王子佩德罗摄政。1822年9月7日，佩德罗在圣保罗附近的伊皮兰加河畔接到葡萄牙议会削夺其权力的来信，当场宣布巴西独立，相传他高呼“不独立，毋宁死”。同年12月他加冕为巴西皇帝，葡萄牙于1825年正式承认巴西独立。',
-      en: 'When Napoleon\'s army invaded Portugal in 1807, the Portuguese court fled across the Atlantic to Brazil. The king went home in 1821, leaving his son Pedro as regent. On 7 September 1822, beside the Ipiranga Brook near São Paulo, the 23-year-old prince received letters from Lisbon curbing his powers and declared Brazil independent, crying, according to tradition, "Independence or death!" He was crowned emperor that December, and Portugal recognised the new state in 1825.',
+      zh: '1807年拿破仑大军入侵葡萄牙，葡萄牙王室渡海迁往巴西。1821年国王返回里斯本，留下王子佩德罗摄政。1822年9月7日，23岁的佩德罗在圣保罗附近的伊皮兰加河畔接到来信，得知葡萄牙议会剥夺了他的权力，当场宣布巴西独立，相传他高呼“不独立，毋宁死”。同年12月他加冕为巴西皇帝，葡萄牙于1825年正式承认巴西独立。',
+      en: 'When Napoleon\'s army invaded Portugal in 1807, the Portuguese court fled across the Atlantic to Brazil. The king went home in 1821, leaving his son Pedro as regent. On 7 September 1822, beside the Ipiranga Brook near São Paulo, the 23-year-old prince received letters reporting that the parliament in Lisbon had stripped him of his powers, and declared Brazil independent, crying, according to tradition, "Independence or death!" He was crowned emperor that December, and Portugal recognised the new state in 1825.',
     },
     lineage: 'brazil', zoom: 4, wiki: { zh: '巴西独立', en: 'Independence of Brazil' },
   },
@@ -59,8 +59,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '基努阿高原（秘鲁阿亚库乔附近）', en: 'Pampa de Quinua, near Ayacucho, Peru' },
     coord: [-74.132, -13.043], category: 'war', sprite: 'battle', importance: 1,
     summary: {
-      zh: '1824年12月9日，玻利瓦尔的副手苏克雷率领约6000名爱国军，在秘鲁安第斯山间的高原上迎战约9000名西班牙殖民军。总督拉塞尔纳受伤被俘，殖民军随即签字投降。这一仗确保了秘鲁的独立，也被视为西属美洲独立战争的终结之战，西班牙在南美大陆约三百年的统治至此瓦解。',
-      en: 'On 9 December 1824 about 6,000 patriot troops under Antonio José de Sucre, Simón Bolívar\'s chief lieutenant, faced some 9,000 royalists on a high plain in the Peruvian Andes. Viceroy José de la Serna was wounded and captured, and his army signed a capitulation. The victory secured the independence of Peru and is regarded as the end of the Spanish American wars of independence, closing about three centuries of Spanish rule on the South American mainland.',
+      zh: '1824年12月9日，玻利瓦尔的副手苏克雷率领约6000名爱国军，在秘鲁安第斯山间的高原上迎战兵力占优的西班牙殖民军。总督拉塞尔纳受伤被俘，殖民军随即签字投降。这一仗确保了秘鲁的独立，也被视为西属美洲独立战争的终结之战，西班牙在南美大陆约三百年的统治至此瓦解。',
+      en: 'On 9 December 1824 about 6,000 patriot troops under Antonio José de Sucre, Simón Bolívar\'s chief lieutenant, faced a larger royalist army on a high plain in the Peruvian Andes. Viceroy José de la Serna was wounded and captured, and his army signed a capitulation. The victory secured the independence of Peru and is regarded as the end of the Spanish American wars of independence, closing about three centuries of Spanish rule on the South American mainland.',
     },
     figures: ['simon-bolivar'], lineage: 'peru', zoom: 4, wiki: { zh: '阿亚库乔战役', en: 'Battle of Ayacucho' },
   },
@@ -76,6 +76,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     },
     lineage: 'greece', zoom: 4, wiki: { zh: '纳瓦里诺海战', en: 'Battle of Navarino' },
   },
+  // 来源：肖邦在斯图加特得知华沙陷落及《革命练习曲》的传说，依据波兰肖邦研究院（chopin.nifc.pl）生平资料
   {
     id: 'november-uprising',
     title: { zh: '华沙十一月起义与肖邦去国', en: 'November Uprising and Chopin\'s exile' },
@@ -121,7 +122,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     coord: [-77.009, 38.89], category: 'science', sprite: 'steam', importance: 3,
     summary: {
       zh: '1844年5月24日，画家出身的发明家莫尔斯在华盛顿国会大厦按动电键，用点和划组成的电码，向约60公里外巴尔的摩的助手维尔发出一句《圣经》经文：“上帝创造了何等奇迹”。此前英国已有指针式电报投入使用，莫尔斯的单线系统则更为简便，很快通行各国。1866年大西洋海底电缆稳定通报，消息从此远远快过车船。',
-      en: 'On 24 May 1844 Samuel Morse, a painter turned inventor, tapped out a verse from the Bible, "What hath God wrought", in a code of dots and dashes. He sent it from the Capitol in Washington to his assistant Alfred Vail in Baltimore, about 60 km away. Needle telegraphs were already in use in Britain, but Morse\'s simpler single-wire system soon spread from country to country. Lasting transatlantic service followed in 1866. For the first time news could regularly outpace any ship or train.',
+      en: 'On 24 May 1844 Samuel Morse, a painter turned inventor, tapped out a verse from the Bible, "What hath God wrought", in a code of dots and dashes. He sent it from the Capitol in Washington to his assistant Alfred Vail in Baltimore, about 60 km away. Needle telegraphs were already in use in Britain, but Morse\'s simpler single-wire system soon spread from country to country. Lasting transatlantic service followed in 1866. News could now travel far faster than any ship or train.',
     },
     lineage: 'usa', zoom: 4, wiki: { zh: '塞缪尔·摩尔斯', en: 'Samuel Morse' },
   },
@@ -205,11 +206,12 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '上海', en: 'Shanghai' },
     coord: [121.49, 31.24], category: 'culture', sprite: 'ship', importance: 1,
     summary: {
-      zh: '1872年夏，30名幼童从上海登船赴美，成为中国第一批官派留学生。这项计划由耶鲁大学毕业的容闳倡议，得到曾国藩、李鸿章支持，是洋务运动的一项创举。至1875年，清政府分四批派出120人，平均年龄只有12岁，寄住在美国新英格兰的家庭中。1881年学生被提前召回，其中走出了铁路工程师詹天佑、外交官唐绍仪等人。',
-      en: 'In the summer of 1872 thirty boys sailed from Shanghai for the United States as the first students sent abroad by the Chinese government. The scheme was proposed by Yung Wing, a graduate of Yale, and backed by the statesmen Zeng Guofan and Li Hongzhang. By 1875 four groups totalling 120 boys, with an average age of twelve, had gone to live with families in New England. The mission was recalled in 1881. Its members included the railway engineer Zhan Tianyou and the diplomat Tang Shaoyi.',
+      zh: '1872年8月，30名幼童从上海登船赴美，成为中国第一批官派留学生。这项计划由耶鲁大学毕业的容闳倡议，得到曾国藩、李鸿章支持，是洋务运动的一项创举。至1875年，清政府分四批派出120人，平均年龄只有12岁，寄住在美国新英格兰的家庭中。1881年学生被提前召回，其中走出了铁路工程师詹天佑、外交官唐绍仪等人。',
+      en: 'In August 1872 thirty boys sailed from Shanghai for the United States as the first students sent abroad by the Chinese government. The scheme was proposed by Yung Wing, a graduate of Yale, and backed by the statesmen Zeng Guofan and Li Hongzhang. By 1875 four groups totalling 120 boys, with an average age of twelve, had gone to live with families in New England. The mission was recalled in 1881. Its members included the railway engineer Zhan Tianyou and the diplomat Tang Shaoyi.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '中国留美幼童', en: 'Chinese Educational Mission' },
   },
+  // 来源：展期与作品数依据法国文化部“印象派八次画展”专题，观众数依据美国国家美术馆网站
   {
     id: 'first-impressionist-exhibition',
     title: { zh: '印象派首次画展', en: 'First Impressionist exhibition' },
@@ -222,16 +224,16 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     },
     lineage: 'france', zoom: 4, wiki: { zh: '印象派', en: 'Impressionism' },
   },
-  // 来源：国务院新闻办公室《新疆的若干历史问题》白皮书（2019年）
+  // 来源：国务院新闻办公室《新疆的历史与发展》白皮书（2003年）、《新疆的若干历史问题》白皮书（2019年）
   {
     id: 'zuo-zongtang-xinjiang',
     title: { zh: '左宗棠收复新疆', en: 'Zuo Zongtang recovers Xinjiang' },
-    year: 1876, endYear: 1878,
+    year: 1876, endYear: 1877,
     place: { zh: '乌鲁木齐', en: 'Urumqi, Xinjiang' },
     coord: [87.617, 43.825], category: 'war', sprite: 'horse', importance: 2,
     summary: {
-      zh: '1865年，浩罕汗国军官阿古柏侵入新疆，逐步占据天山南北大片地区，沙俄又于1871年强占伊犁。1876年，年过六旬的左宗棠督师西征，采取先北后南、缓进急战的方略，当年收复乌鲁木齐，1877年春攻克达坂城，阿古柏败亡，1878年初收复和田。1881年经谈判收回伊犁。1884年新疆建省，取“故土新归”之意。',
-      en: 'In 1865 Yakub Beg, an officer from the Khanate of Kokand, invaded Xinjiang and came to occupy much of the land north and south of the Tianshan; Russia seized Ili in 1871. In 1876 Zuo Zongtang, by then in his sixties, directed a campaign to recover the region. His forces retook Urumqi that year, broke Yakub Beg in the spring of 1877 and recovered Hotan early in 1878. Ili was regained by negotiation in 1881, and Xinjiang became a province in 1884.',
+      zh: '1865年，浩罕汗国军官阿古柏侵入新疆，逐步占据天山南北大片地区，沙俄又于1871年强占伊犁。1876年，年过六旬的左宗棠督师西征，采取先北后南、缓进急战的方略，当年收复乌鲁木齐，1877年春攻克达坂城，阿古柏败亡，到年底陆续收复其侵占的天山南北各地。1881年经谈判收回伊犁。1884年新疆建省，取“故土新归”之意。',
+      en: 'In 1865 Yakub Beg, an officer from the Khanate of Kokand, invaded Xinjiang and came to occupy much of the land north and south of the Tianshan; Russia seized Ili in 1871. In 1876 Zuo Zongtang, by then in his sixties, directed a campaign to recover the region. His forces retook Urumqi that year, broke Yakub Beg in the spring of 1877 and had recovered the lands he had seized by the end of that year. Ili was regained by negotiation in 1881, and Xinjiang became a province in 1884.',
     },
     lineage: 'china', zoom: 3.5, wiki: { zh: '左宗棠收复新疆', en: 'Qing reconquest of Xinjiang' },
   },
@@ -291,11 +293,12 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '古阜（今韩国全罗北道井邑）', en: 'Gobu (now Jeongeup), North Jeolla, Korea' },
     coord: [126.85, 35.567], category: 'politics', sprite: 'fire', importance: 1,
     summary: {
-      zh: '1894年1月，朝鲜全罗道古阜的农民不堪郡守盘剥，在东学道首领全琫准率领下起义，提出惩办贪官、“斥倭斥洋”，不久攻占全州。朝鲜政府请清朝派兵援助，日本借机大举出兵朝鲜，挑起甲午战争。起义军与官府议和后再度举兵抗日，因武器悬殊在公州一带失败，全琫准于1895年就义。',
-      en: 'In January 1894 farmers at Gobu in Korea\'s Jeolla province, driven to desperation by a grasping magistrate, rose under Jeon Bong-jun, a leader of the Donghak religious movement. They demanded the punishment of corrupt officials and the expulsion of foreign powers, and soon captured Jeonju. When the Korean court asked Qing China for troops, Japan seized the chance to send in a large force and provoked the First Sino-Japanese War. The peasants rose again to resist Japan but were defeated near Gongju, and Jeon was executed in 1895.',
+      zh: '1894年2月（农历正月），朝鲜全罗道古阜的农民不堪郡守盘剥，在东学道首领全琫准率领下起义，提出惩办贪官、“斥倭斥洋”，不久攻占全州。朝鲜政府请清朝派兵援助，日本借机大举出兵朝鲜，挑起甲午战争。起义军与官府议和后再度举兵抗日，因武器悬殊在公州一带失败，全琫准于1895年就义。',
+      en: 'In February 1894 farmers at Gobu in Korea\'s Jeolla province, driven to desperation by a grasping magistrate, rose under Jeon Bong-jun, a leader of the Donghak religious movement. They demanded the punishment of corrupt officials and the expulsion of foreign powers, and soon captured Jeonju. When the Korean court asked Qing China for troops, Japan seized the chance to send in a large force and provoked the First Sino-Japanese War. The peasants rose again to resist Japan but were defeated near Gongju, and Jeon was executed in 1895.',
     },
     lineage: 'korea', zoom: 4, wiki: { zh: '东学党起义', en: 'Tonghak Peasant Revolution' },
   },
+  // 来源：放弃专利一事依据诺贝尔奖官方网站1901年物理学奖专题
   {
     id: 'x-rays-discovered',
     title: { zh: '伦琴发现X射线', en: 'Röntgen discovers X-rays' },
@@ -315,8 +318,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '巴黎大咖啡馆', en: 'Grand Café, Paris' },
     coord: [2.3306, 48.8704], category: 'culture', sprite: 'steam', importance: 2,
     summary: {
-      zh: '1895年12月28日，卢米埃兄弟在巴黎嘉布遣大道大咖啡馆的地下厅，用自制的活动电影机向公众售票放映，票价1法郎，到场约40人。当晚放映了《工厂大门》等10部短片，每部不到一分钟。这一天通常被视为电影诞生之日。人们常说观众被《火车进站》吓得四散奔逃，其实那部影片并不在当天的节目单上。',
-      en: 'On 28 December 1895 Auguste and Louis Lumière gave a paid public show of their Cinématographe in a basement room of the Grand Café on the Boulevard des Capucines in Paris. Tickets cost one franc and about 40 people came. The programme of ten films, each less than a minute long, included Workers Leaving the Lumière Factory. The date is traditionally regarded as the birth of cinema. The famous film of an arriving train, often said to have sent the audience fleeing, was not on the bill.',
+      zh: '1895年12月28日，卢米埃兄弟在巴黎嘉布遣大道大咖啡馆的地下厅，用自制的活动电影机向公众售票放映，票价1法郎，到场不过三四十人。当晚放映了《工厂大门》等10部短片，每部不到一分钟。这一天通常被视为电影诞生之日。人们常说观众被《火车进站》吓得四散奔逃，其实那部影片并不在当天的节目单上。',
+      en: 'On 28 December 1895 Auguste and Louis Lumière gave a paid public show of their Cinématographe in a basement room of the Grand Café on the Boulevard des Capucines in Paris. Tickets cost one franc and only 30 to 40 people came. The programme of ten films, each less than a minute long, included Workers Leaving the Lumière Factory. The date is traditionally regarded as the birth of cinema. The famous film of an arriving train, often said to have sent the audience fleeing, was not on the bill.',
     },
     lineage: 'france', zoom: 4, wiki: { zh: '卢米埃兄弟', en: 'Lumière brothers' },
   },
@@ -435,8 +438,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '德黑兰', en: 'Tehran' },
     coord: [51.42, 35.69], category: 'politics', sprite: 'scroll', importance: 1,
     summary: {
-      zh: '20世纪初，波斯恺加王朝财政困窘，外国势力步步深入。1906年夏，德黑兰一万多名商人、工匠和学生涌入英国使馆花园静坐避难，要求设立议会。8月5日，国王穆扎法尔丁被迫下诏立宪，年底签署宪法。1908年新国王炮轰议会，次年立宪派武装攻入德黑兰，将其废黜。革命持续到1911年，在伊斯兰世界开立宪风气之先。',
-      en: 'By 1900 Qajar Persia was short of money and under growing foreign pressure. In the summer of 1906 more than 10,000 merchants, craftsmen and students camped in the garden of the British legation in Tehran, demanding a parliament. On 5 August Mozaffar ad-Din Shah gave way, and he signed a constitution shortly before his death. His successor shelled the parliament in 1908, but constitutionalist forces marched on Tehran and deposed him the next year. The revolution, the first of its kind in the Islamic world, lasted until 1911.',
+      zh: '20世纪初，波斯恺加王朝财政困窘，外国势力步步深入。1906年夏，德黑兰一万多名商人、工匠和学生涌入英国使馆花园静坐避难，要求设立议会。8月5日，国王穆扎法尔丁被迫下诏立宪，年底签署宪法。1908年新国王炮轰议会，次年立宪派武装攻入德黑兰，将其废黜。革命持续到1911年，被视为伊斯兰世界的首次立宪革命。',
+      en: 'By 1900 Qajar Persia was short of money and under growing foreign pressure. In the summer of 1906 more than 10,000 merchants, craftsmen and students camped in the garden of the British legation in Tehran, demanding a parliament. On 5 August Mozaffar ad-Din Shah gave way, and he signed a constitution shortly before his death. His successor shelled the parliament in 1908, but constitutionalist forces marched on Tehran and deposed him the next year. The revolution, described as the first of its kind in the Islamic world, lasted until 1911.',
     },
     lineage: 'persia', zoom: 4, wiki: { zh: '波斯立宪革命', en: 'Persian Constitutional Revolution' },
   },
@@ -459,8 +462,8 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     place: { zh: '墨西哥城', en: 'Mexico City' },
     coord: [-99.133, 19.433], category: 'politics', sprite: 'horse', importance: 2,
     summary: {
-      zh: '迪亚斯统治墨西哥三十余年，土地高度集中，贫富悬殊。1910年11月20日，马德罗号召武装起义，次年迪亚斯流亡国外。此后各派混战不休，南方的萨帕塔喊出“土地与自由”，北方的比利亚率骑兵驰骋，内战夺去约一百万人的生命。1917年颁布的宪法规定了土地改革、八小时工作制等内容，沿用至今，塑造了现代墨西哥。',
-      en: 'Porfirio Díaz had dominated Mexico for more than thirty years while land gathered in a few hands. On 20 November 1910 Francisco Madero called the country to arms, and the next year Díaz went into exile. Years of fighting between rival factions followed: Emiliano Zapata led the landless in the south under the cry of "Land and liberty", while Pancho Villa\'s cavalry ranged across the north. About a million people died. The constitution of 1917, still in force, provided for land reform and an eight-hour working day.',
+      zh: '迪亚斯统治墨西哥三十余年，土地高度集中，贫富悬殊。1910年11月20日，马德罗号召武装起义，次年迪亚斯流亡国外。此后各派混战不休，南方的萨帕塔率农民要求归还土地，北方的比利亚率骑兵驰骋，内战夺去约一百万人的生命。1917年颁布的宪法规定了土地改革、八小时工作制等内容，沿用至今，塑造了现代墨西哥。',
+      en: 'Porfirio Díaz had dominated Mexico for more than thirty years while land gathered in a few hands. On 20 November 1910 Francisco Madero called the country to arms, and the next year Díaz went into exile. Years of fighting between rival factions followed: Emiliano Zapata led peasants in the south who demanded their land back, while Pancho Villa\'s cavalry ranged across the north. About a million people died. The constitution of 1917, still in force, provided for land reform and an eight-hour working day.',
     },
     lineage: 'mexico', zoom: 4, wiki: { zh: '墨西哥革命', en: 'Mexican Revolution' },
   },
@@ -482,7 +485,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '泰坦尼克号沉没', en: 'Sinking of the Titanic' },
     year: 1912, date: '1912-04-15',
     place: { zh: '北大西洋（纽芬兰岛东南海域）', en: 'North Atlantic, south-east of Newfoundland' },
-    coord: [-49.947, 41.727], category: 'disaster', sprite: 'ship', importance: 1,
+    coord: [-49.947, 41.727], category: 'disaster', sprite: 'ship', importance: 1, lineage: 'britain',
     summary: {
       zh: '1912年4月14日深夜，当时世界最大的邮轮泰坦尼克号在首航纽约途中撞上冰山，2小时40分钟后沉没。船上有2200多人，20艘救生艇却只能容纳1178人，且多数未坐满便匆匆放下，约1500人遇难。船上8名中国乘客有6人生还。这场灾难促使各国在1914年订立《国际海上人命安全公约》，规定救生艇须能容纳船上所有人。',
       en: 'Late on 14 April 1912 the Titanic, then the largest liner afloat, struck an iceberg on her maiden voyage to New York; she sank two hours and forty minutes later. There were more than 2,200 people on board, but the 20 lifeboats had room for only 1,178, and most were lowered with empty seats. About 1,500 people died. Of the eight Chinese passengers, six survived. The disaster led to the first International Convention for the Safety of Life at Sea in 1914, which required lifeboat places for all.',
@@ -506,7 +509,7 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     title: { zh: '1918年大流感', en: '1918 influenza pandemic' },
     year: 1918, endYear: 1920, date: '1918-03',
     place: { zh: '福斯顿军营（美国堪萨斯州）', en: 'Camp Funston, Kansas' },
-    coord: [-96.726, 39.096], category: 'disaster', sprite: 'plague', importance: 3,
+    coord: [-96.726, 39.096], category: 'disaster', sprite: 'plague', importance: 3, lineage: 'usa',
     summary: {
       zh: '1918年3月，美国堪萨斯州出现较早的流感病例，疫情随战时调动的军队传遍全球，两年内约5亿人感染，相当于世界人口的三分之一，死亡人数估计在1700万至5000万之间，超过第一次世界大战的阵亡人数，死者中青壮年尤多。交战国封锁消息，中立的西班牙如实报道，病名因此被误称为“西班牙流感”，其真正源头至今没有定论。',
       en: 'Some of the earliest recorded cases of the influenza appeared in Kansas in March 1918, and wartime troop movements helped carry it around the globe. Within two years about 500 million people, a third of the world\'s population, had been infected. Estimates of the dead range from 17 to 50 million, more than were killed in battle in the First World War; young adults were hit especially hard. Because neutral Spain reported freely while warring states censored the news, it was misnamed the "Spanish flu". Its true origin remains uncertain.',

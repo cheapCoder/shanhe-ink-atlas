@@ -28,6 +28,7 @@ const EAST_ASIA: Record<string, string> = {
   'Kamakura Shogunate': '镰仓幕府', 'Shogun Japan (Kamakura)': '镰仓幕府', 'Muromachi Shogunate': '室町幕府', 'Japan (Warring States)': '日本（战国）',
   'Tokugawa shogunate': '江户幕府', 'Imperial Japan': '日本', 'Empire of Japan': '大日本帝国', 'Japan (USA)': '日本（美占）',
   Ainu: '阿伊努人', Ainus: '阿伊努人', 'Okhotsk culture': '鄂霍次克文化', 'Sakhalin (RU)': '库页岛（俄）',
+  Gaya: '伽倻',
 };
 
 const SOUTH_EAST_ASIA: Record<string, string> = {
@@ -45,6 +46,7 @@ const SOUTH_EAST_ASIA: Record<string, string> = {
   'Dutch East Indies': '荷属东印度', 'Netherlands Indies': '荷属东印度', Indonesia: '印度尼西亚', Philippines: '菲律宾',
   Papuan: '巴布亚人', Papuans: '巴布亚人', 'Papuan neolithic farmers': '巴布亚新石器农人', 'Papua New Guinea': '巴布亚新几内亚',
   'Dutch Guinea': '荷属新几内亚',
+  'Lopburi Kingdom': '罗斛',
 };
 
 const SOUTH_ASIA: Record<string, string> = {
@@ -71,6 +73,7 @@ const SOUTH_ASIA: Record<string, string> = {
   'British Raj': '英属印度', India: '印度', Pakistan: '巴基斯坦', Bangladesh: '孟加拉国', Nepal: '尼泊尔', Bhutan: '不丹',
   Simhala: '僧伽罗', 'Sinhalese kingdoms': '僧伽罗', 'Sinhalese kingdom': '僧伽罗', Lambakannas: '僧伽罗', Saylan: '锡兰', Ceylon: '锡兰',
   'Ceylon (Dutch)': '荷属锡兰', 'Sri Lanka': '斯里兰卡',
+  Goa: '果阿（葡属）', Cochin: '科钦',
 };
 
 const CENTRAL_WEST_ASIA: Record<string, string> = {
@@ -159,6 +162,9 @@ const EUROPE: Record<string, string> = {
   'Steppe Mesolithic Hunter-Foragers': '草原中石器狩猎者', 'Coastal and Woodland Mesolithic Hunter-Foragers': '中石器狩猎采集者',
   'Highland Mesolithic Hunter-Foragers': '高地中石器狩猎者', 'Alluvial Lowland Mesolithic Hunter-Foragers': '冲积平原中石器狩猎者',
   Neanderthal: '尼安德特人', 'Homo heidelbergensis': '海德堡人', 'Homo erectus': '直立人',
+  Minoan: '米诺斯文明', Cycladic: '基克拉泽斯文明', Pergamon: '帕加马', 'Emirate of Sicily': '西西里酋长国', Sardinia: '撒丁', Milan: '米兰',
+  'Milano (Austria)': '米兰（奥属）', Genoa: '热那亚', Tuscany: '托斯卡纳', Modena: '摩德纳', Parma: '帕尔马', Lucca: '卢卡', Lombardy: '伦巴第',
+  Venetia: '威尼西亚', 'Dodecanese Islands': '多德卡尼斯群岛（意属）',
 };
 
 const AFRICA: Record<string, string> = {
@@ -181,7 +187,7 @@ const AFRICA: Record<string, string> = {
   'Dendi Kingdom': '登迪王国', 'Borgu States': '博尔古诸邦', 'Sultanate of Damagaram': '达马加拉姆苏丹国', 'Rabih az-Zubayr': '拉比赫政权',
   Oyo: '奥约帝国', Ibadan: '伊巴丹', Benin: '贝宁', Dahomey: '达荷美', Asante: '阿散蒂', Akan: '阿坎人', Fante: '芳蒂', Ghana: '加纳', 'Gold Coast': '黄金海岸',
   'West African cereal farmers': '西非谷物农人', 'Ethiopian highland farmers': '埃塞俄比亚高原农人', 'Ethiopian Highland Peoples': '埃塞俄比亚高原诸部',
-  Damot: '达莫特', Ethiopia: '埃塞俄比亚', Abyssinia: '阿比西尼亚', 'Ethiopia (Italy)': '意属东非', Ifat: '伊法特苏丹国', Adal: '阿达尔苏丹国',
+  Damot: '达厄马特', Ethiopia: '埃塞俄比亚', Abyssinia: '阿比西尼亚', 'Ethiopia (Italy)': '意属东非', Ifat: '伊法特苏丹国', Adal: '阿达尔苏丹国',
   Awsa: '奥萨苏丹国', Shoa: '绍阿', 'Harer (Egypt)': '哈勒尔（埃及）', Oromo: '奥罗莫人', Cushites: '库希特人', Kushites: '库希特人',
   'Islamic city-states': '斯瓦希里城邦', Zanzibar: '桑给巴尔', 'Sultinate of Zanzibar': '桑给巴尔', 'Sultanate of Zanzibar': '桑给巴尔',
   Azandes: '赞德人', Bantu: '班图人', 'Bantu peoples': '班图人', Khoisan: '科伊桑人', 'Hunters-gatherers': '狩猎采集者', 'Great Zimbabwe': '大津巴布韦',
@@ -204,6 +210,7 @@ const AFRICA: Record<string, string> = {
   Mauritania: '毛里塔尼亚', Senegal: '塞内加尔', 'Senegal (FR)': '法属塞内加尔', Guinea: '几内亚', 'Sierra Leone': '塞拉利昂', Liberia: '利比里亚',
   'Ivory Coast': '科特迪瓦', 'Burkina Faso': '布基纳法索', 'Central African Republic': '中非', Gabon: '加蓬', 'Western Sahara': '西撒哈拉',
   'Spanish Sahara': '西属撒哈拉', 'Rio De Oro': '里奥德奥罗',
+  'Portuguese Guinea': '葡属几内亚', 'Guinea-Bissau (Portugal)': '葡属几内亚', 'Guinea-Bissau': '几内亚比绍',
 };
 
 const AMERICAS: Record<string, string> = {
@@ -257,6 +264,8 @@ const AMERICAS: Record<string, string> = {
   'New Amsterdam': '新尼德兰', 'Massachusetts Bay': '马萨诸塞湾', Virginia: '弗吉尼亚', 'British American colonies': '英属北美殖民地',
   'United States of America': '美国', 'United States': '美国', Canada: '加拿大', 'Dominion of Newfoundland': '纽芬兰自治领',
   'Acadian Peninsula (UK)': '阿卡迪亚（英）', Greenland: '格陵兰',
+  Paracas: '帕拉卡斯文化', 'Mexihcah (Triple Alliance)': '阿兹特克三方同盟', 'Ñuu Savi (Mixtecapan)': '米斯特克人',
+  "Ben 'Zaa/Binnizá/Mén Diiste/Bene Xhon (Zapoteco)": '萨波特克人', Surinam: '苏里南（荷属）', 'Netherlands Antilles': '荷属安的列斯',
 };
 
 const OCEANIA_POLAR: Record<string, string> = {

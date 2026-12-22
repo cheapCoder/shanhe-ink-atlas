@@ -9,7 +9,8 @@ const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'w
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
 const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'junction', 'treaty']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
-const LINEAGES = new Set(['china', 'rome', 'persia', 'mongol', 'russia', 'ottoman', 'arab', 'britain', 'france', 'spain', 'usa', 'japan', 'india', 'egypt', 'germany', 'korea', 'vietnam', 'khmer', 'thailand', 'mesopotamia', 'greece', 'italy', 'portugal', 'austria', 'poland', 'sweden', 'netherlands', 'ethiopia', 'mali', 'mexico', 'peru', 'brazil']);
+const { LINEAGES: LINEAGE_LIST, LINEAGE_GROUPS } = await import('../src/data/lineages.ts');
+const LINEAGES = new Set(LINEAGE_LIST.map((l) => l.id));
 const YEAR_MIN = -3200;
 const YEAR_MAX = 2025;
 
@@ -256,6 +257,19 @@ dup(battles, '战役');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
 battles.forEach((b) => checkBattle(b, known));
+
+// 国家谱系：各归一组、都有年表，首看年份落在谱系之内
+if (!partial) {
+  const { CHRONOLOGIES } = await import('../src/data/chronology.ts');
+  const grouped = LINEAGE_GROUPS.flatMap((g) => g.ids);
+  for (const id of grouped) if (!LINEAGES.has(id)) err('谱系分组', `没有这个谱系：${id}`);
+  for (const l of LINEAGE_LIST) {
+    const where = `谱系 ${l.id}`;
+    if (grouped.filter((id) => id === l.id).length !== 1) err(where, '应归入且只归入 LINEAGE_GROUPS 的一组');
+    if (!CHRONOLOGIES[l.id]?.length) err(where, 'chronology.ts 里没有年表');
+    if (l.showcase !== undefined && !l.members.some((m) => l.showcase >= m.from && l.showcase <= m.to)) err(where, `showcase ${l.showcase} 不在任何一代的年份内`);
+  }
+}
 
 // 专题导览只在全量检查时核对：引用的大事须存在、不重复，条数适中
 if (!partial) {

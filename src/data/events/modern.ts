@@ -44,7 +44,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '贝多芬《第九交响曲》首演', en: 'Premiere of Beethoven\'s Ninth Symphony' },
     year: 1824, date: '1824-05-07',
     place: { zh: '维也纳', en: 'Vienna' },
-    coord: [16.3695, 48.204], category: 'culture', sprite: 'scroll', importance: 1,
+    coord: [16.3695, 48.204], category: 'culture', sprite: 'scroll', importance: 1, lineage: 'austria',
     summary: {
       zh: '1824年5月7日，贝多芬的《d小调第九交响曲》在维也纳克恩滕门剧院首演。此时贝多芬已近乎全聋，据说演出结束后由一位歌手拉他转过身来，他才看到全场观众的欢呼。末乐章为席勒的诗《欢乐颂》谱曲，把合唱引入交响曲，其主题后来被定为欧洲联盟的盟歌。',
       en: 'On 7 May 1824 Beethoven\'s Symphony No. 9 in D minor was first performed at the Kärntnertor Theatre in Vienna. The composer was by then almost completely deaf, and it is said that one of the soloists had to turn him round to see the audience applauding. The finale, a setting of Schiller\'s "Ode to Joy", brought a chorus into the symphony; its theme was later adopted as the anthem of the European Union.',
@@ -80,7 +80,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '《共产党宣言》发表', en: 'The Communist Manifesto' },
     year: 1848, date: '1848-02',
     place: { zh: '伦敦', en: 'London' },
-    coord: [-0.082, 51.517], category: 'politics', sprite: 'scroll', importance: 3,
+    coord: [-0.082, 51.517], category: 'politics', sprite: 'scroll', importance: 3, lineage: 'britain',
     summary: {
       zh: '1848年2月，马克思和恩格斯受共产主义者同盟委托起草的《共产党宣言》在伦敦以德文出版，以“全世界无产者，联合起来”作结，标志着马克思主义的诞生。同年欧洲多国爆发革命，法国二月革命推翻七月王朝，维也纳、柏林等地相继起义。《宣言》此后被译成多种文字，对世界历史产生了深远影响。',
       en: 'In February 1848 the Communist Manifesto, drafted by Karl Marx and Friedrich Engels for the Communist League, was published in German in London. Ending with the call "Workers of the world, unite!", it is regarded as the founding document of Marxism. Revolutions swept Europe that same year: the February Revolution overthrew the July Monarchy in France, and uprisings followed in Vienna, Berlin and elsewhere. Translated into many languages, the Manifesto went on to have a far-reaching influence on world history.',
@@ -224,7 +224,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '柏林会议', en: 'Berlin Conference' },
     year: 1884, endYear: 1885, date: '1884-11-15',
     place: { zh: '柏林', en: 'Berlin' },
-    coord: [13.382, 52.512], category: 'politics', sprite: 'scroll', importance: 2,
+    coord: [13.382, 52.512], category: 'politics', sprite: 'scroll', importance: 2, lineage: 'germany',
     summary: {
       zh: '1884年11月15日至1885年2月26日，德国首相俾斯麦在柏林召集英、法、比、葡等14国开会，协调各国在非洲的殖民利益，确立“有效占领”原则，并承认比利时国王利奥波德二世对刚果的控制，会上没有非洲人的代表。此后列强加速瓜分非洲，到1914年，非洲只有埃塞俄比亚和利比里亚仍保持独立。',
       en: 'From 15 November 1884 to 26 February 1885 the German chancellor Otto von Bismarck hosted representatives of 14 states, among them Britain, France, Belgium and Portugal, to regulate their competing colonial claims in Africa. The conference adopted the principle of "effective occupation" and recognised the control of King Leopold II of Belgium over the Congo. No African was represented. The partition of the continent then accelerated, and by 1914 only Ethiopia and Liberia remained independent.',
@@ -248,7 +248,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '首届现代奥运会', en: 'First modern Olympic Games' },
     year: 1896, date: '1896-04-06',
     place: { zh: '雅典', en: 'Athens' },
-    coord: [23.7411, 37.9683], category: 'culture', sprite: 'wreath', importance: 1,
+    coord: [23.7411, 37.9683], category: 'culture', sprite: 'wreath', importance: 1, lineage: 'greece',
     summary: {
       zh: '1896年4月6日至15日，第一届现代奥林匹克运动会在希腊雅典举行，主会场是用大理石重建的泛雅典体育场。来自14个国家的约240名运动员参加了田径、游泳、体操等9个大项的比赛，参赛者全部为男子。现代奥运会由法国教育家顾拜旦倡议举办，国际奥委会于1894年在巴黎成立；除战争年代外，此后每四年举办一届。',
       en: 'From 6 to 15 April 1896 the first modern Olympic Games were held in Athens, with the Panathenaic Stadium, rebuilt in marble, as the main venue. About 240 athletes from 14 countries, all of them men, competed in nine sports including athletics, swimming and gymnastics. The revival had been proposed by the French educator Pierre de Coubertin, and the International Olympic Committee was founded in Paris in 1894. The Games have since been held every four years except in wartime.',
@@ -296,7 +296,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '第一次世界大战', en: 'World War I' },
     year: 1914, endYear: 1918, date: '1914-07-28',
     place: { zh: '萨拉热窝', en: 'Sarajevo' },
-    coord: [18.4131, 43.8563], category: 'war', sprite: 'cannon', importance: 3,
+    coord: [18.4131, 43.8563], category: 'war', sprite: 'cannon', importance: 3, lineage: 'austria',
     summary: {
       zh: '1914年6月28日，奥匈帝国皇储斐迪南大公在萨拉热窝遇刺，引发列强连锁宣战，第一次世界大战爆发。战争持续至1918年，约千万军人阵亡，奥匈、俄罗斯、德意志、奥斯曼四大帝国相继解体。',
       en: 'On 28 June 1914 Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in Sarajevo, setting off a chain of declarations of war among the great powers, and the First World War broke out. The war lasted until 1918 and killed about ten million soldiers; the Austro-Hungarian, Russian, German and Ottoman empires collapsed one after another.',
@@ -428,7 +428,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '第二次世界大战爆发', en: 'Outbreak of World War II in Europe' },
     year: 1939, endYear: 1945, date: '1939-09-01',
     place: { zh: '格但斯克（维斯特普拉特）', en: 'Gdańsk (Westerplatte)' },
-    coord: [18.6669, 54.4069], category: 'war', sprite: 'cannon', importance: 3,
+    coord: [18.6669, 54.4069], category: 'war', sprite: 'cannon', importance: 3, lineage: 'poland',
     summary: {
       zh: '1939年9月1日，纳粹德国入侵波兰，9月3日英法对德宣战，第二次世界大战在欧洲全面爆发。战火最终蔓延至亚、欧、非、大洋洲，成为人类历史上规模最大、伤亡最惨重的战争。',
       en: 'On 1 September 1939 Nazi Germany invaded Poland, and on 3 September Britain and France declared war on Germany: the Second World War had broken out in Europe. The fighting eventually spread across Asia, Europe, Africa and Oceania, and it became the largest and deadliest war in human history.',
@@ -476,7 +476,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '布雷顿森林会议', en: 'Bretton Woods Conference' },
     year: 1944, date: '1944-07-01',
     place: { zh: '布雷顿森林（美国新罕布什尔州）', en: 'Bretton Woods, New Hampshire' },
-    coord: [-71.44, 44.258], category: 'economy', sprite: 'scroll', importance: 1,
+    coord: [-71.44, 44.258], category: 'economy', sprite: 'scroll', importance: 1, lineage: 'usa',
     summary: {
       zh: '1944年7月1日至22日，44个同盟国家的代表在美国新罕布什尔州布雷顿森林举行联合国货币金融会议，决定成立国际货币基金组织和国际复兴开发银行（世界银行），并确立美元与黄金挂钩（每盎司35美元）、各国货币与美元保持固定汇率的制度。这一体系支撑了战后世界经济的恢复与增长，1971年美元停止兑换黄金后解体。',
       en: 'From 1 to 22 July 1944 delegates of 44 Allied nations met at Bretton Woods, New Hampshire, for the United Nations Monetary and Financial Conference. They agreed to create the International Monetary Fund and the International Bank for Reconstruction and Development (the World Bank), and set up a system in which the US dollar was convertible into gold at 35 dollars an ounce and other currencies were pegged to the dollar. The system underpinned post-war recovery and growth, and it broke down after the United States ended gold convertibility in 1971.',
@@ -500,7 +500,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '联合国成立', en: 'Founding of the United Nations' },
     year: 1945, date: '1945-10-24',
     place: { zh: '旧金山', en: 'San Francisco' },
-    coord: [-122.4194, 37.7749], category: 'politics', sprite: 'scroll', importance: 2,
+    coord: [-122.4194, 37.7749], category: 'politics', sprite: 'scroll', importance: 2, lineage: 'usa',
     summary: {
       zh: '1945年6月26日，50个国家的代表在旧金山签署《联合国宪章》，10月24日宪章生效，联合国正式成立。中国是联合国创始会员国和安理会常任理事国之一。',
       en: 'On 26 June 1945 the representatives of 50 countries signed the Charter of the United Nations in San Francisco. The Charter entered into force on 24 October and the United Nations formally came into being. China is a founding member of the United Nations and one of the permanent members of the Security Council.',
@@ -536,7 +536,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '朝鲜战争', en: 'Korean War' },
     year: 1950, endYear: 1953, date: '1950-06-25',
     place: { zh: '板门店（朝鲜半岛三八线附近）', en: 'Panmunjom, near the 38th parallel, Korea' },
-    coord: [126.677, 37.956], category: 'war', sprite: 'cannon', importance: 2,
+    coord: [126.677, 37.956], category: 'war', sprite: 'cannon', importance: 2, lineage: 'korea',
     summary: {
       zh: '1950年6月25日，朝鲜战争爆发，朝鲜人民军一度推进到半岛东南端的釜山附近。9月，以美国为首的“联合国军”在仁川登陆，随后越过三八线北进，逼近鸭绿江。10月，中国人民志愿军入朝参战，中国称之为抗美援朝战争，战线此后逐渐稳定在三八线附近。1953年7月27日，交战双方在板门店签署停战协定。',
       en: 'War broke out on the Korean Peninsula on 25 June 1950, and the Korean People\'s Army advanced as far as the area around Busan in the south-east. In September United Nations forces led by the United States landed at Incheon, then crossed the 38th parallel and pushed north towards the Yalu River. In October the Chinese People\'s Volunteers entered the war, known in China as the War to Resist US Aggression and Aid Korea, and the front gradually stabilised near the 38th parallel. The two sides signed an armistice at Panmunjom on 27 July 1953.',
@@ -716,7 +716,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '切尔诺贝利核事故', en: 'Chernobyl disaster' },
     year: 1986, date: '1986-04-26',
     place: { zh: '切尔诺贝利核电站（今乌克兰普里皮亚季附近）', en: 'Chernobyl Nuclear Power Plant, near Pripyat (now in Ukraine)' },
-    coord: [30.099, 51.389], category: 'disaster', sprite: 'atom', importance: 1,
+    coord: [30.099, 51.389], category: 'disaster', sprite: 'atom', importance: 1, lineage: 'russia',
     summary: {
       zh: '1986年4月26日凌晨1时23分，苏联乌克兰境内的切尔诺贝利核电站4号反应堆在一次安全测试中发生爆炸并起火，大量放射性物质外泄，飘散到欧洲大片地区。邻近的普里皮亚季城近5万居民于次日撤离，核电站周围30公里范围被划为隔离区。这是国际核事件分级表上最高的7级事故，其对健康与环境的长期影响至今仍在评估之中。',
       en: 'At 1:23 a.m. on 26 April 1986, reactor No. 4 of the Chernobyl nuclear power plant in Soviet Ukraine exploded and caught fire during a safety test, releasing large quantities of radioactive material that drifted over much of Europe. The nearly 50,000 residents of the nearby town of Pripyat were evacuated the next day, and an exclusion zone of 30 km was drawn around the plant. The accident is rated at level 7, the highest on the International Nuclear Event Scale, and its long-term effects on health and the environment are still being assessed.',

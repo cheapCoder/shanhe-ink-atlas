@@ -358,7 +358,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1099, date: '1099-07-15',
     place: { zh: '耶路撒冷', en: 'Jerusalem' },
     coord: [35.2137, 31.7683],
-    category: 'war', sprite: 'battle', importance: 2,
+    category: 'war', sprite: 'battle', importance: 2, lineage: 'arab',
     summary: {
       zh: '1095年教宗乌尔班二世在克莱蒙宗教会议上号召东征。1099年7月15日，十字军攻陷耶路撒冷并屠城，随后建立耶路撒冷王国等十字军国家。此后近两百年间欧洲又发动了多次十字军东征。',
       en: 'At the Council of Clermont in 1095 Pope Urban II called for an armed expedition to the East. On 15 July 1099 the crusaders stormed Jerusalem and massacred many of its inhabitants, then founded the Kingdom of Jerusalem and other crusader states. Europe launched further crusades over the next two centuries.',
@@ -385,7 +385,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1150, approx: true,
     place: { zh: '吴哥', en: 'Angkor, Cambodia' },
     coord: [103.867, 13.4125],
-    category: 'culture', sprite: 'temple', importance: 1,
+    category: 'culture', sprite: 'temple', importance: 1, lineage: 'khmer',
     summary: {
       zh: '12世纪上半叶，高棉帝国国王苏利耶跋摩二世主持修建吴哥窟，原为供奉毗湿奴的印度教神庙，后转为佛教寺院。它是世界上规模最大的宗教建筑群之一，其形象今日出现在柬埔寨国旗上。',
       en: 'In the first half of the 12th century the Khmer king Suryavarman II built Angkor Wat as a Hindu temple dedicated to Vishnu; it later became a Buddhist monastery. It is one of the largest religious monuments in the world, and its silhouette appears on the flag of Cambodia today.',
@@ -510,7 +510,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1324,
     place: { zh: '廷巴克图', en: 'Timbuktu, Mali' },
     coord: [-3.0074, 16.7666],
-    category: 'economy', sprite: 'camel', importance: 1,
+    category: 'economy', sprite: 'camel', importance: 1, lineage: 'mali',
     summary: {
       zh: '1324年，马里帝国国王曼萨·穆萨率庞大队伍经开罗前往麦加朝觐，沿途大量施舍黄金，据记载致使开罗金价低迷多年。此行使马里帝国与廷巴克图闻名于伊斯兰世界与欧洲。',
       en: 'In 1324 Mansa Musa, ruler of the Mali Empire, travelled with a vast retinue through Cairo on pilgrimage to Mecca. He gave away so much gold along the way that, according to contemporary accounts, its price in Cairo stayed depressed for years. The journey made Mali and Timbuktu famous across the Islamic world and Europe.',
@@ -524,7 +524,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1325,
     place: { zh: '特诺奇蒂特兰（今墨西哥城）', en: 'Tenochtitlan (now Mexico City)' },
     coord: [-99.1314, 19.435],
-    category: 'politics', sprite: 'pyramid', importance: 1,
+    category: 'politics', sprite: 'pyramid', importance: 1, lineage: 'mexico',
     summary: {
       zh: '据阿兹特克人的传说，长期迁徙的墨西加人于1325年在特斯科科湖中的小岛上看到神谕所示的景象：一只鹰栖息在仙人掌上，遂在此建城，名为特诺奇蒂特兰；这一图案今天出现在墨西哥国旗上。城市以堤道连接湖岸，靠人工浮田耕种。1428年它与特斯科科、特拉科潘结成三城同盟，逐步建立阿兹特克帝国，到西班牙人到来时已是世界上最大的城市之一。',
       en: "According to Aztec tradition, in 1325 the wandering Mexica saw the sign promised by their god, an eagle perched on a cactus, on an island in Lake Texcoco and founded the city of Tenochtitlan there; the image appears on Mexico's flag today. Causeways linked the island city to the shore, and raised fields called chinampas fed it. In 1428 it joined Texcoco and Tlacopan in the Triple Alliance that built the Aztec Empire, and by the time the Spanish arrived it was among the largest cities in the world.",
@@ -538,7 +538,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1347, endYear: 1351,
     place: { zh: '墨西拿（西西里）', en: 'Messina, Sicily' },
     coord: [15.55, 38.19],
-    category: 'disaster', sprite: 'plague', importance: 3,
+    category: 'disaster', sprite: 'plague', importance: 3, lineage: 'italy',
     summary: {
       zh: '14世纪中叶，鼠疫经黑海沿岸传入欧洲：1347年10月，热那亚商船将瘟疫带到西西里岛墨西拿，随后席卷全欧。至1351年，欧洲约三分之一至一半的人口死亡，封建经济与社会结构遭到深刻冲击。',
       en: "In the mid-14th century plague reached Europe by way of the Black Sea coast. In October 1347 Genoese ships carried it to Messina in Sicily, and from there it swept the continent. By 1351 between a third and a half of Europe's population had died, a shock that profoundly disrupted the feudal economy and social order.",
@@ -620,7 +620,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1438, approx: true,
     place: { zh: '库斯科（今秘鲁）', en: 'Cusco, Peru' },
     coord: [-71.972, -13.525],
-    category: 'politics', sprite: 'crown', importance: 2,
+    category: 'politics', sprite: 'crown', importance: 2, lineage: 'peru',
     summary: {
       zh: '据西班牙编年史家记录的印加口述传统，约1438年昌卡人进攻库斯科，王子库西·尤潘基率众击退来敌后即位，号“帕查库特克”，意为“改造世界者”。他重建库斯科，四出征服，把一个山谷小邦扩展为“塔万廷苏尤”（意为“四方之地”）帝国，马丘比丘一般认为是为他修建的王室庄园。到16世纪初，印加帝国沿安第斯山脉绵延约4000公里，是美洲古代最大的国家。',
       en: "According to Inca oral tradition recorded by Spanish chroniclers, around 1438 the Chanka attacked Cusco, and the prince Cusi Yupanqui drove them off and took the throne as Pachacuti, 'he who remakes the world'. He rebuilt Cusco and launched the conquests that turned a small valley kingdom into the empire of Tawantinsuyu, 'the four parts together'; Machu Picchu is thought to have been built as his royal estate. By the early 16th century the Inca Empire stretched some 4,000 kilometres along the Andes, the largest state in the pre-Columbian Americas.",
@@ -634,7 +634,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1446,
     place: { zh: '汉城（今韩国首尔）', en: 'Hanseong (now Seoul)' },
     coord: [126.977, 37.5796],
-    category: 'culture', sprite: 'scroll', importance: 2,
+    category: 'culture', sprite: 'scroll', importance: 2, lineage: 'korea',
     summary: {
       zh: '朝鲜王朝世宗有感于汉字难学、百姓无法用文字表达心意，主持创制了一套表音字母，1443年完成，1446年以《训民正音》之名正式颁行。这套文字最初有28个字母，辅音字形模拟发音器官的形状，简明易学。它起初受到士大夫轻视，被称为“谚文”，直到19世纪末以后才成为朝鲜半岛通行的正式文字，今称韩文或朝鲜文。',
       en: "King Sejong of Joseon, concerned that Chinese characters were hard to learn and left ordinary people unable to put their thoughts in writing, oversaw the creation of a phonetic alphabet. Completed in 1443, it was promulgated in 1446 in a text called Hunminjeongeum, 'the correct sounds for the instruction of the people'. Its original 28 letters were simple to learn, the consonants modelled on the shapes of the speech organs. Long looked down on by the scholar elite, the script, now called Hangul, became the standard writing of Korea only from the late 19th century.",
@@ -676,7 +676,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1468,
     place: { zh: '加奥（桑海都城，今马里）', en: 'Gao (Songhai capital, Mali)' },
     coord: [-0.0447, 16.2717],
-    category: 'politics', sprite: 'horse', importance: 1,
+    category: 'politics', sprite: 'horse', importance: 1, lineage: 'mali',
     summary: {
       zh: '1464年即位的桑海国王索尼·阿里以尼日尔河畔的加奥为都城，依靠骑兵和内河船队四出征战，1468年夺取廷巴克图，此后又攻下杰内，桑海取代马里成为西非的霸主。1493年夺位的阿斯基亚·穆罕默德整顿行政、前往麦加朝觐，廷巴克图的桑科雷等清真寺成为伊斯兰学术中心。桑海帝国掌握着跨撒哈拉的黄金与食盐贸易，1591年被携带火器的摩洛哥军队击溃。',
       en: 'Sunni Ali, who came to the throne of Songhai in 1464, ruled from Gao on the Niger and campaigned with cavalry and a river fleet. He took Timbuktu in 1468 and later Djenne, and Songhai replaced Mali as the dominant power of West Africa. Askia Muhammad, who seized power in 1493, reorganized the administration and made the pilgrimage to Mecca, while the mosques of Timbuktu, Sankore among them, became centres of Islamic learning. Songhai controlled the trans-Saharan trade in gold and salt until a Moroccan army with firearms shattered it in 1591.',
@@ -731,7 +731,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1498, date: '1498-05-20',
     place: { zh: '卡利卡特（今科泽科德）', en: 'Calicut (now Kozhikode), India' },
     coord: [75.78, 11.25],
-    category: 'exploration', sprite: 'ship', importance: 2,
+    category: 'exploration', sprite: 'ship', importance: 2, lineage: 'portugal',
     summary: {
       zh: '1498年5月，葡萄牙航海家达·伽马绕过非洲南端的好望角，横渡印度洋抵达印度卡利卡特，开辟了欧洲直航亚洲的海路，葡萄牙由此在印度洋建立起海上贸易帝国。',
       en: 'In May 1498 the Portuguese navigator Vasco da Gama, having rounded the Cape of Good Hope at the southern tip of Africa, crossed the Indian Ocean and reached Calicut in India. The voyage opened a direct sea route from Europe to Asia, and Portugal went on to build a maritime trading empire in the Indian Ocean.',
