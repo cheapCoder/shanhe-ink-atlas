@@ -158,13 +158,14 @@ The map uses the Natural Earth projection, centred on 150°E (Pacific) or 11°E 
 
 ### Corrections
 
-Some historical-basemaps slices disagree with the accepted record (no Tang dynasty in 700, a misplaced Jin-Southern Song border in 1200, the Qing still shown during the Republic, and so on). `scripts/borders_fixes.mjs` records every fix with its reason and source, in both languages. Upstream keeps changing, so a fresh `data:borders` run yields slightly different edges: review each slice before merging it. Years added upstream but not yet reviewed are listed in `UNREVIEWED` in `build_borders.mjs`. The kinds of fix are:
+Some historical-basemaps slices disagree with the accepted record (no Tang dynasty in 700, a misplaced Jin-Southern Song border in 1200, the Qing still shown during the Republic, and so on). `scripts/borders_fixes.mjs` records every fix with its reason and source, in both languages. Upstream keeps changing, so a fresh `data:borders` run yields slightly different edges: review each slice before merging it. To add just a few fixes, use `npm run data:patch`, which applies the new entries to the existing slices and leaves everything else untouched. Years added upstream but not yet reviewed are listed in `UNREVIEWED` in `build_borders.mjs`. The kinds of fix are:
 
 - `rename` — fix anachronistic polity names (Sui → Tang in 700, Eastern Jin → Southern Qi in 500, Qing → Republic of China in 1914);
 - `merge` / `splitByLine` — merge regions shown separately into their polity, or split along historical boundaries (the Huai River-Dasan Pass line between Southern Song and Jin);
 - `borrow` — the source still shows the whole Yuan in 1400, so the 1492 Ming and Joseon outlines are borrowed as an approximation; for 1938 it draws Japanese-occupied Northeast China as part of Japan, which is returned to China using the 1930 outline;
 - `view` — the source draws the West Bank and the Gaza Strip as part of Israel; they are shown separately as Palestine, using Natural Earth's China point-of-view boundaries;
 - `transfer` — move South Tibet and the disputed areas on the western and middle sectors of the China-India border into China, using Natural Earth's China point-of-view data;
+- `claimLand` / `draw` — areas the source leaves blank or assigns wrongly are drawn from schematic outlines, such as the Han Protectorate of the Western Regions and Hexi commanderies, the Tang Anxi Protectorate and Qing Sakhalin;
 - `synthetic` — new slices for key years missing from the source: Qin unification (221 BCE), Treaty of Shaoxing (1142), rise of the Mongols (1206), fall of the Jin (1234), early Ming (1368), Ming-Qing transition (1644), Republic of China (1912), People's Republic of China (1949).
 
 ## How it works

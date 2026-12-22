@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fixes, synthetic, yearNames } from './borders_fixes.mjs';
-import { SIMPLIFY_INTERVAL_M, applyFixes, cloneFeats, put, rename, runMapshaper, useEarth, warn, writeSnapshot } from './lib/border_fixer.mjs';
-import { toMulti, isEmpty, union, difference } from './lib/geo_ops.mjs';
+import { SIMPLIFY_INTERVAL_M, applyFixes, buildSynthetic, cloneFeats, rename, runMapshaper, syntheticMeta, syntheticRecord, useEarth, writeSnapshot } from './lib/border_fixer.mjs';
+import { toMulti, isEmpty } from './lib/geo_ops.mjs';
 
 const [srcDir, outDir] = process.argv.slice(2);
 if (!srcDir || !outDir) {
@@ -62,44 +62,13 @@ async function loadCorrected(year) {
   return correctedCache.get(year);
 }
 
-// 合成切片：在 base 年份基础上执行移植、合并、删除、更名
-async function buildSynthetic(def) {
-  const feats = cloneFeats(await loadCorrected(def.base));
-  for (const step of def.steps) {
-    if (step.op === 'transplant') {
-      const donor = await loadCorrected(step.donor);
-      const keep = (step.keep || []).map((n) => feats.get(n)?.geom).filter(Boolean);
-      const pieces = step.names.map((n) => {
-        const f = donor.get(n);
-        if (!f) warn(`合成 ${def.year} 移植未命中：${n}@${step.donor}`);
-        return f ? { ...f, geom: difference(f.geom, ...keep) } : null;
-      }).filter(Boolean);
-      const transplanted = union(...pieces.map((p) => p.geom));
-      for (const [name, f] of feats) {
-        if ((step.keep || []).includes(name)) continue;
-        f.geom = difference(f.geom, transplanted);
-        if (isEmpty(f.geom)) feats.delete(name);
-      }
-      for (const p of pieces) feats.set(p.name, { ...p, fixed: true });
-    }
-    if (step.op === 'unionInto') {
-      const geoms = step.names.map((n) => feats.get(n)?.geom).filter(Boolean);
-      step.names.forEach((n) => feats.delete(n));
-      put(feats, step.name, union(...geoms));
-    }
-    if (step.op === 'remove') step.names.forEach((n) => feats.delete(n));
-    if (step.op === 'rename') rename(feats, step.from, step.to);
-  }
-  return feats;
-}
-
 const index = [];
 console.log('构建年代切片…');
 for (const year of years) index.push(await writeSnapshot(outDir, year, await loadCorrected(year), { synthetic: false }));
 for (const def of synthetic) {
-  const feats = await buildSynthetic(def);
+  const feats = await buildSynthetic(def, loadCorrected);
   correctedCache.set(def.year, feats);
-  index.push(await writeSnapshot(outDir, def.year, feats, { synthetic: true, base: def.base, note: def.note, noteEn: def.noteEn, source: def.source }));
+  index.push(await writeSnapshot(outDir, def.year, feats, syntheticMeta(def)));
 }
 index.sort((a, b) => a.year - b.year);
 
@@ -115,7 +84,7 @@ fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify({
 fs.writeFileSync(path.join(outDir, 'areas.json'), JSON.stringify(areaSeries));
 fs.writeFileSync(path.join(outDir, 'corrections.json'), JSON.stringify([
   ...applied,
-  ...synthetic.map((d) => ({ year: d.year, op: 'synthetic', target: `基于 ${d.base} 年`, result: '合成切片', note: d.note, noteEn: d.noteEn, source: d.source })),
+  ...synthetic.map(syntheticRecord),
 ], null, 1));
 const total = fs.readdirSync(outDir).reduce((s, f) => s + fs.statSync(path.join(outDir, f)).size, 0);
 console.log(`完成：${index.length} 个切片，校勘 ${applied.length} 条，合计 ${(total / 1024 / 1024).toFixed(1)} MB`);

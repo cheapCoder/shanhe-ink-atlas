@@ -194,6 +194,40 @@ export async function applyFixes(year, feats, fixes, { raw, corrected }) {
   return applied;
 }
 
+// 合成切片：在 base 年份基础上执行移植、合并、删除、更名；corrected 按年份给出校勘后的切片
+export async function buildSynthetic(def, corrected) {
+  const feats = cloneFeats(await corrected(def.base));
+  for (const step of def.steps) {
+    if (step.op === 'transplant') {
+      const donor = await corrected(step.donor);
+      const keep = (step.keep || []).map((n) => feats.get(n)?.geom).filter(Boolean);
+      const pieces = step.names.map((n) => {
+        const f = donor.get(n);
+        if (!f) warn(`合成 ${def.year} 移植未命中：${n}@${step.donor}`);
+        return f ? { ...f, geom: difference(f.geom, ...keep) } : null;
+      }).filter(Boolean);
+      const transplanted = union(...pieces.map((p) => p.geom));
+      for (const [name, f] of feats) {
+        if ((step.keep || []).includes(name)) continue;
+        f.geom = difference(f.geom, transplanted);
+        if (isEmpty(f.geom)) feats.delete(name);
+      }
+      for (const p of pieces) feats.set(p.name, { ...p, fixed: true });
+    }
+    if (step.op === 'unionInto') {
+      const geoms = step.names.map((n) => feats.get(n)?.geom).filter(Boolean);
+      step.names.forEach((n) => feats.delete(n));
+      put(feats, step.name, union(...geoms));
+    }
+    if (step.op === 'remove') step.names.forEach((n) => feats.delete(n));
+    if (step.op === 'rename') rename(feats, step.from, step.to);
+  }
+  return feats;
+}
+
+export const syntheticMeta = (d) => ({ synthetic: true, base: d.base, note: d.note, noteEn: d.noteEn, source: d.source });
+export const syntheticRecord = (d) => ({ year: d.year, op: 'synthetic', target: `基于 ${d.base} 年`, result: '合成切片', note: d.note, noteEn: d.noteEn, source: d.source });
+
 // 输出：简化为 TopoJSON，计算面积与标注锚点
 export async function writeSnapshot(outDir, year, feats, meta, { simplify = true } = {}) {
   const fc = { type: 'FeatureCollection', features: [] };

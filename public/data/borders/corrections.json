@@ -36,6 +36,42 @@
   "source": "https://zh.wikipedia.org/wiki/%E6%B1%89%E5%9B%9B%E9%83%A1"
  },
  {
+  "year": -100,
+  "op": "rename",
+  "target": "Kushan Empire",
+  "result": "Yuezhi",
+  "note": "贵霜帝国建立于公元 1 世纪；公元前 100 年大夏故地为西迁而来的大月氏所据。原数据的范围兼及印度河流域，示意。",
+  "noteEn": "The Kushan Empire was founded in the 1st century AD; in 100 BC the former land of Bactria was held by the Yuezhi, who had migrated from the east. The source extent also takes in the Indus basin and is schematic.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%9C%88%E6%B0%8F"
+ },
+ {
+  "year": -100,
+  "op": "rename",
+  "target": "Mauryan Empire",
+  "result": "Sunga Empire",
+  "note": "孔雀王朝亡于公元前 185 年，继起的巽伽王朝统治至公元前 73 年。范围沿用原数据，示意。",
+  "noteEn": "The Maurya dynasty ended in 185 BC; its successor, the Shunga dynasty, ruled until 73 BC. The extent follows the source data and is schematic.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%B7%BD%E4%BC%BD%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": -100,
+  "op": "borrow",
+  "target": -1,
+  "result": "Parthian Empire",
+  "note": "安息于公元前 2 世纪中叶取得米底，公元前 141 年攻占巴比伦尼亚，塞琉古王国退守叙利亚；原数据在公元前 100 年仍将伊朗与两河流域划归塞琉古。借用公元前 1 年安息的范围改正（示意）。",
+  "noteEn": "Parthia took Media in the mid-2nd century BC and Babylonia in 141 BC, leaving the Seleucids with Syria; the source data still gives Iran and Mesopotamia to the Seleucids in 100 BC. The Parthian extent of 1 BC is borrowed to correct it (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%AE%89%E6%81%AF%E5%B8%9D%E5%9B%BD"
+ },
+ {
+  "year": -100,
+  "op": "merge",
+  "target": "Parthia",
+  "result": "Parthian Empire",
+  "note": "与上条并为安息帝国。",
+  "noteEn": "Merged with the area above into the Parthian Empire.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%AE%89%E6%81%AF%E5%B8%9D%E5%9B%BD"
+ },
+ {
   "year": -1,
   "op": "borrow",
   "target": 100,
@@ -225,6 +261,87 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%B0%B7%E6%B5%91"
  },
  {
+  "year": 700,
+  "op": "merge",
+  "target": "Sasanian Empire",
+  "result": "Umayyad Caliphate",
+  "note": "萨珊王朝亡于 651 年，伊朗与阿拉伯半岛其后属哈里发国，700 年为倭马亚王朝；原数据仍将其分列。",
+  "noteEn": "The Sasanian Empire fell in 651, and Iran and the Arabian Peninsula became part of the caliphate, ruled in 700 by the Umayyads; the source data still lists them separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%80%AD%E9%A9%AC%E4%BA%9A%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 700,
+  "op": "merge",
+  "target": "Sasanian dependencies",
+  "result": "Umayyad Caliphate",
+  "note": "萨珊王朝亡于 651 年，伊朗与阿拉伯半岛其后属哈里发国，700 年为倭马亚王朝；原数据仍将其分列。",
+  "noteEn": "The Sasanian Empire fell in 651, and Iran and the Arabian Peninsula became part of the caliphate, ruled in 700 by the Umayyads; the source data still lists them separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%80%AD%E9%A9%AC%E4%BA%9A%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 700,
+  "op": "merge",
+  "target": "Hejaz",
+  "result": "Umayyad Caliphate",
+  "note": "萨珊王朝亡于 651 年，伊朗与阿拉伯半岛其后属哈里发国，700 年为倭马亚王朝；原数据仍将其分列。",
+  "noteEn": "The Sasanian Empire fell in 651, and Iran and the Arabian Peninsula became part of the caliphate, ruled in 700 by the Umayyads; the source data still lists them separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%80%AD%E9%A9%AC%E4%BA%9A%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 700,
+  "op": "merge",
+  "target": "Mazun",
+  "result": "Umayyad Caliphate",
+  "note": "萨珊王朝亡于 651 年，伊朗与阿拉伯半岛其后属哈里发国，700 年为倭马亚王朝；原数据仍将其分列。",
+  "noteEn": "The Sasanian Empire fell in 651, and Iran and the Arabian Peninsula became part of the caliphate, ruled in 700 by the Umayyads; the source data still lists them separately.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%80%AD%E9%A9%AC%E4%BA%9A%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 700,
+  "op": "splitByLine",
+  "target": "Umayyad Caliphate",
+  "result": "Visigothic Kingdom / Umayyad Caliphate",
+  "note": "倭马亚军队于 711 年渡海进入伊比利亚半岛，700 年当地仍为西哥特王国；原数据已将半岛大部划归倭马亚。",
+  "noteEn": "Umayyad forces crossed to the Iberian Peninsula in 711; in 700 it was still the Visigothic Kingdom. The source data already gives most of the peninsula to the Umayyads.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%93%A5%E7%89%B9%E7%8E%8B%E5%9B%BD"
+ },
+ {
+  "year": 700,
+  "op": "rename",
+  "target": "Western Gokturk Khaganate",
+  "result": "Turgesh",
+  "note": "西突厥于 657 年为唐所灭，700 年前后其故地由突骑施据有。",
+  "noteEn": "The Western Turkic Khaganate was conquered by the Tang in 657; around 700 its former lands were held by the Turgesh.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%AA%81%E9%AA%91%E6%96%BD"
+ },
+ {
+  "year": 900,
+  "op": "rename",
+  "target": "Uyghurs",
+  "result": "Yenisei Kirghiz",
+  "note": "回鹘汗国于 840 年为黠戛斯所破，部众西迁；原数据在 900 年仍标回鹘。",
+  "noteEn": "The Uyghur Khaganate was broken by the Yenisei Kirghiz in 840 and its people moved west; the source data still labels the area Uyghur in 900.",
+  "source": "https://zh.wikipedia.org/wiki/%E9%BB%A0%E6%88%9B%E6%96%AF"
+ },
+ {
+  "year": 900,
+  "op": "rename",
+  "target": "Tibetan Empire",
+  "result": "Tibet",
+  "note": "吐蕃于 9 世纪中叶分裂，此后各部不相统属；与公元 1000 年的切片统一称谓。",
+  "noteEn": "The Tibetan Empire broke up in the mid-9th century and was not reunited; the name is brought into line with the slice for 1000.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%95%83"
+ },
+ {
+  "year": 900,
+  "op": "draw",
+  "target": "敦煌",
+  "result": "Guiyi Circuit",
+  "note": "851 年唐以张议潮为归义军节度使，据有瓜、沙等州，至 1036 年；原数据将敦煌划入吐蕃。只绘瓜、沙一带，范围为示意。",
+  "noteEn": "In 851 the Tang made Zhang Yichao military governor of the Guiyi Circuit, which held Guazhou, Shazhou and neighbouring prefectures until 1036; the source data assigns Dunhuang to Tibet. Only the area of Guazhou and Shazhou is drawn, schematically.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BD%92%E4%B9%89%E5%86%9B"
+ },
+ {
   "year": 1000,
   "op": "rename",
   "target": "Nan Chao",
@@ -241,6 +358,15 @@
   "note": "同上，1100 年云南为大理国。",
   "noteEn": "As above; in 1100 Yunnan was the Dali Kingdom.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%90%86%E5%9B%BD"
+ },
+ {
+  "year": 1100,
+  "op": "rename",
+  "target": "Kingdom of Sukhotai",
+  "result": "Thai",
+  "note": "素可泰王国建于 1238 年；1100 年当地为泰人诸部，尚未立国。",
+  "noteEn": "The Sukhothai Kingdom was founded in 1238; in 1100 the area was home to Tai peoples who had yet to found that state.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%B4%A0%E5%8F%AF%E6%B3%B0%E7%8E%8B%E5%9B%BD"
  },
  {
   "year": 1200,
@@ -315,6 +441,24 @@
   "source": "https://zh.wikipedia.org/wiki/%E9%95%B0%E4%BB%93%E5%B9%95%E5%BA%9C"
  },
  {
+  "year": 1200,
+  "op": "rename",
+  "target": "Huari Empire",
+  "result": "Andean states and chiefdoms",
+  "note": "瓦里帝国约于 1100 年覆灭，其后安第斯中部诸邦并立。",
+  "noteEn": "The Wari Empire collapsed in about 1100, after which the central Andes were divided among separate states.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%93%A6%E9%87%8C%E5%B8%9D%E5%9B%BD"
+ },
+ {
+  "year": 1200,
+  "op": "rename",
+  "target": "Tiahuanaco Empire",
+  "result": "Aymara kingdoms",
+  "note": "蒂瓦纳库此时已经衰亡，的的喀喀湖一带为艾马拉诸国；与 1279 年的切片统一称谓。",
+  "noteEn": "Tiwanaku had declined by this time and the area around Lake Titicaca was held by Aymara kingdoms; the name is brought into line with the 1279 slice.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%92%82%E4%BA%9A%E7%93%A6%E7%BA%B3%E7%A7%91"
+ },
+ {
   "year": 1279,
   "op": "merge",
   "target": "Tibet",
@@ -333,6 +477,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%BE%81%E4%B8%9C%E8%A1%8C%E7%9C%81"
  },
  {
+  "year": 1279,
+  "op": "rename",
+  "target": "Kediri",
+  "result": "Singhasari",
+  "note": "东爪哇的信诃沙里王国于 1222 年取代谏义里，至 1292 年。",
+  "noteEn": "In East Java the kingdom of Singhasari replaced Kediri in 1222 and lasted until 1292.",
+  "source": "https://zh.wikipedia.org/wiki/%E4%BF%A1%E8%AF%83%E6%B2%99%E9%87%8C"
+ },
+ {
   "year": 1300,
   "op": "merge",
   "target": "Tibet",
@@ -349,6 +502,33 @@
   "note": "高丽为元朝藩属：元设征东行省而以高丽国王兼领，高丽仍保有王室与国号。原数据把朝鲜半岛并入元朝，此处借用 1200 年高丽范围单列。",
   "noteEn": "Goryeo was a vassal of the Yuan dynasty: the Yuan set up the Branch Secretariat for Conquering the East (Zhengdong Xingsheng) but had the King of Goryeo head it concurrently, and Goryeo kept its royal house and its state name. The source data merges the Korean Peninsula into the Yuan; here the 1200 extent of Goryeo is borrowed and shown separately.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BE%81%E4%B8%9C%E8%A1%8C%E7%9C%81"
+ },
+ {
+  "year": 1300,
+  "op": "rename",
+  "target": "Kediri",
+  "result": "Majapahit",
+  "note": "爪哇的满者伯夷建于 1293 年，至 1527 年；谏义里早在 1222 年已亡。",
+  "noteEn": "Majapahit was founded on Java in 1293 and lasted until 1527; Kediri had fallen in 1222.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%BB%A1%E8%80%85%E4%BC%AF%E5%A4%B7"
+ },
+ {
+  "year": 1300,
+  "op": "rename",
+  "target": "Pagan",
+  "result": "Burmese kingdoms",
+  "note": "1287 年元军攻占蒲甘，蒲甘王朝瓦解，缅甸陷入分立。",
+  "noteEn": "Yuan forces took Pagan in 1287; the Pagan dynasty collapsed and Burma was divided.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%92%B2%E7%94%98%E7%8E%8B%E5%9B%BD"
+ },
+ {
+  "year": 1300,
+  "op": "merge",
+  "target": "Chola Empire",
+  "result": "Pandya state",
+  "note": "朱罗王朝亡于 13 世纪，其地为潘地亚王朝所并。",
+  "noteEn": "The Chola dynasty ended in the 13th century and its lands passed to the Pandyas.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E7%BD%97%E7%8E%8B%E6%9C%9D"
  },
  {
   "year": 1400,
@@ -412,6 +592,60 @@
   "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
   "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+ },
+ {
+  "year": 1400,
+  "op": "rename",
+  "target": "Kediri",
+  "result": "Majapahit",
+  "note": "爪哇的满者伯夷建于 1293 年，至 1527 年；谏义里早在 1222 年已亡。",
+  "noteEn": "Majapahit was founded on Java in 1293 and lasted until 1527; Kediri had fallen in 1222.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%BB%A1%E8%80%85%E4%BC%AF%E5%A4%B7"
+ },
+ {
+  "year": 1400,
+  "op": "merge",
+  "target": "Srivijaya Empire",
+  "result": "Majapahit",
+  "note": "据 1365 年的《爪哇史颂》，苏门答腊诸邦此时向满者伯夷朝贡，室利佛逝已不复存在；并入显示。",
+  "noteEn": "According to the Nagarakretagama of 1365 the states of Sumatra were by then tributaries of Majapahit, and Srivijaya no longer existed; the area is shown merged.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%BB%A1%E8%80%85%E4%BC%AF%E5%A4%B7"
+ },
+ {
+  "year": 1400,
+  "op": "rename",
+  "target": "Pagan",
+  "result": "Burmese kingdoms",
+  "note": "1287 年元军攻占蒲甘，蒲甘王朝瓦解，缅甸陷入分立。",
+  "noteEn": "Yuan forces took Pagan in 1287; the Pagan dynasty collapsed and Burma was divided.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%92%B2%E7%94%98%E7%8E%8B%E5%9B%BD"
+ },
+ {
+  "year": 1400,
+  "op": "merge",
+  "target": "Chola Empire",
+  "result": "Vijayanagara",
+  "note": "毗奢耶那伽罗帝国建于 1336 年，14 世纪后期据有南印度；朱罗、潘地亚此时已亡。",
+  "noteEn": "The Vijayanagara Empire was founded in 1336 and by the late 14th century held South India; the Cholas and Pandyas were gone by this time.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%AF%97%E5%A5%A2%E8%80%B6%E9%82%A3%E4%BC%BD%E7%BD%97%E5%B8%9D%E5%9B%BD"
+ },
+ {
+  "year": 1400,
+  "op": "merge",
+  "target": "Pandya state",
+  "result": "Vijayanagara",
+  "note": "毗奢耶那伽罗帝国建于 1336 年，14 世纪后期据有南印度；朱罗、潘地亚此时已亡。",
+  "noteEn": "The Vijayanagara Empire was founded in 1336 and by the late 14th century held South India; the Cholas and Pandyas were gone by this time.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%AF%97%E5%A5%A2%E8%80%B6%E9%82%A3%E4%BC%BD%E7%BD%97%E5%B8%9D%E5%9B%BD"
+ },
+ {
+  "year": 1400,
+  "op": "rename",
+  "target": "Seljuk Caliphate",
+  "result": "Anatolian beyliks",
+  "note": "罗姆苏丹国于 14 世纪初解体，安纳托利亚分属诸贝伊国。",
+  "noteEn": "The Sultanate of Rum broke up in the early 14th century and Anatolia was divided among beyliks.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%AE%89%E7%BA%B3%E6%89%98%E5%88%A9%E4%BA%9A%E8%AF%B8%E8%B4%9D%E4%BC%8A%E5%9B%BD"
  },
  {
   "year": 1492,
@@ -630,6 +864,51 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E%E5%BA%9C"
  },
  {
+  "year": 1600,
+  "op": "rename",
+  "target": "Inca Empire",
+  "result": "Viceroyalty of Peru",
+  "note": "1533 年西班牙征服印加，1542 年设秘鲁总督辖区。范围沿用原数据。",
+  "noteEn": "Spain conquered the Inca Empire in 1533 and set up the Viceroyalty of Peru in 1542. The extent follows the source data.",
+  "source": "https://zh.wikipedia.org/wiki/%E7%A7%98%E9%B2%81%E6%80%BB%E7%9D%A3%E8%BE%96%E5%8C%BA"
+ },
+ {
+  "year": 1600,
+  "op": "rename",
+  "target": "Watassid Morocco",
+  "result": "Morocco",
+  "note": "萨阿德王朝于 1554 年取代瓦塔斯王朝统治摩洛哥。",
+  "noteEn": "The Saadi dynasty replaced the Wattasids in Morocco in 1554.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%90%A8%E9%98%BF%E5%BE%B7%E7%8E%8B%E6%9C%9D"
+ },
+ {
+  "year": 1600,
+  "op": "borrow",
+  "target": 1650,
+  "result": "Mughal Empire",
+  "note": "阿克巴在位期间（1556—1605）莫卧儿先后并入古吉拉特、孟加拉、克什米尔与信德等地；原数据 1600 年的范围仍同 1530 年。借用 1650 年的范围改正（示意）。",
+  "noteEn": "In the reign of Akbar (1556-1605) the Mughals annexed Gujarat, Bengal, Kashmir, Sindh and other lands; the source data for 1600 still shows the extent of 1530. The extent of 1650 is borrowed to correct it (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%85%8B%E5%B7%B4"
+ },
+ {
+  "year": 1600,
+  "op": "borrow",
+  "target": 1650,
+  "result": "Mughal Empire",
+  "note": "阿克巴在位期间（1556—1605）莫卧儿先后并入古吉拉特、孟加拉、克什米尔与信德等地；原数据 1600 年的范围仍同 1530 年。借用 1650 年的范围改正（示意）。",
+  "noteEn": "In the reign of Akbar (1556-1605) the Mughals annexed Gujarat, Bengal, Kashmir, Sindh and other lands; the source data for 1600 still shows the extent of 1530. The extent of 1650 is borrowed to correct it (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%85%8B%E5%B7%B4"
+ },
+ {
+  "year": 1600,
+  "op": "borrow",
+  "target": 1650,
+  "result": "Mughal Empire",
+  "note": "阿克巴在位期间（1556—1605）莫卧儿先后并入古吉拉特、孟加拉、克什米尔与信德等地；原数据 1600 年的范围仍同 1530 年。借用 1650 年的范围改正（示意）。",
+  "noteEn": "In the reign of Akbar (1556-1605) the Mughals annexed Gujarat, Bengal, Kashmir, Sindh and other lands; the source data for 1600 still shows the extent of 1530. The extent of 1650 is borrowed to correct it (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%85%8B%E5%B7%B4"
+ },
+ {
   "year": 1650,
   "op": "merge",
   "target": "Hong Kong",
@@ -783,6 +1062,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
+  "year": 1700,
+  "op": "merge",
+  "target": "Dutch Brazil",
+  "result": "Portuguese Brazil",
+  "note": "荷属巴西存续于 1630 年至 1654 年间，其后归葡萄牙。",
+  "noteEn": "Dutch Brazil lasted from 1630 to 1654 and then returned to Portugal.",
+  "source": "https://zh.wikipedia.org/wiki/%E8%8D%B7%E5%B1%9E%E5%B7%B4%E8%A5%BF"
+ },
+ {
   "year": 1715,
   "op": "merge",
   "target": "Hong Kong",
@@ -898,6 +1186,15 @@
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
   "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1783,
+  "op": "rename",
+  "target": "Golconda",
+  "result": "Nizam's Dominions",
+  "note": "戈尔康达于 1687 年为莫卧儿所并；1724 年起其地为海得拉巴（尼扎姆）所据。",
+  "noteEn": "Golconda was annexed by the Mughals in 1687; from 1724 its lands were held by the Nizam's state of Hyderabad.",
+  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%BE%97%E6%8B%89%E5%B7%B4%E5%9C%9F%E9%82%A6"
  },
  {
   "year": 1800,
@@ -1872,17 +2169,17 @@
   "op": "synthetic",
   "target": "基于 1300 年",
   "result": "合成切片",
-  "note": "1368 年明军攻占大都，元廷北迁。明朝范围近似取 1400 年（明初至 1387 年方陆续统一四川、云南、辽东）；朝鲜半岛此时仍为高丽。",
-  "noteEn": "In 1368 Ming forces captured Dadu and the Yuan court withdrew to the north. The extent of the Ming is approximated by that of 1400 (it was not until 1387 that the early Ming had brought Sichuan, Yunnan and Liaodong under its rule one after another); the Korean Peninsula was still Goryeo at this time.",
+  "note": "1368 年明军攻占大都，元廷北迁。明朝范围近似取 1400 年（明初至 1387 年方陆续统一四川、云南、辽东）；朝鲜半岛此时仍为高丽。伊儿汗国、罗姆苏丹国与南印度的潘地亚此时已经瓦解，苏门答腊诸邦向满者伯夷朝贡，均按当时情形更名。",
+  "noteEn": "In 1368 Ming forces captured Dadu and the Yuan court withdrew to the north. The extent of the Ming is approximated by that of 1400 (it was not until 1387 that the early Ming had brought Sichuan, Yunnan and Liaodong under its rule one after another); the Korean Peninsula was still Goryeo at this time. The Ilkhanate, the Sultanate of Rum and the Pandyas of South India had broken up by then, and the states of Sumatra paid tribute to Majapahit; they are renamed accordingly.",
   "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%9C%9D"
  },
  {
   "year": 1644,
   "op": "synthetic",
-  "target": "基于 1600 年",
+  "target": "基于 1650 年",
   "result": "合成切片",
-  "note": "1644 年李自成攻入北京、明崇祯帝自缢，清军随即入关；东亚范围沿用 1650 年（清与南明并立），其余地区沿用 1600 年。",
-  "noteEn": "In 1644 Li Zicheng took Beijing and the Chongzhen Emperor of the Ming hanged himself, and Qing forces then entered through Shanhai Pass; East Asia follows the 1650 data (with the Qing and the Southern Ming existing side by side), and other regions follow the 1600 data.",
+  "note": "1644 年李自成攻入北京、明崇祯帝自缢，清军随即入关。各国范围沿用 1650 年（清与南明并立）。",
+  "noteEn": "In 1644 Li Zicheng took Beijing and the Chongzhen Emperor of the Ming hanged himself, and Qing forces then entered through Shanhai Pass. All extents follow the 1650 data (with the Qing and the Southern Ming existing side by side).",
   "source": "https://zh.wikipedia.org/wiki/%E7%94%B2%E7%94%B3%E4%B9%8B%E5%8F%98"
  },
  {

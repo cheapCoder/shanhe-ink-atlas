@@ -1,11 +1,12 @@
 // 就地增补疆域校勘：把 borders_fixes.mjs 里尚未记入 corrections.json 的修正，直接施加到已有切片上。
 // 上游底图仍在更新，全量重建（build_borders.mjs）会牵动别处的边界；只想改几处时用这一条，未涉及的切片原样不动。
+// 合成切片取自改动过的年份，或其定义有变，则一并重建
 // 用法：node scripts/patch_borders.mjs <切片目录> <naturalearth 目录>
 import fs from 'node:fs';
 import path from 'node:path';
 import { feature } from 'topojson-client';
 import { fixes, synthetic, yearNames } from './borders_fixes.mjs';
-import { applyFixes, cloneFeats, rename, useEarth, warn, writeSnapshot } from './lib/border_fixer.mjs';
+import { applyFixes, buildSynthetic, cloneFeats, rename, syntheticMeta, syntheticRecord, useEarth, writeSnapshot } from './lib/border_fixer.mjs';
 import { toMulti } from './lib/geo_ops.mjs';
 
 const [dir, earth] = process.argv.slice(2);
@@ -27,7 +28,12 @@ const fresh = fixes.filter((f) => {
   known.set(keyOf(f), left - 1);
   return left <= 0;
 });
-if (!fresh.length) {
+// 定义有变的合成切片
+const redefined = synthetic.filter((d) => {
+  const s = index.snapshots.find((x) => x.year === d.year);
+  return s?.base !== d.base || s?.note !== d.note;
+});
+if (!fresh.length && !redefined.length) {
   console.log('没有待增补的校勘');
   process.exit(0);
 }
@@ -65,10 +71,22 @@ async function patch(year) {
 }
 for (const y of years) await patch(y);
 
-for (const s of synthetic) {
-  const from = [s.base, ...s.steps.map((x) => x.donor)].filter((y) => years.includes(y));
-  if (from.length) warn(`合成切片 ${s.year} 取自 ${from.join('、')}，未随之更新，请核对`);
+const touched = new Set(years);
+for (const def of synthetic) {
+  const sources = [def.base, ...def.steps.map((x) => x.donor)];
+  if (!redefined.includes(def) && !sources.some((y) => touched.has(y))) continue;
+  const feats = await buildSynthetic(def, load);
+  cache.set(def.year, feats);
+  touched.add(def.year);
+  const { stats, ...entry } = await writeSnapshot(dir, def.year, feats, syntheticMeta(def), { simplify: false });
+  const at = index.snapshots.findIndex((s) => s.year === def.year);
+  if (at < 0) index.snapshots.push(entry);
+  else index.snapshots[at] = entry;
+  const record = corrections.findIndex((c) => c.op === 'synthetic' && c.year === def.year);
+  if (record < 0) corrections.push(syntheticRecord(def));
+  else corrections[record] = syntheticRecord(def);
 }
+index.snapshots.sort((a, b) => a.year - b.year);
 
 // 校勘记按年份排列，合成切片在后
 for (const c of done) {
@@ -80,4 +98,4 @@ for (const s of index.snapshots) for (const { properties: p } of read(s.file).ob
 fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index, null, 1));
 fs.writeFileSync(path.join(dir, 'corrections.json'), JSON.stringify(corrections, null, 1));
 fs.writeFileSync(path.join(dir, 'areas.json'), JSON.stringify(areas));
-console.log(`增补 ${done.length} 条，涉及 ${years.length} 个切片：${years.join('、')}`);
+console.log(`增补 ${done.length} 条，涉及 ${touched.size} 个切片：${[...touched].sort((a, b) => a - b).join('、')}`);

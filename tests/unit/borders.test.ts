@@ -55,6 +55,23 @@ describe('近现代切片', () => {
     ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
   });
 
+  it('各国历代疆域：已亡之国不再出现，后起之国各归其位', () => {
+    for (const [year, name, at, whose] of [
+      [-100, '巴比伦', [44.4, 32.5], 'Parthian Empire'],
+      [-100, '华氏城', [85.1, 25.6], 'Sunga Empire'],
+      [700, '伊斯法罕', [51.7, 32.65], 'Umayyad Caliphate'],
+      [700, '托莱多', [-4, 39.86], 'Visigothic Kingdom'],
+      [700, '塞维利亚', [-5.98, 37.5], 'Visigothic Kingdom'],
+      [900, '敦煌', [94.66, 40.14], 'Guiyi Circuit'],
+      [1300, '东爪哇', [112.4, -7.6], 'Majapahit'],
+      [1400, '坦贾武尔', [79.1, 10.8], 'Vijayanagara'],
+      [1600, '达卡', [90.4, 23.8], 'Mughal Empire'],
+      [1600, '库斯科', [-71.97, -13.5], 'Viceroyalty of Peru'],
+      [1644, '江户', [139.7, 35.75], 'Tokugawa shogunate'],
+      [1700, '累西腓', [-35.2, -8.1], 'Portuguese Brazil'],
+    ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
+  });
+
   it('西亚与南亚：国家不早于建立之年出现', () => {
     expect(holder(1938, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');
     expect(holder(1945, [34.85, 31.9])).toBe('Mandatory Palestine (GB)');
