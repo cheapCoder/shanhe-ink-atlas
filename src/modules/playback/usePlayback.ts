@@ -1,14 +1,14 @@
 // 播放驱动：纵览按卷面匀速推进并在大事处停驻，专题与国别路线则一站站径直飞过去；
 // 人物沿路线逐段行进；战役逐阶段推移战线；疆域逐代切换
 import { useEffect } from 'react';
-import { useAtlas, type Speed } from '@/store/useAtlas';
+import { useAtlas, YEAR_MIN, type Speed } from '@/store/useAtlas';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
 import type { BattlePhase, HistoryEvent, Waypoint } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { FULL_RUN_SECONDS, tToYear, yearToT } from '@/modules/time_line/timeScale';
-import { lineagePeriods } from '@/modules/territory/lineage';
+import { lineagePeriods, periodAt } from '@/modules/territory/lineage';
 import { haversineKm, legLonLats } from '@/modules/figure_route/geometry';
 import { framePhase } from '@/modules/battle_map/framing';
 import { playAccent } from '@/modules/sound/useAmbience';
@@ -44,9 +44,13 @@ function phaseMs(p: BattlePhase, speed: Speed): number {
 
 const flyToEvent = (e: HistoryEvent, ms = 2000) => getMapEngine()?.flyTo(e.coord, e.zoom ?? 3.2, ms);
 
+// 展开一则大事。hold 为导览到站停驻；否则是读者自己点开的，导览就此停下，免得看到一半被翻走
 export function presentEvent(e: HistoryEvent, hold: boolean, fly = true) {
   const s = useAtlas.getState();
   hop = null;
+  // 疆域、人物、战役各有自己的详情，大事卡要到纪事里才展得开
+  if (s.mode !== 'overview' && s.mode !== 'events') s.setMode('events');
+  if (!hold) s.setPlaying(false);
   s.openEvent(e.id);
   s.setYear(e.year);
   presented.add(e.id);
@@ -72,7 +76,7 @@ export function startRoute(routeId: string) {
   if (plan.direct && plan.stops[0]) presentEvent(plan.stops[0], true);
   else {
     s.openEvent(null);
-    if (yearToT(s.year) >= 0.995) s.setYear(-3200);
+    if (yearToT(s.year) >= 0.995) s.setYear(YEAR_MIN);
   }
 }
 
@@ -183,16 +187,48 @@ function stepBattle(s: State, dt: number, now: number) {
   if (next >= i + 1) s.setHold(now + phaseMs(q, s.speed));
 }
 
-function stepPeriod(s: State, now: number) {
+const PERIOD_MS = 3000;
+
+function periodsOf(s: State): number[] {
   const lineage = s.lineageId ? LINEAGE_BY_ID.get(s.lineageId) : null;
-  const years = getMapEngine()?.store.list.map((m) => m.year) ?? [];
-  if (!lineage) return s.setPlaying(false);
-  const periods = lineagePeriods(lineage, years);
-  const i = s.periodStep + 1;
+  return lineage ? lineagePeriods(lineage, getMapEngine()?.store.list.map((m) => m.year) ?? []) : [];
+}
+
+function stepPeriod(s: State, now: number) {
+  const periods = periodsOf(s);
+  const i = periodAt(periods, s.year) + 1;
   if (i >= periods.length) return s.setPlaying(false);
-  s.setPeriodStep(i);
   s.setYear(periods[i]);
-  s.setHold(now + 3000 / s.speed);
+  s.setHold(now + PERIOD_MS / s.speed);
+}
+
+// 起步。人物行迹先框住要走的一程；已经走到尽头的，从头再来
+function setOff(s: State, now: number) {
+  const f = s.mode === 'figure' && s.figureId ? FIGURE_BY_ID.get(s.figureId) : null;
+  const b = s.mode === 'battle' && s.battleId ? BATTLE_BY_ID.get(s.battleId) : null;
+  if (f) {
+    const done = s.routeStep >= f.route.length - 1;
+    if (done) {
+      s.setRouteStep(0);
+      s.setYear(f.route[0].year);
+    }
+    if (s.holdUntil === null) frameLeg(f.id, done ? 0 : Math.floor(s.routeStep));
+  } else if (b && s.battleStep >= b.phases.length - 1) {
+    s.setBattleStep(0);
+    s.setYear(b.phases[0].year);
+  } else if (s.mode === 'territory') {
+    const periods = periodsOf(s);
+    if (!periods.length || periodAt(periods, s.year) < periods.length - 1) return;
+    s.setYear(periods[0]);
+    s.setHold(now + PERIOD_MS / s.speed);
+  } else if (s.mode !== 'overview' && s.mode !== 'events') return;
+  else if (s.tour && currentPlan().direct) {
+    if (!neighbour(s, 1)) presentEvent(currentPlan().stops[0], true);
+  } else if (yearToT(s.year) >= 1) {
+    presented.clear();
+    s.openEvent(null);
+    s.setYear(YEAR_MIN);
+  }
 }
 
 export function usePlayback() {
@@ -200,6 +236,7 @@ export function usePlayback() {
     let raf = 0;
     let last = performance.now();
     let lastYear = useAtlas.getState().year;
+    let running = false;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       const elapsed = now - last;
@@ -207,18 +244,24 @@ export function usePlayback() {
       last = now;
       const s = useAtlas.getState();
 
-      // 用户向前拖动时间轴后，允许已讲解过的大事再次停驻
-
-      if (s.year < lastYear - 1) presented.clear();
+      // 年份往回走之后，允许已讲解过的大事再次停驻；眼前展开着的这一则除外
+      if (s.year < lastYear - 1) {
+        presented.clear();
+        if (s.eventId) presented.add(s.eventId);
+      }
       lastYear = s.year;
       if (!s.playing) {
         hop = null;
+        running = false;
         return;
+      }
+      if (!running) {
+        running = true;
+        return setOff(s, now);
       }
       if (s.holdUntil !== null) {
         // 读者正在看详情卡：停驻顺延，不催着往前走
-
-        if (s.holdPaused) return s.shiftHold(elapsed);
+        if (s.holdPaused && s.holdUntil > 0) return s.shiftHold(elapsed);
         if (now < s.holdUntil) return;
         s.setHold(null);
         if (s.mode === 'overview') leaveEvent(s);

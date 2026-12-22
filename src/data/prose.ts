@@ -25,7 +25,9 @@ function fill(lang: Lang, pack: Prose) {
   for (const b of BATTLES) put([b.summary, b.basis, ...b.phases.map((p) => p.detail)], pack.battles[b.id]);
 }
 
-// 每样只取一次；失败（断网等）时丢弃这次记录，下回再试
+const RETRY_MS = 6000;
+
+// 每样只取一次；失败（断网等）时过一会儿再取
 function once(key: string, job: () => Promise<void>): Promise<void> {
   const running = pending.get(key);
   if (running) return running;
@@ -34,6 +36,7 @@ function once(key: string, job: () => Promise<void>): Promise<void> {
     .catch((err: unknown) => {
       pending.delete(key);
       console.warn(`[内容] ${key} 载入失败`, err);
+      window.setTimeout(() => void once(key, job), RETRY_MS);
     });
   pending.set(key, p);
   return p;

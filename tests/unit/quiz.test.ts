@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { FULL_MARKS, ROUNDS, drawRounds, rankOf, scoreOf } from '@/modules/quiz/rounds';
+import { FULL_MARKS, ROUNDS, drawRounds, rankOf, scoreOf, stepYear, yearsApart } from '@/modules/quiz/rounds';
 
 const years = (JSON.parse(readFileSync('public/data/borders/index.json', 'utf8')) as { snapshots: { year: number }[] }).snapshots.map((s) => s.year);
 
@@ -26,5 +26,15 @@ describe('识年', () => {
     expect(scoreOf(-500, -400)).toBeGreaterThan(scoreOf(1900, 2000));
     expect(rankOf(ROUNDS * FULL_MARKS)).toBe(0);
     expect(rankOf(0)).toBe(6);
+  });
+
+  it('没有公元 0 年：前后调整与计算差距都跳过它', () => {
+    expect(stepYear(1, -1)).toBe(-1);
+    expect(stepYear(-1, 1)).toBe(1);
+    expect(stepYear(5, -10)).toBe(-6);
+    expect(stepYear(-221, 10)).toBe(-211);
+    expect(yearsApart(-1, 1)).toBe(1);
+    expect(yearsApart(-10, 10)).toBe(19);
+    expect(yearsApart(1400, 1453)).toBe(53);
   });
 });

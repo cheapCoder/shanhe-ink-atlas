@@ -6,7 +6,7 @@ import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
-import { isRoute } from '@/modules/playback/tour';
+import { isRoute, planOf } from '@/modules/playback/tour';
 import { startRoute } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
 import type { Mode } from '@/types';
@@ -83,8 +83,8 @@ function apply(link: Link) {
   const mode = link.mode ?? (link.figure ? 'figure' : link.battle ? 'battle' : link.lineage ? 'territory' : 'overview');
   s.setMode(mode);
   if (mode === 'overview' && link.route) {
-    // 只给了路线就从头走起；同时指明某一则大事时停在那里，由读者决定何时继续
-    if (!link.event) return startRoute(link.route);
+    // 只给了路线就从头走起；同时指明某一则大事或某一年时停在那里，由读者决定何时继续
+    if (!link.event && link.year === undefined) return startRoute(link.route);
     s.setRouteId(link.route);
   }
   if (mode === 'figure' && link.figure) {
@@ -126,7 +126,8 @@ export function serialize(): string {
     p.set('l', s.lineageId);
     p.set('y', String(Math.round(s.year)));
   } else {
-    if (s.mode === 'overview' && s.routeId) p.set('r', s.routeId);
+    // 路线只在眼前展开的正是其中一站时写入；走完或离开之后，分享的是眼前的画面，不是整条路线
+    if (s.mode === 'overview' && s.routeId && planOf(s.routeId, s.tourDepth).stops.some((e) => e.id === s.eventId)) p.set('r', s.routeId);
     if (s.eventId) p.set('e', s.eventId);
   }
   if (![...p.keys()].some((k) => 'fble'.includes(k))) p.set('y', String(Math.round(s.year)));
@@ -174,7 +175,6 @@ export function shareUrl(): string {
     if (link.battle) return ['battle', link.battle];
     if (link.lineage) return ['nation', link.lineage];
     if (link.event) return ['event', link.event];
-    if (link.route?.startsWith('t:')) return ['tour', link.route.slice(2)];
     return [];
   })();
   const path = pathOf(getLang(), kind, id);

@@ -70,3 +70,6 @@ export function lineageSpan(lineage: Lineage): [number, number] {
 export function lineagePeriods(lineage: Lineage, snapshotYears: number[]): number[] {
   return snapshotYears.filter((y) => memberAt(lineage, y));
 }
+
+// 某一年处在第几个时期；早于第一个时期时为 -1
+export const periodAt = (periods: number[], year: number): number => periods.filter((y) => y <= year).length - 1;

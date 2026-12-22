@@ -4,7 +4,7 @@ import { EVENTS } from '@/data/events';
 import { tToYear, yearToT } from '@/modules/time_line/timeScale';
 import { pathOf } from '@/utils/permalink';
 import { formatYear, formatYearShort } from '@/utils/year';
-import { FULL_MARKS, ROUNDS, markOf, rankOf, totalOf, type Answer } from './rounds';
+import { FULL_MARKS, ROUNDS, markOf, rankOf, stepYear, totalOf, yearsApart, type Answer } from './rounds';
 import { leaveQuiz, lockGuess, nextRound, startQuiz, useQuiz } from './useQuiz';
 import './quiz.css';
 
@@ -51,7 +51,7 @@ function Scale({ guess, answer }: { guess: number; answer?: Answer }) {
           onKeyDown={(e) => {
             const by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key];
             if (e.key === 'Enter') lockGuess();
-            else if (by) setGuess(guess + by);
+            else if (by) setGuess(stepYear(guess, by));
             else return;
             e.preventDefault();
           }}
@@ -70,13 +70,13 @@ function Guess() {
       <Scale guess={guess} />
       <div className="quiz__row">
         {STEPS.slice(0, 2).map((d) => (
-          <button key={d} className="quiz__step latin" aria-label={tf('quiz_earlier', { n: -d })} onClick={() => setGuess(guess + d)}>
+          <button key={d} className="quiz__step latin" aria-label={tf('quiz_earlier', { n: -d })} onClick={() => setGuess(stepYear(guess, d))}>
             −{-d}
           </button>
         ))}
         <b className="quiz__year latin">{formatYear(guess)}</b>
         {STEPS.slice(2).map((d) => (
-          <button key={d} className="quiz__step latin" aria-label={tf('quiz_later', { n: d })} onClick={() => setGuess(guess + d)}>
+          <button key={d} className="quiz__step latin" aria-label={tf('quiz_later', { n: d })} onClick={() => setGuess(stepYear(guess, d))}>
             +{d}
           </button>
         ))}
@@ -90,7 +90,7 @@ function Guess() {
 
 function Reveal({ last }: { last: Answer }) {
   const round = useQuiz((s) => s.round);
-  const off = Math.abs(last.guess - last.year);
+  const off = yearsApart(last.guess, last.year);
   return (
     <div aria-live="polite">
       <p className="quiz__ask">{tf('quiz_answer', { y: formatYear(last.year) })}</p>

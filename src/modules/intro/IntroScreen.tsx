@@ -30,6 +30,7 @@ const SETTLE_MS = 4500;
 // 开篇：竖排题名、朱印、水墨远山；地图就绪后可“展卷”，随即开始导览
 export default function IntroScreen() {
   const ready = useAtlas((s) => s.ready);
+  const failed = useAtlas((s) => s.failed);
   const started = useAtlas((s) => s.started);
   const engine = useEngine();
   const [leaving, setLeaving] = useState(false);
@@ -85,10 +86,18 @@ export default function IntroScreen() {
             <p className="intro__entry-body">{entry.body}</p>
           </section>
         )}
-        <button className="intro__enter seal" disabled={!ready} onClick={() => enter()}>
-          {ready ? t('app_enter') : `${t('app_loading')}…`}
-        </button>
-        <p className="intro__stats">{ready ? stats : ' '}</p>
+        {failed ? (
+          <button className="intro__enter seal" onClick={() => location.reload()}>
+            {t('app_retry')}
+          </button>
+        ) : (
+          <button className="intro__enter seal" disabled={!ready} onClick={() => enter()}>
+            {ready ? t('app_enter') : `${t('app_loading')}…`}
+          </button>
+        )}
+        <p className="intro__stats" role="status">
+          {failed ? t('app_failed') : ready ? stats : ' '}
+        </p>
         {!entry && <p className="intro__hint">{t('app_hint')}</p>}
         {!entry && <div className="intro__shortcuts">
           <span>{t('app_shortcuts')}</span>

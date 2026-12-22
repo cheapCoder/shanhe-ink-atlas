@@ -46,10 +46,19 @@ export function drawRounds(seed: string, years: number[]): number[] {
   return picks;
 }
 
+// 两个年份相隔几年。没有公元 0 年，前 1 年与公元 1 年只差一年
+export const yearsApart = (a: number, b: number): number => Math.abs(a - b) - (a < 0 !== b < 0 ? 1 : 0);
+
+// 从某一年往前或往后数几年，同样跳过 0
+export function stepYear(year: number, by: number): number {
+  const to = year + by;
+  return year > 0 && to <= 0 ? to - 1 : year < 0 && to >= 0 ? to + 1 : to;
+}
+
 // 离今越远，容差越大：1400 年的图差 8 年以内算正中，差一百年得四成分；1994 年的图差四十年就只剩四成
 export function scoreOf(year: number, guess: number): number {
   const age = Math.max(0, 2025 - year);
-  const off = Math.max(0, Math.abs(guess - year) - (2 + age * 0.01));
+  const off = Math.max(0, yearsApart(guess, year) - (2 + age * 0.01));
   return Math.round(FULL_MARKS * Math.exp(-off / (40 + age * 0.1)));
 }
 

@@ -19,7 +19,6 @@ import { useCenter } from '@/store/useCenter';
 import { loadProse, useProseVersion } from '@/data/prose';
 import { usePlayback } from '@/modules/playback/usePlayback';
 import { useHotkeys } from '@/modules/playback/useHotkeys';
-import { usePanelPadding } from '@/modules/map_view/usePanelPadding';
 import { useRoutePainter } from '@/modules/figure_route/useRoutePainter';
 import { useBattlePainter } from '@/modules/battle_map/useBattlePainter';
 import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
@@ -41,7 +40,6 @@ export default function App() {
   useEffect(() => void loadProse(lang), [lang]);
   usePlayback();
   useHotkeys();
-  usePanelPadding();
   useRoutePainter();
   useBattlePainter();
   useTerritoryFraming();

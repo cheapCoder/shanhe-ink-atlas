@@ -53,17 +53,18 @@ interface AtlasState extends Prefs {
   figureId: string | null;
   lineageId: string | null;
   battleId: string | null;
-  // 停驻：截止时刻、总时长（供进度线使用）与是否因读者正在阅读而暂停
+  // 停驻：截止时刻（0 为读者要求立即继续）、总时长（供进度线使用）与是否因读者正在阅读而暂停
   holdUntil: number | null;
   holdSpan: number;
   holdPaused: boolean;
   routeStep: number;
-  periodStep: number;
   // 战役进度：整数为停在某一阶段，小数为两阶段之间的推移；siteFocus 为地图上点开的一处战地纪事
   battleStep: number;
   siteFocus: number | null;
   started: boolean;
   ready: boolean;
+  // 底图或切片目录没取到，地图无从展开
+  failed: boolean;
   notesOpen: boolean;
   finderOpen: boolean;
   shareOpen: boolean;
@@ -86,14 +87,15 @@ interface AtlasState extends Prefs {
   openLineage: (id: string | null) => void;
   openBattle: (id: string | null) => void;
   setHold: (until: number | null) => void;
+  releaseHold: () => void;
   shiftHold: (ms: number) => void;
   setHoldPaused: (paused: boolean) => void;
   setRouteStep: (step: number) => void;
-  setPeriodStep: (step: number) => void;
   setBattleStep: (step: number) => void;
   setSiteFocus: (index: number | null) => void;
   start: () => void;
   setReady: (ready: boolean) => void;
+  setFailed: (failed: boolean) => void;
   setNotesOpen: (open: boolean) => void;
   setShareOpen: (shareOpen: boolean) => void;
   setFinderOpen: (open: boolean) => void;
@@ -117,11 +119,11 @@ export const useAtlas = create<AtlasState>((set) => ({
   holdSpan: 0,
   holdPaused: false,
   routeStep: 0,
-  periodStep: 0,
   battleStep: 0,
   siteFocus: null,
   started: false,
   ready: false,
+  failed: false,
   notesOpen: false,
   finderOpen: false,
   shareOpen: false,
@@ -139,19 +141,21 @@ export const useAtlas = create<AtlasState>((set) => ({
   setChronoPin: (chronoPin) => set({ chronoPin }),
   setSound: (sound) => set({ sound }),
   setMode: (mode) => set((s) => ({ mode, playing: false, holdUntil: null, eventId: mode === 'overview' || mode === 'events' ? s.eventId : null })),
-  openEvent: (eventId) => set({ eventId, figureId: null }),
+  // 停驻中合上详情卡，等于请导览继续往前走
+  openEvent: (eventId) => set((s) => ({ eventId, figureId: null, holdUntil: eventId === null && s.holdUntil !== null ? 0 : s.holdUntil })),
   openFigure: (figureId) => set({ figureId, routeStep: 0, eventId: null, playing: false, holdUntil: null }),
-  openLineage: (lineageId) => set({ lineageId, periodStep: 0, playing: false, holdUntil: null }),
+  openLineage: (lineageId) => set({ lineageId, playing: false, holdUntil: null }),
   openBattle: (battleId) => set({ battleId, battleStep: 0, siteFocus: null, eventId: null, playing: false, holdUntil: null }),
   setHold: (holdUntil) => set({ holdUntil, holdSpan: holdUntil === null ? 0 : Math.max(0, holdUntil - performance.now()) }),
+  releaseHold: () => set((s) => (s.holdUntil === null ? s : { holdUntil: 0 })),
   shiftHold: (ms) => set((s) => (s.holdUntil === null ? s : { holdUntil: s.holdUntil + ms })),
   setHoldPaused: (holdPaused) => set({ holdPaused }),
   setRouteStep: (routeStep) => set({ routeStep }),
-  setPeriodStep: (periodStep) => set({ periodStep }),
   setBattleStep: (battleStep) => set((s) => (Math.round(battleStep) === Math.round(s.battleStep) ? { battleStep } : { battleStep, siteFocus: null })),
   setSiteFocus: (siteFocus) => set({ siteFocus }),
   start: () => set({ started: true }),
   setReady: (ready) => set({ ready }),
+  setFailed: (failed) => set({ failed }),
   setNotesOpen: (notesOpen) => set({ notesOpen }),
   setFinderOpen: (finderOpen) => set({ finderOpen }),
   setShareOpen: (shareOpen) => set({ shareOpen }),

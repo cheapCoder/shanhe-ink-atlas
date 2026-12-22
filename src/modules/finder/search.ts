@@ -12,7 +12,8 @@ import { getMapEngine } from '@/modules/map_view/mapBus';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { openBattleAt } from '@/modules/battle_map/framing';
-import { frameLeg, presentEvent, startRoute } from '@/modules/playback/usePlayback';
+import { goFigure } from '@/modules/figure_route/goFigure';
+import { presentEvent, startRoute } from '@/modules/playback/usePlayback';
 import { formatRange, formatYear, formatYearShort } from '@/utils/year';
 
 export interface Hit {
@@ -69,25 +70,6 @@ function goYear(year: number) {
   s.setYear(year);
 }
 
-export function goFigure(id: string, stop = -1) {
-  const f = FIGURES.find((x) => x.id === id)!;
-  const s = useAtlas.getState();
-  s.setMode('figure');
-  s.openFigure(id);
-  if (stop >= 0) {
-    s.setRouteStep(stop);
-    s.setYear(f.route[stop].year);
-    frameLeg(id, stop);
-    return;
-  }
-  s.setYear(f.route[0].year);
-  getMapEngine()?.flyToBounds(
-    f.route.map((w) => w.coord),
-    4.5,
-    1600,
-  );
-}
-
 function goLineage(id: string, year?: number) {
   const s = useAtlas.getState();
   const years = lineagePeriods(LINEAGES.find((l) => l.id === id)!, getMapEngine()?.store.list.map((m) => m.year) ?? []);
@@ -96,7 +78,6 @@ function goLineage(id: string, year?: number) {
   // 没有指明朝代时，留在离当前年份最近的一代
   const to = year ?? s.year;
   const i = years.reduce((best, y, k) => (Math.abs(y - to) < Math.abs(years[best] - to) ? k : best), 0);
-  s.setPeriodStep(i);
   s.setYear(years[i] ?? to);
 }
 

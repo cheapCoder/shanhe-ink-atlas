@@ -21,7 +21,7 @@ export default function BattleSites({ battle }: { battle: Battle }) {
   const view = useRestView();
   const step = useAtlas((s) => s.battleStep);
   const focus = useAtlas((s) => s.siteFocus);
-  const { setSiteFocus, setMode } = useAtlas.getState();
+  const { setSiteFocus } = useAtlas.getState();
   const at = Math.round(step);
   if (!view || Math.abs(step - at) > 1e-3) return null;
   const sites = battle.phases[at]?.sites ?? [];
@@ -74,10 +74,7 @@ export default function BattleSites({ battle }: { battle: Battle }) {
                 {event && (
                   <button
                     className="chip"
-                    onClick={() => {
-                      setMode('events');
-                      presentEvent(event, false);
-                    }}
+                    onClick={() => presentEvent(event, false)}
                   >
                     <i className="seal station__seal">事</i>
                     {tx(event.title)}

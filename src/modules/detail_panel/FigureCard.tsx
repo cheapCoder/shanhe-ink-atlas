@@ -18,7 +18,6 @@ function StationDetail({ point }: { point: Waypoint }) {
   const img = imageUrl(media);
   const links = wikiLinks(point.wiki);
   const more = getLang() === 'zh' ? links.zh : links.en;
-  const setMode = useAtlas((s) => s.setMode);
   if (!point.detail && !img && !event && !more) return null;
   return (
     <div className="station">
@@ -29,10 +28,7 @@ function StationDetail({ point }: { point: Waypoint }) {
           {event && (
             <button
               className="chip station__event"
-              onClick={() => {
-                setMode('events');
-                presentEvent(event, false);
-              }}
+              onClick={() => presentEvent(event, false)}
             >
               <i className="seal station__seal">事</i>
               {t('figure_event')}: {tx(event.title)}
@@ -54,7 +50,7 @@ function StationDetail({ point }: { point: Waypoint }) {
 export default function FigureCard({ figure }: { figure: Figure }) {
   const routeStep = useAtlas((s) => s.routeStep);
   const playing = useAtlas((s) => s.playing);
-  const { setRouteStep, setYear, setPlaying } = useAtlas.getState();
+  const { setRouteStep, setYear, setPlaying, togglePlay } = useAtlas.getState();
   const list = useRef<HTMLOListElement>(null);
   const media = figureMedia(figure.id);
   const img = imageUrl(media);
@@ -73,13 +69,6 @@ export default function FigureCard({ figure }: { figure: Figure }) {
     setRouteStep(at);
     setYear(figure.route[at].year);
     frameLeg(figure.id, at);
-  };
-
-  const play = () => {
-    if (playing) return setPlaying(false);
-    if (current >= last) jump(0);
-    frameLeg(figure.id, Math.floor(useAtlas.getState().routeStep));
-    setPlaying(true);
   };
 
   return (
@@ -117,7 +106,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
         <button className="ink-button ink-button--ghost" onClick={() => jump(current - 1)} disabled={current <= 0} title={t('figure_prev')} aria-label={t('figure_prev')}>
           ‹
         </button>
-        <button className="ink-button figure-card__play" onClick={play}>
+        <button className="ink-button figure-card__play" onClick={togglePlay}>
           {playing ? t('timeline_pause') : t('figure_play')}
         </button>
         <button className="ink-button ink-button--ghost" onClick={() => jump(current + 1)} disabled={current >= last} title={t('figure_next')} aria-label={t('figure_next')}>

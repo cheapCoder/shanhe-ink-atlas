@@ -32,7 +32,7 @@ export default function TourHold() {
             <span className="tour-hold__count latin">{tf('tour_progress', { i: at + 1, n: stops.length })}</span>
           </>
         )}
-        <button className="ink-button ink-button--ghost" onClick={() => useAtlas.getState().setHold(performance.now())}>
+        <button className="ink-button ink-button--ghost" onClick={() => useAtlas.getState().releaseHold()}>
           {t('panel_continue')} ›
         </button>
       </div>

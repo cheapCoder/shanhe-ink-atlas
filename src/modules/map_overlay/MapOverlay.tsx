@@ -5,7 +5,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { project } from '@/modules/map_view/engine/projection';
-import { insets } from '@/modules/map_view/usePanelPadding';
+import { insets } from '@/modules/map_view/panelInsets';
 import { useRestView } from '@/modules/map_view/useMapState';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';

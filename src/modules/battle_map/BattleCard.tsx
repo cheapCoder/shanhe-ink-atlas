@@ -60,7 +60,7 @@ function Legend({ battle }: { battle: Battle }) {
 // 当前阶段：讲解、配图与这一阶段的战地纪事（点选即在地图上标出，关联大事可跳转）
 function PhaseDetail({ phase }: { phase: BattlePhase }) {
   const siteFocus = useAtlas((s) => s.siteFocus);
-  const { setSiteFocus, setMode } = useAtlas.getState();
+  const { setSiteFocus } = useAtlas.getState();
   const media = phaseMedia(phase);
   const links = wikiLinks(phase.wiki);
   const more = getLang() === 'zh' ? links.zh : links.en;
@@ -102,10 +102,7 @@ function PhaseDetail({ phase }: { phase: BattlePhase }) {
                       {event && (
                         <button
                           className="chip"
-                          onClick={() => {
-                            setMode('events');
-                            presentEvent(event, false);
-                          }}
+                          onClick={() => presentEvent(event, false)}
                         >
                           <i className="seal station__seal">事</i>
                           {t('figure_event')}: {tx(event.title)}
@@ -140,7 +137,7 @@ function PhaseDetail({ phase }: { phase: BattlePhase }) {
 export default function BattleCard({ battle }: { battle: Battle }) {
   const battleStep = useAtlas((s) => s.battleStep);
   const playing = useAtlas((s) => s.playing);
-  const { setPlaying } = useAtlas.getState();
+  const { togglePlay } = useAtlas.getState();
   const list = useRef<HTMLOListElement>(null);
   const media = battleMedia(battle);
   const img = imageUrl(media);
@@ -151,13 +148,6 @@ export default function BattleCard({ battle }: { battle: Battle }) {
   useEffect(() => {
     scrollWithin(list.current?.querySelector('.is-current'));
   }, [current]);
-
-  const play = () => {
-    if (playing) return setPlaying(false);
-    // 从头再来时先回到第一阶段；起步的取景由播放驱动负责
-    if (current >= last) goToPhase(battle, 0);
-    setPlaying(true);
-  };
 
   return (
     <article className="figure-card battle-card">
@@ -187,7 +177,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
         <button className="ink-button ink-button--ghost" onClick={() => goToPhase(battle, current - 1)} disabled={current <= 0} title={t('battle_prev')} aria-label={t('battle_prev')}>
           ‹
         </button>
-        <button className="ink-button figure-card__play" onClick={play}>
+        <button className="ink-button figure-card__play" onClick={togglePlay}>
           {playing ? t('timeline_pause') : t('battle_play')}
         </button>
         <button className="ink-button ink-button--ghost" onClick={() => goToPhase(battle, current + 1)} disabled={current >= last} title={t('battle_next')} aria-label={t('battle_next')}>

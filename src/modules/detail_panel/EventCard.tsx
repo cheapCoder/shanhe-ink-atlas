@@ -1,11 +1,11 @@
 import { getLang, t, tx } from '@/locale';
 import type { HistoryEvent } from '@/types';
-import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { eventMedia, figureMedia, imageUrl, thumbUrl } from '@/data/media';
 import { formatDated, formatRange } from '@/utils/year';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
+import { goFigure } from '@/modules/figure_route/goFigure';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import MediaFigure from './MediaFigure';
@@ -21,8 +21,6 @@ function dateLine(e: HistoryEvent) {
 
 // 大事详情：纪年地点、配图（没有配图时用动画题图）、讲解、相关人物、同一时期的世界与参考资料
 export default function EventCard({ event }: { event: HistoryEvent }) {
-  const openFigure = useAtlas((s) => s.openFigure);
-  const setMode = useAtlas((s) => s.setMode);
   const media = eventMedia(event.id);
   const img = imageUrl(media);
   const cat = CATEGORY_BY_ID.get(event.category);
@@ -72,14 +70,7 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
               if (!f) return null;
               const thumb = thumbUrl(figureMedia(id));
               return (
-                <button
-                  key={id}
-                  className="chip"
-                  onClick={() => {
-                    setMode('figure');
-                    openFigure(id);
-                  }}
-                >
+                <button key={id} className="chip" onClick={() => goFigure(id)}>
                   {thumb ? <img src={thumb} alt="" /> : <i />}
                   {tx(f.name)}
                 </button>

@@ -54,9 +54,6 @@ function emWidth(text: string, font: string): number {
   return w;
 }
 
-// 西文字体换成网页字体后，此前按后备字体量得的宽度作废
-export const resetLabelMetrics = () => ems.clear();
-
 // 较长的英文名称在最接近中点的空格处折成两行
 function wrapLatin(text: string): string[] {
   if (text.length <= 11 || !text.includes(' ')) return [text];
@@ -136,6 +133,13 @@ interface Sprite {
 // 毛笔字字形繁复，逐字光栅化是标注重绘的主要开销，大量字号还会挤占字形缓存
 const SPRITE_LIMIT = 600;
 const sprites = new Map<string, Sprite>();
+
+// 换成网页字体后，此前按后备字体量得的宽度与写好的位图一并作废
+export function resetLabels() {
+  ems.clear();
+  for (const s of sprites.values()) s.image.close();
+  sprites.clear();
+}
 
 function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: number, y: number) {
   const latin = s.font !== LABEL_FONT;

@@ -4,6 +4,7 @@ import { MapEngine, type EnginePolicy } from './engine/MapEngine';
 import { getCenter, setCenter } from './engine/projection';
 import { CINNABAR } from './engine/palette';
 import { setMapEngine } from './mapBus';
+import { insets } from './panelInsets';
 import { useAtlas } from '@/store/useAtlas';
 import { useLocale } from '@/locale';
 import { liveLabelEpoch, polityLabel } from '@/data/polityNames';
@@ -58,14 +59,22 @@ export default function MapView() {
         accepts: EMBED ? embedAccepts : undefined,
       },
     );
+    // 先告知面板占去的边距，下面回到原处时才对得准
+    engine.setInsets(insets);
     setMapEngine(engine);
     const { at, zoom } = seen.current ?? { at: null, zoom: 1 };
     if (at && zoom > 1.25) engine.flyTo(at, zoom / (window.innerWidth < 760 ? 1.45 : 1), 0);
     if (import.meta.env.DEV) Object.assign(window, { __atlas: { engine, store: useAtlas } });
-    void engine.init(useAtlas.getState().year).then(() => {
-      void engine.setYear(useAtlas.getState().year);
-      useAtlas.getState().setReady(true);
-    });
+    engine.init(useAtlas.getState().year).then(
+      () => {
+        void engine.setYear(useAtlas.getState().year);
+        useAtlas.getState().setReady(true);
+      },
+      (err: unknown) => {
+        console.warn('[地图] 载入失败', err);
+        useAtlas.getState().setFailed(true);
+      },
+    );
     const unsub = useAtlas.subscribe((s, prev) => {
       if (s.year !== prev.year) void engine.setYear(s.year);
       if (s.lineageId !== prev.lineageId || s.mode !== prev.mode) engine.setPolicy(highlightFor(s.lineageId, s.mode));

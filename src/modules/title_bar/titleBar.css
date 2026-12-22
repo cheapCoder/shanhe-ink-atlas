@@ -25,6 +25,15 @@
   z-index: 20;
 }
 
+/* 书名底下一团纸色，压住地图标注 */
+.title-seal::before {
+  content: '';
+  position: absolute;
+  inset: -70px -64px -64px -80px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(244, 236, 219, 0.88) 0%, rgba(244, 236, 219, 0.76) 50%, rgba(244, 236, 219, 0));
+}
+
 .title-seal__name {
   grid-row: span 2;
   margin: 0;
@@ -434,6 +443,10 @@
 @media (max-width: 760px) {
   .app::before {
     height: 150px;
+  }
+
+  .title-seal::before {
+    display: none;
   }
 
   .title-seal {

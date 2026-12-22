@@ -6,7 +6,7 @@ import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
 import { goToPhase } from '@/modules/battle_map/framing';
 import { getMapEngine } from '@/modules/map_view/mapBus';
-import { lineagePeriods } from '@/modules/territory/lineage';
+import { lineagePeriods, periodAt } from '@/modules/territory/lineage';
 import { useQuiz } from '@/modules/quiz/useQuiz';
 import { EMBED } from '@/modules/embed/embed';
 import { frameLeg, presentEvent, skipStop } from './usePlayback';
@@ -32,9 +32,8 @@ function step(dir: 1 | -1) {
   }
   if (s.mode === 'territory' && s.lineageId) {
     const periods = lineagePeriods(LINEAGE_BY_ID.get(s.lineageId)!, getMapEngine()?.store.list.map((m) => m.year) ?? []);
-    const i = Math.min(periods.length - 1, Math.max(0, s.periodStep + dir));
-    s.setPeriodStep(i);
-    s.setYear(periods[i]);
+    const i = Math.min(periods.length - 1, Math.max(0, periodAt(periods, s.year) + dir));
+    if (periods.length) s.setYear(periods[i]);
     return;
   }
   const cur = s.eventId ? EVENTS.findIndex((e) => e.id === s.eventId) : -1;
@@ -55,19 +54,26 @@ export function useHotkeys() {
         e.preventDefault();
         return s.setFinderOpen(!s.finderOpen);
       }
-      if (s.finderOpen || s.shareOpen || (e.target as HTMLElement).closest('input, textarea, select')) return;
+      const target = e.target as HTMLElement;
+      if (target.closest('input, textarea, select')) return;
+      // 对话框开着时，按键不驱动底下的地图；数据说明没有自己的按键处理，由这里代为收起
+      if (document.querySelector('[aria-modal="true"]')) {
+        if (e.key === 'Escape') s.setNotesOpen(false);
+        return;
+      }
       if (finds && e.key === '/') {
         e.preventDefault();
         return s.setFinderOpen(true);
       }
       if (e.code === 'Space') {
+        // 用 Tab 键走到按钮、链接上时，空格是按下它
+        if (target.closest('button, a')?.matches(':focus-visible')) return;
         e.preventDefault();
         s.togglePlay();
       } else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'Escape') {
-        if (s.notesOpen) s.setNotesOpen(false);
-        else if (s.siteFocus !== null) s.setSiteFocus(null);
+        if (s.siteFocus !== null) s.setSiteFocus(null);
         else s.openEvent(null);
       }
     };

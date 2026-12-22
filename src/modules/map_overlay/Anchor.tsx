@@ -16,7 +16,8 @@ export default function Anchor({ at: [bx, by], className, children, opacity, zIn
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!engine) return;
-    let shown = true;
+    // 换了落点会重新订阅，此时元素可能正隐着
+    let shown = ref.current?.style.display !== 'none';
     return engine.subscribeView((v) => {
       const el = ref.current;
       if (!el) return;

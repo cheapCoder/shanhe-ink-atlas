@@ -127,6 +127,8 @@ export class SnapshotStore {
     }
     const job = this.decode(snapshotUrl(meta)).then((data) => build(meta, data));
     this.cache.set(meta.year, job);
+    // 没取到的不留在缓存里，下回重新去取
+    job.catch(() => this.cache.get(meta.year) === job && this.cache.delete(meta.year));
     while (this.cache.size > CACHE_SIZE) this.cache.delete(this.cache.keys().next().value as number);
     return job;
   }
@@ -155,6 +157,13 @@ export class SnapshotStore {
       if (!job) return;
       if ('error' in data) job.reject(new Error(data.error));
       else job.resolve(data.data);
+    };
+    // 线程脚本本身没载入：手上的活都算失败，下回另起一个
+    worker.onerror = () => {
+      if (this.worker === worker) this.worker = null;
+      const lost = [...this.jobs.values()];
+      this.jobs.clear();
+      for (const job of lost) job.reject(new Error('worker'));
     };
     return worker;
   }

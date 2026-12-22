@@ -1,9 +1,7 @@
-import { useEffect } from 'react';
 import { useAtlas } from '@/store/useAtlas';
 import type { Padding } from './engine/MapEngine';
 import { useQuiz } from '@/modules/quiz/useQuiz';
 import { EMBED } from '@/modules/embed/embed';
-import { useEngine } from './useMapState';
 
 // 与样式表里的断点、挂轴尺寸一致（见 panels.css、timeline.css）
 const NARROW = 760;
@@ -31,9 +29,4 @@ export function insets(): Padding {
   }
   if (window.innerHeight <= SHORT) return { left: list ? 320 : 0, right: detail ? 370 : 0, top: 50, bottom: 80 };
   return { left: list ? 430 : 0, right: detail ? 430 : 0, top: 70, bottom: 150 };
-}
-
-export function usePanelPadding() {
-  const engine = useEngine();
-  useEffect(() => engine?.setInsets(insets), [engine]);
 }

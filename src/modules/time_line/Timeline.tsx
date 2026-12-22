@@ -163,10 +163,7 @@ export default function Timeline() {
             style={{ left: pct(e.year) }}
             title={`${formatYear(e.year)} · ${tx(e.title)}`}
             aria-label={`${formatYear(e.year)} ${tx(e.title)}`}
-            onClick={() => {
-              setPlaying(false);
-              presentEvent(e, false);
-            }}
+            onClick={() => presentEvent(e, false)}
           />
         ))}
         <TimelineCursor />

@@ -8,6 +8,8 @@ export const en: Record<LocaleKey, string> = {
   app_intro: 'Five thousand years of shifting realms, turning points and great journeys, painted in ink.',
   app_enter: 'Enter',
   app_loading: 'Grinding ink',
+  app_failed: 'The map could not be loaded. Please check your connection.',
+  app_retry: 'Retry',
   app_seal: '千秋',
   app_stats: '{s} border snapshots · {e} events · {f} lives · {w} stops along the way · {b} wars',
   app_hint: 'Press Enter to start the guided tour. Pause, drag the timeline or switch modes at any time.',

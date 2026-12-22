@@ -12,7 +12,6 @@ import './sidePanel.css';
 // 纪事列表：关键字检索（中英文皆可）+ 类别筛选 + 只看要事，点选即飞往事件发生地
 export default function EventList() {
   const eventId = useAtlas((s) => s.eventId);
-  const setPlaying = useAtlas((s) => s.setPlaying);
   const listRef = useReveal<HTMLUListElement>(eventId);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<EventCategory | null>(null);
@@ -56,10 +55,7 @@ export default function EventList() {
           <li key={e.id}>
             <button
               className={`event-list__item${e.id === eventId ? ' is-active' : ''}`}
-              onClick={() => {
-                setPlaying(false);
-                presentEvent(e, false);
-              }}
+              onClick={() => presentEvent(e, false)}
             >
               <span className={`event-list__dot is-${e.importance}`} />
               <span className="event-list__year">

@@ -18,28 +18,18 @@ export default function CountryCard({ lineage }: { lineage: Lineage }) {
   const snap = useSnapshotMeta();
   const playing = useAtlas((s) => s.playing);
   const [filming, setFilming] = useState(false);
-  const { setYear, setPlaying, setPeriodStep } = useAtlas.getState();
+  const { setYear, setPlaying, togglePlay } = useAtlas.getState();
 
-  const points = useMemo(() => {
-    const years = engine?.store.list.map((m) => m.year) ?? [];
-    return engine ? areaSeries(lineage, engine.store.areas, years) : [];
-  }, [engine, lineage, snap]);
+  // 只随国家与切片目录变化：换年代时保持原样，录短片才不会半途重来
+  const index = engine?.store.index;
+  const points = useMemo(() => (engine && index ? areaSeries(lineage, engine.store.areas, index.snapshots.map((m) => m.year)) : []), [engine, index, lineage]);
 
   const currentIndex = points.findIndex((p) => p.year === snap?.year);
   const current = currentIndex >= 0 ? points[currentIndex] : null;
 
   const pick = (year: number) => {
     setPlaying(false);
-    setPeriodStep(Math.max(0, points.findIndex((p) => p.year === year)));
     setYear(year);
-  };
-
-  const play = () => {
-    if (playing) return setPlaying(false);
-    const start = currentIndex >= 0 && currentIndex < points.length - 1 ? currentIndex : 0;
-    setPeriodStep(start);
-    setYear(points[start].year);
-    setPlaying(true);
   };
 
   return (
@@ -69,7 +59,7 @@ export default function CountryCard({ lineage }: { lineage: Lineage }) {
         )}
       </div>
       <div className="country-card__actions">
-        <button className="ink-button country-card__play" onClick={play} disabled={points.length < 2}>
+        <button className="ink-button country-card__play" onClick={togglePlay} disabled={points.length < 2}>
           {playing ? t('timeline_pause') : t('country_play')}
         </button>
         {CAN_FILM && points.length > 1 && (

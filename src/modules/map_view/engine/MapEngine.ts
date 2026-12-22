@@ -16,7 +16,7 @@ import { Studio, type Picture, type Priority } from './studio';
 import { LabelSheet, Sheet } from './sheets';
 import { paintPaper } from './paper';
 import { CHINA_SEA_CORNERS, CHINA_SEA_SINCE, PRC, drawHover } from './render';
-import { drawLabels, drawRiverLabels, drawSeaLabels, labelFont, layoutLabels, resetLabelMetrics } from './labels';
+import { drawLabels, drawRiverLabels, drawSeaLabels, labelFont, layoutLabels, resetLabels } from './labels';
 
 export interface EnginePolicy {
   lang: Lang;
@@ -75,6 +75,9 @@ const MAX_SHEETS = 6;
 
 // 每帧用于书写标注的时间上限
 const WRITE_MS = 4;
+
+// 疆域切片没取到时，隔多久再取一次
+const RETRY_MS = 4000;
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -206,13 +209,8 @@ export class MapEngine {
     this.policy = { ...this.policy, ...policy };
     this.levelsKey = '';
     if (langChanged) {
-      const rewrite = () => {
-        resetLabelMetrics();
-        this.labelRevision++;
-        this.kick();
-      };
-      rewrite();
-      void this.loadFonts(this.snap ? this.labelText(this.snap) : 'Abc').then(rewrite);
+      this.rewriteLabels();
+      void this.loadFonts(this.snap ? this.labelText(this.snap) : 'Abc').then(this.rewriteLabels);
     }
     this.kick();
   }
@@ -347,10 +345,18 @@ export class MapEngine {
       return;
     }
     const token = ++this.loadToken;
-    const snap = await this.store.load(meta);
+    let snap: Snapshot;
+    try {
+      snap = await this.store.load(meta);
+    } catch {
+      // 断网等原因没取到：过一会儿若还停在这一年，再取一次
+      window.setTimeout(() => token === this.loadToken && void this.setYear(this.year), RETRY_MS);
+      return;
+    }
     if (token !== this.loadToken || this.destroyed) return;
     await this.loadFonts(this.labelText(snap));
     if (token !== this.loadToken || this.destroyed) return;
+    this.setHover(null, [0, 0]);
     this.snap = snap;
     this.levelsKey = '';
     this.labelEpoch = this.policy.labelEpoch(meta.year, this.year);
@@ -402,7 +408,9 @@ export class MapEngine {
   get focus(): { at: LonLat | null; zoom: number } {
     const { left, top } = this.insets();
     const { width, height } = this.focusSize();
-    return { at: this.lonlatAt([left + width / 2, top + height / 2]), zoom: this.zoomLevel };
+    // 正在飞行时以目的地为准
+    const view = this.flight?.dest ?? this.view;
+    return { at: unproject(toBase(view, [left + width / 2, top + height / 2])), zoom: view.k / this.fitK() };
   }
 
   lonlatAt(screen: [number, number]): LonLat | null {
@@ -438,7 +446,7 @@ export class MapEngine {
       void this.store.load(meta).then((snap) => {
         const look = lookOf(snap.year, scheme);
         if (!this.destroyed && !this.sheets.some((s) => s.filled && !s.view && s.look === look)) this.order(snap, scheme, 'later');
-      });
+      }, () => undefined);
     if (this.store.has(meta)) go();
     else (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200)))(go);
   }
@@ -446,9 +454,23 @@ export class MapEngine {
   private loadFonts(text: string) {
     const lang = this.policy.lang;
     const loading = document.fonts.load(`${lang === 'zh' ? '' : '500 '}20px ${labelFont(lang)}`, text).catch(() => undefined);
-    // 字体迟迟不到时不耽误换图，标注先用后备字体
-    return Promise.race([loading, new Promise((r) => window.setTimeout(r, 1200))]);
+    // 字体迟迟不到时不耽误换图，标注先用后备字体，等字体到了再重写
+    let late = false;
+    const waited = new Promise<void>((resolve) =>
+      window.setTimeout(() => {
+        late = true;
+        resolve();
+      }, 1200),
+    );
+    return Promise.race([loading.then(() => late && this.rewriteLabels()), waited]);
   }
+
+  // 作废已写好的标注，按当前语言与字体重写
+  private rewriteLabels = () => {
+    resetLabels();
+    this.labelRevision++;
+    this.kick();
+  };
 
   // 起始视图：竖屏时全图按宽度适配会过小，改为放大到填满可用高度，横向以欧亚大陆为中心
   private home(width: number, height: number): [number, number, number] {
@@ -487,6 +509,7 @@ export class MapEngine {
     const snapTo = (n: number) => Math.round(n * cur.dpr) / cur.dpr;
     this.flight = { start: performance.now(), duration: d, interp: toView, dest: { ...cur, k, x: snapTo(x), y: snapTo(y) } };
     this.interacting = true;
+    this.setHover(null, [0, 0]);
     this.kick();
   }
 
