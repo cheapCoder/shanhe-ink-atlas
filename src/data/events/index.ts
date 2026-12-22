@@ -2,6 +2,7 @@
 // 讲解文字依据所列维基百科条目及其引用的史料撰写；撰写约定见 docs/content-guide.md
 import type { HistoryEvent } from '../../types.ts';
 import { EVENTS_ANTIQUITY } from './antiquity.ts';
+import { EVENTS_ANTIQUITY_2 } from './antiquity_2.ts';
 import { EVENTS_MEDIEVAL } from './medieval.ts';
 import { EVENTS_MEDIEVAL_2 } from './medieval_2.ts';
 import { EVENTS_EARLY_MODERN } from './early_modern.ts';
@@ -18,6 +19,7 @@ const dayOf = (e: HistoryEvent): number => {
 
 export const EVENTS: HistoryEvent[] = [
   ...EVENTS_ANTIQUITY,
+  ...EVENTS_ANTIQUITY_2,
   ...EVENTS_MEDIEVAL,
   ...EVENTS_MEDIEVAL_2,
   ...EVENTS_EARLY_MODERN,

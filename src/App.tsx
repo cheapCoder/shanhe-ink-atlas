@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import MapView from '@/modules/map_view/MapView';
 import InkDefs from '@/modules/common/InkDefs';
 import TitleSeal from '@/modules/title_bar/TitleSeal';
@@ -13,6 +13,7 @@ import MapControls from '@/modules/map_overlay/MapControls';
 import IntroScreen from '@/modules/intro/IntroScreen';
 import DataNotes from '@/modules/data_notes/DataNotes';
 import { useLocale } from '@/locale';
+import { loadProse, useProseVersion } from '@/data/prose';
 import { usePlayback } from '@/modules/playback/usePlayback';
 import { useHotkeys } from '@/modules/playback/useHotkeys';
 import { usePanelPadding } from '@/modules/map_view/usePanelPadding';
@@ -24,6 +25,9 @@ import { useAmbience } from '@/modules/sound/useAmbience';
 
 export default function App() {
   const lang = useLocale((s) => s.lang);
+  // 长文与配图到达后整个界面重绘一次
+  useProseVersion();
+  useEffect(() => void loadProse(lang), [lang]);
   usePlayback();
   useHotkeys();
   usePanelPadding();

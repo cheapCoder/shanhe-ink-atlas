@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
+import contentSplit from './scripts/vite/content_split.ts';
+import inkFonts from './scripts/vite/fonts.ts';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), contentSplit(), inkFonts()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -13,7 +15,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // 内容数据单独成块：改代码不改内容时，浏览器里已缓存的内容块不必重新下载
-        manualChunks: (id) => (/src\/data\/(events|figures)\//.test(id) ? 'content' : undefined),
+        manualChunks: (id) => (/src\/data\/(events|figures|battles)\//.test(id) ? 'content' : undefined),
       },
     },
   },
