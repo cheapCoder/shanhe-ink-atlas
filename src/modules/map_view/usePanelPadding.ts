@@ -9,7 +9,7 @@ const SHEET_RATIO = 0.42;
 
 // 镜头取景避开被挂轴遮住的区域：宽屏让出左右两侧，窄屏让出底部。
 // 引擎在每次起飞时询问，因此点开条目的同时起飞，落点也算得准
-function insets(): Padding {
+export function insets(): Padding {
   const { mode, panelOpen, eventId, sheetFolded } = useAtlas.getState();
   const list = mode !== 'overview' && panelOpen;
   const detail = mode === 'figure' || mode === 'territory' || mode === 'battle' || eventId !== null;

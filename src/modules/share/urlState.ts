@@ -24,7 +24,7 @@ interface Link {
   battle?: string;
 }
 
-function parse(hash: string): Link {
+export function parse(hash: string): Link {
   const p = new URLSearchParams(hash.replace(/^#/, ''));
   const link: Link = {};
   const mode = p.get('m') as Mode | null;

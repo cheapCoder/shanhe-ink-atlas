@@ -5,6 +5,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { project } from '@/modules/map_view/engine/projection';
+import { insets } from '@/modules/map_view/usePanelPadding';
 import { useRestView } from '@/modules/map_view/useMapState';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
@@ -21,6 +22,9 @@ import './mapOverlay.css';
 const WINDOW = 0.013;
 
 const EVENT_T = new Map(EVENTS.map((e) => [e.id, yearToT(e.year)]));
+
+// 行进题注右侧至少要留出的宽度
+const CAPTION_ROOM = 230;
 
 // 同时浮现的印记不宜过多：按重要度与时间远近取前几则
 const MAX_MARKERS = 9;
@@ -89,6 +93,10 @@ export default function MapOverlay() {
   const quiet = crowded(markers, view?.k ?? 1);
 
   const head = figure ? routeHead(figure, routeStep) : null;
+  // 题注默认写在右侧；右边让挂轴或屏幕挡住、左边又更宽裕时，改写到左侧
+  const roomRight = head && view ? view.width - insets().right - (head.p[0] * view.k + view.x) : Infinity;
+  const roomLeft = head && view ? head.p[0] * view.k + view.x - insets().left : 0;
+  const captionLeft = roomRight < CAPTION_ROOM && roomLeft > roomRight;
   const flip = head ? Math.abs(head.angle) > Math.PI / 2 : false;
   // 停在站点上时，在行进精灵旁题一行“年份 · 所为何事”
   const at = figure ? Math.round(routeStep) : 0;
@@ -107,7 +115,7 @@ export default function MapOverlay() {
             <InkSprite kind={figure.sprite} size={74} />
           </span>
           {station && (
-            <p key={at} className="route-head__caption">
+            <p key={at} className={`route-head__caption${captionLeft ? ' is-left' : ''}`}>
               <b className="latin">{formatYearShort(station.year)}</b>
               {tx(station.note)}
             </p>

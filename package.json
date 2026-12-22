@@ -29,11 +29,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
     "data:raw": "node scripts/fetch_raw.mjs data_raw",
     "data:borders": "node scripts/build_borders.mjs data_raw/basemaps public/data/borders",
     "data:base": "node scripts/build_base.mjs data_raw/naturalearth public/data/base",
     "data:relief": "node scripts/build_relief.mjs data_raw/relief/SR_50M.tif public/data/base/relief.webp 4096",
     "data:wiki": "node scripts/fetch_wiki.mjs",
+    "wiki": "node scripts/wiki_info.mjs",
     "data:verify": "node scripts/verify_data.mjs",
     "data:lint": "node scripts/check_data.mjs",
     "data:check": "node scripts/check_borders.mjs public/data/borders"
@@ -56,6 +59,7 @@
     "zustand": "5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/d3-ease": "3.0.2",
     "@types/d3-geo": "3.1.0",
     "@types/d3-interpolate": "3.0.4",
@@ -78,6 +82,7 @@
     "subset-font": "2.10.0",
     "topojson-server": "3.0.1",
     "typescript": "5.9.3",
-    "vite": "8.3.4"
+    "vite": "8.3.4",
+    "vitest": "5.1.2"
   }
 }

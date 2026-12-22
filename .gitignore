@@ -8,3 +8,6 @@ scripts/_*.mjs
 .claude/
 .vercel
 *.local
+
+test-results
+playwright-report

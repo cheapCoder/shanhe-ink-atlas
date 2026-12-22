@@ -233,6 +233,11 @@
   animation: caption-in 0.5s var(--ease-ink) both;
 }
 
+.route-head__caption.is-left {
+  left: auto;
+  right: 34px;
+}
+
 .route-head__caption b {
   margin-right: 7px;
   font-size: 14px;
@@ -300,6 +305,6 @@
   }
 
   .route-head__caption {
-    max-width: 190px;
+    max-width: 150px;
   }
 }
