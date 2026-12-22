@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useLocale } from '@/locale';
-import { displayYear, formatDated, formatLife, formatRange, formatWhen, formatYear, formatYearShort } from '@/utils/year';
+import { displayYear, formatArea, formatDated, formatLife, formatRange, formatWhen, formatYear, formatYearShort } from '@/utils/year';
 import { tToYear, yearToT } from '@/modules/time_line/timeScale';
 import { YEAR_MAX, YEAR_MIN } from '@/store/useAtlas';
 
@@ -18,6 +18,14 @@ describe('纪年', () => {
     expect(formatRange(-27, 14)).toBe('公元前27—公元14年');
     expect(formatRange(1405, 1433)).toBe('1405—1433年');
     expect(formatDated(-44, '-44-03-15')).toBe('公元前44年3月15日');
+  });
+
+  it('面积：中文以万平方公里计并加千分位，英文以百万平方公里计', () => {
+    expect(formatArea(9_440_000)).toBe('944');
+    expect(formatArea(23_123_456)).toBe('2,312');
+    expect(formatArea(301_000)).toBe('30.1');
+    useLocale.setState({ lang: 'en' });
+    expect(formatArea(9_440_000)).toBe('9.44');
   });
 
   it('英文写法', () => {

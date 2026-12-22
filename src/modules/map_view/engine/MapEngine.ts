@@ -16,7 +16,8 @@ import { Studio, type Picture, type Priority } from './studio';
 import { LabelSheet, Sheet } from './sheets';
 import { paintPaper } from './paper';
 import { CHINA_SEA_CORNERS, CHINA_SEA_SINCE, PRC, drawHover } from './render';
-import { drawLabels, drawRiverLabels, drawSeaLabels, labelFont, layoutLabels, resetLabels } from './labels';
+import { labelFont, layoutLabels, layoutPlaces, resetLabels, writeScript, type LabelScript } from './labels';
+import { Scribe } from './scribe';
 
 export interface EnginePolicy {
   lang: Lang;
@@ -112,6 +113,7 @@ export class MapEngine {
   // 取景时要避开的四边（被面板遮住的部分），由界面按当下的布局给出
   private insets: () => Padding = () => ({ left: 0, right: 0, ...FRAME });
   private studio: Studio;
+  private scribe: Scribe;
   private paper = document.createElement('canvas');
   private stack = document.createElement('div');
   private fx = document.createElement('canvas');
@@ -184,12 +186,13 @@ export class MapEngine {
     this.resizeObserver.observe(container);
     this.studio = new Studio(this.view.width, this.view.dpr);
     this.studio.subscribe(this.kick);
+    this.scribe = new Scribe(() => this.rewriteLabels());
   }
 
   // 首屏的清晰画画好即可开卷
   async init(year: number) {
     const drawn = new Promise<void>((resolve) => (this.firstPicture = resolve));
-    await Promise.all([this.studio.open(), this.store.init()]);
+    await Promise.all([this.studio.open(), this.scribe.open(), this.store.init()]);
     await this.setYear(year);
     await drawn;
   }
@@ -200,6 +203,7 @@ export class MapEngine {
     window.clearTimeout(this.idleTimer);
     this.resizeObserver.disconnect();
     this.studio.close();
+    this.scribe.close();
     this.store.destroy();
     this.container.replaceChildren();
   }
@@ -306,7 +310,7 @@ export class MapEngine {
     const ctx = canvas.getContext('2d')!;
     ctx.drawImage(picture, 0, 0);
     if ('close' in picture) picture.close();
-    for (const step of this.writeLabels(ctx, snap, view, year)) void step;
+    for (const step of writeScript(ctx, this.labelScript(snap, view, year), view.dpr)) void step;
     const now = performance.now();
     for (const p of painters) p(ctx, view, now);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -468,6 +472,7 @@ export class MapEngine {
   // 作废已写好的标注，按当前语言与字体重写
   private rewriteLabels = () => {
     resetLabels();
+    this.scribe.reset();
     this.labelRevision++;
     this.kick();
   };
@@ -550,7 +555,9 @@ export class MapEngine {
 
   private labelText(snap: Snapshot) {
     if (this.policy.lang !== 'zh') return 'Abc';
-    return snap.polities.map((p) => this.policy.nameOf(p.name, snap.meta.year, snap.meta.year) ?? '').join('') + '楚汉三国魏蜀吴新东西晋南朝宋齐梁陈北周隋唐五代十国辽金蒙古夏藩俄德';
+    const { rivers, sea } = this.studio.labels;
+    const places = [...rivers, ...sea].map((l) => this.policy.placeName(l.name) ?? '');
+    return [...new Set(snap.polities.map((p) => this.policy.nameOf(p.name, snap.meta.year, snap.meta.year) ?? '').concat(places).join(''))].join('') + '楚汉三国魏蜀吴新东西晋南朝宋齐梁陈北周隋唐五代十国辽金蒙古夏藩俄德';
   }
 
   kick = () => {
@@ -689,7 +696,12 @@ export class MapEngine {
     const written = () => !wanted || a.key === wanted || b.key === wanted;
     if (target && wanted && !written()) {
       const back = this.labels.find((l) => l.writing === wanted) ?? (a.alpha <= b.alpha ? a : b);
-      if (back.alpha === 0) back.write(wanted, target, this.flight ? WRITE_MS : WRITE_MS * 2, (ctx) => this.writeLabels(ctx, snap, target));
+      const script = () => this.labelScript(snap, target);
+      if (back.alpha === 0 && this.scribe.able) {
+        const image = this.scribe.take(wanted);
+        if (image) back.show(wanted, target, image);
+        else this.scribe.order(wanted, target, script);
+      } else if (back.alpha === 0) back.write(wanted, target, this.flight ? WRITE_MS : WRITE_MS * 2, (ctx) => writeScript(ctx, script(), target.dpr));
     }
     const settled = !this.front || this.front.look === look;
     const off = (l: LabelSheet) => Math.abs(Math.log((l.view?.k ?? 1) / this.view.k));
@@ -704,13 +716,14 @@ export class MapEngine {
     return busy;
   }
 
-  private *writeLabels(ctx: CanvasRenderingContext2D, snap: Snapshot, at: View, year = this.year): Generator<void> {
-    const { lang, placeName } = this.policy;
-    const specs = layoutLabels(snap, at, lang, (n) => this.policy.nameOf(n, snap.meta.year, year), this.highlightLevels(snap));
-    yield;
-    yield* drawRiverLabels(ctx, this.studio.labels.rivers, at, lang, placeName);
-    if (snap.year >= CHINA_SEA_SINCE) yield* drawSeaLabels(ctx, this.studio.labels.sea, at, lang, placeName);
-    yield* drawLabels(ctx, specs, at.dpr);
+  // 一屏标注的排版：河流、岛礁名在下，政权名在上
+  private labelScript(snap: Snapshot, at: View, year = this.year): LabelScript {
+    const { lang, placeName, nameOf } = this.policy;
+    const { rivers, sea } = this.studio.labels;
+    return {
+      places: layoutPlaces(rivers, snap.year >= CHINA_SEA_SINCE ? sea : [], at, lang, placeName),
+      polities: layoutLabels(snap, at, lang, (n) => nameOf(n, snap.meta.year, year), this.highlightLevels(snap)),
+    };
   }
 
   // 特效层：悬停勾边、人物路线与战线。没有东西可画时不碰画布，免得每帧上传一整屏空像素

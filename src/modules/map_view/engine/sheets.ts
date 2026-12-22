@@ -93,37 +93,68 @@ export class Sheet {
 
 // 标注画幅：随镜头平移缩放，偏离作画时的视图较多时淡出
 export class LabelSheet {
-  readonly canvas = document.createElement('canvas');
+  private canvas = document.createElement('canvas');
+  // 画布的用法首次用到时定下，此后不能更改：后台写好的位图直接移交，主线程上写的用二维画布
+  private bitmap: ImageBitmapRenderingContext | null = null;
+  private context: CanvasRenderingContext2D | null = null;
   key = '';
   view: View | null = null;
   alpha = 0;
   private draft: { key: string; steps: Generator<void> } | null = null;
 
-  constructor(parent: HTMLElement) {
+  constructor(private parent: HTMLElement) {
+    this.mount();
+  }
+
+  private mount() {
     this.canvas.className = 'map-sheet map-sheet--labels';
     this.canvas.style.visibility = 'hidden';
-    parent.appendChild(this.canvas);
+    this.parent.appendChild(this.canvas);
+  }
+
+  // 换一张空白画布，以便改变用法（后台线程中途失效时）
+  private renew() {
+    this.canvas.remove();
+    this.canvas = document.createElement('canvas');
+    this.bitmap = this.context = null;
+    this.mount();
+  }
+
+  private fit(v: View) {
+    const w = Math.round(v.width * v.dpr);
+    const h = Math.round(v.height * v.dpr);
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    this.canvas.style.width = `${v.width}px`;
+    this.canvas.style.height = `${v.height}px`;
+  }
+
+  // 挂上后台写好的一屏
+  show(key: string, v: View, image: ImageBitmap) {
+    if (this.context) this.renew();
+    this.fit(v);
+    this.bitmap ??= this.canvas.getContext('bitmaprenderer');
+    this.bitmap?.transferFromImageBitmap(image);
+    this.draft = null;
+    this.key = key;
+    this.view = { ...v };
   }
 
   get writing(): string | null {
     return this.draft?.key ?? null;
   }
 
-  // 分几帧书写：每次至多占用 budget 毫秒，写完才算数；要写的内容变了就从头来过
+  // 在主线程上分几帧书写（后台不可用时）：每次至多占用 budget 毫秒，写完才算数；要写的内容变了就从头来过
   write(key: string, v: View, budget: number, script: (ctx: CanvasRenderingContext2D) => Generator<void>) {
     const until = performance.now() + budget;
     if (this.draft?.key !== key) {
-      const w = Math.round(v.width * v.dpr);
-      const h = Math.round(v.height * v.dpr);
-      if (this.canvas.width !== w || this.canvas.height !== h) {
-        this.canvas.width = w;
-        this.canvas.height = h;
-      }
-      const ctx = this.canvas.getContext('2d')!;
+      if (this.bitmap) this.renew();
+      this.fit(v);
+      const ctx = (this.context ??= this.canvas.getContext('2d')!);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      this.canvas.style.width = `${v.width}px`;
-      this.canvas.style.height = `${v.height}px`;
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       this.key = '';
       this.view = null;
       this.draft = { key, steps: script(ctx) };

@@ -183,11 +183,20 @@ Some historical-basemaps slices disagree with the accepted record (no Tang dynas
 
 Same machine, same actions (Chromium at 1440×860 in a 4-core cloud container with no GPU, so everything is composited in software; an everyday computer is considerably faster):
 
-| | Before background painting | Now |
+| Switching between 10 nations, per switch | Before background painting | Now |
 | --- | --- | --- |
-| Main-thread stalls over 50 ms while switching between 10 nations | 5-8 per switch, 50-142 ms each | 0 |
-| Initial download (Chinese / English) | 3250 / 1956 KB | 1719 / 1085 KB |
-| Ready to unroll at 10 Mbps, 60 ms latency (Chinese / English) | 5.9 / 4.8 s | 4.8 / 3.8 s |
+| Main-thread blocking time (4x CPU slowdown, roughly a mid-range phone) | 1442 ms | 3.7 ms |
+| Total main-thread work (4x slowdown) | 3422 ms | 1351 ms |
+| Frames per second (4x slowdown) | 13 | 50 |
+| Stalls over 50 ms (no slowdown) | 5.8 | 0 |
+| Total main-thread work (no slowdown) | 2035 ms | 341 ms |
+
+| First load at 10 Mbps, 60 ms latency (Chinese / English) | Before background painting | Now |
+| --- | --- | --- |
+| Download, including map data fetched by workers | 4621 / 3165 KB | 3938 / 2582 KB |
+| Ready to unroll | 5.5 / 4.2 s | 4.6 / 3.8 s |
+
+Blocking time is the part of each long task beyond 50 ms, summed, as in Lighthouse's Total Blocking Time; the slowdown applies to the main thread only. To measure it yourself, run `npm run build && npm run preview`, then `npm run bench` in another terminal.
 
 ## Project structure
 

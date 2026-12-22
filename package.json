@@ -31,6 +31,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "bench": "node scripts/bench.mjs",
     "data:raw": "node scripts/fetch_raw.mjs data_raw",
     "data:borders": "node scripts/build_borders.mjs data_raw/basemaps public/data/borders",
     "data:patch": "node scripts/patch_borders.mjs public/data/borders data_raw/naturalearth",

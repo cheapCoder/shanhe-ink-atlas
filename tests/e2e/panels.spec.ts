@@ -181,3 +181,35 @@ test('界面某处出错时有说明与重新载入，不是一张白纸', async
   await expect(page.locator('.intro__enter')).toBeVisible();
   await expect(page).toHaveURL(/apollo-11/);
 });
+
+test('标注：后台线程写的字与主线程写的逐像素相同', async ({ browser }) => {
+  // 依次走过几个年代：后台线程里，先用过的字号要能接上后到的字体分片
+  const YEARS = [-5000, -200, 750, 1405, 1914, 2010];
+  const read = async (query: string) => {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 760 } });
+    await page.goto(`/?lang=zh${query}#y=${YEARS[0]}`);
+    await page.locator('.intro__enter:not([disabled])').click();
+    await expect(page.locator('.intro')).toHaveCount(0);
+    const marks: string[] = [];
+    for (const y of YEARS) {
+      await page.evaluate((y) => void (location.hash = `y=${y}`), y);
+      await page.waitForTimeout(1800);
+      marks.push(
+        await page.evaluate(() => {
+          const sheet = [...document.querySelectorAll<HTMLCanvasElement>('.map-sheet--labels')].find((c) => c.style.visibility === 'visible' && c.style.opacity === '1');
+          if (!sheet) return '没有标注';
+          const copy = document.createElement('canvas');
+          copy.width = sheet.width;
+          copy.height = sheet.height;
+          copy.getContext('2d')!.drawImage(sheet, 0, 0);
+          return copy.toDataURL();
+        }),
+      );
+    }
+    await page.close();
+    return marks;
+  };
+  const [behind, inline] = [await read(''), await read('&worker=0')];
+  expect(new Set(behind).size).toBe(YEARS.length);
+  behind.forEach((mark, i) => expect(mark === inline[i], `${YEARS[i]} 年的标注应当一致`).toBe(true));
+});

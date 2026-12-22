@@ -35,7 +35,7 @@ function worldWidth(viewportWidth: number, dpr: number): number {
   return px >= 2300 ? 3072 : 2560;
 }
 
-function workerSupported(): boolean {
+export function workerSupported(): boolean {
   if (new URLSearchParams(location.search).get('worker') === '0') return false;
   return typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && typeof ImageBitmap !== 'undefined' && 'transferToImageBitmap' in OffscreenCanvas.prototype;
 }

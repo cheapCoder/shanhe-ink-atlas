@@ -34,6 +34,9 @@ export function formatWhen(e: { year: number; endYear?: number; date?: string; a
 // 人物的生卒年
 export const formatLife = (f: { birth: number; death: number; approx?: boolean }): string => approxText(f.approx, getLang()) + formatRange(f.birth, f.death);
 
+// 取整并加千分位。不用 toLocaleString：它首次调用要载入各国数字格式，会在点开国家的那一下停顿数十毫秒
+export const thousands = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
+
 // 面积：中文以“万平方公里”计，英文以 million km² 计
 export function formatArea(km2: number): string {
   if (getLang() === 'en') {
@@ -41,7 +44,7 @@ export function formatArea(km2: number): string {
     return m >= 10 ? m.toFixed(1) : m >= 0.1 ? m.toFixed(2) : m.toFixed(3);
   }
   const wan = km2 / 1e4;
-  return wan >= 100 ? Math.round(wan).toLocaleString('zh-CN') : wan.toFixed(1);
+  return wan >= 100 ? thousands(wan) : wan.toFixed(1);
 }
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

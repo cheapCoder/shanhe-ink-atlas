@@ -27,12 +27,16 @@ const pigmentOf = (hex: string) => {
 };
 
 // 家族色：同一谱系的历代本体政权沿用同一颜料，便于在纵览中辨认延续
+// 每张切片只把谱系过一遍，此后按名字查
+const families = new Map<number, Map<string, number | null>>();
+
 export function familyColor(name: string, snapshotYear: number): number | null {
-  for (const l of LINEAGES) {
-    const m = memberAt(l, snapshotYear);
-    if (m?.names.includes(name)) return pigmentOf(l.color);
+  let colors = families.get(snapshotYear);
+  if (!colors) {
+    families.set(snapshotYear, (colors = new Map()));
+    for (const l of LINEAGES) for (const n of memberAt(l, snapshotYear)?.names ?? []) if (!colors.has(n)) colors.set(n, pigmentOf(l.color));
   }
-  return null;
+  return colors.get(name) ?? null;
 }
 
 export interface AreaPoint {

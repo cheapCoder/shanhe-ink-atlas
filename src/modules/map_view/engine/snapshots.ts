@@ -2,7 +2,6 @@
 import type { Correction, SnapshotMeta } from '@/types';
 import { dataFile } from '@/utils/dataFile';
 import { getCenter, type Box, type Center } from './projection';
-import { politicalColors } from './colors';
 
 export interface PolityProps {
   n: string;
@@ -49,6 +48,9 @@ export interface Snapshot {
 // 后台线程的解码结果：路径以 SVG 路径串传回（Path2D 无法跨线程传递）
 export type DecodedPolity = Omit<Polity, 'index' | 'path' | 'color'> & { d: string };
 
+// 连同设色一起送回：为上千个政权逐一配色也要花些时间，不占主线程
+export type ColoredSnapshot = DecodedSnapshot & { colors: number[] };
+
 export interface DecodedSnapshot {
   polities: DecodedPolity[];
   borders: { d: string; box: Box }[];
@@ -58,10 +60,11 @@ export interface DecodedSnapshot {
 export interface DecodeRequest {
   id: number;
   url: string;
+  year: number;
   center: Center;
 }
 
-export type DecodeResponse = { id: number; data: DecodedSnapshot } | { id: number; error: string };
+export type DecodeResponse = { id: number; data: ColoredSnapshot } | { id: number; error: string };
 
 export interface BordersIndex {
   source: { name: string; author: string; url: string; license: string };
@@ -80,7 +83,7 @@ export class SnapshotStore {
   corrections: Correction[] = [];
   private cache = new Map<number, Promise<Snapshot>>();
   private worker: Worker | null = null;
-  private jobs = new Map<number, { resolve: (d: DecodedSnapshot) => void; reject: (e: Error) => void }>();
+  private jobs = new Map<number, { resolve: (d: ColoredSnapshot) => void; reject: (e: Error) => void }>();
   private seq = 0;
 
   async init() {
@@ -125,7 +128,7 @@ export class SnapshotStore {
       this.cache.set(meta.year, hit);
       return hit;
     }
-    const job = this.decode(snapshotUrl(meta)).then((data) => build(meta, data));
+    const job = this.decode(meta).then((data) => build(meta, data));
     this.cache.set(meta.year, job);
     // 没取到的不留在缓存里，下回重新去取
     job.catch(() => this.cache.get(meta.year) === job && this.cache.delete(meta.year));
@@ -140,12 +143,12 @@ export class SnapshotStore {
   }
 
   // 主线程同步解码一张切片要几十毫秒，放在飞行途中会卡掉数帧，因此交给后台线程
-  private decode(href: string): Promise<DecodedSnapshot> {
+  private decode(meta: SnapshotMeta): Promise<ColoredSnapshot> {
     this.worker ??= this.spawn();
     const id = ++this.seq;
     return new Promise((resolve, reject) => {
       this.jobs.set(id, { resolve, reject });
-      this.worker!.postMessage({ id, url: href, center: getCenter() } satisfies DecodeRequest);
+      this.worker!.postMessage({ id, url: snapshotUrl(meta), year: meta.year, center: getCenter() } satisfies DecodeRequest);
     });
   }
 
@@ -175,9 +178,8 @@ function lazyPath<T extends object>(target: T, d: string): T & { readonly path: 
   return Object.defineProperty(target, 'path', { enumerable: true, get: () => (path ??= new Path2D(d)) }) as T & { readonly path: Path2D };
 }
 
-function build(meta: SnapshotMeta, data: DecodedSnapshot): Snapshot {
-  const colors = politicalColors(data.polities, data.neighbors, meta.year);
-  const polities: Polity[] = data.polities.map(({ d, ...p }, index) => lazyPath({ ...p, index, color: colors[index] }, d));
+function build(meta: SnapshotMeta, data: ColoredSnapshot): Snapshot {
+  const polities: Polity[] = data.polities.map(({ d, ...p }, index) => lazyPath({ ...p, index, color: data.colors[index] }, d));
   return {
     meta,
     year: meta.year,

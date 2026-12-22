@@ -16,10 +16,12 @@ export interface LabelSpec {
   width: number;
   height: number;
   alpha: number;
-  culture: boolean;
   lit: boolean;
+  // 完整的 CSS 字体写法
   font: string;
 }
+
+type LabelContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 export const LABEL_FONT = '"Ma Shan Zheng", "STKaiti", "KaiTi", serif';
 export const LABEL_FONT_EN = '"Cormorant Garamond", "Noto Serif SC", Georgia, serif';
@@ -117,7 +119,8 @@ export function layoutLabels(
     if (placed.some((b) => overlaps(b, box))) continue;
     placed.push(box);
     const alpha = culture ? 0.42 : highlight && !lit ? 0.38 : 0.86;
-    specs.push({ lines, x, y, size, spacing, width, height, alpha, culture, lit, font });
+    const face = `${latin && culture ? 'italic ' : ''}${latin ? '500 ' : ''}${size.toFixed(1)}px ${font}`;
+    specs.push({ lines, x, y, size, spacing, width, height, alpha, lit, font: face });
   }
   return specs;
 }
@@ -141,9 +144,8 @@ export function resetLabels() {
   sprites.clear();
 }
 
-function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: number, y: number) {
-  const latin = s.font !== LABEL_FONT;
-  ctx.font = `${latin && s.culture ? 'italic ' : ''}${latin ? '500 ' : ''}${s.size.toFixed(1)}px ${s.font}`;
+function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: number, y: number, more: string) {
+  ctx.font = s.font + more;
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${s.spacing.toFixed(1)}px`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -160,8 +162,8 @@ function paintLabel(ctx: OffscreenCanvasRenderingContext2D, s: LabelSpec, x: num
   });
 }
 
-function labelSprite(s: LabelSpec, dpr: number): Sprite {
-  const key = `${s.lines.join('\n')}|${s.size}|${s.alpha}|${s.lit}|${dpr}|${s.font.length}`;
+function labelSprite(s: LabelSpec, dpr: number, more: string): Sprite {
+  const key = `${s.lines.join('\n')}|${s.font}|${s.alpha}|${s.lit}|${dpr}`;
   const hit = sprites.get(key);
   if (hit) {
     sprites.delete(key);
@@ -174,7 +176,7 @@ function labelSprite(s: LabelSpec, dpr: number): Sprite {
   const canvas = new OffscreenCanvas(Math.ceil(w * dpr), Math.ceil(h * dpr));
   const ctx = canvas.getContext('2d')!;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  paintLabel(ctx, s, w / 2, h / 2);
+  paintLabel(ctx, s, w / 2, h / 2, more);
   const sprite = { image: canvas.transferToImageBitmap(), ox: (w / 2) * dpr, oy: (h / 2) * dpr };
   sprites.set(key, sprite);
   if (sprites.size > SPRITE_LIMIT) {
@@ -185,66 +187,82 @@ function labelSprite(s: LabelSpec, dpr: number): Sprite {
   return sprite;
 }
 
-// 以下几个书写函数都是生成器，每写好一条就让出一次：毛笔字光栅化较慢，
-// 由调用方按时间配额分在若干帧里写完，一次写几十条也不会占住一整帧
-export function* drawLabels(ctx: CanvasRenderingContext2D, specs: LabelSpec[], dpr: number): Generator<void> {
-  for (const s of specs) {
-    const { image, ox, oy } = labelSprite(s, dpr);
+// 河流、岛礁等底图地名：一条地名写在哪、朝哪个方向
+export interface PlaceSpec {
+  text: string;
+  x: number;
+  y: number;
+  angle: number;
+  font: string;
+  // 南海诸岛地名带纸色描边；河流名贴着河道写，不描边
+  sea: boolean;
+}
+
+// 河流名缩放到一定程度后沿河道方向书写，等级高者先出现；南海诸岛地名放大后标注
+export function layoutPlaces(rivers: RiverLabel[], sea: SeaLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null): PlaceSpec[] {
+  const { k, width, height } = view;
+  const specs: PlaceSpec[] = [];
+  const style = lang === 'zh' ? '' : 'italic 500 ';
+  if (k >= 0.9) {
+    const maxRank = k > 3 ? 6 : k > 1.8 ? 4 : 2;
+    const size = snapSize(Math.min(17, 10 + k * 1.4));
+    const font = `${style}${size.toFixed(1)}px ${labelFont(lang)}`;
+    for (const l of rivers) {
+      if (l.rank > maxRank) continue;
+      const x = l.at[0] * k + view.x;
+      const y = l.at[1] * k + view.y;
+      if (x < 0 || y < 0 || x > width || y > height) continue;
+      const text = nameOf(l.name);
+      // 字写在河道上方，偏移沿河道的法线
+      const rise = size * 0.75;
+      if (text) specs.push({ text, x: x + Math.sin(l.angle) * rise, y: y - Math.cos(l.angle) * rise, angle: l.angle, font, sea: false });
+    }
+  }
+  const font = `${style}${Math.min(15, 9 + k).toFixed(1)}px ${labelFont(lang)}`;
+  for (const l of sea) {
+    if (k < l.minK) continue;
+    const x = l.at[0] * k + view.x;
+    const y = l.at[1] * k + view.y;
+    if (x < -40 || y < -20 || x > width + 40 || y > height + 20) continue;
+    const text = nameOf(l.name);
+    if (text) specs.push({ text, x, y, angle: 0, font, sea: true });
+  }
+  return specs;
+}
+
+function drawPlace(ctx: LabelContext, s: PlaceSpec, dpr: number, more: string) {
+  const [sin, cos] = [Math.sin(s.angle) * dpr, Math.cos(s.angle) * dpr];
+  ctx.setTransform(cos, sin, -sin, cos, s.x * dpr, s.y * dpr);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = s.font + more;
+  if (s.sea) {
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(243, 236, 222, 0.8)';
+    ctx.strokeText(s.text, 0, 0);
+  }
+  ctx.fillStyle = s.sea ? 'rgba(31, 29, 26, 0.72)' : 'rgba(52, 76, 86, 0.78)';
+  ctx.fillText(s.text, 0, 0);
+}
+
+// 一屏标注排好的版：交给后台线程书写，或就地写在给定的画布上
+export interface LabelScript {
+  places: PlaceSpec[];
+  polities: LabelSpec[];
+}
+
+// 每写好一条就让出一次：毛笔字光栅化较慢，在主线程上写时由调用方按时间配额分在若干帧里写完。
+// more 接在字体清单末尾
+export function* writeScript(ctx: LabelContext, script: LabelScript, dpr: number, more = ''): Generator<void> {
+  for (const s of script.places) {
+    drawPlace(ctx, s, dpr, more);
+    yield;
+  }
+  for (const s of script.polities) {
+    const { image, ox, oy } = labelSprite(s, dpr, more);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(image, Math.round(s.x * dpr - ox), Math.round(s.y * dpr - oy));
     yield;
   }
-}
-
-// 河流名：缩放到一定程度后沿河道方向书写，等级高者先出现
-export function* drawRiverLabels(ctx: CanvasRenderingContext2D, labels: RiverLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null): Generator<void> {
-  if (view.k < 0.9) return;
-  const maxRank = view.k > 3 ? 6 : view.k > 1.8 ? 4 : 2;
-  const latin = lang !== 'zh';
-  for (const l of labels) {
-    if (l.rank > maxRank) continue;
-    const name = nameOf(l.name);
-    if (!name) continue;
-    const x = l.at[0] * view.k + view.x;
-    const y = l.at[1] * view.k + view.y;
-    if (x < 0 || y < 0 || x > view.width || y > view.height) continue;
-    const size = snapSize(Math.min(17, 10 + view.k * 1.4));
-    ctx.save();
-    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.translate(x, y);
-    ctx.rotate(l.angle);
-    ctx.font = `${latin ? 'italic 500 ' : ''}${size.toFixed(1)}px ${labelFont(lang)}`;
-    ctx.fillStyle = 'rgba(52, 76, 86, 0.78)';
-    ctx.fillText(name, 0, -size * 0.75);
-    ctx.restore();
-    yield;
-  }
-}
-
-// 南海诸岛地名：放大后标注
-export function* drawSeaLabels(ctx: CanvasRenderingContext2D, labels: SeaLabel[], view: View, lang: Lang, nameOf: (zh: string) => string | null): Generator<void> {
-  const k = view.k;
-  ctx.save();
-  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `${lang === 'zh' ? '' : 'italic 500 '}${Math.min(15, 9 + k).toFixed(1)}px ${labelFont(lang)}`;
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = 'rgba(243, 236, 222, 0.8)';
-  ctx.fillStyle = 'rgba(31, 29, 26, 0.72)';
-  for (const l of labels) {
-    if (k < l.minK) continue;
-    const name = nameOf(l.name);
-    if (!name) continue;
-    const x = l.at[0] * k + view.x;
-    const y = l.at[1] * k + view.y;
-    if (x < -40 || y < -20 || x > view.width + 40 || y > view.height + 20) continue;
-    ctx.strokeText(name, x, y);
-    ctx.fillText(name, x, y);
-  }
-  ctx.restore();
-  yield;
 }
