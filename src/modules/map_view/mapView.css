@@ -40,7 +40,3 @@
   transform-origin: 0 0;
   will-change: transform, opacity;
 }
-
-.map-stack.is-mixing .map-sheet {
-  mix-blend-mode: plus-lighter;
-}

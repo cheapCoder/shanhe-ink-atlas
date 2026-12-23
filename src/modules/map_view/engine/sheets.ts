@@ -78,11 +78,13 @@ export class Sheet {
     return this.view !== null && Math.abs(v.k / this.view.k - 1) < 1e-6 && this.covers(v, 0.03);
   }
 
-  apply(v: View) {
+  // added：叠在别的画幅之上，须与下面相加；最底下那张画在空白上，照常叠放结果相同，省去一次混合
+  apply(v: View, added: boolean) {
     const visible = this.weight > 0;
     this.canvas.style.visibility = visible ? 'visible' : 'hidden';
     if (!visible) return;
     this.canvas.style.opacity = String(this.weight);
+    this.canvas.style.mixBlendMode = added ? 'plus-lighter' : '';
     place(this.canvas, v, this.view);
   }
 

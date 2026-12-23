@@ -590,7 +590,11 @@ export class MapEngine {
       this.mixing = mixing;
       this.stack.classList.toggle('is-mixing', mixing);
     }
-    for (const s of this.sheets) s.apply(this.view);
+    let below = false;
+    for (const s of this.sheets) {
+      s.apply(this.view, below);
+      if (s.weight > 0) below = true;
+    }
     for (const l of this.labels) l.apply(this.view);
     if (this.drawFx(now)) busy = true;
     if (busy || this.interacting) this.kick();
