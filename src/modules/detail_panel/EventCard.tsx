@@ -3,10 +3,12 @@ import type { HistoryEvent } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
-import { eventMedia, figureMedia, imageUrl, thumbUrl } from '@/data/media';
+import { battlesOfEvent } from '@/data/battles';
+import { battleMedia, eventMedia, figureMedia, imageUrl, thumbUrl } from '@/data/media';
 import { formatDated, formatRange } from '@/utils/year';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
+import { openBattleAt } from '@/modules/battle_map/framing';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import ImageCredit from './ImageCredit';
 import SourceLinks from './SourceLinks';
@@ -18,7 +20,7 @@ function dateLine(e: HistoryEvent) {
   return `${e.approx ? t('year_approx') : ''}${when}`;
 }
 
-// 大事详情：动画题图、纪年地点、配图、讲解、相关人物与参考资料
+// 大事详情：动画题图、纪年地点、配图、讲解、相关人物、战线变迁与参考资料
 export default function EventCard({ event }: { event: HistoryEvent }) {
   const openFigure = useAtlas((s) => s.openFigure);
   const setMode = useAtlas((s) => s.setMode);
@@ -29,6 +31,7 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
   const prev = EVENTS[i - 1];
   const next = EVENTS[i + 1];
   const other = getLang() === 'zh' ? event.title.en : event.title.zh;
+  const battles = battlesOfEvent(event.id);
 
   return (
     <article className="event-card">
@@ -83,6 +86,31 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
                 >
                   {thumb ? <img src={thumb} alt="" /> : <i />}
                   {tx(f.name)}
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {battles.length > 0 && (
+        <>
+          <h3 className="panel-section">{t('panel_battles')}</h3>
+          <div className="event-card__figures">
+            {battles.map(({ battle, phase }) => {
+              const thumb = thumbUrl(battleMedia(battle));
+              return (
+                <button
+                  key={battle.id}
+                  className="chip"
+                  onClick={() => {
+                    setMode('battle');
+                    openBattleAt(battle, phase);
+                  }}
+                >
+                  {thumb ? <img src={thumb} alt="" /> : <i />}
+                  {tx(battle.name)}
+                  {phase > 0 && ` · ${tx(battle.phases[phase].title)}`}
                 </button>
               );
             })}

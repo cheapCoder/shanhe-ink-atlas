@@ -30,6 +30,8 @@ export interface EnginePolicy {
   // 高亮方案的标识（如国家谱系 id）：同一切片在不同高亮方案下各有一张代理纹理
   highlightKey: string | null;
   highlightColor: string;
+  // 标注层（政权名、河流与岛礁地名）合成时的浓淡，1 为原样；战役模式下退淡，让战线与战地纪事更醒目
+  labelFade?: number;
 }
 
 export interface EngineEvents {
@@ -695,8 +697,9 @@ export class MapEngine {
     }
 
     ctx.globalCompositeOperation = 'source-over';
-    if (fading) composeLayer(ctx, prev.lab, v, this.labelAlpha * (1 - fade));
-    composeLayer(ctx, cur.lab, v, this.labelAlpha * (fading ? fade : 1));
+    const labelFade = this.policy.labelFade ?? 1;
+    if (fading) composeLayer(ctx, prev.lab, v, this.labelAlpha * labelFade * (1 - fade));
+    composeLayer(ctx, cur.lab, v, this.labelAlpha * labelFade * (fading ? fade : 1));
   }
 
   private drawFx(now: number): boolean {

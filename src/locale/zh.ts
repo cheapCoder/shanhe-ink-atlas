@@ -68,6 +68,7 @@ export const zh = {
   panel_anonymous: '佚名',
   panel_figures: '相关人物',
   panel_events: '相关事件',
+  panel_battles: '战线变迁',
   panel_place: '地点',
   panel_time: '时间',
   panel_continue: '继续前行',

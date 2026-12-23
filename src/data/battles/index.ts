@@ -9,3 +9,16 @@ import { WESTERN_FRONT } from './western_front.ts';
 export const BATTLES: Battle[] = [CHU_HAN, WESTERN_FRONT, EASTERN_FRONT, KOREAN_WAR].sort((a: Battle, b: Battle) => a.from - b.from);
 
 export const BATTLE_BY_ID = new Map(BATTLES.map((b) => [b.id, b]));
+
+// 一则大事出现在哪些战役里：战役本身对应这则大事时从第一阶段看起，作为某处战地纪事时从那一阶段看起
+export function battlesOfEvent(eventId: string): { battle: Battle; phase: number }[] {
+  const out: { battle: Battle; phase: number }[] = [];
+  for (const battle of BATTLES) {
+    if (battle.event === eventId) out.push({ battle, phase: 0 });
+    else {
+      const phase = battle.phases.findIndex((p) => p.sites?.some((s) => s.event === eventId));
+      if (phase >= 0) out.push({ battle, phase });
+    }
+  }
+  return out;
+}

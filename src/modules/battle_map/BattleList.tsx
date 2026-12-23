@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { t, tf, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { BATTLES } from '@/data/battles';
 import { battleMedia, thumbUrl } from '@/data/media';
 import { formatRange } from '@/utils/year';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
+import { getMapEngine } from '@/modules/map_view/mapBus';
 import { openBattleAt } from './framing';
 import './battle.css';
 
@@ -12,6 +13,12 @@ import './battle.css';
 export default function BattleList() {
   const battleId = useAtlas((s) => s.battleId);
   const [query, setQuery] = useState('');
+  const timer = useRef(0);
+  // 鼠标停在条目上时，预先备好第一阶段的疆域切片与退淡后的代理纹理，点选后镜头飞行不必等待
+  const prefetch = (year: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => getMapEngine()?.prefetchYear(year, { key: 'battle', level: () => 0 }), 120);
+  };
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return BATTLES;
@@ -31,7 +38,7 @@ export default function BattleList() {
           const img = thumbUrl(battleMedia(b));
           return (
             <li key={b.id}>
-              <button className={`figure-list__item battle-list__item${b.id === battleId ? ' is-active' : ''}`} onClick={() => openBattleAt(b)}>
+              <button className={`figure-list__item battle-list__item${b.id === battleId ? ' is-active' : ''}`} onClick={() => openBattleAt(b)} onPointerEnter={() => prefetch(b.phases[0].year)} onPointerLeave={() => window.clearTimeout(timer.current)}>
                 <span className="figure-list__avatar">{img ? <img src={img} alt="" loading="lazy" /> : <InkSprite kind={b.sprite} size={40} />}</span>
                 <span className="figure-list__name">{tx(b.name)}</span>
                 <span className="figure-list__meta">
@@ -39,10 +46,10 @@ export default function BattleList() {
                 </span>
                 <span className="battle-list__sides">
                   <i className="battle-swatch is-side0" />
-                  {tx(b.sides[0].name)}
+                  <span className="battle-list__side is-first">{tx(b.sides[0].name)}</span>
                   <span className="battle-list__vs">/</span>
                   <i className="battle-swatch is-side1" />
-                  {tx(b.sides[1].name)}
+                  <span className="battle-list__side">{tx(b.sides[1].name)}</span>
                 </span>
               </button>
             </li>

@@ -15,11 +15,12 @@ import './mapView.css';
 // 战役模式下各政权设色一律退淡，让战线与攻势浮在上面
 const NONE = () => 0 as const;
 
-function highlightFor(lineageId: string | null, mode: string): Pick<EnginePolicy, 'highlight' | 'highlightKey'> {
-  if (mode === 'battle') return { highlight: NONE, highlightKey: 'battle' };
+function highlightFor(lineageId: string | null, mode: string): Pick<EnginePolicy, 'highlight' | 'highlightKey' | 'labelFade'> {
+  // 战役所在年份的疆域切片常与战时归属不符（如1941年的战线叠在1938年的国界上），政权名一并退淡
+  if (mode === 'battle') return { highlight: NONE, highlightKey: 'battle', labelFade: 0.45 };
   const lineage = lineageId && mode === 'territory' ? LINEAGE_BY_ID.get(lineageId) : null;
-  if (!lineage) return { highlight: null, highlightKey: null };
-  return { highlight: (name, subj, year) => levelOf(lineage, name, subj, year), highlightKey: lineage.id };
+  if (!lineage) return { highlight: null, highlightKey: null, labelFade: 1 };
+  return { highlight: (name, subj, year) => levelOf(lineage, name, subj, year), highlightKey: lineage.id, labelFade: 1 };
 }
 
 // 标注随界面语言：政权名、河流与岛礁地名

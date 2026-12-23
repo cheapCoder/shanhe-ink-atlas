@@ -38,6 +38,17 @@
   overflow: hidden;
 }
 
+.battle-list__side {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 甲方名称一般较短，保持完整，放不下时只截乙方 */
+.battle-list__side.is-first {
+  flex: none;
+}
+
 .battle-list__vs {
   margin: 0 7px;
   color: var(--ink-4);

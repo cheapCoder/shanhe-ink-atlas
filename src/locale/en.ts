@@ -68,6 +68,7 @@ export const en: Record<LocaleKey, string> = {
   panel_image: 'Image',
   panel_anonymous: 'Unknown author',
   panel_figures: 'People',
+  panel_battles: 'Front lines',
   panel_events: 'Related events',
   panel_place: 'Where',
   panel_time: 'When',

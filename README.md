@@ -44,6 +44,10 @@
     <td width="50%"><img src="docs/screenshots/figure.webp" alt="人物模式"><p align="center">人物 · 亚历山大东征</p></td>
     <td width="50%"><img src="docs/screenshots/english.webp" alt="英文界面"><p align="center">English · 郑和下西洋</p></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/battle.webp" alt="战役模式"><p align="center">战役 · 苏德战争的战线变迁</p></td>
+    <td width="50%"><img src="docs/screenshots/battle-en.webp" alt="战役模式（英文）"><p align="center">Fronts · 一战西线，1918 年春季攻势</p></td>
+  </tr>
 </table>
 
 > 在线体验部署在 Vercel，`*.vercel.app` 在中国大陆访问可能不稳定，可本地运行或自行部署到其他静态托管。

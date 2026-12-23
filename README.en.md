@@ -44,6 +44,10 @@ An interactive atlas of world history in the style of Chinese ink-wash painting.
     <td width="50%"><img src="docs/screenshots/figure.webp" alt="Journeys mode"><p align="center">Journeys · Alexander's campaign</p></td>
     <td width="50%"><img src="docs/screenshots/overview.webp" alt="Overview mode"><p align="center">Overview · 1453, the fall of Constantinople</p></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/battle-en.webp" alt="Fronts mode"><p align="center">Fronts · the Western Front, spring 1918</p></td>
+    <td width="50%"><img src="docs/screenshots/battle.webp" alt="Fronts mode in Chinese"><p align="center">战役 · the Eastern Front, 1941–1943</p></td>
+  </tr>
 </table>
 
 ## Getting started

@@ -47,7 +47,10 @@ export function useHotkeys() {
       if (!s.started) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        s.togglePlay();
+        // 战役推演到了最后一阶段，再按空格从头推演（与详情卡上的按钮一致）
+        const b = s.mode === 'battle' && s.battleId ? BATTLE_BY_ID.get(s.battleId) : null;
+        if (b && !s.playing && Math.round(s.battleStep) >= b.phases.length - 1) goToPhase(b, 0);
+        useAtlas.getState().togglePlay();
       } else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'Escape') {

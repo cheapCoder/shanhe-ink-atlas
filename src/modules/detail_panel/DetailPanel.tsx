@@ -7,6 +7,7 @@ import { BATTLE_BY_ID } from '@/data/battles';
 import BattleCard from '@/modules/battle_map/BattleCard';
 import ScrollPanel from '@/modules/common/ScrollPanel';
 import CountryCard from '@/modules/territory/CountryCard';
+import { useNarrow } from '@/modules/common/useNarrow';
 import EventCard from './EventCard';
 import FigureCard from './FigureCard';
 
@@ -17,6 +18,7 @@ export default function DetailPanel() {
   const figureId = useAtlas((s) => s.figureId);
   const lineageId = useAtlas((s) => s.lineageId);
   const battleId = useAtlas((s) => s.battleId);
+  const narrow = useNarrow();
   const { openEvent, openFigure, openLineage, openBattle } = useAtlas.getState();
 
   const figure = mode === 'figure' && figureId ? FIGURE_BY_ID.get(figureId) : null;
@@ -52,6 +54,8 @@ export default function DetailPanel() {
       </ScrollPanel>
     );
   }
+  // 窄屏下两侧挂轴叠在同一处，提示面板会盖住左侧列表，因此不显示
+  if (narrow) return null;
   const hint = mode === 'figure' ? t('panel_hint_figure') : mode === 'territory' ? t('panel_hint_country') : mode === 'battle' ? t('panel_hint_battle') : null;
   return hint ? (
     <ScrollPanel side="right" label={t('panel_close')}>

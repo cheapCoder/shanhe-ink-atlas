@@ -185,6 +185,21 @@ function checkBattle(b, known) {
     wiki(at, p.wiki, false);
     if (!p.front?.length && !p.thrusts?.length && !p.sites?.length) warn(at, '这一阶段在地图上没有任何标绘（战线、攻势或纪事）');
   });
+  // 纪事的日期应落在前后两个阶段之间，否则多半是放错了阶段
+  const dayOf = (year, d) => {
+    const m = d?.match(/^-?\d+-(\d{2})(?:-(\d{2}))?$/);
+    return year * 400 + (m ? Number(m[1]) * 32 + Number(m[2] ?? 0) : 0);
+  };
+  b.phases.forEach((p, i) => {
+    const lo = i > 0 ? dayOf(b.phases[i - 1].year, b.phases[i - 1].date) : -Infinity;
+    const next = b.phases[i + 1];
+    const hi = next ? dayOf(next.year, next.date ?? `${next.year}-12-31`) : Infinity;
+    (p.sites ?? []).forEach((st, j) => {
+      if (!st.date) return;
+      const d = dayOf(parseInt(st.date, 10), st.date);
+      if (d < lo || d > hi) warn(`${where} 阶段#${i + 1} 纪事#${j + 1}`, `日期 ${st.date} 不在前后两个阶段之间，是否放错了阶段`);
+    });
+  });
   // 段数相同的相邻战线会逐点推移，记录方向须一致（甲方始终在左），否则推移时会翻转
   for (let i = 1; i < b.phases.length; i++) {
     const [a, c] = [b.phases[i - 1].front ?? [], b.phases[i].front ?? []];

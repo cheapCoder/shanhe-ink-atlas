@@ -121,20 +121,21 @@ function thrustArrow(ctx: CanvasRenderingContext2D, pts: Pt[], t: ThrustGeo, alp
   ctx.setLineDash([]);
 }
 
-// 题注的位置：在 line 上找离参照战线最远的一点，即这一阶段战线推移最多之处
-function farthestPoint(line: Pt[], ref: Pt[][]): Pt {
-  if (!ref.length) return line[Math.floor(line.length / 2)];
-  let best = line[0];
-  let bestD = -1;
-  for (let i = 4; i < line.length - 4; i += 3) {
-    let d = Infinity;
-    for (const r of ref) for (let j = 0; j < r.length; j += 2) d = Math.min(d, Math.hypot(line[i][0] - r[j][0], line[i][1] - r[j][1]));
-    if (d > bestD) {
-      bestD = d;
-      best = line[i];
+// 题注的候选位置：战线上离参照战线越远（即这一阶段推移越多）越靠前；没有参照时从线的中段向两端排开。
+// 题注依次试放，被纪事印或别的题注占了就换下一处
+function labelSpots(lines: Pt[][], ref: Pt[][]): Pt[] {
+  const spots: { p: Pt; d: number }[] = [];
+  for (const line of lines) {
+    for (let i = 4; i < line.length - 4; i += 3) {
+      let d = -Math.abs(i - line.length / 2);
+      if (ref.length) {
+        d = Infinity;
+        for (const r of ref) for (let j = 0; j < r.length; j += 2) d = Math.min(d, Math.hypot(line[i][0] - r[j][0], line[i][1] - r[j][1]));
+      }
+      spots.push({ p: line[i], d });
     }
   }
-  return best;
+  return spots.sort((a, b) => b.d - a.d).slice(0, 14).map((x) => x.p);
 }
 
 export function makeBattlePainter(battle: Battle): FxPainter {
@@ -167,11 +168,14 @@ export function makeBattlePainter(battle: Battle): FxPainter {
     // 题注先择位、最后统一写上，免得被箭头盖住
     const placed: Box[] = [];
     const writes: (() => void)[] = [];
-    const label = (text: string, at: Pt, size: number, color: string, halo = 3.2) => {
+    const label = (text: string, spots: Pt[], size: number, color: string, halo = 3.2) => {
       const font = `${size}px ${family}`;
       const w = textWidth(ctx, text, font);
-      const box: Box = [at[0] - w / 2 - 3, at[1] - size * 0.7, at[0] + w / 2 + 3, at[1] + size * 0.7];
-      if (at[0] < 0 || at[1] < 0 || at[0] > view.width || at[1] > view.height || placed.some((b) => overlaps(b, box))) return;
+      const boxAt = (p: Pt): Box => [p[0] - w / 2 - 3, p[1] - size * 0.7, p[0] + w / 2 + 3, p[1] + size * 0.7];
+      const fits = (p: Pt) => p[0] - w / 2 > 4 && p[1] > 12 && p[0] + w / 2 < view.width - 4 && p[1] < view.height - 12 && !placed.some((b) => overlaps(b, boxAt(p)));
+      const at = spots.find(fits);
+      if (!at) return;
+      const box = boxAt(at);
       placed.push(box);
       writes.push(() => {
         ctx.font = font;
@@ -194,7 +198,7 @@ export function makeBattlePainter(battle: Battle): FxPainter {
     }
 
     const stamp = formatMonth(battle.phases[target].year, battle.phases[target].date);
-    if (!u && current.length) label(stamp, farthestPoint(current[0], cur > 0 ? geo[cur - 1].fronts.map(screen) : []), 15, SIDE_DEEP[0], 3.6);
+    if (!u && current.length) label(stamp, labelSpots(current, cur > 0 ? geo[cur - 1].fronts.map(screen) : []), 15, SIDE_DEEP[0], 3.6);
 
     ctx.setLineDash([2, 4]);
     for (let j = target - 1; j >= 0; j--) {
@@ -208,7 +212,7 @@ export function makeBattlePainter(battle: Battle): FxPainter {
       ctx.beginPath();
       pts.forEach((line) => tracePath(ctx, line));
       ctx.stroke();
-      if (!u) label(formatMonth(battle.phases[j].year, battle.phases[j].date), farthestPoint(pts[0], current), 12, `rgba(40, 34, 28, ${Math.min(0.9, alpha + 0.25)})`);
+      if (!u) label(formatMonth(battle.phases[j].year, battle.phases[j].date), labelSpots(pts, current), 12, `rgba(40, 34, 28, ${Math.min(0.9, alpha + 0.25)})`);
     }
     ctx.setLineDash([]);
 

@@ -153,8 +153,9 @@ export default function BattleCard({ battle }: { battle: Battle }) {
   const current = Math.min(last, Math.floor(battleStep + 1e-6));
   const other = getLang() === 'zh' ? battle.name.en : battle.name.zh;
 
+  // 当前阶段连同讲解滚到面板上方；停在第一阶段时不滚，留着题图、概述与图例
   useEffect(() => {
-    list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (current > 0) list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [current]);
 
   const play = () => {

@@ -11,7 +11,7 @@ import { getMapEngine } from '@/modules/map_view/mapBus';
 import { FULL_RUN_SECONDS, tToYear, yearToT } from '@/modules/time_line/timeScale';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { haversineKm, legLonLats } from '@/modules/figure_route/geometry';
-import { framePhase } from '@/modules/battle_map/framing';
+import { frameBattle, framePhase } from '@/modules/battle_map/framing';
 import { playChime } from '@/modules/sound/useAmbience';
 
 type State = ReturnType<typeof useAtlas.getState>;
@@ -128,7 +128,12 @@ function stepBattle(s: State, dt: number, now: number) {
   const b = s.battleId ? BATTLE_BY_ID.get(s.battleId) : null;
   if (!b) return s.setPlaying(false);
   const i = Math.floor(s.battleStep + 1e-6);
-  if (i >= b.phases.length - 1) return s.setPlaying(false);
+  if (i >= b.phases.length - 1) {
+    // 推演完毕：镜头拉远到整场战役，历次战线的残影一并收在眼底
+    s.setPlaying(false);
+    frameBattle(b, 2200);
+    return;
+  }
   if (s.battleStep - i < 1e-6) framePhase(b, i + 1, 1300);
   const next = Math.min(i + 1, s.battleStep + (dt * s.speed) / MORPH_SECONDS);
   const [p, q] = [b.phases[i], b.phases[i + 1]];
