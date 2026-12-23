@@ -307,3 +307,60 @@
   font-family: var(--font-latin);
   font-weight: 600;
 }
+
+/* 阶段时间标尺 */
+.phase-ruler {
+  margin: 4px 6px 30px;
+  padding-top: 4px;
+}
+
+.phase-ruler__axis {
+  position: relative;
+  height: 26px;
+  border-bottom: 1.5px solid rgba(30, 26, 22, 0.35);
+}
+
+.phase-ruler__tick {
+  position: absolute;
+  bottom: -5px;
+  width: 1px;
+  height: 7px;
+  background: rgba(30, 26, 22, 0.35);
+}
+
+.phase-ruler__tick em {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.phase-ruler__dot {
+  position: absolute;
+  bottom: -5.5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--paper-light);
+  box-shadow: 0 0 0 1.5px var(--ink-2);
+  transition: transform 0.2s var(--ease-ink);
+}
+
+.phase-ruler__dot.is-past {
+  background: var(--ink-2);
+}
+
+.phase-ruler__dot.is-current {
+  background: var(--cinnabar);
+  box-shadow: 0 0 0 1.5px var(--cinnabar), 0 0 0 5px rgba(178, 58, 43, 0.15);
+  transform: scale(1.15);
+}
+
+.phase-ruler__dot:hover {
+  transform: scale(1.3);
+}

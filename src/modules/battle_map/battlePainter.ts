@@ -53,12 +53,35 @@ function sideWash(ctx: CanvasRenderingContext2D, pts: Pt[], alpha: number) {
 }
 
 // 战线本身：一道浓墨，叠一层略偏的淡墨，像笔锋带出的飞白
+// 笔触粗细的起伏：两个不同频率的正弦叠加，按沿线长度变化，战线移动时笔意跟着走而不闪烁
+const wobble = (s: number) => 0.5 + 0.3 * Math.sin(s * 0.09 + 1.3) + 0.2 * Math.sin(s * 0.037 + 0.4);
+
 function frontInk(ctx: CanvasRenderingContext2D, pts: Pt[], alpha: number) {
-  ctx.strokeStyle = `rgba(26, 22, 18, ${0.9 * alpha})`;
-  ctx.lineWidth = 2.6;
+  // 主笔：带状多边形，粗细在 2—3.4 像素间起伏，两端收锋
+  const n = pts.length;
+  let total = 0;
+  for (let i = 1; i < n; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const left: Pt[] = [];
+  const right: Pt[] = [];
+  let run = 0;
+  for (let i = 0; i < n; i++) {
+    if (i > 0) run += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[Math.min(n - 1, i + 1)];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = (b[1] - a[1]) / len;
+    const ny = -(b[0] - a[0]) / len;
+    const tip = Math.min(1, 0.35 + Math.min(run, total - run) / 14);
+    const h = (1.0 + 0.7 * wobble(run)) * tip;
+    left.push([pts[i][0] + nx * h, pts[i][1] + ny * h]);
+    right.push([pts[i][0] - nx * h, pts[i][1] - ny * h]);
+  }
+  ctx.fillStyle = `rgba(26, 22, 18, ${0.9 * alpha})`;
   ctx.beginPath();
-  tracePath(ctx, pts);
-  ctx.stroke();
+  tracePath(ctx, left);
+  for (let i = n - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.closePath();
+  ctx.fill();
   ctx.strokeStyle = `rgba(26, 22, 18, ${0.22 * alpha})`;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
@@ -151,7 +174,9 @@ export function makeBattlePainter(battle: Battle): FxPainter {
   return (ctx, view) => {
     const step = Math.min(last, Math.max(0, useAtlas.getState().battleStep));
     const cur = Math.floor(step + 1e-6);
-    const u = step - cur > 1e-6 ? step - cur : 0;
+    // 阶段之间的推移缓入缓出：战线与箭头起步、收尾都放慢，中段走得快
+    const raw = step - cur;
+    const u = raw > 1e-6 ? Math.max(1e-6, raw < 0.5 ? 2 * raw * raw : 1 - (-2 * raw + 2) ** 2 / 2) : 0;
     const target = u ? cur + 1 : cur;
     const family = labelFont(getLang());
     ctx.save();

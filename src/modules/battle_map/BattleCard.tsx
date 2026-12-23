@@ -13,6 +13,7 @@ import SourceLinks from '@/modules/detail_panel/SourceLinks';
 import TourHold from '@/modules/detail_panel/TourHold';
 import { SITE_KINDS, sideClass } from './sites';
 import { goToPhase } from './framing';
+import PhaseRuler from './PhaseRuler';
 import '@/modules/detail_panel/detailPanel.css';
 import './battle.css';
 
@@ -200,6 +201,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
           ›
         </button>
       </div>
+      <PhaseRuler battle={battle} current={current} />
       <ol className="figure-card__route battle-card__phases" ref={list}>
         {battle.phases.map((p, i) => (
           <li key={i} className={`${i === current ? 'is-current' : ''}${i < current ? ' is-past' : ''}`}>
