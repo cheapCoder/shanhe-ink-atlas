@@ -187,18 +187,18 @@ Same machine, same actions (Chromium at 1440×860 in a 4-core cloud container wi
 
 | Switching between 10 nations, per switch | Before background painting | Now |
 | --- | --- | --- |
-| Main-thread blocking time (4x CPU slowdown, roughly a mid-range phone) | 1442 ms | 3.7 ms |
-| Total main-thread work (4x slowdown) | 3422 ms | 1351 ms |
-| Frames per second (4x slowdown) | 13 | 50 |
-| Stalls over 50 ms (no slowdown) | 5.8 | 0 |
-| Total main-thread work (no slowdown) | 2035 ms | 341 ms |
+| Main-thread blocking time (4x CPU slowdown, roughly a mid-range phone) | 1962 ms | 20 ms |
+| Total main-thread work (4x slowdown) | 3779 ms | 1857 ms |
+| Frames per second (4x slowdown) | 9 | 45 |
+| Stalls over 50 ms (no slowdown) | 7 | 0 |
+| Total main-thread work (no slowdown) | 2406 ms | 533 ms |
 
 | First load at 10 Mbps, 60 ms latency (Chinese / English) | Before background painting | Now |
 | --- | --- | --- |
-| Download, including map data fetched by workers | 4621 / 3165 KB | 3938 / 2582 KB |
-| Ready to unroll | 5.5 / 4.2 s | 4.6 / 3.8 s |
+| Download, including map data fetched by workers | 4621 / 3165 KB | 3984 / 2592 KB |
+| Ready to unroll | 5.7 / 4.5 s | 5.2 / 4.0 s |
 
-Blocking time is the part of each long task beyond 50 ms, summed, as in Lighthouse's Total Blocking Time; the slowdown applies to the main thread only. To measure it yourself, run `npm run build && npm run preview`, then `npm run bench` in another terminal.
+Blocking time is the part of each long task beyond 50 ms, summed, as in Lighthouse's Total Blocking Time; the slowdown applies to the main thread only. The two versions were run alternately, three times each, and averaged; cloud containers vary, and single runs of the current version block for anywhere between 4 and 30 ms. To measure it yourself, run `npm run build && npm run preview`, then `npm run bench` in another terminal.
 
 ## Project structure
 
