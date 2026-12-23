@@ -3,7 +3,7 @@
 // 攻势画成由细渐粗的箭头，随阶段推进由出发地伸向兵锋所及；往期的战地纪事缩成淡墨小点
 import type { Battle } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
-import { getLang } from '@/locale';
+import { getLang, tx } from '@/locale';
 import type { FxPainter } from '@/modules/map_view/engine/MapEngine';
 import type { View } from '@/modules/map_view/engine/projection';
 import { labelFont } from '@/modules/map_view/engine/labels';
@@ -282,3 +282,38 @@ export function makeBattlePainter(battle: Battle): FxPainter {
   };
 }
 
+
+// 纵览、纪事中讲到与战役有关的大事时，淡淡画出那一阶段的战线与攻势，并在线旁题写“战役名 · 年月”，
+// 让大事讲解带上战局的背景；不画往期残影与纪事印，免得喧宾夺主
+export function makeAmbientPainter(battle: Battle, index: number, avoid?: Pt): FxPainter {
+  const geo = battleGeo(battle)[index];
+  const phase = battle.phases[index];
+  const caption = `${tx(battle.name)} · ${formatMonth(phase.year, phase.date)}`;
+  return (ctx, view) => {
+    ctx.save();
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const screen = (line: Pt[]) => line.map((p) => toScreen(view, p));
+    const fronts = geo.fronts.map(screen);
+    for (const line of fronts) sideWash(ctx, line, 0.6);
+    for (const line of fronts) frontInk(ctx, line, 0.55);
+    for (const t of geo.thrusts) thrustArrow(ctx, screen(t.pts), t, 0.45);
+    // 题注避开大事印记与其上方的动画精灵（约 150 像素见方）
+    const busy = avoid ? toScreen(view, avoid) : null;
+    const clear = (p: Pt) => !busy || Math.abs(p[0] - busy[0]) > 150 || p[1] - busy[1] > 40 || busy[1] - p[1] > 150;
+    const spot = fronts.length ? labelSpots(fronts, []).find((p) => p[0] > 60 && p[0] < view.width - 60 && p[1] > 40 && p[1] < view.height - 40 && clear(p)) : null;
+    if (spot) {
+      ctx.font = `13px ${labelFont(getLang())}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(247, 241, 228, 0.9)';
+      ctx.strokeText(caption, spot[0], spot[1] - 14);
+      ctx.fillStyle = 'rgba(122, 30, 20, 0.85)';
+      ctx.fillText(caption, spot[0], spot[1] - 14);
+    }
+    ctx.restore();
+    return false;
+  };
+}
