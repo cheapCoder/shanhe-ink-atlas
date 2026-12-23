@@ -99,11 +99,13 @@ export interface BattleSite {
   wiki?: WikiRef;
 }
 
-// 攻势：一方的进军方向，点列自出发地至兵锋所及；sea 为渡海、登陆
+// 攻势：一方的进军方向，点列自出发地至兵锋所及；sea 为渡海、登陆。
+// strength 为起点与终点处的兵力（人），给出时箭杆按兵力定宽，仿米纳德流图，中间按路程线性变化
 export interface BattleThrust {
   side: 0 | 1;
   path: LonLat[];
   sea?: boolean;
+  strength?: [number, number];
 }
 
 // 战局阶段：front 为该阶段结束时的战线（可分数段，可省），thrusts 为促成这一局面的攻势

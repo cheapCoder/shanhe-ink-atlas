@@ -6,6 +6,7 @@ import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
 import { openBattleAt } from '@/modules/battle_map/framing';
+import { syncPanelPadding } from '@/modules/map_view/usePanelPadding';
 import type { Mode } from '@/types';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 
@@ -56,6 +57,7 @@ function apply(link: Link) {
     s.openFigure(f.id);
     s.setRouteStep(step);
     s.setYear(f.route[step].year);
+    syncPanelPadding();
     engine?.flyToBounds(f.route.map((w) => w.coord), 4.5, 1600);
   } else if (mode === 'battle' && link.battle) {
     openBattleAt(BATTLE_BY_ID.get(link.battle)!, link.step ?? 0);
@@ -66,6 +68,7 @@ function apply(link: Link) {
     const e = EVENT_BY_ID.get(link.event)!;
     s.openEvent(e.id);
     s.setYear(e.year);
+    syncPanelPadding();
     engine?.flyTo(e.coord, e.zoom ?? 3.2, 2000);
   } else if (link.year !== undefined) s.setYear(link.year);
 }

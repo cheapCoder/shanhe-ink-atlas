@@ -14,6 +14,7 @@ const SAMPLES = 72;
 export interface ThrustGeo {
   side: 0 | 1;
   sea: boolean;
+  strength?: [number, number];
   pts: Pt[];
   cum: number[];
   length: number;
@@ -64,7 +65,7 @@ function phaseGeo(phase: BattlePhase): PhaseGeo {
   const thrusts = (phase.thrusts ?? []).map((t) => {
     const pts = smooth(t.path);
     const cum = cumulative(pts);
-    return { side: t.side, sea: !!t.sea, pts, cum, length: cum[cum.length - 1] };
+    return { side: t.side, sea: !!t.sea, strength: t.strength, pts, cum, length: cum[cum.length - 1] };
   });
   const sites = (phase.sites ?? []).map((s: BattleSite) => project(s.coord));
   let box: Box | null = null;

@@ -66,16 +66,23 @@ function frontInk(ctx: CanvasRenderingContext2D, pts: Pt[], alpha: number) {
   ctx.stroke();
 }
 
-// 攻势箭头：箭杆由细渐粗，箭头张开；渡海、登陆的攻势只淡淡着色、描虚线
-function thrustArrow(ctx: CanvasRenderingContext2D, pts: Pt[], t: ThrustGeo, alpha: number) {
+// 按兵力定宽的箭杆半宽（像素）：每万人约 0.32 像素，42 万人的大军约 15 像素
+const bandHalf = (men: number) => 1.2 + (men / 10000) * 0.32;
+
+// 攻势箭头：箭杆由细渐粗，箭头张开；渡海、登陆的攻势只淡淡着色、描虚线。
+// 给出兵力的攻势按兵力定宽（仿米纳德流图），grow 为这一笔已伸出的比例，用来求箭杆各处对应的兵力
+function thrustArrow(ctx: CanvasRenderingContext2D, pts: Pt[], t: ThrustGeo, alpha: number, grow = 1) {
   const n = pts.length;
   if (n < 2) return;
   const cum = [0];
   for (let i = 1; i < n; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const total = cum[n - 1];
   if (total < 6) return;
-  const head = Math.min(17, total * 0.5);
-  const wing = 9.5;
+  const s = t.strength;
+  const menAt = (f: number) => (s ? s[0] + (s[1] - s[0]) * f * grow : 0);
+  const tipHalf = s ? bandHalf(menAt(1)) : 0;
+  const head = Math.min(17 + tipHalf * 0.6, total * 0.5);
+  const wing = s ? Math.max(9.5, tipHalf * 1.7) : 9.5;
   const [w0, w1] = [1.6, 4.6];
   const shaft = total - head;
   // 箭头根部
@@ -96,7 +103,7 @@ function thrustArrow(ctx: CanvasRenderingContext2D, pts: Pt[], t: ThrustGeo, alp
     const b = body[Math.min(body.length - 1, i + 1)];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     const nrm: Pt = last ? hn : [(b[1] - a[1]) / len, -(b[0] - a[0]) / len];
-    const h = w0 + ((w1 - w0) * bodyCum[i]) / Math.max(1e-9, shaft);
+    const h = s ? bandHalf(menAt(bodyCum[i] / total)) : w0 + ((w1 - w0) * bodyCum[i]) / Math.max(1e-9, shaft);
     left.push([p[0] + nrm[0] * h, p[1] + nrm[1] * h]);
     right.push([p[0] - nrm[0] * h, p[1] - nrm[1] * h]);
   });
@@ -238,8 +245,11 @@ export function makeBattlePainter(battle: Battle): FxPainter {
 
     // 攻势：上一阶段的箭头随推移淡去，这一阶段的箭头随推移伸出
 
-    if (u) for (const t of geo[cur].thrusts) thrustArrow(ctx, screen(t.pts), t, Math.max(0, 1 - u * 3));
-    for (const t of geo[target].thrusts) thrustArrow(ctx, screen(partialThrust(t, u || 1)), t, 1);
+    // 按兵力定宽的进退（仿米纳德流图）不随阶段消失，淡淡留作底影，历次进退连成一幅流图
+    const GHOST = 0.3;
+    for (let j = 0; j < cur; j++) for (const t of geo[j].thrusts) if (t.strength) thrustArrow(ctx, screen(t.pts), t, GHOST);
+    if (u) for (const t of geo[cur].thrusts) thrustArrow(ctx, screen(t.pts), t, Math.max(t.strength ? GHOST : 0, 1 - u * 3));
+    for (const t of geo[target].thrusts) thrustArrow(ctx, screen(partialThrust(t, u || 1)), t, 1, u || 1);
 
     writes.forEach((w) => w());
     ctx.restore();
