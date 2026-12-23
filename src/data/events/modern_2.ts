@@ -411,11 +411,11 @@ export const EVENTS_MODERN_2: HistoryEvent[] = [
     id: 'russo-japanese-war',
     title: { zh: '日俄战争', en: 'Russo-Japanese War' },
     year: 1904, endYear: 1905, date: '1904-02-08',
-    place: { zh: '旅顺（今辽宁大连）', en: 'Lüshun (Port Arthur), Dalian, Liaoning' },
+    place: { zh: '旅顺（今辽宁大连）', en: 'Lüshun, Dalian, Liaoning' },
     coord: [121.242, 38.813], category: 'war', sprite: 'cannon', importance: 2,
     summary: {
       zh: '1904年2月8日夜，日本海军突袭旅顺口的俄国舰队，两国为争夺中国东北和朝鲜半岛开战。陆上主战场在中国领土，清政府却只能宣布“局外中立”，东北百姓饱受战祸。1905年初，双方近55万军队会战奉天；5月，远道而来的俄国舰队在对马海峡覆没。9月的《朴次茅斯和约》无视中国主权，把俄国在辽东的租借地和南满铁路转给日本。',
-      en: 'On the night of 8 February 1904 the Japanese navy attacked the Russian squadron at Lüshun, opening a war between two empires for control of north-east China and Korea. The main land battles were fought on Chinese soil while the Qing government could only declare neutrality, and local people suffered greatly. Nearly 550,000 troops met at Mukden (Shenyang) in early 1905, and in May a Russian fleet was destroyed off Tsushima. Disregarding Chinese sovereignty, the Treaty of Portsmouth passed Russia\'s Liaodong lease and the South Manchuria Railway to Japan.',
+      en: 'On the night of 8 February 1904 the Japanese navy attacked the Russian squadron at Lüshun, opening a war between two empires for control of north-east China and Korea. The main land battles were fought on Chinese soil while the Qing government could only declare neutrality, and local people suffered greatly. Nearly 550,000 troops met at Fengtian (now Shenyang) in early 1905, and in May a Russian fleet was destroyed off Tsushima. Disregarding Chinese sovereignty, the Treaty of Portsmouth passed Russia\'s Liaodong lease and the South Manchuria Railway to Japan.',
     },
     zoom: 4, wiki: { zh: '日俄战争', en: 'Russo-Japanese War' },
   },

@@ -2,14 +2,15 @@
 // 上游底图仍在更新，全量重建（build_borders.mjs）会牵动别处的边界；只想改几处时用这一条，未涉及的切片原样不动。
 // 合成切片取自改动过的年份，或其定义有变，则一并重建
 // 用法：node scripts/patch_borders.mjs <切片目录> <naturalearth 目录>
+//       加 --notes：只改了说明或来源、没有动边界时，把新文字同步进 corrections.json，不碰切片
 import fs from 'node:fs';
 import path from 'node:path';
 import { feature } from 'topojson-client';
 import { fixes, synthetic, yearNames } from './borders_fixes.mjs';
-import { applyFixes, buildSynthetic, cloneFeats, rename, syntheticMeta, syntheticRecord, useEarth, writeSnapshot } from './lib/border_fixer.mjs';
+import { applyFixes, buildSynthetic, cloneFeats, describe, rename, syntheticMeta, syntheticRecord, useEarth, writeSnapshot } from './lib/border_fixer.mjs';
 import { toMulti } from './lib/geo_ops.mjs';
 
-const [dir, earth] = process.argv.slice(2);
+const [dir, earth] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (!dir || !earth) {
   console.error('用法：node scripts/patch_borders.mjs <切片目录> <naturalearth 目录>');
   process.exit(1);
@@ -18,6 +19,27 @@ useEarth(earth);
 const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const index = read('index.json');
 const corrections = read('corrections.json');
+
+// 年份、操作、对象、结果都相同即为同一条修正；同一键下有数条时按先后对应
+if (process.argv.includes('--notes')) {
+  const idOf = (c) => [c.year, c.op, c.target, c.result].join('|');
+  const queue = new Map();
+  for (const f of fixes) {
+    const { target, result } = describe(f);
+    const id = idOf({ year: f.year, op: f.op, target, result });
+    queue.set(id, [...(queue.get(id) ?? []), f]);
+  }
+  let changed = 0;
+  for (const c of corrections) {
+    const f = queue.get(idOf(c))?.shift();
+    if (!f || (f.note === c.note && f.noteEn === c.noteEn && f.source === c.source)) continue;
+    Object.assign(c, { note: f.note, noteEn: f.noteEn, source: f.source });
+    changed++;
+  }
+  fs.writeFileSync(path.join(dir, 'corrections.json'), JSON.stringify(corrections, null, 1));
+  console.log(`同步说明 ${changed} 条`);
+  process.exit(0);
+}
 
 const keyOf = (c) => [c.year, c.op, c.note].join('|');
 const known = new Map();

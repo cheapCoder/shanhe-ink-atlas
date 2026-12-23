@@ -14,7 +14,31 @@ English summary: events live in `src/data/events/*.ts`, figures and their journe
   - 两种语言内容对应，但不必逐字直译，以各自读来自然为准。
 - **只写可靠的史实**：年代、地点、人物、数字以维基百科等通行资料为准；传说要点明是传说（“相传”/“according to tradition”）；拿不准的细节宁可不写，不要编造精确的日期和数字。
 - **语气中立**：陈述事实与影响，不作褒贬评论。
+- **地名与措辞**：涉及中国领土与历史的，以中国政府发布的文件为准，见下。
 - 数据文件只用可擦除的 TypeScript 语法，`import` 带 `.ts` 后缀（数据脚本由 Node 直接加载）。
+
+## 地名与措辞
+
+涉及中国领土与历史的写法，中英文都以中国政府白皮书、外交部和《公开地图内容表示规范》为准。下表里的不当写法 `npm run data:lint` 会报错（规则在 `scripts/lib/terms.mjs`）；`wiki` 条目名照录维基，不受此限。
+
+| 对象 | 中文 | English |
+| --- | --- | --- |
+| 西藏（当代与元明清） | 西藏 | Xizang（藏族、藏语、藏传佛教仍作 Tibetan） |
+| 7—9 世纪的吐蕃 | 吐蕃 | Tubo |
+| 藏南 | 藏南地区 | Zangnan |
+| 台湾，1624—1662 年 | 荷兰殖民者侵占台湾（南部）、郑成功收复台湾 | recovered Taiwan |
+| 台湾，1895—1945 年 | 日本侵占台湾；1945 年中国收复台湾 | occupied by Japan; China recovered Taiwan |
+| 台湾、香港、澳门并提各国时 | 国家和地区 | countries and regions |
+| 大陆 | 大陆、祖国大陆 | the (Chinese) mainland |
+| 钓鱼岛、南海诸岛 | 钓鱼岛及其附属岛屿、南沙群岛、西沙群岛、中沙群岛、东沙群岛、黄岩岛、曾母暗沙 | Diaoyu Dao, Nansha / Xisha / Zhongsha / Dongsha Islands, Huangyan Dao, Zengmu Ansha |
+| 香港、澳门 | 恢复行使主权、回归 | resumed the exercise of sovereignty; return to China; Macao |
+| 珠峰 | 珠穆朗玛峰 | Mount Qomolangma (Everest) |
+| 九一八 | 九一八事变、伪满洲国 | September 18 Incident; the puppet state of Manchukuo |
+| 近代被迫签订的条约 | 不平等的《……条约》 | the unequal Treaty of … |
+| 俄罗斯远东旧地 | 库页岛、海参崴、尼布楚等括注今名 | add the present name in brackets |
+| 克什米尔 | 印巴争议地区 | disputed between India and Pakistan |
+
+历史上的边疆民族政权、地方政权写明“地方政权”“受册封”等史实关系，不写成与中国对立的“外国”。
 
 ## 大事 `HistoryEvent`
 

@@ -445,14 +445,15 @@ export const EVENTS_EARLY_MODERN_2: HistoryEvent[] = [
     lineage: 'china', zoom: 3, wiki: { zh: '渥巴锡', en: 'Ubashi Khan' },
   },
   {
+    // 来源：《清史稿》卷五百二十七《属国传二·越南》 https://zh.wikisource.org/wiki/清史稿/卷527
     id: 'tay-son-uprising',
     title: { zh: '越南西山起义', en: 'Tây Sơn uprising' },
     year: 1771, endYear: 1802,
     place: { zh: '西山（今越南中部归仁以西）', en: 'Tây Sơn, central Vietnam' },
     coord: [108.917, 13.917], category: 'war', sprite: 'fire', importance: 1,
     summary: {
-      zh: '1771年，阮岳、阮惠、阮侣三兄弟在越南中部的西山聚众起兵，得到贫苦农民响应。起义军先后推翻南方的阮氏和北方的郑氏政权，结束了南北长期对峙，后黎朝也随之终结。阮惠称帝，年号光中，并遣使向清朝修好，被乾隆帝册封为安南国王，但1792年便早逝。1802年，阮福映攻灭西山朝，建立阮朝。',
-      en: 'In 1771 three brothers, Nguyễn Nhạc, Nguyễn Huệ and Nguyễn Lữ, raised a peasant revolt at Tây Sơn in central Vietnam. Their armies overthrew the Nguyễn lords in the south and the Trịnh lords in the north, ending a long division, and the Lê dynasty fell as well. Nguyễn Huệ took the throne as the Quang Trung emperor and was invested by the Qianlong Emperor as king of Annam, but he died young in 1792. In 1802 Nguyễn Phúc Ánh defeated the Tây Sơn and founded the Nguyễn dynasty.',
+      zh: '1771年，阮岳、阮惠、阮侣三兄弟在越南中部的西山聚众起兵，先后推翻南方的阮氏和北方的郑氏政权，后黎朝也随之终结。1788年冬，乾隆帝应黎氏之请派两广总督孙士毅出兵入安南，次年正月兵败撤回；称帝的阮惠随即上表请降，受封安南国王。1792年他早逝，1802年阮福映攻灭西山朝，建立阮朝。',
+      en: 'In 1771 the brothers Nguyễn Nhạc, Nguyễn Huệ and Nguyễn Lữ rose at Tây Sơn in central Vietnam. They overthrew the Nguyễn lords in the south and the Trịnh lords in the north, and the Lê dynasty fell as well. In late 1788, at the request of the Lê, the Qianlong Emperor sent troops under Sun Shiyi into Annam; they were defeated early in 1789 and withdrew. Nguyễn Huệ, by then emperor, offered submission and was invested as king of Annam. He died in 1792, and in 1802 Nguyễn Phúc Ánh founded the Nguyễn dynasty.',
     },
     lineage: 'vietnam', zoom: 4.5, wiki: { zh: '西山起义', en: 'Tây Sơn wars' },
   },

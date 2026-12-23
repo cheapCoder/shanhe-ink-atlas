@@ -41,6 +41,9 @@ export function clear(ctx: Ctx2D) {
 const CULTURE_RE = /(hunter|gatherer|tribes|peoples|nomad|culture|farmers|pastoral|forag|chiefdom|cultures|neolithic|aboriginal|amerindian|homo |neanderthal|bantu|khoisan|semites|dravidians|austronesians|papuans|inuit|sámi|saami|samis)/i;
 export const isCulture = (name: string) => CULTURE_RE.test(name);
 
+// 归属未定的争议地区（今仅克什米尔）：只勾地区界，不着色，见《公开地图内容表示规范》第十二条
+export const isContested = (name: string) => name.endsWith('(disputed)');
+
 export function drawBase(ctx: Ctx2D, view: View, base: Basemap) {
   const k = view.k;
   clear(ctx);
@@ -174,7 +177,7 @@ export function drawPolities(ctx: Ctx2D, view: View, base: Basemap, snap: Snapsh
   const box = viewBox(view, 16);
   const visible = snap.polities.filter((p) => intersects(box, p.bbox));
   for (const p of visible) {
-    if (p.bbox[2] - p.bbox[0] < minScreen && p.bbox[3] - p.bbox[1] < minScreen) continue;
+    if (isContested(p.name) || (p.bbox[2] - p.bbox[0] < minScreen && p.bbox[3] - p.bbox[1] < minScreen)) continue;
     ctx.fillStyle = washPattern(ctx, PIGMENTS[p.color] ?? PIGMENTS[0], isCulture(p.name) ? 0.13 : 0.3);
     ctx.fill(p.path);
   }
@@ -182,7 +185,7 @@ export function drawPolities(ctx: Ctx2D, view: View, base: Basemap, snap: Snapsh
 
   if (quality === 'full') {
     const big = visible
-      .filter((p) => (p.bbox[2] - p.bbox[0]) * k >= 14 && !isCulture(p.name))
+      .filter((p) => (p.bbox[2] - p.bbox[0]) * k >= 14 && !isCulture(p.name) && !isContested(p.name))
       .sort((a, b) => b.area - a.area)
       .slice(0, 140);
     for (const p of big) edgeWash(ctx, p.path, deepen(PIGMENTS[p.color] ?? PIGMENTS[0], 0.3), k);

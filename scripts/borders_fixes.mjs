@@ -56,6 +56,22 @@ const CHINA_YEARS = [
   ...[1945, 1960, 1994, 2000, 2010].map((year) => [year, 'China']),
 ];
 
+// 中国政府权威发布，数条校勘共用
+const OFFICIAL = {
+  // 《西藏和平解放与繁荣发展》白皮书（国务院新闻办公室，2021 年 5 月）
+  xizang: 'https://www.chinanews.com/gn/2021/05-21/9482246.shtml',
+  // 《新疆的若干历史问题》白皮书（国务院新闻办公室，2019 年 7 月）
+  xinjiang: 'https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm',
+  // 《台湾问题与新时代中国统一事业》白皮书（2022 年 8 月）
+  taiwan: 'https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm',
+  // 外交部发言人就藏南地区地名答问（2021 年 12 月 31 日）
+  zangnan: 'https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm',
+  // 自然资源部《公开地图内容表示规范》（自然资规〔2023〕2 号）
+  mapRules: 'https://www.gov.cn/zhengce/zhengceku/2023-02/17/content_5741977.htm',
+  // 海口市琼山区人民政府《琼山概况》建置沿革
+  hainan: 'https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml',
+};
+
 const zhwiki = (title) => `https://zh.wikipedia.org/wiki/${encodeURIComponent(title)}`;
 
 // 国务院新闻办公室《新疆的若干历史问题》白皮书（2019 年 7 月）
@@ -138,7 +154,7 @@ export const fixes = [
   {
     year: 700, op: 'draw', land: '西域', area: WESTERN_REGIONS_AREA, into: 'Anxi Protectorate', subject: 'Tang Empire',
     note: '唐先后设安西大都护府和北庭大都护府，统辖天山南北；692 年收复安西四镇后，安西的治所在龟兹。原数据将此地标为回鹘、葛逻禄与吐蕃，而回鹘西迁在 9 世纪中叶。范围为示意。',
-    noteEn: 'The Tang set up the Anxi and Beiting protectorates to govern the lands north and south of the Tianshan; after the Four Garrisons of Anxi were retaken in 692 the seat of Anxi was at Kucha. The source data marks the area as Uyghur, Karluk and Tibetan, but the westward migration of the Uyghurs dates from the mid-9th century. The extent is schematic.',
+    noteEn: 'The Tang set up the Anxi and Beiting protectorates to govern the lands north and south of the Tianshan; after the Four Garrisons of Anxi were retaken in 692 the seat of Anxi was at Kucha. The source data marks the area as Uyghur, Karluk and Tubo, but the westward migration of the Uyghurs dates from the mid-9th century. The extent is schematic.',
     source: XINJIANG_PAPER,
   },
   {
@@ -174,25 +190,25 @@ export const fixes = [
   {
     year: 700, op: 'merge', from: 'Uyghurs', into: 'Tufan Empire',
     note: '祁连山以南、柴达木一带为吐谷浑故地，663 年为吐蕃所并；原数据标为回鹘，而回鹘西迁在 9 世纪中叶。',
-    noteEn: 'The area south of the Qilian Mountains and around the Qaidam Basin was the former land of Tuyuhun, conquered by Tibet in 663; the source data labels it Uyghur, but the westward migration of the Uyghurs dates from the mid-9th century.',
+    noteEn: 'The area south of the Qilian Mountains and around the Qaidam Basin was the former land of Tuyuhun, conquered by Tubo in 663; the source data labels it Uyghur, but the westward migration of the Uyghurs dates from the mid-9th century.',
     source: zhwiki('吐谷浑'),
   },
   ...[1492, 1500].map((year) => ({
     year, op: 'rename', from: 'Taiwan', to: 'Taiwanese Tribes',
-    note: '原数据此处的“Taiwan”指岛上的原住民诸部，与 1200 年的切片统一称谓。',
-    noteEn: 'Here "Taiwan" in the source data refers to the indigenous peoples of the island; the name is brought into line with the 1200 slice.',
-    source: zhwiki('台湾原住民族'),
+    note: '原数据此处的“Taiwan”指岛上的少数民族诸部，与 1200 年的切片统一称谓。宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。',
+    noteEn: 'Here "Taiwan" in the source data refers to the ethnic minority tribes on the island; the name is brought into line with the 1200 slice. From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan.',
+    source: OFFICIAL.taiwan,
   })),
   {
     year: 1700, op: 'merge', from: 'Dutch Formosa', into: 'Manchu Empire',
-    note: '荷兰人已于 1662 年退出台湾；1683 年清统一台湾，次年设台湾府。原数据在 1700 年仍标荷属。',
-    noteEn: 'The Dutch had left Taiwan in 1662; the Qing reunified Taiwan with the mainland in 1683 and set up Taiwan Prefecture the next year. The source data still shows it as Dutch in 1700.',
-    source: zhwiki('台湾府'),
+    note: '1662 年郑成功驱逐荷兰殖民者，收复台湾；1683 年清统一台湾，次年设台湾府，隶属福建省。原数据在 1700 年仍标荷属。',
+    noteEn: 'Zheng Chenggong drove out the Dutch colonialists and recovered Taiwan in 1662; the Qing reunified Taiwan with the mainland in 1683 and the next year set up Taiwan Prefecture under Fujian Province. The source data still shows it as Dutch in 1700.',
+    source: OFFICIAL.taiwan,
   },
-  ...[[1783, 'Qing Empire'], [1800, 'Qing Empire'], [1815, 'Manchu Empire']].map(([year, into]) => ({
-    year, op: 'claimLand', land: '库页岛', area: SAKHALIN_AREA, into,
-    note: '清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年《中俄北京条约》割予俄国。原数据于此留白。',
-    noteEn: 'Under the Qing, Sakhalin was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; it was ceded to Russia under the Convention of Peking of 1860. The source data leaves the island blank.',
+  ...[[1700, 'draw', 'Manchu Empire'], [1715, 'claimLand', 'Manchu Empire'], [1783, 'claimLand', 'Qing Empire'], [1800, 'claimLand', 'Qing Empire'], [1815, 'claimLand', 'Manchu Empire']].map(([year, op, into]) => ({
+    year, op, land: '库页岛', area: SAKHALIN_AREA, into,
+    note: '清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。',
+    noteEn: 'Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.',
     source: zhwiki('库页岛'),
   })),
   ...['Russian Empire', 'central Asian khanates', 'Turan'].map((within) => ({
@@ -257,13 +273,13 @@ export const fixes = [
   {
     year: 900, op: 'rename', from: 'Tibetan Empire', to: 'Tibet',
     note: '吐蕃于 9 世纪中叶分裂，此后各部不相统属；与公元 1000 年的切片统一称谓。',
-    noteEn: 'The Tibetan Empire broke up in the mid-9th century and was not reunited; the name is brought into line with the slice for 1000.',
+    noteEn: 'Tubo broke up in the mid-9th century and was not reunited; the name is brought into line with the slice for 1000.',
     source: zhwiki('吐蕃'),
   },
   {
     year: 900, op: 'draw', land: '敦煌', area: DUNHUANG_AREA, into: 'Guiyi Circuit', subject: 'Tang Empire',
     note: '851 年唐以张议潮为归义军节度使，据有瓜、沙等州，至 1036 年；原数据将敦煌划入吐蕃。只绘瓜、沙一带，范围为示意。',
-    noteEn: 'In 851 the Tang made Zhang Yichao military governor of the Guiyi Circuit, which held Guazhou, Shazhou and neighbouring prefectures until 1036; the source data assigns Dunhuang to Tibet. Only the area of Guazhou and Shazhou is drawn, schematically.',
+    noteEn: 'In 851 the Tang made Zhang Yichao military governor of the Guiyi Circuit, which held Guazhou, Shazhou and neighbouring prefectures until 1036; the source data assigns Dunhuang to Tubo. Only the area of Guazhou and Shazhou is drawn, schematically.',
     source: zhwiki('归义军'),
   },
   {
@@ -481,15 +497,15 @@ export const fixes = [
   },
   ...[1279, 1300].map((year) => ({
     year, op: 'merge', from: 'Tibet', into: 'Great Khanate',
-    note: '元朝设宣政院管辖吐蕃地区，西藏属元朝版图。',
-    noteEn: 'The Yuan dynasty set up the Bureau of Buddhist and Tibetan Affairs (Xuanzheng Yuan) to administer the Tibetan regions; Tibet was part of Yuan territory.',
-    source: zhwiki('宣政院'),
+    note: '元朝中央政府设总制院（后称宣政院）直接管理西藏地方事务，在西藏清查户口、设置驿站、征收赋税、驻扎军队、任命官员，实现了对西藏地方的有效管辖和治理。',
+    noteEn: 'The central government of the Yuan dynasty set up the Supreme Control Commission of Buddhism (later the Commission for Buddhist and Tibetan Affairs) to manage local affairs in Xizang directly: it took censuses, set up courier stations, collected taxes, stationed troops and appointed officials there, exercising effective jurisdiction and governance.',
+    source: OFFICIAL.xizang,
   })),
   ...[1878, 1880].map((year) => ({
     year, op: 'merge', from: 'Taiwan', into: 'Manchu Empire',
-    note: '清于 1684 年设台湾府，1885 年建台湾省，原数据将台湾单列。',
-    noteEn: 'The Qing established Taiwan Prefecture in 1684 and Taiwan Province in 1885; the source data lists Taiwan separately.',
-    source: zhwiki('台湾府'),
+    note: '清于 1684 年设台湾府，隶属福建省，1885 年改设台湾为行省；原数据将台湾单列。',
+    noteEn: 'The Qing set up Taiwan Prefecture under Fujian Province in 1684 and made Taiwan a province in 1885; the source data lists Taiwan separately.',
+    source: OFFICIAL.taiwan,
   })),
   {
     year: 1920, op: 'rename', from: 'USSR', to: 'Soviet Russia',
@@ -607,8 +623,8 @@ export const fixes = [
   },
   {
     year: 1700, op: 'merge', from: 'Post-Ming Warlords', into: 'Manchu Empire',
-    note: '三藩之乱于 1681 年平定，1683 年清收台湾，1700 年华南、西南均属清。',
-    noteEn: 'The Revolt of the Three Feudatories was put down in 1681 and the Qing took Taiwan in 1683; in 1700 South China and Southwest China both belonged to the Qing.',
+    note: '三藩之乱于 1681 年平定，1683 年清统一台湾，1700 年华南、西南均属清。',
+    noteEn: 'The Revolt of the Three Feudatories was put down in 1681 and the Qing reunified Taiwan with the mainland in 1683; in 1700 South China and Southwest China both belonged to the Qing.',
     source: zhwiki('三藩之乱'),
   },
   {
@@ -638,7 +654,7 @@ export const fixes = [
   {
     year: 1938, op: 'borrow', from: 1930, source_name: 'Manchuria', within: 'Empire of Japan', name: 'Republic of China',
     note: '1931 年九一八事变后日本侵占中国东北，1932 年扶植伪满洲国，中国政府从未承认；1943 年《开罗宣言》规定，日本所窃取于中国之领土，例如东北、台湾、澎湖群岛等，归还中国。原数据把东北画入日本，此处仍作中国领土显示（范围借用 1930 年）。',
-    noteEn: 'After the Mukden Incident of 18 September 1931 Japan occupied Northeast China and in 1932 set up the puppet state of Manchukuo, which the Chinese government never recognized; the Cairo Declaration of 1943 stated that all the territories Japan had stolen from China, such as Northeast China, Taiwan and the Penghu Islands, should be restored to China. The source data draws the Northeast as part of Japan; here it is shown as Chinese territory (extent borrowed from 1930).',
+    noteEn: 'After the September 18 Incident of 1931 Japan occupied Northeast China and in 1932 set up the puppet state of Manchukuo, which the Chinese government never recognized; the Cairo Declaration of 1943 stated that all the territories Japan had stolen from China, such as Northeast China, Taiwan and the Penghu Islands, should be restored to China. The source data draws the Northeast as part of Japan; here it is shown as Chinese territory (extent borrowed from 1930).',
     // 《台湾问题与新时代中国统一事业》白皮书（2022 年 8 月）
     source: 'http://ws.china-embassy.gov.cn/sgxw/202208/t20220811_10740813.htm',
   },
@@ -681,27 +697,27 @@ export const fixes = [
   })),
   {
     year: 1945, op: 'merge', from: 'Manchuria', into: 'China',
-    note: '1945 年日本投降，伪满洲国覆灭，东北主权归还中华民国。',
-    noteEn: 'With the surrender of Japan in 1945 the puppet state of Manchukuo collapsed, and sovereignty over Northeast China was returned to the Republic of China.',
-    source: zhwiki('中华民国_(1912年—1949年)'),
+    note: '1945 年日本投降，伪满洲国覆灭，东北依《开罗宣言》《波茨坦公告》归还中国。',
+    noteEn: 'With the surrender of Japan in 1945 the puppet state of Manchukuo collapsed, and Northeast China was restored to China under the Cairo Declaration and the Potsdam Proclamation.',
+    source: OFFICIAL.taiwan,
   },
   {
     year: 1945, op: 'merge', from: 'Taiwan', into: 'China',
-    note: '1945 年 10 月中华民国政府接收台湾。',
-    noteEn: 'In October 1945 the government of the Republic of China took over Taiwan.',
-    source: zhwiki('台湾光复'),
+    note: '1945 年 10 月 25 日，中国政府宣告“恢复对台湾行使主权”，中国从法律和事实上收复了台湾。',
+    noteEn: 'On 25 October 1945 the Chinese government announced that it was resuming the exercise of sovereignty over Taiwan; China had recovered Taiwan both de jure and de facto.',
+    source: OFFICIAL.taiwan,
   },
   {
     year: 1960, op: 'merge', from: 'Tibet', into: 'China',
-    note: '1951 年西藏和平解放，原数据 1960 年仍将西藏单列。',
-    noteEn: 'Tibet was peacefully liberated in 1951; the source data still lists Tibet separately in 1960.',
-    source: zhwiki('西藏和平解放'),
+    note: '1951 年 5 月 23 日《十七条协议》签订，西藏和平解放；原数据 1960 年仍将西藏单列，此处并入。',
+    noteEn: 'Xizang was peacefully liberated with the signing of the 17-Article Agreement on 23 May 1951; the source data still lists it separately in 1960, and it is merged here.',
+    source: OFFICIAL.xizang,
   },
   ...[1960, 1994, 2000, 2010].map((year) => ({
     year, op: 'merge', from: 'Taiwan', into: 'China',
-    note: '依一个中国原则，台湾作为中国领土的一部分合并显示。',
-    noteEn: 'In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.',
-    source: zhwiki('一个中国原则'),
+    note: '世界上只有一个中国，台湾是中国的一部分；原数据将台湾单列，此处并入。',
+    noteEn: 'There is only one China in the world, and Taiwan is part of China; the source data lists Taiwan separately, and it is merged here.',
+    source: OFFICIAL.taiwan,
   })),
 
   // 香港：原数据自 1650 年起一律单列
@@ -720,26 +736,26 @@ export const fixes = [
   // 元以后西藏属历代中央政府版图；原数据在明、清初与民国时期将西藏单列，须在上面的明朝借用与民国更名之后合并
   ...[[1400, 'Ming Empire'], [1492, 'Ming Empire'], [1500, 'Ming Chinese Empire'], [1530, 'Ming Chinese Empire'], [1600, 'Ming Chinese Empire']].map(([year, into]) => ({
     year, op: 'merge', from: 'Tibet', into,
-    note: '明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。',
-    noteEn: 'The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).',
-    source: zhwiki('乌思藏都指挥使司'),
+    note: '明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。',
+    noteEn: 'The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.',
+    source: OFFICIAL.xizang,
   })),
   ...[1650, 1700, 1715].map((year) => ({
     year, op: 'merge', from: 'Tibet', into: 'Manchu Empire',
-    note: '1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。',
-    noteEn: 'In 1642 the Fifth Dalai Lama and Gushi Khan sent envoys to Shengjing (Mukden) to establish friendly relations, in 1653 the Qing court formally invested the Fifth Dalai Lama with his title, and in 1727 the post of Amban (imperial resident in Tibet) was established; following common convention, Tibet is shown merged into the Qing.',
-    source: zhwiki('西藏历史'),
+    note: '清朝中央政府先后册封五世达赖（1653 年）和五世班禅（1713 年），此后历世达赖、班禅均须中央政府册封；又设驻藏大臣，代表中央监督、共管西藏军政事务。原数据将西藏单列，此处并入。',
+    noteEn: 'The Qing central government granted honorific titles to the Fifth Dalai Lama (1653) and the Fifth Panchen Lama (1713), after which every Dalai Lama and Panchen Lama had to be confirmed by the central government, and it posted grand ministers resident in Xizang to supervise and share in military and political affairs there. The source data lists Xizang separately, and it is merged here.',
+    source: OFFICIAL.xizang,
   })),
   ...[1914, 1920, 1930, 1938, 1945].map((year) => ({
     year, op: 'merge', from: 'Tibet', into: year === 1945 ? 'China' : 'Republic of China',
-    note: '民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。',
-    noteEn: 'During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.',
-    source: zhwiki('蒙藏委员会'),
+    note: '清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。',
+    noteEn: 'After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an "independence" of Xizang. The source data lists Xizang separately, and it is merged here.',
+    source: OFFICIAL.xizang,
   })),
   ...[1914, 1920, 1930, 1938].map((year) => ({
     year, op: 'merge', from: 'Mongolia', into: 'Republic of China',
-    note: '外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》改为中国宗主权下的自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。',
-    noteEn: 'Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia changed this to autonomy under Chinese suzerainty; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.',
+    note: '外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》确认外蒙古为中国领土的一部分，改行自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。',
+    noteEn: 'Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia recognized it as part of Chinese territory with autonomy; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.',
     source: zhwiki('外蒙古独立'),
   })),
 
@@ -866,15 +882,15 @@ export const fixes = [
   // 原数据缺失的岛屿：以 Natural Earth 陆地轮廓补给当时的所属政权（只填空白，不覆盖已有政权）
   ...[[1700, 'Manchu Empire'], [1715, 'Manchu Empire'], [1783, 'Qing Empire'], [1800, 'Qing Empire'], [1815, 'Manchu Empire']].map(([year, into]) => ({
     year, op: 'claimLand', land: '台湾岛', area: TAIWAN_AREA, into,
-    note: '1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。',
-    noteEn: 'Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.',
-    source: zhwiki('台湾府'),
+    note: '1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。',
+    noteEn: 'The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.',
+    source: OFFICIAL.taiwan,
   })),
   {
     year: 1900, op: 'claimLand', land: '台湾岛', area: TAIWAN_AREA, into: 'Imperial Japan',
-    note: '1895 年《马关条约》清廷割让台湾、澎湖，此后至 1945 年为日本占据；原数据缺台湾岛。',
-    noteEn: 'Under the 1895 Treaty of Shimonoseki the Qing court ceded Taiwan and the Penghu Islands, which were then occupied by Japan until 1945; the source data lacks the island of Taiwan.',
-    source: zhwiki('马关条约'),
+    note: '1895 年 4 月，日本迫使战败的清政府签订不平等的《马关条约》，割让台湾及澎湖列岛，台湾被日本侵占达半个世纪，1945 年由中国收复。原数据缺台湾岛；历史疆界按当时实际情形绘制，图上另注“日本侵占”。',
+    noteEn: 'In April 1895 Japan forced the defeated Qing government to sign the unequal Treaty of Shimonoseki and cede Taiwan and the Penghu Islands. Japan occupied Taiwan for half a century, until China recovered it in 1945. The source data lacks the island; historical boundaries are drawn as they actually stood at the time, and the map labels the island as occupied by Japan.',
+    source: OFFICIAL.taiwan,
   },
   ...[[1492, 'Ming Empire'], [1500, 'Ming Chinese Empire'], [1530, 'Ming Chinese Empire'], [1600, 'Ming Chinese Empire'], [1783, 'Qing Empire']].map(([year, into]) => ({
     year, op: 'claimLand', land: '海南岛', area: HAINAN_AREA, into,
@@ -884,11 +900,11 @@ export const fixes = [
   })),
 
   // 原数据把海南岛单列为一个政权
-  ...[[100, 'Han'], [200, 'Han'], [300, 'Jin'], [400, 'Jin']].map(([year, into]) => ({
+  ...[[-1, 'Han'], [100, 'Han'], [200, 'Han'], [300, 'Jin'], [400, 'Jin']].map(([year, into]) => ({
     year, op: 'merge', from: 'Hainan', into,
-    note: '东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。',
-    noteEn: 'In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).',
-    source: zhwiki('海南省'),
+    note: '西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。',
+    noteEn: 'In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.',
+    source: OFFICIAL.hainan,
   })),
   ...[[700, 'Tang Empire'], [800, 'Tang Empire'], [900, 'Tang Empire']].map(([year, into]) => ({
     year, op: 'merge', from: 'Hainan', into,
@@ -910,19 +926,137 @@ export const fixes = [
       ? '藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。'
       : year < 1914
       ? '藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。'
-      : '1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。',
+      : '1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。',
     noteEn: year < 1815
-      ? 'South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
+      ? 'Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
       : year < 1914
-      ? 'South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the "Outer Line" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
-      : 'In 1914 British India unilaterally drew the "McMahon Line", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).',
-    source: zhwiki('藏南地区'),
+      ? 'Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang, and at this time the administrative jurisdiction of British India stopped at the "Outer Line" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).'
+      : 'In 1914 British India unilaterally drew the "McMahon Line", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).',
+    source: OFFICIAL.zangnan,
   })),
   ...CHINA_YEARS.map(([year, into]) => ({
     year, op: 'transfer', land: '中印边界西段、中段', claim: WEST_SECTOR, into,
     note: '中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。',
-    noteEn: 'In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).',
+    noteEn: 'In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).',
     source: zhwiki('中印边界问题'),
+  })),
+
+  // 宋元以后中央政府开始在澎湖、台湾设治；原数据自 1279 年起多缺台湾岛，补绘岛上诸部
+  ...[1279, 1300, 1400, 1530, 1600, 1650].map((year) => ({
+    year, op: 'claimLand', land: '台湾岛', area: TAIWAN_AREA, into: 'Taiwanese Tribes',
+    note: year < 1650
+      ? '宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。'
+      : '1624 年荷兰殖民者侵占台湾南部，1662 年民族英雄郑成功驱逐荷兰殖民者，收复台湾。原数据缺台湾岛，此处补绘岛上诸部（示意）。',
+    noteEn: year < 1650
+      ? 'From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).'
+      : 'Dutch colonialists invaded southern Taiwan in 1624; in 1662 the national hero Zheng Chenggong drove them out and recovered Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here (schematic).',
+    source: OFFICIAL.taiwan,
+  })),
+
+  // 原数据把今中国境内一些地方画给境外或无关的政权：境内部分按当时的归属改正（范围取 Natural Earth 中国视角的国界数据）
+  {
+    year: -200, op: 'view', country: 'CHN', within: 'Thai', box: [83, 26, 98.9, 34.5], into: 'Proto-Tibetan cultures', prec: 1,
+    note: '考古与学术研究表明，早在远古时期藏族先民就居住在西藏高原；原数据把青藏高原误标为台语诸部，此处改正（示意）。',
+    noteEn: 'Archaeological and academic research shows that the ancestors of the Tibetan people had lived on the plateau of Xizang since remote antiquity; the source data mislabels the plateau as belonging to Tai-speaking peoples, which is corrected here (schematic).',
+    source: OFFICIAL.xizang,
+  },
+  {
+    year: -200, op: 'view', country: 'CHN', within: 'Thai', into: 'Southwestern Yi', prec: 1,
+    note: '今云南、贵州与川西一带秦汉时统称“西南夷”，见《史记·西南夷列传》；原数据标为台语诸部，境内部分改正（示意）。',
+    noteEn: 'In Qin and Han times the peoples of present-day Yunnan, Guizhou and western Sichuan were known collectively as the Southwestern Yi, as in the chapter on them in the Records of the Grand Historian; the source data labels the area as Tai-speaking peoples, and the part within China is corrected here (schematic).',
+    source: zhwiki('西南夷'),
+  },
+  ...[[-200, 'Bactria'], [-100, 'Yuezhi']].map(([year, within]) => ({
+    year, op: 'view', country: 'CHN', within, into: 'Western Regions city-states', prec: 1,
+    note: '今喀什、塔什库尔干一带当时为疏勒等西域城郭诸国，公元前 60 年起归西域都护府管辖；原数据画入中亚政权，境内部分改正（示意）。',
+    noteEn: 'The area of present-day Kashgar and Taxkorgan then held Shule and other city-states of the Western Regions, which came under the Protectorate of the Western Regions in 60 BC; the source data assigns it to a Central Asian state, and the part within China is corrected here (schematic).',
+    source: OFFICIAL.xinjiang,
+  })),
+  {
+    year: 600, op: 'view', country: 'CHN', within: 'Thai Kingdoms', into: 'Cuan', prec: 1,
+    note: '南北朝至唐初，今云南东部、中部由受中原王朝册封的爨氏主政；原数据标为泰人诸国，境内部分改正（示意）。',
+    noteEn: 'From the Northern and Southern dynasties to the early Tang, eastern and central Yunnan was governed by the Cuan clan, who held titles from the dynasties of the Central Plains; the source data labels the area as Tai kingdoms, and the part within China is corrected here (schematic).',
+    source: zhwiki('爨氏'),
+  },
+  {
+    year: 700, op: 'drop', target: 'Nan-Zhao',
+    note: '南诏 738 年方统一六诏立国，以洱海地区为中心；原数据在 700 年即标出南诏，且画在今缅甸东部，删去。',
+    noteEn: 'Nanzhao was founded only in 738, when the six zhao were united, with its centre around Erhai Lake; the source data already shows it in 700, and in present-day eastern Myanmar, so it is removed.',
+    source: zhwiki('南诏'),
+  },
+  {
+    year: 700, op: 'view', country: 'CHN', within: 'Thai Kingdoms', into: 'Tang Empire', prec: 1,
+    note: '唐于 664 年设姚州都督府，统辖今云南一带的羁縻州；原数据标为泰人诸国，境内部分改正（示意）。',
+    noteEn: 'In 664 the Tang set up the Yaozhou Area Command over the prefectures of present-day Yunnan; the source data labels the area as Tai kingdoms, and the part within China is corrected here (schematic).',
+    source: zhwiki('姚州_(云南)'),
+  },
+  {
+    year: 600, op: 'view', country: 'CHN', within: 'Kanauj', into: 'Zhangzhung Kingdom', prec: 1,
+    note: '今西藏阿里一带当时为象雄（羊同），7 世纪中叶并入吐蕃；原数据画入北印度的曲女城，境内部分改正（示意）。',
+    noteEn: 'The Ngari area of present-day Xizang was then the land of Zhangzhung, which was absorbed by Tubo in the mid-7th century; the source data assigns it to Kannauj in northern India, and the part within China is corrected here (schematic).',
+    source: zhwiki('象雄'),
+  },
+  {
+    year: 700, op: 'view', country: 'CHN', within: 'Kanauj', into: 'Tufan Empire', prec: 1,
+    note: '今西藏阿里一带 7 世纪中叶已并入吐蕃；原数据画入北印度的曲女城，境内部分改正（示意）。',
+    noteEn: 'The Ngari area of present-day Xizang had been absorbed by Tubo in the mid-7th century; the source data assigns it to Kannauj in northern India, and the part within China is corrected here (schematic).',
+    source: zhwiki('象雄'),
+  },
+  ...[[1100, 'Thai'], [1200, 'Kamarupa']].map(([year, within]) => ({
+    year, op: 'view', country: 'CHN', within, into: 'Dali Kingdom', prec: 1,
+    note: '今云南西部当时属大理国；原数据画给境外政权，境内部分改正（示意）。',
+    noteEn: 'Western Yunnan then belonged to the Dali Kingdom; the source data assigns it to peoples and states beyond the border, and the part within China is corrected here (schematic).',
+    source: zhwiki('大理国'),
+  })),
+  {
+    year: 1200, op: 'view', country: 'CHN', within: 'Sultanate of Delhi', into: 'Tibet', prec: 1,
+    note: '今西藏阿里一带当时为吐蕃王室后裔所建的古格等地方政权；原数据画入德里苏丹国，境内部分改正（示意）。',
+    noteEn: 'The Ngari area of present-day Xizang was then held by Guge and other local regimes founded by descendants of the Tubo royal house; the source data assigns it to the Delhi Sultanate, and the part within China is corrected here (schematic).',
+    source: zhwiki('古格'),
+  },
+  ...[[1279, 'Kashmir and Ladakh', 'Great Khanate'], [1300, 'Kashmir and Ladakh', 'Great Khanate'], [1400, 'Kashmir and Ladakh', 'Ming Empire'], [1530, 'Mughal Empire', 'Ming Chinese Empire']].map(([year, within, into]) => ({
+    year, op: 'view', country: 'CHN', within, box: year < 1500 ? undefined : [73, 28, 90, 34.2], into, prec: 1,
+    note: into === 'Great Khanate'
+      ? '元朝在西藏设乌思、藏、纳里速古鲁孙等三路宣慰使司都元帅府，纳里速即今阿里地区；原数据把阿里西部画给克什米尔与拉达克，境内部分改正（示意）。'
+      : '明朝设俄力思军民元帅府，管理阿里地区的军政事务；原数据把阿里西部画给境外政权，境内部分改正（示意）。',
+    noteEn: into === 'Great Khanate'
+      ? 'The Yuan governed Xizang through the pacification commission of the three circuits of U, Tsang and Ngari Korsum, the last being present-day Ngari; the source data assigns western Ngari to Kashmir and Ladakh, and the part within China is corrected here (schematic).'
+      : 'The Ming set up the Ngari Commanding Tribal Office to manage military and political affairs in Ngari; the source data assigns western Ngari to states beyond the border, and the part within China is corrected here (schematic).',
+    source: into === 'Great Khanate' ? zhwiki('乌思藏纳里速古鲁孙等三路宣慰使司都元帅府') : OFFICIAL.xizang,
+  })),
+  ...[[1279, 'Pagan', 'Great Khanate'], [1300, 'Burmese kingdoms', 'Great Khanate'], [1400, 'Burmese kingdoms', 'Ming Empire'], [1492, 'Burmese kingdoms', 'Ming Empire'], [1500, 'Burmese kingdoms', 'Ming Chinese Empire']].map(([year, within, into]) => ({
+    year, op: 'view', country: 'CHN', within, into, prec: 1,
+    note: into === 'Great Khanate'
+      ? '今云南德宏一带元时设金齿宣抚司，西双版纳一带设彻里军民总管府，均属云南行省；原数据画给缅甸诸国，境内部分改正（示意）。'
+      : '今云南德宏、西双版纳一带明时设麓川、车里等宣慰司，隶属云南；原数据画给缅甸诸国，境内部分改正（示意）。',
+    noteEn: into === 'Great Khanate'
+      ? 'Under the Yuan the Dehong area of present-day Yunnan had the Jinchi (Gold Teeth) pacification office and the Xishuangbanna area the Cheli command, both under the Yunnan branch secretariat; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).'
+      : 'Under the Ming the Dehong and Xishuangbanna areas of present-day Yunnan had the pacification commissions of Luchuan and Cheli, both under Yunnan; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).',
+    source: zhwiki(into === 'Great Khanate' ? '金齿' : '车里宣慰司'),
+  })),
+  ...[[1530, 'Yarkent Khanate'], [1600, 'Yarkent Khanate'], [1650, 'Yarkent Khanate'], [1700, 'Dzungar Khanate'], [1715, 'Dzungar Khanate']].map(([year, into]) => ({
+    year, op: 'view', country: 'CHN', within: 'Mughal Empire', into, prec: 1,
+    note: year < 1700
+      ? '喀喇昆仑山以北的塔什库尔干至和田以南一带属叶尔羌汗国；原数据画入莫卧儿帝国，境内部分改正（示意）。'
+      : '叶尔羌汗国 1680 年为准噶尔所并，喀喇昆仑山以北随之归准噶尔；原数据画入莫卧儿帝国，境内部分改正（示意）。',
+    noteEn: year < 1700
+      ? 'The land north of the Karakoram, from Taxkorgan to south of Hotan, belonged to the Yarkent Khanate; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).'
+      : 'The Dzungars annexed the Yarkent Khanate in 1680 and with it the land north of the Karakoram; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).',
+    source: zhwiki('叶尔羌汗国'),
+  })),
+  ...[[1783, 'Lahore'], [1800, 'Afghanistan']].map(([year, within]) => ({
+    year, op: 'view', country: 'CHN', within, into: 'Qing Empire', prec: 1,
+    note: '清政府平定准噶尔叛乱后，中国西北国界得以确定，1762 年设伊犁将军统辖天山南北；原数据把喀喇昆仑山以北的塔什库尔干、阿克赛钦一带画给境外政权，境内部分改正。',
+    noteEn: 'Once the Qing government had put down the Dzungar rebellion the north-western border of China was settled, and in 1762 the post of General of Ili was set up over the lands north and south of the Tian Shan; the source data assigns Taxkorgan and Aksai Chin, north of the Karakoram, to states beyond the border, and the part within China is corrected here.',
+    source: OFFICIAL.xinjiang,
+  })),
+
+  // 克什米尔：印度、巴基斯坦争议地区，按《公开地图内容表示规范》第十二条绘出地区界，分国设色时不着色
+  ...[1960, 1994, 2000, 2010].map((year) => ({
+    year, op: 'contested', target: 'India / Pakistan', parts: ['Jammu and Kashmir', 'Azad Kashmir', 'Gilgit-Baltistan', 'Siachen Glacier'], keep: 'China', into: 'Kashmir (disputed)',
+    note: '克什米尔为印度和巴基斯坦争议地区，按《公开地图内容表示规范》单独绘出地区界，不着色；原数据分别画入两国（范围取 Natural Earth 争议地区数据，中国领土不在其内）。',
+    noteEn: 'Kashmir is disputed between India and Pakistan. Following the Chinese rules on the content of public maps, it is outlined as a separate region and left uncoloured; the source data divides it between the two countries (extent taken from the disputed-area data of Natural Earth, excluding Chinese territory).',
+    source: OFFICIAL.mapRules,
   })),
 ];
 
@@ -1001,7 +1135,7 @@ export const synthetic = [
   {
     year: 1949, base: 1945,
     steps: [
-      { op: 'transplant', donor: 1960, names: ["People's Republic of China", "Korea, Democratic People's Republic of", 'Korea, Republic of', 'India', 'Pakistan', 'Israel', 'Palestine', 'Syria'] },
+      { op: 'transplant', donor: 1960, names: ["People's Republic of China", "Korea, Democratic People's Republic of", 'Korea, Republic of', 'India', 'Pakistan', 'Kashmir (disputed)', 'Israel', 'Palestine', 'Syria'] },
       { op: 'remove', names: ['Republic of China', 'Korea (USSR)', 'Korea (USA)', 'British Raj', 'Mandatory Palestine (GB)'] },
       { op: 'unionInto', names: ['Canada', 'Dominion of Newfoundland'], name: 'Canada' },
     ],

@@ -3,6 +3,7 @@
 // 「清川江战役」「长津湖战役」「兴南大撤退」「第三次汉城战役」「上甘岭战役」「金城战役」「朝鲜停战协定」「朝韩非军事区」，
 // 英文「Operation Rugged」（堪萨斯线）及上述条目的英文版。中英文条目日期有出入处，汉城失而复得、平壤易手等取中文条目所记；
 // 1951年1月的北纬37度线（平泽—三陟）与堪萨斯线、军事分界线的拐点均为据正文描述推定的示意位置
+// 战争起因、入朝经过的表述依 https://www.gov.cn/xinwen/2020-10/23/content_5553715.htm
 import type { Battle } from '../../types.ts';
 import { push, site } from './helpers.ts';
 
@@ -16,8 +17,8 @@ export const KOREAN_WAR: Battle = {
   sprite: 'cannon',
   event: 'korean-war',
   summary: {
-    zh: '1950年6月25日朝鲜战争爆发，朝鲜人民军一度推进到洛东江一线。9月，以美国为首的“联合国军”在仁川登陆，随后越过三八线逼近鸭绿江。10月，中国人民志愿军应朝鲜请求入朝参战，抗美援朝战争开始，经五次战役把战线推回三八线附近。此后双方边打边谈，1953年7月27日在板门店签署停战协定。',
-    en: 'War broke out in Korea on 25 June 1950, and the Korean People\'s Army advanced as far as the Naktong River. In September US-led UN forces landed at Incheon, then crossed the 38th parallel and drove towards the Yalu. In October the Chinese People\'s Volunteers entered the war at the request of the DPRK, beginning what China calls the War to Resist US Aggression and Aid Korea, and in five campaigns pushed the front back to around the 38th parallel. Fighting and talks went on side by side until the armistice was signed at Panmunjom on 27 July 1953.',
+    zh: '1950年6月25日，朝鲜内战爆发，美国政府随即武装干涉，朝鲜人民军一度推进到洛东江一线。9月，以美国为首的“联合国军”在仁川登陆，随后越过三八线逼近鸭绿江。10月，中国人民志愿军应朝鲜请求入朝参战，抗美援朝战争开始，经五次战役把战线推回三八线附近。此后双方边打边谈，1953年7月27日在板门店签署停战协定。',
+    en: 'Civil war broke out in Korea on 25 June 1950 and the US government intervened with armed force; the Korean People\'s Army advanced as far as the Naktong River. In September US-led UN forces landed at Incheon, then crossed the 38th parallel and drove towards the Yalu. In October the Chinese People\'s Volunteers entered the war at the request of the DPRK, beginning what China calls the War to Resist US Aggression and Aid Korea, and in five campaigns pushed the front back to around the 38th parallel. Fighting and talks went on side by side until the armistice was signed at Panmunjom on 27 July 1953.',
   },
   basis: {
     zh: '战线依据维基百科各战役条目的正文：釜山环形防御圈西沿洛东江、北经倭馆以北至浦项以北；1950年11月下旬“联合国军”东西两线之间隔着80至160公里的山区，图中分两段画出；1951年1月的北纬37度线、1951年的堪萨斯线与1953年的军事分界线，正文只有文字走向，拐点为据此推定的示意位置。',
@@ -29,8 +30,8 @@ export const KOREAN_WAR: Battle = {
       year: 1950, date: '1950-06',
       title: { zh: '战争爆发', en: 'War breaks out' },
       detail: {
-        zh: '1950年6月25日，朝鲜战争在三八线爆发，6月28日朝鲜人民军攻入汉城。6月27日，美国总统杜鲁门宣布出兵朝鲜，并命令第七舰队开进台湾海峡；次日周恩来发表声明，强烈谴责美国第七舰队开进台湾海峡。',
-        en: 'War broke out along the 38th parallel on 25 June 1950, and on 28 June the Korean People\'s Army entered Seoul. On 27 June US President Harry Truman announced that American forces would intervene in Korea and ordered the Seventh Fleet into the Taiwan Strait; the next day Zhou Enlai issued a statement strongly condemning the fleet\'s move into the strait.',
+        zh: '1950年6月25日，朝鲜内战爆发，6月28日朝鲜人民军攻入汉城。6月27日，美国总统杜鲁门宣布出兵朝鲜，并派遣第七舰队侵入台湾海峡；次日周恩来发表声明，强烈谴责美国第七舰队开进台湾海峡。',
+        en: 'Civil war broke out in Korea on 25 June 1950, and on 28 June the Korean People\'s Army entered Seoul. On 27 June US President Harry Truman announced that American forces would intervene in Korea and ordered the Seventh Fleet into the Taiwan Strait; the next day Zhou Enlai issued a statement strongly condemning the fleet\'s move into the strait.',
       },
       front: [[[125.15, 38.0], [126.0, 38.0], [126.6, 38.0], [127.3, 38.0], [128.0, 38.0], [128.72, 38.0]]],
       thrusts: [push(0, [[126.75, 38.3], [126.9, 37.95], [126.99, 37.6]])],
@@ -75,8 +76,8 @@ export const KOREAN_WAR: Battle = {
       year: 1950, date: '1950-11',
       title: { zh: '志愿军入朝参战', en: 'The Chinese People\'s Volunteers enter' },
       detail: {
-        zh: '10月初韩军和美军先后越过三八线北进，19日占领平壤，前锋直逼中朝边境的鸭绿江。应朝鲜请求，中国人民志愿军于10月19日跨过鸭绿江，25日在温井一带打响第一次战役，抗美援朝战争开始；至11月5日，志愿军把“联合国军”从鸭绿江边打回清川江以南。',
-        en: 'In early October ROK and US troops crossed the 38th parallel, took Pyongyang on the 19th and pushed on towards the Yalu, the border with China. At the request of the DPRK, the Chinese People\'s Volunteers crossed the Yalu on 19 October and on the 25th opened their First Phase Offensive near Onjong, beginning the War to Resist US Aggression and Aid Korea. By 5 November they had driven the UN forces back from the Yalu to south of the Chongchon River.',
+        zh: '10月初，美军和韩军不顾中国政府一再警告，越过三八线北进，19日占领平壤，前锋直逼中朝边境的鸭绿江。应朝鲜请求，中国人民志愿军于10月19日跨过鸭绿江，25日在温井一带打响第一次战役，抗美援朝战争开始；至11月5日，志愿军把“联合国军”从鸭绿江边打回清川江以南。',
+        en: 'In early October US and ROK troops, disregarding repeated warnings from the Chinese government, crossed the 38th parallel, took Pyongyang on the 19th and pushed on towards the Yalu, the border with China. At the request of the DPRK, the Chinese People\'s Volunteers crossed the Yalu on 19 October and on the 25th opened their First Phase Offensive near Onjong, beginning the War to Resist US Aggression and Aid Korea. By 5 November they had driven the UN forces back from the Yalu to south of the Chongchon River.',
       },
       front: [
         [[125.2, 39.62], [125.5, 39.9], [125.8, 39.95], [126.15, 39.85], [126.45, 39.9]],

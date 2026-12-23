@@ -214,7 +214,8 @@ export const en: Record<LocaleKey, string> = {
   map_precision: 'Border precision',
   map_precision_1: 'approximate',
   map_precision_2: 'moderately precise',
-  map_precision_3: 'per international law',
+  map_precision_3: 'modern boundary (schematic)',
+  map_contested: 'disputed between India and Pakistan',
   map_fixed: 'corrected',
   map_unnamed: '',
   map_unit: 'million km²',
@@ -228,7 +229,7 @@ export const en: Record<LocaleKey, string> = {
   data_images: 'Images',
   data_corrections: 'Corrections',
   data_disclaimer:
-    'Historical borders are indicative reconstructions and are not a basis for any boundary claim. Tibet from the Yuan dynasty onward and Taiwan from the Qing dynasty onward are shown within the territory of successive Chinese central governments; Outer Mongolia in the Republican period is shown according to its legal status before its independence was recognised in 1946. South Tibet and the disputed areas along the western and middle sectors of the China-India boundary are included in China in line with the position of the Chinese government, and snapshots after 1949 draw the dashed line and the islands of the South China Sea. Border lines come from open data and may still differ from China\'s standard maps. This is a schematic map, not a standard map.',
+    'Historical borders are indicative reconstructions and are not a basis for any boundary claim. Borders, place names and wording that concern China follow the white papers of the Chinese government and the official rules on the content of public maps. Xizang from the Yuan dynasty onward and Taiwan from the Qing dynasty onward are shown within the territory of successive Chinese central governments; Taiwan was occupied by Japan from 1895 to 1945, which the map draws as it then stood and labels. Outer Mongolia in the Republican period is shown according to its legal status before its independence was recognised in 1946. Zangnan and the disputed areas along the western and middle sectors of the China-India boundary are part of China. Snapshots from 1949 on draw the dashed line, the islands of the South China Sea and Diaoyu Dao, and show Kashmir, disputed between India and Pakistan, separately and uncoloured. Border lines come from open data and may still differ from China\'s standard maps. This is a schematic map that has not been through official map review, not a standard map.',
   data_repo: 'Open source on GitHub: corrections and additions welcome',
   data_close: 'Close',
   data_method: 'Note',
@@ -244,6 +245,8 @@ export const en: Record<LocaleKey, string> = {
   data_op_transfer: 'Transfer',
   data_op_draw: 'Reshape',
   data_op_view: 'Separate',
+  data_op_contested: 'Disputed',
+  data_op_drop: 'Remove',
   data_op_synthetic: 'Redraw',
   data_wiki: 'Wikipedia',
 

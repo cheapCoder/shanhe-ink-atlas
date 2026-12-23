@@ -78,15 +78,27 @@ const SEA_LABELS = [
   { n: '中沙群岛', at: [114.4, 15.75], k: 3 },
   { n: '南沙群岛', at: [114.0, 9.6], k: 3 },
   { n: '黄岩岛', at: [117.75, 14.75], k: 5 },
-  { n: '钓鱼岛', at: [123.5, 25.35], k: 5 },
+  { n: '曾母暗沙', at: [112.28, 4.45], k: 3 },
+  { n: '钓鱼岛', at: [123.4, 25.35], k: 5 },
+  { n: '赤尾屿', at: [124.6, 25.5], k: 7 },
+  // 历史疆界按当时实际情形绘制，日本侵占台湾期间在岛上注明
+  { n: '台湾（日本侵占）', at: [121.0, 21.35], k: 1.6, from: 1895, to: 1944 },
 ];
+// 台湾岛以东的一段（东海有关线段），Natural Earth 数据中缺；按《公开地图内容表示规范》第五条补绘，位置参照标准地图（示意）
+const EAST_OF_TAIWAN = [[122.51, 23.46], [122.79, 24.58]];
+// 曾母暗沙：北纬 3°58′、东经 112°17′
+const ZENGMU = [112.28, 3.97];
 const round = ([x, y]) => [+x.toFixed(3), +y.toFixed(3)];
 const chinaSea = {
-  dashes: read('ne_10m_admin_0_boundary_lines_maritime_indicator_chn').features
-    .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates))
-    .map((line) => line.map(round)),
+  dashes: [
+    ...read('ne_10m_admin_0_boundary_lines_maritime_indicator_chn').features
+      .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates))
+      .map((line) => line.map(round)),
+    EAST_OF_TAIWAN,
+  ],
   islands: [
     PRATAS,
+    ZENGMU,
     ...read('ne_10m_admin_0_disputed_areas').features
       .filter((f) => SEA_ISLANDS.has(f.properties.NAME))
       .flatMap((f) => toMulti(f.geometry).map((poly) => round(geoCentroid({ type: 'Polygon', coordinates: poly })))),

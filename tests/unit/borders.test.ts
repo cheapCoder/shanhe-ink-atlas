@@ -47,15 +47,35 @@ describe('近现代切片', () => {
       [-100, '福州', [119.3, 26.05], 'Han Empire'],
       [-100, '敦煌', [94.66, 40.14], 'Han Empire'],
       [-1, '库车', [82.96, 41.7], 'Protectorate of the Western Regions'],
+      [-1, '海口', [110.33, 19.9], 'Han'],
+      [1530, '噶尔', [80.1, 32.5], 'Ming Chinese Empire'],
+      [1600, '台南', [120.3, 23.1], 'Taiwanese Tribes'],
+      [1783, '塔什库尔干', [75.23, 37.77], 'Qing Empire'],
       [700, '库车', [82.96, 41.7], 'Anxi Protectorate'],
       [700, '敦煌', [94.66, 40.14], 'Tang Empire'],
       [1700, '台南', [120.3, 23.1], 'Manchu Empire'],
+      [1700, '库页岛', [142.7, 50], 'Manchu Empire'],
+      [1715, '库页岛', [142.7, 50], 'Manchu Empire'],
       [1800, '库页岛', [142.7, 50], 'Qing Empire'],
       [1815, '海参崴', [131.9, 43.2], 'Manchu Empire'],
       [1815, '伯力', [135.1, 48.5], 'Manchu Empire'],
       [1815, '香港', [114.17, 22.4], 'Manchu Empire'],
       [1880, '海参崴', [131.9, 43.2], 'Russian Empire'],
     ] as [number, string, [number, number], string][]) expect(holder(year, at), `${year} ${name}`).toBe(whose);
+  });
+
+  it('台湾东侧断续线、曾母暗沙与日本侵占时期的注记', () => {
+    const sea = JSON.parse(fs.readFileSync('public/data/base/china_sea.json', 'utf8')) as { dashes: [number, number][][]; islands: [number, number][]; labels: { n: string; from?: number; to?: number }[] };
+    expect(sea.dashes).toHaveLength(10);
+    expect(sea.dashes.some((d) => d.every(([x, y]) => x > 122 && x < 123.5 && y > 23 && y < 25))).toBe(true);
+    expect(sea.islands.some(([x, y]) => Math.abs(x - 112.28) < 0.05 && Math.abs(y - 3.97) < 0.05)).toBe(true);
+    for (const n of ['东沙群岛', '西沙群岛', '中沙群岛', '南沙群岛', '黄岩岛', '曾母暗沙', '钓鱼岛', '赤尾屿']) expect(sea.labels.some((l) => l.n === n), n).toBe(true);
+    expect(sea.labels.find((l) => l.n.startsWith('台湾'))).toMatchObject({ n: '台湾（日本侵占）', from: 1895, to: 1944 });
+  });
+
+  it('克什米尔自 1949 年起作为争议地区单列', () => {
+    for (const year of [1949, 1960, 1994, 2000, 2010])
+      for (const at of [[74.8, 34.1], [74.3, 35.9], [73.47, 34.37], [77.58, 34.16]] as [number, number][]) expect(holder(year, at), `${year} ${at}`).toBe('Kashmir (disputed)');
   });
 
   it('唐以后海南岛始终在中国历代版图之内', () => {

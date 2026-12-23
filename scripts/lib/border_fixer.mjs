@@ -54,9 +54,9 @@ function landIn(ring) {
 
 // 中国主张的争议地区（Natural Earth 争议地区中由 admin 管辖、中国视角不承认的部分）
 let disputed = null;
+const disputedFeatures = () => (disputed ??= readEarth('ne_10m_admin_0_disputed_areas').features);
 function disputedArea({ admin, box }) {
-  disputed ??= readEarth('ne_10m_admin_0_disputed_areas').features;
-  return disputed
+  return disputedFeatures()
     .filter((f) => f.properties.ADMIN === admin && f.properties.FCLASS_CN === 'Unrecognized')
     .flatMap((f) => toMulti(f.geometry))
     .filter((poly) => boxesOverlap(bbox([poly]), box));
@@ -87,6 +87,12 @@ function blankPart(feats, geom, except) {
   return others.length ? difference(geom, ...others) : geom;
 }
 
+// 校勘记里“对象 / 结果”两栏的写法
+export const describe = (fix) => ({
+  target: fix.from || fix.target || fix.source_name || fix.land || fix.within,
+  result: fix.to || fix.into || [fix.a, fix.b].filter(Boolean).join(' / ') || fix.name,
+});
+
 export const warn = (msg) => console.warn('  ⚠', msg);
 
 // 对某一年的切片依次执行修正，返回实际生效的条目（写入 corrections.json）。
@@ -96,6 +102,7 @@ export async function applyFixes(year, feats, fixes, { raw, corrected }) {
   for (const fix of fixes.filter((x) => x.year === year)) {
     let ok = true;
     if (fix.op === 'rename') ok = rename(feats, fix.from, fix.to);
+    if (fix.op === 'drop') ok = feats.delete(fix.target);
     if (fix.op === 'merge') {
       const from = feats.get(fix.from);
       if (!from) ok = false;
@@ -132,13 +139,34 @@ export async function applyFixes(year, feats, fixes, { raw, corrected }) {
     if (fix.op === 'view') {
       const within = feats.get(fix.within);
       const country = toMulti(loadView().find((f) => f.properties.ADM0_A3 === fix.country).geometry);
-      const piece = within ? intersection(within.geom, country).filter((poly) => areaKm2([poly]) >= VIEW_MIN_KM2) : [];
+      const area = fix.box ? intersection(country, boxMask(fix.box)) : country;
+      const piece = within ? intersection(within.geom, area).filter((poly) => areaKm2([poly]) >= VIEW_MIN_KM2) : [];
       if (isEmpty(piece)) ok = false;
       else {
         within.geom = difference(within.geom, piece);
         within.fixed = true;
-        put(feats, fix.into, piece, { prec: 3 });
+        if (isEmpty(within.geom)) feats.delete(fix.within);
+        put(feats, fix.into, piece, { prec: fix.prec ?? 3 });
       }
+    }
+    // 两国争议、归属未定的地区（Natural Earth 争议地区数据中的 parts）从实际控制各方划出单列；keep 的领土不动
+    if (fix.op === 'contested') {
+      const parts = new Set(fix.parts);
+      const keep = feats.get(fix.keep);
+      const all = union(...disputedFeatures().filter((f) => parts.has(f.properties.BRK_NAME)).map((f) => toMulti(f.geometry)));
+      const area = keep ? difference(all, keep.geom) : all;
+      const box = bbox(area);
+      const holders = [...feats.values()].filter((f) => f !== keep && boxesOverlap(bbox(f.geom), box) && !isEmpty(intersection(f.geom, area)));
+      for (const f of holders) {
+        f.geom = difference(f.geom, area);
+        f.fixed = true;
+        // 两套数据边界不重合，与本体分离的碎块随该地区一并划出
+        const bits = f.geom.filter((p) => boxesOverlap(bbox([p]), box) && areaKm2([p]) < REMNANT_KM2);
+        f.geom = f.geom.filter((p) => !bits.includes(p));
+        for (const p of bits) area.push(p);
+      }
+      if (!holders.length) ok = false;
+      else put(feats, fix.into, union(area), { prec: 1 });
     }
     if (fix.op === 'claimLand') {
       const piece = blankPart(feats, landIn(fix.area), fix.into);
@@ -187,9 +215,9 @@ export async function applyFixes(year, feats, fixes, { raw, corrected }) {
       if (pieces.length === 0) ok = false;
       else put(feats, fix.into, union(...pieces), { prec: 1 });
     }
-    const target = fix.from || fix.target || fix.source_name || fix.land;
+    const { target, result } = describe(fix);
     if (!ok) warn(`${year} ${fix.op} 未命中：${target}`);
-    else applied.push({ year, op: fix.op, target, result: fix.to || fix.into || [fix.a, fix.b].filter(Boolean).join(' / ') || fix.name, note: fix.note, noteEn: fix.noteEn, source: fix.source });
+    else applied.push({ year, op: fix.op, target, result, note: fix.note, noteEn: fix.noteEn, source: fix.source });
   }
   return applied;
 }

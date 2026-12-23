@@ -36,6 +36,33 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E8%B6%8A%E5%9B%BD"
  },
  {
+  "year": -200,
+  "op": "view",
+  "target": "Thai",
+  "result": "Proto-Tibetan cultures",
+  "note": "考古与学术研究表明，早在远古时期藏族先民就居住在西藏高原；原数据把青藏高原误标为台语诸部，此处改正（示意）。",
+  "noteEn": "Archaeological and academic research shows that the ancestors of the Tibetan people had lived on the plateau of Xizang since remote antiquity; the source data mislabels the plateau as belonging to Tai-speaking peoples, which is corrected here (schematic).",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
+ },
+ {
+  "year": -200,
+  "op": "view",
+  "target": "Thai",
+  "result": "Southwestern Yi",
+  "note": "今云南、贵州与川西一带秦汉时统称“西南夷”，见《史记·西南夷列传》；原数据标为台语诸部，境内部分改正（示意）。",
+  "noteEn": "In Qin and Han times the peoples of present-day Yunnan, Guizhou and western Sichuan were known collectively as the Southwestern Yi, as in the chapter on them in the Records of the Grand Historian; the source data labels the area as Tai-speaking peoples, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%8D%97%E5%A4%B7"
+ },
+ {
+  "year": -200,
+  "op": "view",
+  "target": "Bactria",
+  "result": "Western Regions city-states",
+  "note": "今喀什、塔什库尔干一带当时为疏勒等西域城郭诸国，公元前 60 年起归西域都护府管辖；原数据画入中亚政权，境内部分改正（示意）。",
+  "noteEn": "The area of present-day Kashgar and Taxkorgan then held Shule and other city-states of the Western Regions, which came under the Protectorate of the Western Regions in 60 BC; the source data assigns it to a Central Asian state, and the part within China is corrected here (schematic).",
+  "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
+ },
+ {
   "year": -100,
   "op": "merge",
   "target": "Nan-Yue",
@@ -117,6 +144,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
  },
  {
+  "year": -100,
+  "op": "view",
+  "target": "Yuezhi",
+  "result": "Western Regions city-states",
+  "note": "今喀什、塔什库尔干一带当时为疏勒等西域城郭诸国，公元前 60 年起归西域都护府管辖；原数据画入中亚政权，境内部分改正（示意）。",
+  "noteEn": "The area of present-day Kashgar and Taxkorgan then held Shule and other city-states of the Western Regions, which came under the Protectorate of the Western Regions in 60 BC; the source data assigns it to a Central Asian state, and the part within China is corrected here (schematic).",
+  "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
+ },
+ {
   "year": -1,
   "op": "borrow",
   "target": 100,
@@ -153,6 +189,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%BC%A5%E7%94%9F%E6%97%B6%E4%BB%A3"
  },
  {
+  "year": -1,
+  "op": "merge",
+  "target": "Hainan",
+  "result": "Han",
+  "note": "西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。",
+  "noteEn": "In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.",
+  "source": "https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml"
+ },
+ {
   "year": 100,
   "op": "claimLand",
   "target": "敦煌",
@@ -175,9 +220,9 @@
   "op": "merge",
   "target": "Hainan",
   "result": "Han",
-  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
-  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
-  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
+  "note": "西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。",
+  "noteEn": "In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.",
+  "source": "https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml"
  },
  {
   "year": 200,
@@ -202,9 +247,9 @@
   "op": "merge",
   "target": "Hainan",
   "result": "Han",
-  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
-  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
-  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
+  "note": "西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。",
+  "noteEn": "In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.",
+  "source": "https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml"
  },
  {
   "year": 300,
@@ -238,9 +283,9 @@
   "op": "merge",
   "target": "Hainan",
   "result": "Jin",
-  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
-  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
-  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
+  "note": "西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。",
+  "noteEn": "In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.",
+  "source": "https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml"
  },
  {
   "year": 400,
@@ -283,9 +328,9 @@
   "op": "merge",
   "target": "Hainan",
   "result": "Jin",
-  "note": "东汉建武十九年（43 年）马援抚定珠崖，设珠崖县；西晋太康元年（280 年）省珠崖郡，并入合浦郡。原数据将海南岛单列，此处并入（其间中央尚未在岛上直接设治，示意）。",
-  "noteEn": "In 43 the Eastern Han general Ma Yuan pacified Zhuya and a county of that name was set up; in 280 the Western Jin merged Zhuya Commandery into Hepu Commandery. The source data shows Hainan Island on its own; it is merged here (schematic, as the central government did not yet administer the island directly).",
-  "source": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8D%97%E7%9C%81"
+  "note": "西汉元封元年（前 110 年）在海南岛设珠崖等郡，初元三年（前 46 年）罢郡后属合浦郡朱庐县，东汉建武十九年（43 年）改珠崖县，历三国至晋仍属合浦、珠崖等郡。原数据将海南岛单列，此处并入。",
+  "noteEn": "In 110 BC the Western Han set up Zhuya and other commanderies on Hainan Island; when they were abolished in 46 BC the island came under Zhulu County of Hepu Commandery, renamed Zhuya County in 43 under the Eastern Han, and through the Three Kingdoms and the Jin it remained under commanderies such as Hepu and Zhuya. The source data shows the island on its own, and it is merged here.",
+  "source": "https://qsqzf.haikou.gov.cn/hksqsqzf/qsgk/202509/303e9f50599348009ce96d136c590b43.shtml"
  },
  {
   "year": 500,
@@ -315,6 +360,24 @@
   "source": "https://zh.wikipedia.org/wiki/%E6%95%A6%E7%85%8C%E9%83%A1"
  },
  {
+  "year": 600,
+  "op": "view",
+  "target": "Thai Kingdoms",
+  "result": "Cuan",
+  "note": "南北朝至唐初，今云南东部、中部由受中原王朝册封的爨氏主政；原数据标为泰人诸国，境内部分改正（示意）。",
+  "noteEn": "From the Northern and Southern dynasties to the early Tang, eastern and central Yunnan was governed by the Cuan clan, who held titles from the dynasties of the Central Plains; the source data labels the area as Tai kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E7%88%A8%E6%B0%8F"
+ },
+ {
+  "year": 600,
+  "op": "view",
+  "target": "Kanauj",
+  "result": "Zhangzhung Kingdom",
+  "note": "今西藏阿里一带当时为象雄（羊同），7 世纪中叶并入吐蕃；原数据画入北印度的曲女城，境内部分改正（示意）。",
+  "noteEn": "The Ngari area of present-day Xizang was then the land of Zhangzhung, which was absorbed by Tubo in the mid-7th century; the source data assigns it to Kannauj in northern India, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%B1%A1%E9%9B%84"
+ },
+ {
   "year": 700,
   "op": "rename",
   "target": "Sui Empire",
@@ -329,7 +392,7 @@
   "target": "西域",
   "result": "Anxi Protectorate",
   "note": "唐先后设安西大都护府和北庭大都护府，统辖天山南北；692 年收复安西四镇后，安西的治所在龟兹。原数据将此地标为回鹘、葛逻禄与吐蕃，而回鹘西迁在 9 世纪中叶。范围为示意。",
-  "noteEn": "The Tang set up the Anxi and Beiting protectorates to govern the lands north and south of the Tianshan; after the Four Garrisons of Anxi were retaken in 692 the seat of Anxi was at Kucha. The source data marks the area as Uyghur, Karluk and Tibetan, but the westward migration of the Uyghurs dates from the mid-9th century. The extent is schematic.",
+  "noteEn": "The Tang set up the Anxi and Beiting protectorates to govern the lands north and south of the Tianshan; after the Four Garrisons of Anxi were retaken in 692 the seat of Anxi was at Kucha. The source data marks the area as Uyghur, Karluk and Tubo, but the westward migration of the Uyghurs dates from the mid-9th century. The extent is schematic.",
   "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
  },
  {
@@ -374,7 +437,7 @@
   "target": "Uyghurs",
   "result": "Tufan Empire",
   "note": "祁连山以南、柴达木一带为吐谷浑故地，663 年为吐蕃所并；原数据标为回鹘，而回鹘西迁在 9 世纪中叶。",
-  "noteEn": "The area south of the Qilian Mountains and around the Qaidam Basin was the former land of Tuyuhun, conquered by Tibet in 663; the source data labels it Uyghur, but the westward migration of the Uyghurs dates from the mid-9th century.",
+  "noteEn": "The area south of the Qilian Mountains and around the Qaidam Basin was the former land of Tuyuhun, conquered by Tubo in 663; the source data labels it Uyghur, but the westward migration of the Uyghurs dates from the mid-9th century.",
   "source": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%B0%B7%E6%B5%91"
  },
  {
@@ -441,6 +504,32 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
+  "year": 700,
+  "op": "drop",
+  "target": "Nan-Zhao",
+  "note": "南诏 738 年方统一六诏立国，以洱海地区为中心；原数据在 700 年即标出南诏，且画在今缅甸东部，删去。",
+  "noteEn": "Nanzhao was founded only in 738, when the six zhao were united, with its centre around Erhai Lake; the source data already shows it in 700, and in present-day eastern Myanmar, so it is removed.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E8%AF%8F"
+ },
+ {
+  "year": 700,
+  "op": "view",
+  "target": "Thai Kingdoms",
+  "result": "Tang Empire",
+  "note": "唐于 664 年设姚州都督府，统辖今云南一带的羁縻州；原数据标为泰人诸国，境内部分改正（示意）。",
+  "noteEn": "In 664 the Tang set up the Yaozhou Area Command over the prefectures of present-day Yunnan; the source data labels the area as Tai kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A7%9A%E5%B7%9E_(%E4%BA%91%E5%8D%97)"
+ },
+ {
+  "year": 700,
+  "op": "view",
+  "target": "Kanauj",
+  "result": "Tufan Empire",
+  "note": "今西藏阿里一带 7 世纪中叶已并入吐蕃；原数据画入北印度的曲女城，境内部分改正（示意）。",
+  "noteEn": "The Ngari area of present-day Xizang had been absorbed by Tubo in the mid-7th century; the source data assigns it to Kannauj in northern India, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%B1%A1%E9%9B%84"
+ },
+ {
   "year": 800,
   "op": "merge",
   "target": "Hainan",
@@ -464,7 +553,7 @@
   "target": "Tibetan Empire",
   "result": "Tibet",
   "note": "吐蕃于 9 世纪中叶分裂，此后各部不相统属；与公元 1000 年的切片统一称谓。",
-  "noteEn": "The Tibetan Empire broke up in the mid-9th century and was not reunited; the name is brought into line with the slice for 1000.",
+  "noteEn": "Tubo broke up in the mid-9th century and was not reunited; the name is brought into line with the slice for 1000.",
   "source": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%95%83"
  },
  {
@@ -473,7 +562,7 @@
   "target": "敦煌",
   "result": "Guiyi Circuit",
   "note": "851 年唐以张议潮为归义军节度使，据有瓜、沙等州，至 1036 年；原数据将敦煌划入吐蕃。只绘瓜、沙一带，范围为示意。",
-  "noteEn": "In 851 the Tang made Zhang Yichao military governor of the Guiyi Circuit, which held Guazhou, Shazhou and neighbouring prefectures until 1036; the source data assigns Dunhuang to Tibet. Only the area of Guazhou and Shazhou is drawn, schematically.",
+  "noteEn": "In 851 the Tang made Zhang Yichao military governor of the Guiyi Circuit, which held Guazhou, Shazhou and neighbouring prefectures until 1036; the source data assigns Dunhuang to Tubo. Only the area of Guazhou and Shazhou is drawn, schematically.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BD%92%E4%B9%89%E5%86%9B"
  },
  {
@@ -538,6 +627,15 @@
   "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
   "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
+  "year": 1100,
+  "op": "view",
+  "target": "Thai",
+  "result": "Dali Kingdom",
+  "note": "今云南西部当时属大理国；原数据画给境外政权，境内部分改正（示意）。",
+  "noteEn": "Western Yunnan then belonged to the Dali Kingdom; the source data assigns it to peoples and states beyond the border, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%90%86%E5%9B%BD"
  },
  {
   "year": 1200,
@@ -648,13 +746,31 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
+  "year": 1200,
+  "op": "view",
+  "target": "Kamarupa",
+  "result": "Dali Kingdom",
+  "note": "今云南西部当时属大理国；原数据画给境外政权，境内部分改正（示意）。",
+  "noteEn": "Western Yunnan then belonged to the Dali Kingdom; the source data assigns it to peoples and states beyond the border, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%90%86%E5%9B%BD"
+ },
+ {
+  "year": 1200,
+  "op": "view",
+  "target": "Sultanate of Delhi",
+  "result": "Tibet",
+  "note": "今西藏阿里一带当时为吐蕃王室后裔所建的古格等地方政权；原数据画入德里苏丹国，境内部分改正（示意）。",
+  "noteEn": "The Ngari area of present-day Xizang was then held by Guge and other local regimes founded by descendants of the Tubo royal house; the source data assigns it to the Delhi Sultanate, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E6%A0%BC"
+ },
+ {
   "year": 1279,
   "op": "merge",
   "target": "Tibet",
   "result": "Great Khanate",
-  "note": "元朝设宣政院管辖吐蕃地区，西藏属元朝版图。",
-  "noteEn": "The Yuan dynasty set up the Bureau of Buddhist and Tibetan Affairs (Xuanzheng Yuan) to administer the Tibetan regions; Tibet was part of Yuan territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%AE%A3%E6%94%BF%E9%99%A2"
+  "note": "元朝中央政府设总制院（后称宣政院）直接管理西藏地方事务，在西藏清查户口、设置驿站、征收赋税、驻扎军队、任命官员，实现了对西藏地方的有效管辖和治理。",
+  "noteEn": "The central government of the Yuan dynasty set up the Supreme Control Commission of Buddhism (later the Commission for Buddhist and Tibetan Affairs) to manage local affairs in Xizang directly: it took censuses, set up courier stations, collected taxes, stationed troops and appointed officials there, exercising effective jurisdiction and governance.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1279,
@@ -684,13 +800,40 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
+  "year": 1279,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。",
+  "noteEn": "From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1279,
+  "op": "view",
+  "target": "Kashmir and Ladakh",
+  "result": "Great Khanate",
+  "note": "元朝在西藏设乌思、藏、纳里速古鲁孙等三路宣慰使司都元帅府，纳里速即今阿里地区；原数据把阿里西部画给克什米尔与拉达克，境内部分改正（示意）。",
+  "noteEn": "The Yuan governed Xizang through the pacification commission of the three circuits of U, Tsang and Ngari Korsum, the last being present-day Ngari; the source data assigns western Ngari to Kashmir and Ladakh, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E7%BA%B3%E9%87%8C%E9%80%9F%E5%8F%A4%E9%B2%81%E5%AD%99%E7%AD%89%E4%B8%89%E8%B7%AF%E5%AE%A3%E6%85%B0%E4%BD%BF%E5%8F%B8%E9%83%BD%E5%85%83%E5%B8%85%E5%BA%9C"
+ },
+ {
+  "year": 1279,
+  "op": "view",
+  "target": "Pagan",
+  "result": "Great Khanate",
+  "note": "今云南德宏一带元时设金齿宣抚司，西双版纳一带设彻里军民总管府，均属云南行省；原数据画给缅甸诸国，境内部分改正（示意）。",
+  "noteEn": "Under the Yuan the Dehong area of present-day Yunnan had the Jinchi (Gold Teeth) pacification office and the Xishuangbanna area the Cheli command, both under the Yunnan branch secretariat; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%BD%BF"
+ },
+ {
   "year": 1300,
   "op": "merge",
   "target": "Tibet",
   "result": "Great Khanate",
-  "note": "元朝设宣政院管辖吐蕃地区，西藏属元朝版图。",
-  "noteEn": "The Yuan dynasty set up the Bureau of Buddhist and Tibetan Affairs (Xuanzheng Yuan) to administer the Tibetan regions; Tibet was part of Yuan territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%AE%A3%E6%94%BF%E9%99%A2"
+  "note": "元朝中央政府设总制院（后称宣政院）直接管理西藏地方事务，在西藏清查户口、设置驿站、征收赋税、驻扎军队、任命官员，实现了对西藏地方的有效管辖和治理。",
+  "noteEn": "The central government of the Yuan dynasty set up the Supreme Control Commission of Buddhism (later the Commission for Buddhist and Tibetan Affairs) to manage local affairs in Xizang directly: it took censuses, set up courier stations, collected taxes, stationed troops and appointed officials there, exercising effective jurisdiction and governance.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1300,
@@ -736,6 +879,33 @@
   "note": "海南岛的琼州宋属广南西路，元属湖广行省，明为琼州府；原数据将海南岛单列，此处并入。",
   "noteEn": "Qiongzhou on Hainan Island belonged to the Guangnan West Circuit under the Song and to the Huguang province under the Yuan, and was Qiongzhou Prefecture under the Ming; the source data shows the island on its own, and it is merged here.",
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
+ },
+ {
+  "year": 1300,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。",
+  "noteEn": "From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1300,
+  "op": "view",
+  "target": "Kashmir and Ladakh",
+  "result": "Great Khanate",
+  "note": "元朝在西藏设乌思、藏、纳里速古鲁孙等三路宣慰使司都元帅府，纳里速即今阿里地区；原数据把阿里西部画给克什米尔与拉达克，境内部分改正（示意）。",
+  "noteEn": "The Yuan governed Xizang through the pacification commission of the three circuits of U, Tsang and Ngari Korsum, the last being present-day Ngari; the source data assigns western Ngari to Kashmir and Ladakh, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E7%BA%B3%E9%87%8C%E9%80%9F%E5%8F%A4%E9%B2%81%E5%AD%99%E7%AD%89%E4%B8%89%E8%B7%AF%E5%AE%A3%E6%85%B0%E4%BD%BF%E5%8F%B8%E9%83%BD%E5%85%83%E5%B8%85%E5%BA%9C"
+ },
+ {
+  "year": 1300,
+  "op": "view",
+  "target": "Burmese kingdoms",
+  "result": "Great Khanate",
+  "note": "今云南德宏一带元时设金齿宣抚司，西双版纳一带设彻里军民总管府，均属云南行省；原数据画给缅甸诸国，境内部分改正（示意）。",
+  "noteEn": "Under the Yuan the Dehong area of present-day Yunnan had the Jinchi (Gold Teeth) pacification office and the Xishuangbanna area the Cheli command, both under the Yunnan branch secretariat; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%BD%BF"
  },
  {
   "year": 1400,
@@ -796,9 +966,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Ming Empire",
-  "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
-  "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+  "note": "明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。",
+  "noteEn": "The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1400,
@@ -864,6 +1034,33 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E"
  },
  {
+  "year": 1400,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。",
+  "noteEn": "From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1400,
+  "op": "view",
+  "target": "Kashmir and Ladakh",
+  "result": "Ming Empire",
+  "note": "明朝设俄力思军民元帅府，管理阿里地区的军政事务；原数据把阿里西部画给境外政权，境内部分改正（示意）。",
+  "noteEn": "The Ming set up the Ngari Commanding Tribal Office to manage military and political affairs in Ngari; the source data assigns western Ngari to states beyond the border, and the part within China is corrected here (schematic).",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
+ },
+ {
+  "year": 1400,
+  "op": "view",
+  "target": "Burmese kingdoms",
+  "result": "Ming Empire",
+  "note": "今云南德宏、西双版纳一带明时设麓川、车里等宣慰司，隶属云南；原数据画给缅甸诸国，境内部分改正（示意）。",
+  "noteEn": "Under the Ming the Dehong and Xishuangbanna areas of present-day Yunnan had the pacification commissions of Luchuan and Cheli, both under Yunnan; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%BD%A6%E9%87%8C%E5%AE%A3%E6%85%B0%E5%8F%B8"
+ },
+ {
   "year": 1492,
   "op": "splitByLine",
   "target": "Chagatai Khanate",
@@ -886,9 +1083,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Ming Empire",
-  "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
-  "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+  "note": "明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。",
+  "noteEn": "The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1492,
@@ -904,9 +1101,18 @@
   "op": "rename",
   "target": "Taiwan",
   "result": "Taiwanese Tribes",
-  "note": "原数据此处的“Taiwan”指岛上的原住民诸部，与 1200 年的切片统一称谓。",
-  "noteEn": "Here \"Taiwan\" in the source data refers to the indigenous peoples of the island; the name is brought into line with the 1200 slice.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F"
+  "note": "原数据此处的“Taiwan”指岛上的少数民族诸部，与 1200 年的切片统一称谓。宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。",
+  "noteEn": "Here \"Taiwan\" in the source data refers to the ethnic minority tribes on the island; the name is brought into line with the 1200 slice. From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1492,
+  "op": "view",
+  "target": "Burmese kingdoms",
+  "result": "Ming Empire",
+  "note": "今云南德宏、西双版纳一带明时设麓川、车里等宣慰司，隶属云南；原数据画给缅甸诸国，境内部分改正（示意）。",
+  "noteEn": "Under the Ming the Dehong and Xishuangbanna areas of present-day Yunnan had the pacification commissions of Luchuan and Cheli, both under Yunnan; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%BD%A6%E9%87%8C%E5%AE%A3%E6%85%B0%E5%8F%B8"
  },
  {
   "year": 1500,
@@ -931,9 +1137,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Ming Chinese Empire",
-  "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
-  "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+  "note": "明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。",
+  "noteEn": "The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1500,
@@ -949,18 +1155,27 @@
   "op": "rename",
   "target": "Taiwan",
   "result": "Taiwanese Tribes",
-  "note": "原数据此处的“Taiwan”指岛上的原住民诸部，与 1200 年的切片统一称谓。",
-  "noteEn": "Here \"Taiwan\" in the source data refers to the indigenous peoples of the island; the name is brought into line with the 1200 slice.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F"
+  "note": "原数据此处的“Taiwan”指岛上的少数民族诸部，与 1200 年的切片统一称谓。宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。",
+  "noteEn": "Here \"Taiwan\" in the source data refers to the ethnic minority tribes on the island; the name is brought into line with the 1200 slice. From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1500,
+  "op": "view",
+  "target": "Burmese kingdoms",
+  "result": "Ming Chinese Empire",
+  "note": "今云南德宏、西双版纳一带明时设麓川、车里等宣慰司，隶属云南；原数据画给缅甸诸国，境内部分改正（示意）。",
+  "noteEn": "Under the Ming the Dehong and Xishuangbanna areas of present-day Yunnan had the pacification commissions of Luchuan and Cheli, both under Yunnan; the source data assigns them to Burmese kingdoms, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E8%BD%A6%E9%87%8C%E5%AE%A3%E6%85%B0%E5%8F%B8"
  },
  {
   "year": 1530,
   "op": "merge",
   "target": "Tibet",
   "result": "Ming Chinese Empire",
-  "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
-  "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+  "note": "明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。",
+  "noteEn": "The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1530,
@@ -1035,13 +1250,40 @@
   "source": "https://zh.wikipedia.org/wiki/%E7%90%BC%E5%B7%9E%E5%BA%9C"
  },
  {
+  "year": 1530,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。",
+  "noteEn": "From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1530,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Ming Chinese Empire",
+  "note": "明朝设俄力思军民元帅府，管理阿里地区的军政事务；原数据把阿里西部画给境外政权，境内部分改正（示意）。",
+  "noteEn": "The Ming set up the Ngari Commanding Tribal Office to manage military and political affairs in Ngari; the source data assigns western Ngari to states beyond the border, and the part within China is corrected here (schematic).",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
+ },
+ {
+  "year": 1530,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Yarkent Khanate",
+  "note": "喀喇昆仑山以北的塔什库尔干至和田以南一带属叶尔羌汗国；原数据画入莫卧儿帝国，境内部分改正（示意）。",
+  "noteEn": "The land north of the Karakoram, from Taxkorgan to south of Hotan, belonged to the Yarkent Khanate; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B6%E5%B0%94%E7%BE%8C%E6%B1%97%E5%9B%BD"
+ },
+ {
   "year": 1600,
   "op": "merge",
   "target": "Tibet",
   "result": "Ming Chinese Empire",
-  "note": "明朝设乌思藏、朵甘二都指挥使司（羁縻性质），册封法王等僧俗首领；依《中国历史地图集》惯例并入明朝显示（史学界对明廷实际管辖程度看法不一）。",
-  "noteEn": "The Ming dynasty set up the two Regional Military Commissions of U-Tsang and Dokham (jimi, or loose-rein, in nature) and invested Dharma Kings and other religious and lay leaders with titles; following the convention of The Historical Atlas of China, Tibet is shown merged into the Ming (historians differ on how far the Ming court actually exercised jurisdiction).",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E6%80%9D%E8%97%8F%E9%83%BD%E6%8C%87%E6%8C%A5%E4%BD%BF%E5%8F%B8"
+  "note": "明朝中央政府在西藏实施多封众建，封各地政教首领以“法王”“王”“灌顶国师”等名号，设乌思藏、朵甘两个卫指挥使司和俄力思军民元帅府，分别管理卫藏、昌都等地和阿里地区的军政事务；原数据将西藏单列，此处并入。",
+  "noteEn": "The central government of the Ming dynasty enfeoffed religious and political leaders across Xizang with titles such as Prince of Dharma, Prince and National Master in Tantrism, and set up the U-Tsang and Do-kham regional military commissions and the Ngari Commanding Tribal Office to manage military and political affairs in U-Tsang, Qamdo and Ngari. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1600,
@@ -1125,6 +1367,24 @@
   "source": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%85%8B%E5%B7%B4"
  },
  {
+  "year": 1600,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "宋元以后，中国历代中央政府开始在澎湖、台湾设治，实施行政管辖。原数据缺台湾岛，此处补绘岛上诸部，与 1200 年、1492 年的切片一致（示意）。",
+  "noteEn": "From the Song and Yuan dynasties onward the central governments of China began to set up administrative bodies in Penghu and Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here, as in the slices for 1200 and 1492 (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1600,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Yarkent Khanate",
+  "note": "喀喇昆仑山以北的塔什库尔干至和田以南一带属叶尔羌汗国；原数据画入莫卧儿帝国，境内部分改正（示意）。",
+  "noteEn": "The land north of the Karakoram, from Taxkorgan to south of Hotan, belonged to the Yarkent Khanate; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B6%E5%B0%94%E7%BE%8C%E6%B1%97%E5%9B%BD"
+ },
+ {
   "year": 1650,
   "op": "merge",
   "target": "Hong Kong",
@@ -1138,9 +1398,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Manchu Empire",
-  "note": "1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。",
-  "noteEn": "In 1642 the Fifth Dalai Lama and Gushi Khan sent envoys to Shengjing (Mukden) to establish friendly relations, in 1653 the Qing court formally invested the Fifth Dalai Lama with his title, and in 1727 the post of Amban (imperial resident in Tibet) was established; following common convention, Tibet is shown merged into the Qing.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E8%97%8F%E5%8E%86%E5%8F%B2"
+  "note": "清朝中央政府先后册封五世达赖（1653 年）和五世班禅（1713 年），此后历世达赖、班禅均须中央政府册封；又设驻藏大臣，代表中央监督、共管西藏军政事务。原数据将西藏单列，此处并入。",
+  "noteEn": "The Qing central government granted honorific titles to the Fifth Dalai Lama (1653) and the Fifth Panchen Lama (1713), after which every Dalai Lama and Panchen Lama had to be confirmed by the central government, and it posted grand ministers resident in Xizang to supervise and share in military and political affairs there. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1650,
@@ -1175,8 +1435,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1650,
@@ -1184,16 +1444,34 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1650,
+  "op": "claimLand",
+  "target": "台湾岛",
+  "result": "Taiwanese Tribes",
+  "note": "1624 年荷兰殖民者侵占台湾南部，1662 年民族英雄郑成功驱逐荷兰殖民者，收复台湾。原数据缺台湾岛，此处补绘岛上诸部（示意）。",
+  "noteEn": "Dutch colonialists invaded southern Taiwan in 1624; in 1662 the national hero Zheng Chenggong drove them out and recovered Taiwan. The source data lacks the island of Taiwan; the tribes on the island are drawn in here (schematic).",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
+ },
+ {
+  "year": 1650,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Yarkent Khanate",
+  "note": "喀喇昆仑山以北的塔什库尔干至和田以南一带属叶尔羌汗国；原数据画入莫卧儿帝国，境内部分改正（示意）。",
+  "noteEn": "The land north of the Karakoram, from Taxkorgan to south of Hotan, belonged to the Yarkent Khanate; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B6%E5%B0%94%E7%BE%8C%E6%B1%97%E5%9B%BD"
  },
  {
   "year": 1700,
   "op": "merge",
   "target": "Post-Ming Warlords",
   "result": "Manchu Empire",
-  "note": "三藩之乱于 1681 年平定，1683 年清收台湾，1700 年华南、西南均属清。",
-  "noteEn": "The Revolt of the Three Feudatories was put down in 1681 and the Qing took Taiwan in 1683; in 1700 South China and Southwest China both belonged to the Qing.",
+  "note": "三藩之乱于 1681 年平定，1683 年清统一台湾，1700 年华南、西南均属清。",
+  "noteEn": "The Revolt of the Three Feudatories was put down in 1681 and the Qing reunified Taiwan with the mainland in 1683; in 1700 South China and Southwest China both belonged to the Qing.",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E8%97%A9%E4%B9%8B%E4%B9%B1"
  },
  {
@@ -1210,9 +1488,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Manchu Empire",
-  "note": "1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。",
-  "noteEn": "In 1642 the Fifth Dalai Lama and Gushi Khan sent envoys to Shengjing (Mukden) to establish friendly relations, in 1653 the Qing court formally invested the Fifth Dalai Lama with his title, and in 1727 the post of Amban (imperial resident in Tibet) was established; following common convention, Tibet is shown merged into the Qing.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E8%97%8F%E5%8E%86%E5%8F%B2"
+  "note": "清朝中央政府先后册封五世达赖（1653 年）和五世班禅（1713 年），此后历世达赖、班禅均须中央政府册封；又设驻藏大臣，代表中央监督、共管西藏军政事务。原数据将西藏单列，此处并入。",
+  "noteEn": "The Qing central government granted honorific titles to the Fifth Dalai Lama (1653) and the Fifth Panchen Lama (1713), after which every Dalai Lama and Panchen Lama had to be confirmed by the central government, and it posted grand ministers resident in Xizang to supervise and share in military and political affairs there. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1700,
@@ -1246,18 +1524,18 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Manchu Empire",
-  "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
-  "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。",
+  "noteEn": "The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1700,
   "op": "merge",
   "target": "Dutch Formosa",
   "result": "Manchu Empire",
-  "note": "荷兰人已于 1662 年退出台湾；1683 年清统一台湾，次年设台湾府。原数据在 1700 年仍标荷属。",
-  "noteEn": "The Dutch had left Taiwan in 1662; the Qing reunified Taiwan with the mainland in 1683 and set up Taiwan Prefecture the next year. The source data still shows it as Dutch in 1700.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1662 年郑成功驱逐荷兰殖民者，收复台湾；1683 年清统一台湾，次年设台湾府，隶属福建省。原数据在 1700 年仍标荷属。",
+  "noteEn": "Zheng Chenggong drove out the Dutch colonialists and recovered Taiwan in 1662; the Qing reunified Taiwan with the mainland in 1683 and the next year set up Taiwan Prefecture under Fujian Province. The source data still shows it as Dutch in 1700.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1700,
@@ -1265,8 +1543,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1700,
@@ -1274,7 +1552,7 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1285,6 +1563,24 @@
   "note": "荷属巴西存续于 1630 年至 1654 年间，其后归葡萄牙。",
   "noteEn": "Dutch Brazil lasted from 1630 to 1654 and then returned to Portugal.",
   "source": "https://zh.wikipedia.org/wiki/%E8%8D%B7%E5%B1%9E%E5%B7%B4%E8%A5%BF"
+ },
+ {
+  "year": 1700,
+  "op": "draw",
+  "target": "库页岛",
+  "result": "Manchu Empire",
+  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。",
+  "noteEn": "Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BA%93%E9%A1%B5%E5%B2%9B"
+ },
+ {
+  "year": 1700,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Dzungar Khanate",
+  "note": "叶尔羌汗国 1680 年为准噶尔所并，喀喇昆仑山以北随之归准噶尔；原数据画入莫卧儿帝国，境内部分改正（示意）。",
+  "noteEn": "The Dzungars annexed the Yarkent Khanate in 1680 and with it the land north of the Karakoram; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B6%E5%B0%94%E7%BE%8C%E6%B1%97%E5%9B%BD"
  },
  {
   "year": 1715,
@@ -1300,9 +1596,9 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Manchu Empire",
-  "note": "1642 年五世达赖喇嘛与固始汗遣使盛京通好，1653 年清廷册封五世达赖喇嘛，1727 年设驻藏大臣；依通行惯例并入清朝显示。",
-  "noteEn": "In 1642 the Fifth Dalai Lama and Gushi Khan sent envoys to Shengjing (Mukden) to establish friendly relations, in 1653 the Qing court formally invested the Fifth Dalai Lama with his title, and in 1727 the post of Amban (imperial resident in Tibet) was established; following common convention, Tibet is shown merged into the Qing.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E8%97%8F%E5%8E%86%E5%8F%B2"
+  "note": "清朝中央政府先后册封五世达赖（1653 年）和五世班禅（1713 年），此后历世达赖、班禅均须中央政府册封；又设驻藏大臣，代表中央监督、共管西藏军政事务。原数据将西藏单列，此处并入。",
+  "noteEn": "The Qing central government granted honorific titles to the Fifth Dalai Lama (1653) and the Fifth Panchen Lama (1713), after which every Dalai Lama and Panchen Lama had to be confirmed by the central government, and it posted grand ministers resident in Xizang to supervise and share in military and political affairs there. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1715,
@@ -1318,9 +1614,9 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Manchu Empire",
-  "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
-  "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。",
+  "noteEn": "The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1715,
@@ -1328,8 +1624,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1715,
@@ -1337,8 +1633,26 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1715,
+  "op": "claimLand",
+  "target": "库页岛",
+  "result": "Manchu Empire",
+  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。",
+  "noteEn": "Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.",
+  "source": "https://zh.wikipedia.org/wiki/%E5%BA%93%E9%A1%B5%E5%B2%9B"
+ },
+ {
+  "year": 1715,
+  "op": "view",
+  "target": "Mughal Empire",
+  "result": "Dzungar Khanate",
+  "note": "叶尔羌汗国 1680 年为准噶尔所并，喀喇昆仑山以北随之归准噶尔；原数据画入莫卧儿帝国，境内部分改正（示意）。",
+  "noteEn": "The Dzungars annexed the Yarkent Khanate in 1680 and with it the land north of the Karakoram; the source data assigns it to the Mughal Empire, and the part within China is corrected here (schematic).",
+  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B6%E5%B0%94%E7%BE%8C%E6%B1%97%E5%9B%BD"
  },
  {
   "year": 1783,
@@ -1363,9 +1677,9 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Qing Empire",
-  "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
-  "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。",
+  "noteEn": "The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1783,
@@ -1381,8 +1695,8 @@
   "op": "claimLand",
   "target": "库页岛",
   "result": "Qing Empire",
-  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年《中俄北京条约》割予俄国。原数据于此留白。",
-  "noteEn": "Under the Qing, Sakhalin was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; it was ceded to Russia under the Convention of Peking of 1860. The source data leaves the island blank.",
+  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。",
+  "noteEn": "Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BA%93%E9%A1%B5%E5%B2%9B"
  },
  {
@@ -1391,8 +1705,8 @@
   "target": "藏南地区",
   "result": "Qing Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1783,
@@ -1400,7 +1714,7 @@
   "target": "中印边界西段、中段",
   "result": "Qing Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1422,6 +1736,15 @@
   "source": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%8F%8A%E7%9C%81"
  },
  {
+  "year": 1783,
+  "op": "view",
+  "target": "Lahore",
+  "result": "Qing Empire",
+  "note": "清政府平定准噶尔叛乱后，中国西北国界得以确定，1762 年设伊犁将军统辖天山南北；原数据把喀喇昆仑山以北的塔什库尔干、阿克赛钦一带画给境外政权，境内部分改正。",
+  "noteEn": "Once the Qing government had put down the Dzungar rebellion the north-western border of China was settled, and in 1762 the post of General of Ili was set up over the lands north and south of the Tian Shan; the source data assigns Taxkorgan and Aksai Chin, north of the Karakoram, to states beyond the border, and the part within China is corrected here.",
+  "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
+ },
+ {
   "year": 1800,
   "op": "merge",
   "target": "Hong Kong",
@@ -1444,17 +1767,17 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Qing Empire",
-  "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
-  "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。",
+  "noteEn": "The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1800,
   "op": "claimLand",
   "target": "库页岛",
   "result": "Qing Empire",
-  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年《中俄北京条约》割予俄国。原数据于此留白。",
-  "noteEn": "Under the Qing, Sakhalin was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; it was ceded to Russia under the Convention of Peking of 1860. The source data leaves the island blank.",
+  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。",
+  "noteEn": "Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BA%93%E9%A1%B5%E5%B2%9B"
  },
  {
@@ -1463,8 +1786,8 @@
   "target": "藏南地区",
   "result": "Qing Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1800,
@@ -1472,7 +1795,7 @@
   "target": "中印边界西段、中段",
   "result": "Qing Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1483,6 +1806,15 @@
   "note": "1517 年起埃及为奥斯曼帝国行省，实权多在马穆鲁克手中。原数据 1715、1815 年单列埃及而这两幅并入奥斯曼，现统一单列并注明所属。",
   "noteEn": "Egypt was an Ottoman province from 1517, with real power largely in the hands of the Mamluks. The source data lists Egypt separately in 1715 and 1815 but not in these two slices; it is now listed throughout, with its suzerain noted.",
   "source": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%8F%8A%E7%9C%81"
+ },
+ {
+  "year": 1800,
+  "op": "view",
+  "target": "Afghanistan",
+  "result": "Qing Empire",
+  "note": "清政府平定准噶尔叛乱后，中国西北国界得以确定，1762 年设伊犁将军统辖天山南北；原数据把喀喇昆仑山以北的塔什库尔干、阿克赛钦一带画给境外政权，境内部分改正。",
+  "noteEn": "Once the Qing government had put down the Dzungar rebellion the north-western border of China was settled, and in 1762 the post of General of Ili was set up over the lands north and south of the Tian Shan; the source data assigns Taxkorgan and Aksai Chin, north of the Karakoram, to states beyond the border, and the part within China is corrected here.",
+  "source": "https://www.gov.cn/zhengce/2019-07/21/content_5412300.htm"
  },
  {
   "year": 1815,
@@ -1498,9 +1830,9 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Manchu Empire",
-  "note": "1683 年清军收复台湾，次年设台湾府隶福建省；原数据缺台湾岛。",
-  "noteEn": "Qing forces recovered Taiwan in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "1683 年清统一台湾，次年设台湾府，隶属福建省；原数据缺台湾岛。",
+  "noteEn": "The Qing reunified Taiwan with the mainland in 1683, and the following year Taiwan Prefecture was established under Fujian Province; the source data lacks the island of Taiwan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1815,
@@ -1508,8 +1840,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1815,
@@ -1517,7 +1849,7 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1525,8 +1857,8 @@
   "op": "claimLand",
   "target": "库页岛",
   "result": "Manchu Empire",
-  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年《中俄北京条约》割予俄国。原数据于此留白。",
-  "noteEn": "Under the Qing, Sakhalin was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; it was ceded to Russia under the Convention of Peking of 1860. The source data leaves the island blank.",
+  "note": "清代库页岛先后归宁古塔副都统、三姓副都统管理，岛上居民岁贡貂皮；1860 年沙俄强迫清政府签订不平等的《中俄北京条约》，割占该岛。原数据未画入清朝。",
+  "noteEn": "Under the Qing, Kuye Island (Sakhalin) was administered from Ninguta and later by the vice-commander at Sanxing, and its people paid an annual tribute of sable pelts; Tsarist Russia took it under the unequal Convention of Peking of 1860. The source data does not show the island as part of the Qing.",
   "source": "https://zh.wikipedia.org/wiki/%E5%BA%93%E9%A1%B5%E5%B2%9B"
  },
  {
@@ -1561,9 +1893,9 @@
   "op": "merge",
   "target": "Taiwan",
   "result": "Manchu Empire",
-  "note": "清于 1684 年设台湾府，1885 年建台湾省，原数据将台湾单列。",
-  "noteEn": "The Qing established Taiwan Prefecture in 1684 and Taiwan Province in 1885; the source data lists Taiwan separately.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "清于 1684 年设台湾府，隶属福建省，1885 年改设台湾为行省；原数据将台湾单列。",
+  "noteEn": "The Qing set up Taiwan Prefecture under Fujian Province in 1684 and made Taiwan a province in 1885; the source data lists Taiwan separately.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1878,
@@ -1580,8 +1912,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1878,
@@ -1589,7 +1921,7 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1642,9 +1974,9 @@
   "op": "merge",
   "target": "Taiwan",
   "result": "Manchu Empire",
-  "note": "清于 1684 年设台湾府，1885 年建台湾省，原数据将台湾单列。",
-  "noteEn": "The Qing established Taiwan Prefecture in 1684 and Taiwan Province in 1885; the source data lists Taiwan separately.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%BA%9C"
+  "note": "清于 1684 年设台湾府，隶属福建省，1885 年改设台湾为行省；原数据将台湾单列。",
+  "noteEn": "The Qing set up Taiwan Prefecture under Fujian Province in 1684 and made Taiwan a province in 1885; the source data lists Taiwan separately.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1880,
@@ -1661,8 +1993,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1880,
@@ -1670,7 +2002,7 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1732,9 +2064,9 @@
   "op": "claimLand",
   "target": "台湾岛",
   "result": "Imperial Japan",
-  "note": "1895 年《马关条约》清廷割让台湾、澎湖，此后至 1945 年为日本占据；原数据缺台湾岛。",
-  "noteEn": "Under the 1895 Treaty of Shimonoseki the Qing court ceded Taiwan and the Penghu Islands, which were then occupied by Japan until 1945; the source data lacks the island of Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E5%85%B3%E6%9D%A1%E7%BA%A6"
+  "note": "1895 年 4 月，日本迫使战败的清政府签订不平等的《马关条约》，割让台湾及澎湖列岛，台湾被日本侵占达半个世纪，1945 年由中国收复。原数据缺台湾岛；历史疆界按当时实际情形绘制，图上另注“日本侵占”。",
+  "noteEn": "In April 1895 Japan forced the defeated Qing government to sign the unequal Treaty of Shimonoseki and cede Taiwan and the Penghu Islands. Japan occupied Taiwan for half a century, until China recovered it in 1945. The source data lacks the island; historical boundaries are drawn as they actually stood at the time, and the map labels the island as occupied by Japan.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1900,
@@ -1742,8 +2074,8 @@
   "target": "藏南地区",
   "result": "Manchu Empire",
   "note": "藏南地区（门隅、珞瑜、下察隅）属西藏地方，英属印度的行政管辖此时止于山麓的“外线”；原数据将其划出中国，此处并入（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "South Tibet (Monyul, Loyul and Lower Zayul) belonged to the Tibet region, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "noteEn": "Zangnan (Monyul, Loyul and Lower Zayul) belonged to Xizang, and at this time the administrative jurisdiction of British India stopped at the \"Outer Line\" along the foothills; the source data places it outside China, and here it is merged in (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1900,
@@ -1751,7 +2083,7 @@
   "target": "中印边界西段、中段",
   "result": "Manchu Empire",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1786,17 +2118,17 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
-  "note": "民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。",
-  "noteEn": "During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E8%97%8F%E5%A7%94%E5%91%98%E4%BC%9A"
+  "note": "清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。",
+  "noteEn": "After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an \"independence\" of Xizang. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1914,
   "op": "merge",
   "target": "Mongolia",
   "result": "Republic of China",
-  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》改为中国宗主权下的自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
-  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia changed this to autonomy under Chinese suzerainty; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
+  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》确认外蒙古为中国领土的一部分，改行自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
+  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia recognized it as part of Chinese territory with autonomy; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E8%92%99%E5%8F%A4%E7%8B%AC%E7%AB%8B"
  },
  {
@@ -1804,9 +2136,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "Republic of China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1914,
@@ -1814,7 +2146,7 @@
   "target": "中印边界西段、中段",
   "result": "Republic of China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -1894,17 +2226,17 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
-  "note": "民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。",
-  "noteEn": "During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E8%97%8F%E5%A7%94%E5%91%98%E4%BC%9A"
+  "note": "清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。",
+  "noteEn": "After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an \"independence\" of Xizang. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1920,
   "op": "merge",
   "target": "Mongolia",
   "result": "Republic of China",
-  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》改为中国宗主权下的自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
-  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia changed this to autonomy under Chinese suzerainty; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
+  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》确认外蒙古为中国领土的一部分，改行自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
+  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia recognized it as part of Chinese territory with autonomy; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E8%92%99%E5%8F%A4%E7%8B%AC%E7%AB%8B"
  },
  {
@@ -1912,9 +2244,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "Republic of China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1920,
@@ -1922,7 +2254,7 @@
   "target": "中印边界西段、中段",
   "result": "Republic of China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -2029,17 +2361,17 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
-  "note": "民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。",
-  "noteEn": "During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E8%97%8F%E5%A7%94%E5%91%98%E4%BC%9A"
+  "note": "清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。",
+  "noteEn": "After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an \"independence\" of Xizang. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1930,
   "op": "merge",
   "target": "Mongolia",
   "result": "Republic of China",
-  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》改为中国宗主权下的自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
-  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia changed this to autonomy under Chinese suzerainty; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
+  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》确认外蒙古为中国领土的一部分，改行自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
+  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia recognized it as part of Chinese territory with autonomy; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E8%92%99%E5%8F%A4%E7%8B%AC%E7%AB%8B"
  },
  {
@@ -2047,9 +2379,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "Republic of China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1930,
@@ -2057,7 +2389,7 @@
   "target": "中印边界西段、中段",
   "result": "Republic of China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -2084,7 +2416,7 @@
   "target": 1930,
   "result": "Republic of China",
   "note": "1931 年九一八事变后日本侵占中国东北，1932 年扶植伪满洲国，中国政府从未承认；1943 年《开罗宣言》规定，日本所窃取于中国之领土，例如东北、台湾、澎湖群岛等，归还中国。原数据把东北画入日本，此处仍作中国领土显示（范围借用 1930 年）。",
-  "noteEn": "After the Mukden Incident of 18 September 1931 Japan occupied Northeast China and in 1932 set up the puppet state of Manchukuo, which the Chinese government never recognized; the Cairo Declaration of 1943 stated that all the territories Japan had stolen from China, such as Northeast China, Taiwan and the Penghu Islands, should be restored to China. The source data draws the Northeast as part of Japan; here it is shown as Chinese territory (extent borrowed from 1930).",
+  "noteEn": "After the September 18 Incident of 1931 Japan occupied Northeast China and in 1932 set up the puppet state of Manchukuo, which the Chinese government never recognized; the Cairo Declaration of 1943 stated that all the territories Japan had stolen from China, such as Northeast China, Taiwan and the Penghu Islands, should be restored to China. The source data draws the Northeast as part of Japan; here it is shown as Chinese territory (extent borrowed from 1930).",
   "source": "http://ws.china-embassy.gov.cn/sgxw/202208/t20220811_10740813.htm"
  },
  {
@@ -2137,17 +2469,17 @@
   "op": "merge",
   "target": "Tibet",
   "result": "Republic of China",
-  "note": "民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。",
-  "noteEn": "During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E8%97%8F%E5%A7%94%E5%91%98%E4%BC%9A"
+  "note": "清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。",
+  "noteEn": "After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an \"independence\" of Xizang. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1938,
   "op": "merge",
   "target": "Mongolia",
   "result": "Republic of China",
-  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》改为中国宗主权下的自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
-  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia changed this to autonomy under Chinese suzerainty; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
+  "note": "外蒙古 1911 年底宣布独立，1915 年《中俄蒙协约》确认外蒙古为中国领土的一部分，改行自治，1921 年后在苏俄支持下另立政府；中华民国至 1946 年 1 月方承认其独立，此处按当时的法理地位并入中华民国显示。",
+  "noteEn": "Outer Mongolia declared independence at the end of 1911; the 1915 tripartite Treaty of Kyakhta between China, Russia and Mongolia recognized it as part of Chinese territory with autonomy; after 1921 it set up a separate government with the support of Soviet Russia. The Republic of China did not recognize its independence until January 1946, and here it is shown merged into the Republic of China according to its legal status at the time.",
   "source": "https://zh.wikipedia.org/wiki/%E5%A4%96%E8%92%99%E5%8F%A4%E7%8B%AC%E7%AB%8B"
  },
  {
@@ -2155,9 +2487,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "Republic of China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1938,
@@ -2165,7 +2497,7 @@
   "target": "中印边界西段、中段",
   "result": "Republic of China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
@@ -2218,18 +2550,18 @@
   "op": "merge",
   "target": "Manchuria",
   "result": "China",
-  "note": "1945 年日本投降，伪满洲国覆灭，东北主权归还中华民国。",
-  "noteEn": "With the surrender of Japan in 1945 the puppet state of Manchukuo collapsed, and sovereignty over Northeast China was returned to the Republic of China.",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E6%B0%91%E5%9B%BD_(1912%E5%B9%B4%E2%80%941949%E5%B9%B4)"
+  "note": "1945 年日本投降，伪满洲国覆灭，东北依《开罗宣言》《波茨坦公告》归还中国。",
+  "noteEn": "With the surrender of Japan in 1945 the puppet state of Manchukuo collapsed, and Northeast China was restored to China under the Cairo Declaration and the Potsdam Proclamation.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1945,
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
-  "note": "1945 年 10 月中华民国政府接收台湾。",
-  "noteEn": "In October 1945 the government of the Republic of China took over Taiwan.",
-  "source": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E5%85%89%E5%A4%8D"
+  "note": "1945 年 10 月 25 日，中国政府宣告“恢复对台湾行使主权”，中国从法律和事实上收复了台湾。",
+  "noteEn": "On 25 October 1945 the Chinese government announced that it was resuming the exercise of sovereignty over Taiwan; China had recovered Taiwan both de jure and de facto.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1945,
@@ -2245,18 +2577,18 @@
   "op": "merge",
   "target": "Tibet",
   "result": "China",
-  "note": "民国时期西藏地方与中央关系一度疏离，但中华民国设蒙藏委员会主管藏事，1940 年在拉萨设驻藏办事处，国际上亦无国家承认西藏独立；西藏属中国版图。",
-  "noteEn": "During the Republican period relations between the Tibetan local authorities and the central government were for a time estranged, but the Republic of China set up the Mongolian and Tibetan Affairs Commission to take charge of Tibetan affairs and in 1940 opened an Office in Tibet at Lhasa, and no country internationally recognized Tibetan independence; Tibet was part of Chinese territory.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E8%97%8F%E5%A7%94%E5%91%98%E4%BC%9A"
+  "note": "清朝灭亡后，中华民国继续对西藏实施主权管辖：1912 年《中华民国临时约法》规定西藏是中华民国领土的一部分，1929 年设蒙藏委员会，1940 年在拉萨设驻藏办事处。国际上没有一个国家和政府承认过“西藏独立”。原数据将西藏单列，此处并入。",
+  "noteEn": "After the fall of the Qing the Republic of China continued to exercise sovereignty over Xizang: the Provisional Constitution of 1912 stipulated that Xizang was part of its territory, the Commission for Mongolian and Tibetan Affairs was set up in 1929, and the commission opened an office in Lhasa in 1940. No country or government in the world has ever recognized an \"independence\" of Xizang. The source data lists Xizang separately, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1945,
   "op": "transfer",
   "target": "藏南地区",
   "result": "China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1945,
@@ -2264,12 +2596,13 @@
   "target": "中印边界西段、中段",
   "result": "China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
  },
  {
   "year": 1960,
   "op": "view",
+  "target": "Israel",
   "result": "Palestine",
   "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
   "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
@@ -2280,18 +2613,18 @@
   "op": "merge",
   "target": "Tibet",
   "result": "China",
-  "note": "1951 年西藏和平解放，原数据 1960 年仍将西藏单列。",
-  "noteEn": "Tibet was peacefully liberated in 1951; the source data still lists Tibet separately in 1960.",
-  "source": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E8%97%8F%E5%92%8C%E5%B9%B3%E8%A7%A3%E6%94%BE"
+  "note": "1951 年 5 月 23 日《十七条协议》签订，西藏和平解放；原数据 1960 年仍将西藏单列，此处并入。",
+  "noteEn": "Xizang was peacefully liberated with the signing of the 17-Article Agreement on 23 May 1951; the source data still lists it separately in 1960, and it is merged here.",
+  "source": "https://www.chinanews.com/gn/2021/05-21/9482246.shtml"
  },
  {
   "year": 1960,
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
-  "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
-  "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+  "note": "世界上只有一个中国，台湾是中国的一部分；原数据将台湾单列，此处并入。",
+  "noteEn": "There is only one China in the world, and Taiwan is part of China; the source data lists Taiwan separately, and it is merged here.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1960,
@@ -2307,9 +2640,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1960,
@@ -2317,12 +2650,22 @@
   "target": "中印边界西段、中段",
   "result": "China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1960,
+  "op": "contested",
+  "target": "India / Pakistan",
+  "result": "Kashmir (disputed)",
+  "note": "克什米尔为印度和巴基斯坦争议地区，按《公开地图内容表示规范》单独绘出地区界，不着色；原数据分别画入两国（范围取 Natural Earth 争议地区数据，中国领土不在其内）。",
+  "noteEn": "Kashmir is disputed between India and Pakistan. Following the Chinese rules on the content of public maps, it is outlined as a separate region and left uncoloured; the source data divides it between the two countries (extent taken from the disputed-area data of Natural Earth, excluding Chinese territory).",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2023-02/17/content_5741977.htm"
  },
  {
   "year": 1994,
   "op": "view",
+  "target": "Israel",
   "result": "Palestine",
   "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
   "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
@@ -2342,9 +2685,9 @@
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
-  "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
-  "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+  "note": "世界上只有一个中国，台湾是中国的一部分；原数据将台湾单列，此处并入。",
+  "noteEn": "There is only one China in the world, and Taiwan is part of China; the source data lists Taiwan separately, and it is merged here.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 1994,
@@ -2360,9 +2703,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 1994,
@@ -2370,12 +2713,22 @@
   "target": "中印边界西段、中段",
   "result": "China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 1994,
+  "op": "contested",
+  "target": "India / Pakistan",
+  "result": "Kashmir (disputed)",
+  "note": "克什米尔为印度和巴基斯坦争议地区，按《公开地图内容表示规范》单独绘出地区界，不着色；原数据分别画入两国（范围取 Natural Earth 争议地区数据，中国领土不在其内）。",
+  "noteEn": "Kashmir is disputed between India and Pakistan. Following the Chinese rules on the content of public maps, it is outlined as a separate region and left uncoloured; the source data divides it between the two countries (extent taken from the disputed-area data of Natural Earth, excluding Chinese territory).",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2023-02/17/content_5741977.htm"
  },
  {
   "year": 2000,
   "op": "view",
+  "target": "Israel",
   "result": "Palestine",
   "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
   "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
@@ -2395,9 +2748,9 @@
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
-  "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
-  "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+  "note": "世界上只有一个中国，台湾是中国的一部分；原数据将台湾单列，此处并入。",
+  "noteEn": "There is only one China in the world, and Taiwan is part of China; the source data lists Taiwan separately, and it is merged here.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 2000,
@@ -2413,9 +2766,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 2000,
@@ -2423,12 +2776,22 @@
   "target": "中印边界西段、中段",
   "result": "China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 2000,
+  "op": "contested",
+  "target": "India / Pakistan",
+  "result": "Kashmir (disputed)",
+  "note": "克什米尔为印度和巴基斯坦争议地区，按《公开地图内容表示规范》单独绘出地区界，不着色；原数据分别画入两国（范围取 Natural Earth 争议地区数据，中国领土不在其内）。",
+  "noteEn": "Kashmir is disputed between India and Pakistan. Following the Chinese rules on the content of public maps, it is outlined as a separate region and left uncoloured; the source data divides it between the two countries (extent taken from the disputed-area data of Natural Earth, excluding Chinese territory).",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2023-02/17/content_5741977.htm"
  },
  {
   "year": 2010,
   "op": "view",
+  "target": "Israel",
   "result": "Palestine",
   "note": "约旦河西岸与加沙地带为巴勒斯坦被占领土，1967 年前分别由约旦、埃及控制；1988 年 11 月巴勒斯坦国宣告成立，中国随即承认。原数据把两地画入以色列，此处单列（范围取 Natural Earth 中国视角的国界数据）。",
   "noteEn": "The West Bank and the Gaza Strip are occupied Palestinian territory, controlled before 1967 by Jordan and Egypt respectively. In November 1988 the State of Palestine was proclaimed and China recognized it at once. The source data draws both as part of Israel; here they are shown separately (extent taken from the China point-of-view national-boundary data of Natural Earth).",
@@ -2448,9 +2811,9 @@
   "op": "merge",
   "target": "Taiwan",
   "result": "China",
-  "note": "依一个中国原则，台湾作为中国领土的一部分合并显示。",
-  "noteEn": "In accordance with the one-China principle, Taiwan is shown merged as part of the territory of China.",
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E5%8E%9F%E5%88%99"
+  "note": "世界上只有一个中国，台湾是中国的一部分；原数据将台湾单列，此处并入。",
+  "noteEn": "There is only one China in the world, and Taiwan is part of China; the source data lists Taiwan separately, and it is merged here.",
+  "source": "https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm"
  },
  {
   "year": 2010,
@@ -2466,9 +2829,9 @@
   "op": "transfer",
   "target": "藏南地区",
   "result": "China",
-  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied South Tibet; in line with the position of the Chinese government it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
-  "source": "https://zh.wikipedia.org/wiki/%E8%97%8F%E5%8D%97%E5%9C%B0%E5%8C%BA"
+  "note": "1914 年英印单方面划出“麦克马洪线”，中国历届政府均不承认，印度自 1951 年起逐步占据藏南地区。藏南地区位于西藏自治区，有史以来就是中国领土，此处并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
+  "noteEn": "In 1914 British India unilaterally drew the \"McMahon Line\", which successive Chinese governments have all refused to recognize, and from 1951 India gradually occupied Zangnan. Zangnan is Chinese territory, and it is shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "source": "https://us.china-embassy.gov.cn/lcbt/wjbfyrbt/202112/t20211231_10478030.htm"
  },
  {
   "year": 2010,
@@ -2476,8 +2839,17 @@
   "target": "中印边界西段、中段",
   "result": "China",
   "note": "中印边界西段、中段另有数处中国主张属西藏阿里地区的争议地区，原数据划出中国；依中国政府立场并入中国显示（范围取 Natural Earth 中国视角的争议地区与国界数据）。",
-  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Tibet, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
+  "noteEn": "In the western and middle sectors of the China-India boundary there are several further disputed areas that China claims as part of the Ngari area of Xizang, which the source data places outside China; in line with the position of the Chinese government they are shown merged into China (extent taken from the China point-of-view disputed-area and national-boundary data of Natural Earth).",
   "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ {
+  "year": 2010,
+  "op": "contested",
+  "target": "India / Pakistan",
+  "result": "Kashmir (disputed)",
+  "note": "克什米尔为印度和巴基斯坦争议地区，按《公开地图内容表示规范》单独绘出地区界，不着色；原数据分别画入两国（范围取 Natural Earth 争议地区数据，中国领土不在其内）。",
+  "noteEn": "Kashmir is disputed between India and Pakistan. Following the Chinese rules on the content of public maps, it is outlined as a separate region and left uncoloured; the source data divides it between the two countries (extent taken from the disputed-area data of Natural Earth, excluding Chinese territory).",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2023-02/17/content_5741977.htm"
  },
  {
   "year": -221,

@@ -328,14 +328,15 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     lineage: 'germany', zoom: 4, wiki: { zh: '威斯特伐利亚和约', en: 'Peace of Westphalia' },
   },
   {
+    // 来源：《台湾问题与新时代中国统一事业》白皮书 https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm
     id: 'koxinga-taiwan',
-    title: { zh: '郑成功收复台湾', en: 'Koxinga takes Taiwan from the Dutch' },
+    title: { zh: '郑成功收复台湾', en: 'Zheng Chenggong recovers Taiwan' },
     year: 1662, date: '1662-02-01',
     place: { zh: '热兰遮城（今台湾台南安平）', en: 'Fort Zeelandia (now Anping, Tainan, Taiwan)' },
     coord: [120.16, 23.0], category: 'war', sprite: 'ship', importance: 1,
     summary: {
-      zh: '1661年4月，南明将领郑成功率两万余人、数百艘战船自金门出发，经澎湖在今台南一带登陆，先取普罗民遮城，再围困荷兰东印度公司的主要据点热兰遮城。围城九个月后，荷兰长官揆一于1662年2月1日签约投降，荷兰在台湾38年的殖民统治结束。郑氏政权经营台湾至1683年归附清朝。',
-      en: 'In April 1661 the Ming loyalist commander Zheng Chenggong (Koxinga) sailed from Kinmen with some 25,000 men and several hundred ships, crossed by way of the Penghu islands and landed near present-day Tainan. He took Fort Provintia and then besieged Fort Zeelandia, the Dutch East India Company\'s main stronghold. After nine months the governor, Frederick Coyett, surrendered on 1 February 1662, ending 38 years of Dutch rule. The Zheng family held Taiwan until it submitted to the Qing in 1683.',
+      zh: '1661年4月，南明将领郑成功率两万余人、数百艘战船自金门出发，经澎湖在今台南一带登陆，先取普罗民遮城，再围困荷兰东印度公司的主要据点热兰遮城。围城九个月后，荷兰长官揆一于1662年2月1日签约投降，荷兰在台湾38年的殖民统治结束，台湾重归中国。1683年郑氏归附清朝，次年清廷设台湾府，隶属福建省。',
+      en: 'In April 1661 the Ming loyalist commander Zheng Chenggong (Koxinga) sailed from Kinmen with some 25,000 men and several hundred ships, crossed by way of the Penghu Islands and landed near present-day Tainan. He took Fort Provintia and besieged Fort Zeelandia, the Dutch East India Company\'s main stronghold. The governor, Frederick Coyett, surrendered on 1 February 1662, ending 38 years of Dutch colonial rule and restoring Taiwan to China. The Zheng family submitted to the Qing in 1683, and Taiwan Prefecture was set up under Fujian the next year.',
     },
     lineage: 'china', zoom: 4.5, wiki: { zh: '郑成功攻台之役', en: 'Siege of Fort Zeelandia' },
   },
@@ -383,7 +384,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     coord: [116.58, 51.98], category: 'politics', sprite: 'scroll', importance: 2,
     summary: {
       zh: '1689年，清朝与俄国在尼布楚签订边界条约，以格尔必齐河、额尔古纳河和外兴安岭为界，确认黑龙江、乌苏里江流域属于中国。这是中国与欧洲国家签订的第一个边界条约。',
-      en: 'In 1689 the Qing dynasty and Russia signed a border treaty at Nerchinsk, fixing the frontier along the Gorbitsa and Argun rivers and the Stanovoy Range and confirming the basins of the Amur and Ussuri as Chinese territory. It was the first border treaty China concluded with a European state.',
+      en: 'In 1689 the Qing dynasty and Russia signed a border treaty at Nerchinsk, fixing the frontier along the Gorbitsa and Argun rivers and the Stanovoy Range and confirming the basins of the Heilong (Amur) and Wusuli (Ussuri) rivers as Chinese territory. It was the first border treaty China concluded with a European state.',
     },
     figures: ['kangxi'], lineage: 'china', zoom: 3, wiki: { zh: '尼布楚条约', en: 'Treaty of Nerchinsk' },
   },

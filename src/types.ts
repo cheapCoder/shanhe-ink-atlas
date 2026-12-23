@@ -188,7 +188,7 @@ export interface Correction {
   year: number;
   op: string;
   target?: string | number;
-  result: string;
+  result?: string; // 删去的政权没有结果
   note: string;
   noteEn?: string;
   source: string;

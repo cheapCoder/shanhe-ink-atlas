@@ -23,6 +23,8 @@ const OP_LABEL: Record<string, LocaleKey> = {
   transfer: 'data_op_transfer',
   draw: 'data_op_draw',
   view: 'data_op_view',
+  contested: 'data_op_contested',
+  drop: 'data_op_drop',
   synthetic: 'data_op_synthetic',
 };
 
@@ -35,7 +37,7 @@ const TERM_EN: Record<string, string> = {
   敦煌: 'Dunhuang',
   西域: 'Western Regions',
   库页岛: 'Sakhalin (Kuye Island)',
-  藏南地区: 'South Tibet',
+  藏南地区: 'Zangnan (southern Xizang)',
   '中印边界西段、中段': 'Western and middle sectors of the China-India boundary',
 };
 
@@ -43,7 +45,7 @@ const TERM_EN: Record<string, string> = {
 const TERM_ZH: Record<string, string> = {
   'Hong Kong': '香港',
   'Jin Empire': '晋',
-  'Dutch Formosa': '荷据台湾',
+  'Dutch Formosa': '荷兰侵占的台湾南部',
   'Visigothic Kingdom': '西哥特王国',
   'Turkish Cypriot-administered area': '塞浦路斯北部',
 };
@@ -60,7 +62,7 @@ function term(s: string | number, year: number): string {
 
 // “对象 → 结果”。两边译名相同的是原数据写法不一，照录原名才看得出改了什么
 function change({ target, result, year }: Correction): string {
-  if (target === undefined) return term(result, year);
+  if (target === undefined || !result) return term(target ?? result ?? '', year);
   const [from, to] = [term(target, year), term(result, year)];
   return from === to ? `${target} → ${result}` : `${from} → ${to}`;
 }

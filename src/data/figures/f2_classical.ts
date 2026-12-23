@@ -485,7 +485,7 @@ export const FIGURES_CLASSICAL: Figure[] = [
         { wiki: { zh: '欧阳询', en: 'Ouyang Xun' } }),
       w(641, 108.94, 34.34,
         ['长安', '文成公主入藏和亲', '640年唐军攻灭高昌，设安西都护府，同年吐蕃赞普松赞干布派大相禄东赞到长安请婚。641年太宗以宗室女文成公主出嫁吐蕃，由江夏王李道宗护送。阎立本的《步辇图》相传画的就是太宗接见禄东赞的情景。'],
-        ["Chang'an", "Princess Wencheng is sent to Tibet", "In 640 Tang armies conquered Gaochang and set up the Anxi Protectorate, and the Tibetan ruler Songtsen Gampo sent his minister Gar Tongtsen to Chang'an to ask for a bride. In 641 Taizong sent Princess Wencheng, a lady of the imperial clan, to Tibet. A painting attributed to Yan Liben shows Taizong receiving the Tibetan envoy."],
+        ["Chang'an", "Princess Wencheng marries into Tubo", "In 640 Tang armies conquered Gaochang and set up the Anxi Protectorate, and the Tubo king Songtsen Gampo sent his minister Gar Tongtsen to Chang'an to ask for a bride. In 641 Taizong sent Princess Wencheng, a lady of the imperial clan, to Tubo. A painting attributed to Yan Liben shows Taizong receiving the Tubo envoy."],
         { wiki: { zh: '步辇图', en: 'Emperor Taizong Receiving the Tibetan Envoy' } }),
       // 来源：《旧唐书》卷七十一《魏徵传》；《资治通鉴》卷一百九十六
       w(643, 108.94, 34.34,

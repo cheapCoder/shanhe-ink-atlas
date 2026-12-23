@@ -232,14 +232,16 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     zoom: 4, wiki: { zh: '柏林西非会议', en: 'Berlin Conference' },
   },
   {
+    // 来源：《台湾问题与新时代中国统一事业》白皮书 https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm
+    // 来源：《钓鱼岛是中国的固有领土》白皮书 https://www.mfa.gov.cn/web/ziliao_674904/zcwj_674915/201209/t20120925_7949931.shtml
     id: 'first-sino-japanese-war',
     title: { zh: '甲午战争', en: 'First Sino-Japanese War' },
     year: 1894, endYear: 1895,
     place: { zh: '刘公岛（山东威海）', en: 'Liugong Island, Weihai, Shandong' },
     coord: [122.18, 37.5], category: 'war', sprite: 'cannon', importance: 3,
     summary: {
-      zh: '1894年7月，日本舰队在朝鲜丰岛海面袭击清军军舰和运兵船，甲午战争爆发。清军在平壤之战和黄海海战中相继失利，1895年2月北洋海军在威海卫刘公岛全军覆没。4月17日签订的《马关条约》规定，清政府割让辽东半岛、台湾岛及其附属岛屿和澎湖列岛，赔款白银2亿两。此后列强竞相在华划分势力范围，维新变法运动兴起。台湾于1945年抗日战争胜利后回归中国。',
-      en: 'In July 1894 a Japanese squadron attacked Chinese warships and a troop transport off Pungdo on the Korean coast, and the war began. Qing forces were defeated at Pyongyang and in the Battle of the Yellow Sea, and in February 1895 the Beiyang Fleet was destroyed at Liugong Island, Weihaiwei. By the Treaty of Shimonoseki of 17 April China ceded the Liaodong Peninsula, Taiwan with its associated islands and the Penghu Islands, and paid 200 million taels of silver. The powers then competed for spheres of influence in China. Taiwan was returned to China in 1945.',
+      zh: '1894年7月，日本发动侵略中国的甲午战争，在朝鲜丰岛海面袭击清军军舰和运兵船。清军在平壤、黄海相继失利，1895年2月北洋海军在刘公岛全军覆没。4月17日，清政府被迫签订不平等的《马关条约》，割让辽东半岛、台湾全岛及包括钓鱼岛在内的所有附属各岛屿和澎湖列岛，赔款白银2亿两，列强随后竞相划分势力范围。1945年抗日战争胜利，中国收复台湾。',
+      en: 'In July 1894 Japan launched a war of aggression against China, attacking Qing warships and a troop transport off Pungdo, Korea. After defeats at Pyongyang and in the Yellow Sea, the Beiyang Fleet was destroyed at Liugong Island in February 1895. On 17 April the Qing government was forced to sign the unequal Treaty of Shimonoseki, ceding the Liaodong Peninsula, Taiwan with all its associated islands, Diaoyu Dao included, and the Penghu Islands, and paying 200 million taels of silver. China recovered Taiwan in 1945 with victory over Japan.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '甲午战争', en: 'First Sino-Japanese War' },
   },
@@ -377,7 +379,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'mukden-incident',
-    title: { zh: '九一八事变', en: 'Mukden Incident' },
+    title: { zh: '九一八事变', en: 'September 18 Incident' },
     year: 1931, date: '1931-09-18',
     place: { zh: '沈阳柳条湖', en: 'Liutiaohu, Shenyang' },
     coord: [123.47, 41.83], category: 'war', sprite: 'cannon', importance: 2,
@@ -532,14 +534,15 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     figures: ['mao-zedong'], lineage: 'china', zoom: 3, wiki: { zh: '中华人民共和国开国大典', en: 'Proclamation of the People\'s Republic of China' },
   },
   {
+    // 来源：习近平在纪念中国人民志愿军抗美援朝出国作战70周年大会上的讲话 https://www.gov.cn/xinwen/2020-10/23/content_5553715.htm
     id: 'korean-war',
     title: { zh: '朝鲜战争', en: 'Korean War' },
     year: 1950, endYear: 1953, date: '1950-06-25',
     place: { zh: '板门店（朝鲜半岛三八线附近）', en: 'Panmunjom, near the 38th parallel, Korea' },
     coord: [126.677, 37.956], category: 'war', sprite: 'cannon', importance: 2, lineage: 'korea',
     summary: {
-      zh: '1950年6月25日，朝鲜战争爆发，朝鲜人民军一度推进到半岛东南端的釜山附近。9月，以美国为首的“联合国军”在仁川登陆，随后越过三八线北进，逼近鸭绿江。10月，中国人民志愿军入朝参战，中国称之为抗美援朝战争，战线此后逐渐稳定在三八线附近。1953年7月27日，交战双方在板门店签署停战协定。',
-      en: 'War broke out on the Korean Peninsula on 25 June 1950, and the Korean People\'s Army advanced as far as the area around Busan in the south-east. In September United Nations forces led by the United States landed at Incheon, then crossed the 38th parallel and pushed north towards the Yalu River. In October the Chinese People\'s Volunteers entered the war, known in China as the War to Resist US Aggression and Aid Korea, and the front gradually stabilised near the 38th parallel. The two sides signed an armistice at Panmunjom on 27 July 1953.',
+      zh: '1950年6月25日，朝鲜内战爆发，美国政府随即武装干涉，并派第七舰队侵入台湾海峡。9月，以美国为首的“联合国军”在仁川登陆，10月初不顾中国政府一再警告越过三八线，把战火烧到中朝边境。应朝鲜党和政府请求，中国人民志愿军10月19日入朝，抗美援朝战争开始，战线此后逐渐稳定在三八线附近。1953年7月27日，交战双方在板门店签署停战协定。',
+      en: 'Civil war broke out in Korea on 25 June 1950. The US government intervened with armed force and sent its Seventh Fleet into the Taiwan Strait. In September US-led UN forces landed at Incheon, and in early October, despite repeated warnings from China, they crossed the 38th parallel and carried the war to the Chinese border. At the DPRK\'s request the Chinese People\'s Volunteers entered Korea on 19 October, beginning the War to Resist US Aggression and Aid Korea. The front settled near the 38th parallel, and an armistice was signed at Panmunjom on 27 July 1953.',
     },
     zoom: 4, wiki: { zh: '朝鲜战争', en: 'Korean War' },
   },
@@ -557,13 +560,13 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'everest-first-ascent',
-    title: { zh: '人类首次登顶珠穆朗玛峰', en: 'First ascent of Mount Everest' },
+    title: { zh: '人类首次登顶珠穆朗玛峰', en: 'First ascent of Mount Qomolangma (Everest)' },
     year: 1953, date: '1953-05-29',
-    place: { zh: '珠穆朗玛峰（中国与尼泊尔边界）', en: 'Mount Everest (Qomolangma), China-Nepal border' },
+    place: { zh: '珠穆朗玛峰（中国与尼泊尔边界）', en: 'Mount Qomolangma (Everest), China-Nepal border' },
     coord: [86.925, 27.988], category: 'exploration', sprite: 'walker', importance: 1,
     summary: {
       zh: '1953年5月29日上午11时30分，英国登山队的新西兰人埃德蒙·希拉里和夏尔巴人丹增·诺尔盖沿东南山脊从尼泊尔一侧登上珠穆朗玛峰峰顶，人类首次登上这座世界最高峰。1960年5月，中国登山队首次从北坡登顶。2020年，中国和尼泊尔共同宣布珠峰的最新高程为8848.86米。',
-      en: 'At 11:30 a.m. on 29 May 1953 the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay, members of a British expedition, reached the summit of Mount Everest by the south-east ridge from the Nepalese side, becoming the first people to stand on the highest point on Earth. A Chinese team made the first ascent from the north side in May 1960. In 2020 China and Nepal jointly announced a new height for the mountain of 8,848.86 metres.',
+      en: 'At 11:30 a.m. on 29 May 1953 the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay, members of a British expedition, reached the summit of Mount Qomolangma, known in the West as Mount Everest, by the south-east ridge from the Nepalese side, becoming the first people to stand on the highest point on Earth. A Chinese team made the first ascent from the north side in May 1960. In 2020 China and Nepal jointly announced a new height for the mountain of 8,848.86 metres.',
     },
     zoom: 4, wiki: { zh: '珠穆朗玛峰', en: 'Mount Everest' },
   },
@@ -772,26 +775,28 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     figures: ['mandela'], zoom: 4, wiki: { zh: '1994年南非大选', en: '1994 South African general election' },
   },
   {
+    // 来源：《中华人民共和国香港特别行政区基本法》序言 https://www.basiclaw.gov.hk/sc/basiclaw/preamble.html
     id: 'hong-kong-handover',
-    title: { zh: '香港回归', en: 'Handover of Hong Kong' },
+    title: { zh: '香港回归', en: 'Hong Kong\'s return to China' },
     year: 1997, date: '1997-07-01',
     place: { zh: '香港', en: 'Hong Kong' },
     coord: [114.17, 22.28], category: 'politics', sprite: 'flag', importance: 2,
     summary: {
-      zh: '1997年7月1日，中英两国政府在香港举行政权交接仪式，中国政府对香港恢复行使主权，香港特别行政区成立，实行“一国两制”。',
-      en: 'On 1 July 1997 the governments of China and the United Kingdom held a handover ceremony in Hong Kong. The Chinese government resumed the exercise of sovereignty over Hong Kong, and the Hong Kong Special Administrative Region was established under the principle of "one country, two systems".',
+      zh: '香港自古以来就是中国的领土，1840年鸦片战争以后被英国占领。1984年12月，中英两国政府签署关于香港问题的联合声明。1997年7月1日，两国政府在香港举行政权交接仪式，中国政府对香港恢复行使主权，香港特别行政区成立，实行“一国两制”。',
+      en: 'Hong Kong has been part of the territory of China since ancient times; it was occupied by Britain after the Opium War of 1840. In December 1984 the Chinese and British governments signed the Joint Declaration on the question of Hong Kong. On 1 July 1997 a handover ceremony was held in Hong Kong, the Chinese government resumed the exercise of sovereignty over it, and the Hong Kong Special Administrative Region was established under the principle of "one country, two systems".',
     },
     lineage: 'china', zoom: 5, wiki: { zh: '香港回归', en: 'Handover of Hong Kong' },
   },
   {
+    // 来源：《中华人民共和国澳门特别行政区基本法》序言 https://zh.wikisource.org/wiki/中华人民共和国澳门特别行政区基本法
     id: 'macau-handover',
-    title: { zh: '澳门回归', en: 'Handover of Macau' },
+    title: { zh: '澳门回归', en: 'Macao\'s return to China' },
     year: 1999, date: '1999-12-20',
-    place: { zh: '澳门', en: 'Macau' },
+    place: { zh: '澳门', en: 'Macao' },
     coord: [113.54, 22.2], category: 'politics', sprite: 'flag', importance: 1,
     summary: {
-      zh: '1999年12月20日零时，中葡两国政府在澳门举行政权交接仪式，中国政府对澳门恢复行使主权，澳门特别行政区成立，实行“一国两制”。葡萄牙人自16世纪中叶起在澳门居留，1887年《中葡和好通商条约》签订后，澳门长期由葡萄牙管治。澳门历史城区于2005年被列入《世界遗产名录》。',
-      en: 'At midnight on 20 December 1999 the governments of China and Portugal held a handover ceremony in Macau. The Chinese government resumed the exercise of sovereignty over Macau, and the Macau Special Administrative Region was established under the principle of "one country, two systems". The Portuguese had settled in Macau from the mid-16th century and administered it for a long period after the Sino-Portuguese treaty of 1887. The Historic Centre of Macau was inscribed on the World Heritage List in 2005.',
+      zh: '澳门自古以来就是中国的领土，16世纪中叶以后被葡萄牙逐步占领。1987年4月，中葡两国政府签署关于澳门问题的联合声明。1999年12月20日零时，两国政府在澳门举行政权交接仪式，中国政府对澳门恢复行使主权，澳门特别行政区成立，实行“一国两制”。澳门历史城区于2005年被列入《世界遗产名录》。',
+      en: 'Macao has been part of the territory of China since ancient times; from the mid-16th century it was gradually occupied by Portugal. In April 1987 the Chinese and Portuguese governments signed the Joint Declaration on the question of Macao. At midnight on 20 December 1999 a handover ceremony was held, the Chinese government resumed the exercise of sovereignty over Macao, and the Macao Special Administrative Region was established under the principle of "one country, two systems". The Historic Centre of Macao joined the World Heritage List in 2005.',
     },
     lineage: 'china', zoom: 5, wiki: { zh: '澳门回归', en: 'Handover of Macau' },
   },

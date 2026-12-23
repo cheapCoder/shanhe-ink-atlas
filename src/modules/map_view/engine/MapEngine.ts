@@ -721,7 +721,7 @@ export class MapEngine {
     const { lang, placeName, nameOf } = this.policy;
     const { rivers, sea } = this.studio.labels;
     return {
-      places: layoutPlaces(rivers, snap.year >= CHINA_SEA_SINCE ? sea : [], at, lang, placeName),
+      places: layoutPlaces(rivers, sea.filter((l) => snap.year >= (l.from ?? CHINA_SEA_SINCE) && snap.year <= (l.to ?? Infinity)), at, lang, placeName),
       polities: layoutLabels(snap, at, lang, (n) => nameOf(n, snap.meta.year, year), this.highlightLevels(snap)),
     };
   }

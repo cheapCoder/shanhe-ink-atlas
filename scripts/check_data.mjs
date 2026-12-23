@@ -3,7 +3,9 @@
 //       node scripts/check_data.mjs <文件…>    只检查指定数据文件（引用不到的条目只给警告）
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
 import { geoDistance } from 'd3-geo';
+import { checkTerms } from './lib/terms.mjs';
 
 const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath', 'galley', 'galleon', 'steamer', 'airship', 'plane']);
 const VESSELS = new Set(['ship', 'galley', 'galleon', 'steamer']);
@@ -260,6 +262,20 @@ dup(battles, '战役');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
 battles.forEach((b) => checkBattle(b, known));
+
+// 地名与措辞：正文之外，界面文字、谱系、年表、导览、译名与校勘说明也在内
+const terms = (kind) => (at, found, use) => err(`${kind} ${at}`, `“${found}”宜作：${use}`);
+for (const [kind, items] of [['大事', events], ['人物', figures], ['战役', battles]]) items.forEach((it) => checkTerms(it, terms(kind), it.id));
+if (!partial) {
+  const { zh } = await import('../src/locale/zh.ts');
+  const { en } = await import('../src/locale/en.ts');
+  const { CHRONOLOGIES } = await import('../src/data/chronology.ts');
+  const { TOURS } = await import('../src/data/tours.ts');
+  const { POLITY_ZH, POLITY_EN } = await import('../src/data/polityNames.ts');
+  const { RIVER_EN, SEA_LABEL_EN } = await import('../src/data/geoNames.ts');
+  for (const [kind, v] of Object.entries({ 界面: { zh, en }, 谱系: LINEAGE_LIST, 年表: CHRONOLOGIES, 导览: TOURS, 译名: { POLITY_ZH, POLITY_EN, RIVER_EN, SEA_LABEL_EN } })) checkTerms(v, terms(kind));
+  checkTerms(JSON.parse(fs.readFileSync('public/data/borders/corrections.json', 'utf8')), terms('校勘'));
+}
 
 // 国家谱系：各归一组、都有年表，首看年份落在谱系之内
 if (!partial) {

@@ -14,7 +14,7 @@ export default function HoverTip() {
   if (!hover) return null;
   const lang = getLang();
   const name = polityLabel(lang, hover.name, hover.snapshot, year);
-  const other = lang === 'zh' ? (name ? hover.name : null) : polityZh(hover.name, hover.snapshot, year);
+  const other = lang === 'zh' ? (name ? polityLabel('en', hover.name, hover.snapshot, year) : null) : polityZh(hover.name, hover.snapshot, year);
   const left = Math.min(hover.x + 18, window.innerWidth - 270);
   const top = Math.min(hover.y + 18, window.innerHeight - 160);
   const precision = PRECISION[(hover.prec as 1 | 2 | 3) ?? 1] ?? PRECISION[1];
@@ -29,7 +29,7 @@ export default function HoverTip() {
             <br />
           </>
         )}
-        {formatArea(hover.area)} {t('map_unit')} · {t('map_precision')}: {t(precision)}
+        {formatArea(hover.area)} {t('map_unit')} · {hover.name.endsWith('(disputed)') ? t('map_contested') : `${t('map_precision')}: ${t(precision)}`}
         <br />
         {t('year_snapshot')} {formatYear(hover.snapshot)}
         {hover.fixed && <span className="hover-tip__fixed"> · {t('map_fixed')}</span>}

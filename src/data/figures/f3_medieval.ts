@@ -390,7 +390,7 @@ export const FIGURES_MEDIEVAL: Figure[] = [
         { wiki: { zh: '刘秉忠', en: 'Liu Bingzhong' } }),
       w(1253, 106.2, 35.7,
         ['六盘山（今宁夏固原）', '驻军六盘山，会见八思巴', '忽必烈奉命远征大理，在六盘山集结军队。其间他召见年轻的藏传佛教萨迦派领袖八思巴，后来与妻子察必一同从他受灌顶。八思巴日后被尊为国师、帝师，西藏地方与元朝中央的关系由此更加紧密。'],
-        ['Liupan Mountains (now Guyuan, Ningxia)', 'Musters his army and meets Phagpa', 'Ordered to conquer the Dali Kingdom, Kublai assembled his forces in the Liupan Mountains. There he received the young Phagpa, head of the Sakya school of Tibetan Buddhism, from whom he and his wife Chabi later took initiation. Phagpa later became State Preceptor and Imperial Preceptor, and ties between Tibet and the Yuan central government grew closer.'],
+        ['Liupan Mountains (now Guyuan, Ningxia)', 'Musters his army and meets Phagpa', 'Ordered to conquer the Dali Kingdom, Kublai assembled his forces in the Liupan Mountains. There he received the young Phagpa, head of the Sakya school of Tibetan Buddhism, from whom he and his wife Chabi later took initiation. Phagpa later became State Preceptor and Imperial Preceptor, and the ties of Xizang with the Yuan central government grew closer.'],
         { wiki: { zh: '八思巴', en: 'Drogön Chögyal Phagpa' } }),
       w(1253, 100.16, 25.6,
         ['大理（今云南大理）', '远征灭大理国', '大军分三路南下，忽必烈率中路军穿越川西高原，乘革囊和木筏渡过金沙江。大理城破后，他采纳姚枢等人的建议下令禁止屠城，国王段兴智后来归降，仍被委以管理当地。'],

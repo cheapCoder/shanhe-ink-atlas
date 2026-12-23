@@ -104,19 +104,19 @@
   {
    "year": -200,
    "file": "-200.json",
-   "count": 87,
+   "count": 90,
    "synthetic": false
   },
   {
    "year": -100,
    "file": "-100.json",
-   "count": 83,
+   "count": 84,
    "synthetic": false
   },
   {
    "year": -1,
    "file": "-1.json",
-   "count": 81,
+   "count": 80,
    "synthetic": false
   },
   {
@@ -152,13 +152,13 @@
   {
    "year": 600,
    "file": "600.json",
-   "count": 83,
+   "count": 85,
    "synthetic": false
   },
   {
    "year": 700,
    "file": "700.json",
-   "count": 120,
+   "count": 119,
    "synthetic": false
   },
   {
@@ -224,19 +224,19 @@
   {
    "year": 1279,
    "file": "1279.json",
-   "count": 112,
+   "count": 113,
    "synthetic": false
   },
   {
    "year": 1300,
    "file": "1300.json",
-   "count": 111,
+   "count": 112,
    "synthetic": false
   },
   {
    "year": 1368,
    "file": "1368.json",
-   "count": 113,
+   "count": 114,
    "synthetic": true,
    "base": 1300,
    "note": "1368 年明军攻占大都，元廷北迁。明朝范围近似取 1400 年（明初至 1387 年方陆续统一四川、云南、辽东）；朝鲜半岛此时仍为高丽。伊儿汗国、罗姆苏丹国与南印度的潘地亚此时已经瓦解，苏门答腊诸邦向满者伯夷朝贡，均按当时情形更名。",
@@ -246,7 +246,7 @@
   {
    "year": 1400,
    "file": "1400.json",
-   "count": 115,
+   "count": 116,
    "synthetic": false
   },
   {
@@ -264,19 +264,19 @@
   {
    "year": 1530,
    "file": "1530.json",
-   "count": 271,
+   "count": 272,
    "synthetic": false
   },
   {
    "year": 1600,
    "file": "1600.json",
-   "count": 638,
+   "count": 639,
    "synthetic": false
   },
   {
    "year": 1644,
    "file": "1644.json",
-   "count": 591,
+   "count": 592,
    "synthetic": true,
    "base": 1650,
    "note": "1644 年李自成攻入北京、明崇祯帝自缢，清军随即入关。各国范围沿用 1650 年（清与南明并立）。",
@@ -286,7 +286,7 @@
   {
    "year": 1650,
    "file": "1650.json",
-   "count": 591,
+   "count": 592,
    "synthetic": false
   },
   {
@@ -380,7 +380,7 @@
   {
    "year": 1949,
    "file": "1949.json",
-   "count": 178,
+   "count": 179,
    "synthetic": true,
    "base": 1945,
    "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国，印度与巴基斯坦、以色列也已建国，纽芬兰同年并入加拿大。上述各国范围沿用 1960 年，其余地区沿用 1945 年。",
@@ -390,7 +390,7 @@
   {
    "year": 1960,
    "file": "1960.json",
-   "count": 155,
+   "count": 156,
    "synthetic": false
   },
   {

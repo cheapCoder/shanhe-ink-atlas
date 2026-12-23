@@ -327,7 +327,7 @@ export const FIGURES_MODERN_ERA: Figure[] = [
     route: [
       w(1866, 113.55, 22.45,
         ['翠亨村（今广东中山）', '生于广东香山县翠亨村', '1866年11月12日，孙中山生于珠江口西岸翠亨村的一户农家，名文，幼名帝象。村子离澳门不过三十多公里，乡人多出洋谋生，他的长兄孙眉早年赴檀香山垦荒致富。'],
-        ['Cuiheng (now in Zhongshan, Guangdong)', 'Born in Cuiheng village, Xiangshan', 'Sun was born on 12 November 1866 to a farming family in Cuiheng, a village on the western shore of the Pearl River estuary some 30 km north of Macau. Many villagers went overseas to make a living; his elder brother Sun Mei had prospered as a farmer and rancher in Hawaii.'],
+        ['Cuiheng (now in Zhongshan, Guangdong)', 'Born in Cuiheng village, Xiangshan', 'Sun was born on 12 November 1866 to a farming family in Cuiheng, a village on the western shore of the Pearl River estuary some 30 km north of Macao. Many villagers went overseas to make a living; his elder brother Sun Mei had prospered as a farmer and rancher in Hawaii.'],
         { wiki: { zh: '翠亨村', en: 'Cuiheng' } }),
       w(1879, -157.86, 21.31,
         ['檀香山', '随母赴檀香山，就读教会学校', '12岁的孙中山随母亲乘船投奔兄长孙眉，进入英国圣公会开办的意奥兰尼学校，三年后毕业时获夏威夷国王卡拉卡瓦亲颁英文文法奖。他对基督教的兴趣令兄长不安，1883年被送回家乡。'],
@@ -339,7 +339,7 @@ export const FIGURES_MODERN_ERA: Figure[] = [
         { sea: true, via: [[-179.9, 24.9], [179.9, 25.1], [129.3, 26.9], [121.2, 21.4]], wiki: { zh: '孙中山纪念馆 (香港)', en: 'Dr Sun Yat-sen Museum' } }),
       w(1894, -157.86, 21.31,
         ['檀香山', '创立兴中会', '孙中山先在澳门、广州行医，1894年夏北上天津上书李鸿章，提出改革主张而未获接见。甲午战争爆发后他重返檀香山，11月24日与二十余名华侨成立兴中会，誓词中提出“驱除鞑虏，恢复中华，创立合众政府”。'],
-        ['Honolulu', 'Founds the Revive China Society', 'After practising medicine in Macau and Guangzhou, Sun travelled to Tianjin in 1894 to present a reform proposal to Li Hongzhang, who did not receive him. With the Sino-Japanese War under way he returned to Honolulu, and on 24 November founded the Revive China Society with some twenty overseas Chinese, sworn to expel the Manchus and establish a republic.'],
+        ['Honolulu', 'Founds the Revive China Society', 'After practising medicine in Macao and Guangzhou, Sun travelled to Tianjin in 1894 to present a reform proposal to Li Hongzhang, who did not receive him. With the Sino-Japanese War under way he returned to Honolulu, and on 24 November founded the Revive China Society with some twenty overseas Chinese, sworn to expel the Manchus and establish a republic.'],
         { sea: true, via: [[116.8, 22.6], [120.8, 25.7], [125.1, 24.9], [129.3, 26.9], [178.1, 26.9], [179.9, 25.1], [-179.9, 24.9], [-171.9, 24.9], [-169.9, 22.9], [-161.4, 22.9]], wiki: { zh: '伊奥拉尼宫', en: 'ʻIolani Palace' } }),
       w(1895, 113.26, 23.13,
         ['广州', '策划广州起义失败，流亡海外', '1895年初孙中山在香港设立兴中会总部，计划于重阳节（10月26日）在广州起事。因消息走漏、军械被海关查获，起义未及发动即告失败，陆皓东等人就义。孙中山遭清廷悬赏通缉，经香港逃往日本，开始了十六年的流亡。'],

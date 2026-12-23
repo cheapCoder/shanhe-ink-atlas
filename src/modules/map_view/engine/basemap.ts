@@ -20,6 +20,9 @@ export interface SeaLabel {
   name: string;
   at: [number, number];
   minK: number;
+  // 起止年份；不写的随断续线一起显示
+  from?: number;
+  to?: number;
 }
 
 // 南海断续线、岛礁墨点与地名，坐标均已投影到基准平面
@@ -32,7 +35,7 @@ export interface ChinaSea {
 interface ChinaSeaData {
   dashes: [number, number][][];
   islands: [number, number][];
-  labels: { n: string; at: [number, number]; k: number }[];
+  labels: { n: string; at: [number, number]; k: number; from?: number; to?: number }[];
 }
 
 export interface Basemap {
@@ -141,7 +144,7 @@ async function loadChinaSea(root: string): Promise<ChinaSea | null> {
     return {
       dashes: toPath2D({ type: 'MultiLineString', coordinates: data.dashes }),
       islands: data.islands.map(project),
-      labels: data.labels.map((l) => ({ name: l.n, at: project(l.at), minK: l.k })),
+      labels: data.labels.map((l) => ({ name: l.n, at: project(l.at), minK: l.k, from: l.from, to: l.to })),
     };
   } catch {
     return null;
