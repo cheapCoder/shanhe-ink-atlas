@@ -34,7 +34,7 @@ let lastStop: string | null = null;
 
 // 行迹站点的停留时长：随讲解篇幅伸缩
 function stationMs(w: Waypoint, speed: Speed): number {
-  return Math.min(14, Math.max(2.2, (1.6 + readSeconds(w.detail)) * paceOf(speed))) * 1000;
+  return Math.min(24, Math.max(2.2, (1.6 + readSeconds(w.detail)) * paceOf(speed))) * 1000;
 }
 
 // 战局阶段的停留时长：讲解多一些，停得也久一些

@@ -213,3 +213,30 @@ test('标注：后台线程写的字与主线程写的逐像素相同', async ({
   expect(new Set(behind).size).toBe(YEARS.length);
   behind.forEach((mark, i) => expect(mark === inline[i], `${YEARS[i]} 年的标注应当一致`).toBe(true));
 });
+
+test('直接打开某一站：排版稳定后，这一站仍在挂轴上方；读者动手后不再跟', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errors = await open(page, 'f=xuanzang&s=13');
+  const offset = () =>
+    page.evaluate(() => {
+      const el = document.querySelector('.figure-card__route .is-current')!;
+      return el.getBoundingClientRect().top - el.closest('.scroll-panel__paper')!.getBoundingClientRect().top;
+    });
+  const handle = page.locator('.scroll-panel--right .scroll-panel__handle');
+  await expect.poll(offset).toBeLessThan(70);
+  // 收拢再展开，上文重新排版，这一站不被推走
+  await handle.click();
+  await handle.click();
+  await page.waitForTimeout(800);
+  expect(await offset()).toBeLessThan(70);
+  expect(await offset()).toBeGreaterThan(40);
+  // 读者自己翻到开头之后，再有排版变化也不拉回去
+  await page.locator('.scroll-panel--right .scroll-panel__paper').evaluate((box) => {
+    box.dispatchEvent(new Event('touchmove'));
+    box.scrollTop = 0;
+  });
+  await page.setViewportSize({ width: 412, height: 844 });
+  await page.waitForTimeout(800);
+  expect(await page.locator('.scroll-panel--right .scroll-panel__paper').evaluate((box) => box.scrollTop)).toBe(0);
+  expect(errors).toEqual([]);
+});

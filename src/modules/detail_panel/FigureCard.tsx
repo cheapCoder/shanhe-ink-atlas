@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Figure, Waypoint } from '@/types';
-import { scrollWithin } from '@/utils/scrollWithin';
+import { followWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { figureMedia, imageUrl, waypointMedia, wikiLinks } from '@/data/media';
 import { formatLife, formatYearShort } from '@/utils/year';
@@ -12,7 +12,7 @@ import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
 import './detailPanel.css';
 
-// 当前站点的讲解：两三句经过、配图（站点条目或所关联大事的配图）、相关大事与延伸阅读
+// 当前站点的讲解：三四句经过、配图（站点条目或所关联大事的配图）、相关大事与延伸阅读
 function StationDetail({ point }: { point: Waypoint }) {
   const { media, event } = waypointMedia(point);
   const img = imageUrl(media);
@@ -60,7 +60,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
 
   useEffect(() => {
     // 当前站点连同它的讲解滚到面板上方，前一站还露出一点
-    scrollWithin(list.current?.querySelector('.is-current'));
+    return followWithin(list.current?.querySelector('.is-current'));
   }, [current]);
 
   const jump = (i: number) => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Battle, BattlePhase } from '@/types';
-import { scrollWithin } from '@/utils/scrollWithin';
+import { followWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { battleMedia, imageUrl, phaseMedia, topicMedia, wikiLinks } from '@/data/media';
@@ -145,9 +145,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
   const current = Math.min(last, Math.floor(battleStep + 1e-6));
   const other = getLang() === 'zh' ? battle.name.en : battle.name.zh;
 
-  useEffect(() => {
-    scrollWithin(list.current?.querySelector('.is-current'));
-  }, [current]);
+  useEffect(() => followWithin(list.current?.querySelector('.is-current')), [current]);
 
   return (
     <article className="figure-card battle-card">
