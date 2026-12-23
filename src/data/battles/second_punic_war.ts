@@ -97,7 +97,8 @@ export const SECOND_PUNIC_WAR: Battle = {
         site('siege', 0, 14.25, 41.08, ['卡普阿', '罗马围攻倒向迦太基的卡普阿，汉尼拔进军罗马城下也未能解围，卡普阿随后陷落。'], ['Capua', 'Rome besieged Capua; Hannibal\'s march on Rome failed to lift the siege and the city fell.']),
         site('battle', 0, 13.01, 43.78, ['梅陶罗河', '罗马军击败南下增援的哈斯德鲁巴，哈斯德鲁巴阵亡。'], ['Metaurus', 'The Romans defeated Hasdrubal\'s relief army, and Hasdrubal was killed.'], { wiki: { zh: '梅陶罗河战役', en: 'Battle of the Metaurus' } }),
       ],
-      wiki: { zh: '梅陶罗河战役', en: 'Battle of the Metaurus' },
+      // 梅陶罗河战役条目的主图是简陋的示意图，阶段配图改取汉尼拔条目
+      wiki: { zh: '汉尼拔', en: 'Hannibal' },
     },
     {
       year: -203,
