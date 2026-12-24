@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Battle, BattlePhase } from '@/types';
+import { followWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { battleMedia, imageUrl, phaseMedia, topicMedia, wikiLinks } from '@/data/media';
@@ -8,7 +9,7 @@ import { formatDated, formatMonth, formatRange } from '@/utils/year';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
-import ImageCredit from '@/modules/detail_panel/ImageCredit';
+import MediaFigure from '@/modules/detail_panel/MediaFigure';
 import SourceLinks from '@/modules/detail_panel/SourceLinks';
 import TourHold from '@/modules/detail_panel/TourHold';
 import { SITE_KINDS, sideClass } from './sites';
@@ -60,20 +61,14 @@ function Legend({ battle }: { battle: Battle }) {
 // 当前阶段：讲解、配图与这一阶段的战地纪事（点选即在地图上标出，关联大事可跳转）
 function PhaseDetail({ phase }: { phase: BattlePhase }) {
   const siteFocus = useAtlas((s) => s.siteFocus);
-  const { setSiteFocus, setMode } = useAtlas.getState();
+  const { setSiteFocus } = useAtlas.getState();
   const media = phaseMedia(phase);
-  const img = imageUrl(media);
   const links = wikiLinks(phase.wiki);
   const more = getLang() === 'zh' ? links.zh : links.en;
   return (
     <div className="station battle-phase">
       <p className="station__text">{tx(phase.detail)}</p>
-      {img && (
-        <figure className="panel-figure station__figure">
-          <img src={img} alt={tx(phase.title)} loading="lazy" width={media?.width} height={media?.height} />
-          <ImageCredit media={media} />
-        </figure>
-      )}
+      <MediaFigure media={media} alt={tx(phase.title)} className="station__figure" />
       {!!phase.sites?.length && (
         <>
           <h4 className="battle-phase__head">{t('battle_sites')}</h4>
@@ -108,10 +103,7 @@ function PhaseDetail({ phase }: { phase: BattlePhase }) {
                       {event && (
                         <button
                           className="chip"
-                          onClick={() => {
-                            setMode('events');
-                            presentEvent(event, false);
-                          }}
+                          onClick={() => presentEvent(event, false)}
                         >
                           <i className="seal station__seal">事</i>
                           {t('figure_event')}: {tx(event.title)}
@@ -146,7 +138,7 @@ function PhaseDetail({ phase }: { phase: BattlePhase }) {
 export default function BattleCard({ battle }: { battle: Battle }) {
   const battleStep = useAtlas((s) => s.battleStep);
   const playing = useAtlas((s) => s.playing);
-  const { setPlaying } = useAtlas.getState();
+  const { togglePlay } = useAtlas.getState();
   const list = useRef<HTMLOListElement>(null);
   const media = battleMedia(battle);
   const img = imageUrl(media);
@@ -155,16 +147,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
   const other = getLang() === 'zh' ? battle.name.en : battle.name.zh;
 
   // 当前阶段连同讲解滚到面板上方；停在第一阶段时不滚，留着题图、概述与图例
-  useEffect(() => {
-    if (current > 0) list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }, [current]);
-
-  const play = () => {
-    if (playing) return setPlaying(false);
-    // 从头再来时先回到第一阶段；起步的取景由播放驱动负责
-    if (current >= last) goToPhase(battle, 0);
-    setPlaying(true);
-  };
+  useEffect(() => (current > 0 ? followWithin(list.current?.querySelector('.is-current')) : undefined), [current]);
 
   return (
     <article className="figure-card battle-card">
@@ -194,7 +177,7 @@ export default function BattleCard({ battle }: { battle: Battle }) {
         <button className="ink-button ink-button--ghost" onClick={() => goToPhase(battle, current - 1)} disabled={current <= 0} title={t('battle_prev')} aria-label={t('battle_prev')}>
           ‹
         </button>
-        <button className="ink-button figure-card__play" onClick={play}>
+        <button className="ink-button figure-card__play" onClick={togglePlay}>
           {playing ? t('timeline_pause') : t('battle_play')}
         </button>
         <button className="ink-button ink-button--ghost" onClick={() => goToPhase(battle, current + 1)} disabled={current >= last} title={t('battle_next')} aria-label={t('battle_next')}>

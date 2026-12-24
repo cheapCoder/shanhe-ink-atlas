@@ -1,42 +1,18 @@
-import { getLang, t } from '@/locale';
+import { getLang } from '@/locale';
+import { approxText, displayYear, rangeText, yearText } from './yearText';
 
-// 连续年份取整用于展示；不存在公元 0 年，0 归入公元元年
-export function displayYear(y: number): number {
-  const r = Math.round(y);
-  return r === 0 ? 1 : r;
-}
+export { displayYear };
 
-// 公元前221年 / 1405年；221 BCE / 79 CE / 1405
-export function formatYear(y: number, withUnit = true): string {
-  const r = displayYear(y);
-  if (getLang() === 'en') {
-    if (r < 0) return `${-r} BCE`;
-    return withUnit && r < 1000 ? `${r} CE` : `${r}`;
-  }
-  const unit = withUnit ? t('year_unit') : '';
-  return r < 0 ? `${t('year_bc')}${-r}${unit}` : `${r}${unit}`;
-}
+// 界面里的纪年一律取当前语言，写法见 yearText.ts
+export const formatYear = (y: number, withUnit = true): string => yearText(y, getLang(), withUnit);
+
+export const formatRange = (from: number, to?: number): string => rangeText(from, to, getLang());
 
 // 时间轴刻度等紧凑场景：前221 / 1206；221 BC / 1206
 export function formatYearShort(y: number): string {
   const r = displayYear(y);
   if (getLang() === 'en') return r < 0 ? `${-r} BC` : `${r}`;
   return r < 0 ? `前${-r}` : `${r}`;
-}
-
-// 公元前221—前207年 / 公元前27—公元14年 / 1405—1433年；221–207 BCE / 27 BCE – 14 CE / 1405–1433
-export function formatRange(from: number, to?: number): string {
-  if (to === undefined || displayYear(to) === displayYear(from)) return formatYear(from);
-  const a = displayYear(from);
-  const b = displayYear(to);
-  if (getLang() === 'en') {
-    if (a < 0 && b < 0) return `${-a}–${-b} BCE`;
-    if (a < 0) return `${-a} BCE – ${b} CE`;
-    return `${a}–${b}${b < 1000 ? ' CE' : ''}`;
-  }
-  if (a < 0 && b < 0) return `${t('year_bc')}${-a}—前${-b}${t('year_unit')}`;
-  if (a < 0) return `${t('year_bc')}${-a}—${t('year_ad')}${b}${t('year_unit')}`;
-  return `${a}—${b}${t('year_unit')}`;
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -50,6 +26,17 @@ export function formatDated(year: number, date?: string): string {
   return `${formatYear(year)}${month}月${m[2] ? `${Number(m[2])}日` : ''}`;
 }
 
+// 大事的年代：历时数年的写起讫，有确切日期的写到日，年代不确切的注明
+export function formatWhen(e: { year: number; endYear?: number; date?: string; approx?: boolean }): string {
+  return approxText(e.approx, getLang()) + (e.endYear ? formatRange(e.year, e.endYear) : formatDated(e.year, e.date));
+}
+
+// 人物的生卒年
+export const formatLife = (f: { birth: number; death: number; approx?: boolean }): string => approxText(f.approx, getLang()) + formatRange(f.birth, f.death);
+
+// 取整并加千分位。不用 toLocaleString：它首次调用要载入各国数字格式，会在点开国家的那一下停顿数十毫秒
+export const thousands = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
+
 // 面积：中文以“万平方公里”计，英文以 million km² 计
 export function formatArea(km2: number): string {
   if (getLang() === 'en') {
@@ -57,7 +44,7 @@ export function formatArea(km2: number): string {
     return m >= 10 ? m.toFixed(1) : m >= 0.1 ? m.toFixed(2) : m.toFixed(3);
   }
   const wan = km2 / 1e4;
-  return wan >= 100 ? Math.round(wan).toLocaleString('zh-CN') : wan.toFixed(1);
+  return wan >= 100 ? thousands(wan) : wan.toFixed(1);
 }
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

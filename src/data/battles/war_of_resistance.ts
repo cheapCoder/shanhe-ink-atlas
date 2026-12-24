@@ -18,7 +18,7 @@ export const WAR_OF_RESISTANCE: Battle = {
   sprite: 'cannon',
   summary: {
     zh: '1931年九一八事变是中国人民抗日战争的起点，1937年七七事变后全民族抗战开始。中国国民党和中国共产党领导的抗日军队分别担负正面战场和敌后战场的作战，经过战略防御、战略相持到战略反攻，历经十四年艰苦卓绝的斗争，于1945年取得中国人民抗日战争的伟大胜利。据不完全统计，战争期间中国军民伤亡3500多万人。',
-    en: 'The September 18th Incident of 1931 marked the start of the Chinese People\'s War of Resistance against Japanese Aggression, and the July 7th Incident of 1937 began nationwide resistance. The anti-Japanese forces led by the Kuomintang and by the Communist Party of China fought on the frontal battlefields and behind enemy lines respectively, moving from strategic defence through stalemate to counter-offensive, and after fourteen years of arduous struggle won victory in 1945. By incomplete count, more than 35 million Chinese soldiers and civilians were killed or wounded.',
+    en: 'The September 18 Incident of 1931 marked the start of the Chinese People\'s War of Resistance against Japanese Aggression, and the July 7 Incident of 1937 began nationwide resistance. The anti-Japanese forces led by the Kuomintang and by the Communist Party of China fought on the frontal battlefields and behind enemy lines respectively, moving from strategic defence through stalemate to counter-offensive, and after fourteen years of arduous struggle won victory in 1945. By incomplete count, more than 35 million Chinese soldiers and civilians were killed or wounded.',
   },
   basis: {
     zh: '这场战争没有连续的战线：日军占领的多是城市与交通线，敌后又有大片抗日根据地，因此图中不画战线，只以进军箭头与战地纪事表示各阶段，箭头途经点为示意。史实、日期与数字以外交部、国务院新闻办、新华社、人民日报等官方发布为准，维基百科为辅；各来源有出入处取官方大事记所记。',
@@ -28,7 +28,7 @@ export const WAR_OF_RESISTANCE: Battle = {
   phases: [
     {
       year: 1931, date: '1931-09-18',
-      title: { zh: '九一八事变', en: 'The September 18th Incident' },
+      title: { zh: '九一八事变', en: 'The September 18 Incident' },
       detail: {
         zh: '1931年9月18日夜，日本关东军蓄意炸毁沈阳柳条湖附近的南满铁路路轨，栽赃中国军队，随即炮轰北大营，次日侵占沈阳。此后不到半年，东北三省100万平方公里的土地沦陷。九一八事变成为中国人民抗日战争的起点，揭开了世界反法西斯战争的序幕。',
         en: 'On the night of 18 September 1931 Japan\'s Kwantung Army blew up a stretch of the South Manchuria Railway near Liutiaohu outside Shenyang, blamed Chinese troops and shelled the Beidaying barracks, occupying Shenyang the next day. Within six months all three north-eastern provinces, a million square kilometres, had fallen. The incident marked the start of the Chinese People\'s War of Resistance and opened the world anti-fascist war.',
@@ -112,10 +112,10 @@ export const WAR_OF_RESISTANCE: Battle = {
     },
     {
       year: 1945, date: '1945-10-25',
-      title: { zh: '抗战胜利，台湾光复', en: 'Victory and the restoration of Taiwan' },
+      title: { zh: '抗战胜利，收复台湾', en: 'Victory and the recovery of Taiwan' },
       detail: {
-        zh: '1945年4月至6月，中国军队在湘西会战中击退日军。8月中旬，八路军、新四军等展开大反攻；15日日本宣布无条件投降，21日侵华日军代表在湖南芷江签署投降备忘录，9月2日日本签署投降书，次日后来定为中国人民抗日战争胜利纪念日。9月9日中国战区受降仪式在南京举行，10月25日台湾光复，重回祖国怀抱。',
-        en: 'From April to June 1945 Chinese forces drove back the Japanese in western Hunan. In mid-August the Eighth Route Army, the New Fourth Army and other forces launched a general counter-offensive; on the 15th Japan announced its unconditional surrender, and on the 21st a Japanese envoy signed a surrender memorandum at Zhijiang in Hunan. Japan signed the instrument of surrender on 2 September, and the next day became Victory Day of the War of Resistance. The China Theatre surrender ceremony was held in Nanjing on 9 September, and on 25 October Taiwan was restored to China.',
+        zh: '1945年4月至6月，中国军队在湘西会战中击退日军。8月中旬，八路军、新四军等展开大反攻；15日日本宣布无条件投降，21日侵华日军代表在湖南芷江签署投降备忘录，9月2日日本签署投降书，次日后来定为中国人民抗日战争胜利纪念日。9月9日中国战区受降仪式在南京举行，10月25日中国收复台湾，台湾重回祖国怀抱。',
+        en: 'From April to June 1945 Chinese forces drove back the Japanese in western Hunan. In mid-August the Eighth Route Army, the New Fourth Army and other forces launched a general counter-offensive; on the 15th Japan announced its unconditional surrender, and on the 21st a Japanese envoy signed a surrender memorandum at Zhijiang in Hunan. Japan signed the instrument of surrender on 2 September, and the next day became Victory Day of the War of Resistance. The China Theatre surrender ceremony was held in Nanjing on 9 September, and on 25 October China recovered Taiwan.',
       },
       thrusts: [push(0, [[110.4, 27.2], [111.3, 27.35]])],
       sites: [

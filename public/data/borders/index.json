@@ -82,19 +82,19 @@
   {
    "year": -323,
    "file": "-323.json",
-   "count": 68,
+   "count": 69,
    "synthetic": false
   },
   {
    "year": -300,
    "file": "-300.json",
-   "count": 73,
+   "count": 74,
    "synthetic": false
   },
   {
    "year": -221,
    "file": "-221.json",
-   "count": 71,
+   "count": 72,
    "synthetic": true,
    "base": -300,
    "note": "公元前 221 年秦灭六国。秦朝疆域近似取西汉初年汉、南越、闽越范围之并（秦亡后南越、闽越方才自立），其余地区沿用公元前 300 年数据。",
@@ -104,7 +104,7 @@
   {
    "year": -200,
    "file": "-200.json",
-   "count": 86,
+   "count": 90,
    "synthetic": false
   },
   {
@@ -116,7 +116,7 @@
   {
    "year": -1,
    "file": "-1.json",
-   "count": 79,
+   "count": 80,
    "synthetic": false
   },
   {
@@ -152,19 +152,19 @@
   {
    "year": 600,
    "file": "600.json",
-   "count": 83,
+   "count": 85,
    "synthetic": false
   },
   {
    "year": 700,
    "file": "700.json",
-   "count": 126,
+   "count": 119,
    "synthetic": false
   },
   {
    "year": 800,
    "file": "800.json",
-   "count": 117,
+   "count": 116,
    "synthetic": false
   },
   {
@@ -176,19 +176,19 @@
   {
    "year": 1000,
    "file": "1000.json",
-   "count": 129,
+   "count": 128,
    "synthetic": false
   },
   {
    "year": 1100,
    "file": "1100.json",
-   "count": 139,
+   "count": 138,
    "synthetic": false
   },
   {
    "year": 1142,
    "file": "1142.json",
-   "count": 140,
+   "count": 139,
    "synthetic": true,
    "base": 1100,
    "note": "1127 年靖康之变后宋室南渡，1142 年绍兴和议确定宋金以淮河—大散关为界；西辽已于 1124—1132 年间立国。东亚范围沿用校勘后的 1200 年，其余地区沿用 1100 年。",
@@ -198,13 +198,13 @@
   {
    "year": 1200,
    "file": "1200.json",
-   "count": 128,
+   "count": 127,
    "synthetic": false
   },
   {
    "year": 1206,
    "file": "1206.json",
-   "count": 128,
+   "count": 127,
    "synthetic": true,
    "base": 1200,
    "note": "1206 年铁木真在斡难河源称成吉思汗，建立大蒙古国；疆域沿用 1200 年蒙古诸部范围。",
@@ -214,11 +214,11 @@
   {
    "year": 1234,
    "file": "1234.json",
-   "count": 124,
+   "count": 122,
    "synthetic": true,
    "base": 1206,
-   "note": "大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金。范围取 1206 年各政权多边形之并。",
-   "noteEn": "The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The extent is the union of the 1206 polygons of these polities.",
+   "note": "大蒙古国先后灭西辽（1218）、花剌子模（1221）、西夏（1227），1234 年联宋灭金；古尔王朝已于 1215 年为花剌子模所灭，其地随之并入。范围取 1206 年各政权多边形之并。",
+   "noteEn": "The Mongol Empire destroyed in turn the Western Liao (1218), the Khwarazmian Empire (1221) and the Western Xia (1227), and in 1234, in alliance with the Song, destroyed the Jin (Jurchen). The Ghurid dynasty had fallen to the Khwarazmians in 1215, and its lands are included. The extent is the union of the 1206 polygons of these polities.",
    "source": "https://zh.wikipedia.org/wiki/%E8%92%99%E9%87%91%E6%88%98%E4%BA%89"
   },
   {
@@ -230,23 +230,23 @@
   {
    "year": 1300,
    "file": "1300.json",
-   "count": 113,
+   "count": 112,
    "synthetic": false
   },
   {
    "year": 1368,
    "file": "1368.json",
-   "count": 116,
+   "count": 114,
    "synthetic": true,
    "base": 1300,
-   "note": "1368 年明军攻占大都，元廷北迁。明朝范围近似取 1400 年（明初至 1387 年方陆续统一四川、云南、辽东）；朝鲜半岛此时仍为高丽。",
-   "noteEn": "In 1368 Ming forces captured Dadu and the Yuan court withdrew to the north. The extent of the Ming is approximated by that of 1400 (it was not until 1387 that the early Ming had brought Sichuan, Yunnan and Liaodong under its rule one after another); the Korean Peninsula was still Goryeo at this time.",
+   "note": "1368 年明军攻占大都，元廷北迁。明朝范围近似取 1400 年（明初至 1387 年方陆续统一四川、云南、辽东）；朝鲜半岛此时仍为高丽。伊儿汗国、罗姆苏丹国与南印度的潘地亚此时已经瓦解，苏门答腊诸邦向满者伯夷朝贡，均按当时情形更名。",
+   "noteEn": "In 1368 Ming forces captured Dadu and the Yuan court withdrew to the north. The extent of the Ming is approximated by that of 1400 (it was not until 1387 that the early Ming had brought Sichuan, Yunnan and Liaodong under its rule one after another); the Korean Peninsula was still Goryeo at this time. The Ilkhanate, the Sultanate of Rum and the Pandyas of South India had broken up by then, and the states of Sumatra paid tribute to Majapahit; they are renamed accordingly.",
    "source": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%9C%9D"
   },
   {
    "year": 1400,
    "file": "1400.json",
-   "count": 118,
+   "count": 116,
    "synthetic": false
   },
   {
@@ -264,7 +264,7 @@
   {
    "year": 1530,
    "file": "1530.json",
-   "count": 271,
+   "count": 272,
    "synthetic": false
   },
   {
@@ -276,11 +276,11 @@
   {
    "year": 1644,
    "file": "1644.json",
-   "count": 637,
+   "count": 592,
    "synthetic": true,
-   "base": 1600,
-   "note": "1644 年李自成攻入北京、明崇祯帝自缢，清军随即入关；东亚范围沿用 1650 年（清与南明并立），其余地区沿用 1600 年。",
-   "noteEn": "In 1644 Li Zicheng took Beijing and the Chongzhen Emperor of the Ming hanged himself, and Qing forces then entered through Shanhai Pass; East Asia follows the 1650 data (with the Qing and the Southern Ming existing side by side), and other regions follow the 1600 data.",
+   "base": 1650,
+   "note": "1644 年李自成攻入北京、明崇祯帝自缢，清军随即入关。各国范围沿用 1650 年（清与南明并立）。",
+   "noteEn": "In 1644 Li Zicheng took Beijing and the Chongzhen Emperor of the Ming hanged himself, and Qing forces then entered through Shanhai Pass. All extents follow the 1650 data (with the Qing and the Southern Ming existing side by side).",
    "source": "https://zh.wikipedia.org/wiki/%E7%94%B2%E7%94%B3%E4%B9%8B%E5%8F%98"
   },
   {
@@ -292,19 +292,19 @@
   {
    "year": 1700,
    "file": "1700.json",
-   "count": 582,
+   "count": 579,
    "synthetic": false
   },
   {
    "year": 1715,
    "file": "1715.json",
-   "count": 599,
+   "count": 598,
    "synthetic": false
   },
   {
    "year": 1783,
    "file": "1783.json",
-   "count": 548,
+   "count": 547,
    "synthetic": false
   },
   {
@@ -316,31 +316,31 @@
   {
    "year": 1815,
    "file": "1815.json",
-   "count": 312,
+   "count": 311,
    "synthetic": false
   },
   {
    "year": 1878,
    "file": "1878.json",
-   "count": 171,
+   "count": 170,
    "synthetic": false
   },
   {
    "year": 1880,
    "file": "1880.json",
-   "count": 168,
+   "count": 167,
    "synthetic": false
   },
   {
    "year": 1900,
    "file": "1900.json",
-   "count": 165,
+   "count": 164,
    "synthetic": false
   },
   {
    "year": 1912,
    "file": "1912.json",
-   "count": 164,
+   "count": 163,
    "synthetic": true,
    "base": 1900,
    "note": "1912 年 1 月 1 日中华民国成立，2 月 12 日清帝退位；日本已于 1910 年吞并朝鲜。东亚范围沿用 1914 年，其余地区沿用 1900 年。",
@@ -350,31 +350,31 @@
   {
    "year": 1914,
    "file": "1914.json",
-   "count": 139,
+   "count": 135,
    "synthetic": false
   },
   {
    "year": 1920,
    "file": "1920.json",
-   "count": 159,
+   "count": 158,
    "synthetic": false
   },
   {
    "year": 1930,
    "file": "1930.json",
-   "count": 158,
+   "count": 157,
    "synthetic": false
   },
   {
    "year": 1938,
    "file": "1938.json",
-   "count": 163,
+   "count": 162,
    "synthetic": false
   },
   {
    "year": 1945,
    "file": "1945.json",
-   "count": 179,
+   "count": 177,
    "synthetic": false
   },
   {
@@ -383,32 +383,32 @@
    "count": 179,
    "synthetic": true,
    "base": 1945,
-   "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国。东亚范围沿用 1960 年，其余地区沿用 1945 年。",
-   "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948. East Asia follows the 1960 data, and other regions follow the 1945 data.",
+   "note": "1949 年 10 月 1 日中华人民共和国成立；朝鲜半岛已于 1948 年分立两国，印度与巴基斯坦、以色列也已建国，纽芬兰同年并入加拿大。上述各国范围沿用 1960 年，其余地区沿用 1945 年。",
+   "noteEn": "The People's Republic of China was founded on 1 October 1949; the Korean Peninsula had been divided into two states in 1948, India, Pakistan and Israel had been founded, and Newfoundland joined Canada that year. These countries follow the 1960 data, and other regions follow the 1945 data.",
    "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%BC%80%E5%9B%BD%E5%A4%A7%E5%85%B8"
   },
   {
    "year": 1960,
    "file": "1960.json",
-   "count": 155,
+   "count": 156,
    "synthetic": false
   },
   {
    "year": 1994,
    "file": "1994.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   },
   {
    "year": 2000,
    "file": "2000.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   },
   {
    "year": 2010,
    "file": "2010.json",
-   "count": 192,
+   "count": 191,
    "synthetic": false
   }
  ]

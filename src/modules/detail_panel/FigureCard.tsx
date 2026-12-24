@@ -1,42 +1,34 @@
 import { useEffect, useRef } from 'react';
 import { getLang, t, tf, tx } from '@/locale';
 import type { Figure, Waypoint } from '@/types';
+import { followWithin } from '@/utils/scrollWithin';
 import { useAtlas } from '@/store/useAtlas';
 import { figureMedia, imageUrl, waypointMedia, wikiLinks } from '@/data/media';
-import { formatRange, formatYearShort } from '@/utils/year';
+import { formatLife, formatYearShort } from '@/utils/year';
 import { frameLeg, presentEvent } from '@/modules/playback/usePlayback';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
-import ImageCredit from './ImageCredit';
+import MediaFigure from './MediaFigure';
 import SourceLinks from './SourceLinks';
 import TourHold from './TourHold';
 import './detailPanel.css';
 
-// 当前站点的讲解：两三句经过、配图（站点条目或所关联大事的配图）、相关大事与延伸阅读
+// 当前站点的讲解：三四句经过、配图（站点条目或所关联大事的配图）、相关大事与延伸阅读
 function StationDetail({ point }: { point: Waypoint }) {
   const { media, event } = waypointMedia(point);
   const img = imageUrl(media);
   const links = wikiLinks(point.wiki);
   const more = getLang() === 'zh' ? links.zh : links.en;
-  const setMode = useAtlas((s) => s.setMode);
   if (!point.detail && !img && !event && !more) return null;
   return (
     <div className="station">
       {point.detail && <p className="station__text">{tx(point.detail)}</p>}
-      {img && (
-        <figure className="panel-figure station__figure">
-          <img src={img} alt={tx(point.place)} loading="lazy" width={media?.width} height={media?.height} />
-          <ImageCredit media={media} />
-        </figure>
-      )}
+      <MediaFigure media={media} alt={tx(point.place)} className="station__figure" />
       {(event || more) && (
         <p className="station__links">
           {event && (
             <button
               className="chip station__event"
-              onClick={() => {
-                setMode('events');
-                presentEvent(event, false);
-              }}
+              onClick={() => presentEvent(event, false)}
             >
               <i className="seal station__seal">事</i>
               {t('figure_event')}: {tx(event.title)}
@@ -58,7 +50,7 @@ function StationDetail({ point }: { point: Waypoint }) {
 export default function FigureCard({ figure }: { figure: Figure }) {
   const routeStep = useAtlas((s) => s.routeStep);
   const playing = useAtlas((s) => s.playing);
-  const { setRouteStep, setYear, setPlaying } = useAtlas.getState();
+  const { setRouteStep, setYear, setPlaying, togglePlay } = useAtlas.getState();
   const list = useRef<HTMLOListElement>(null);
   const media = figureMedia(figure.id);
   const img = imageUrl(media);
@@ -68,7 +60,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
 
   useEffect(() => {
     // 当前站点连同它的讲解滚到面板上方，前一站还露出一点
-    list.current?.querySelector('.is-current')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return followWithin(list.current?.querySelector('.is-current'));
   }, [current]);
 
   const jump = (i: number) => {
@@ -77,13 +69,6 @@ export default function FigureCard({ figure }: { figure: Figure }) {
     setRouteStep(at);
     setYear(figure.route[at].year);
     frameLeg(figure.id, at);
-  };
-
-  const play = () => {
-    if (playing) return setPlaying(false);
-    if (current >= last) jump(0);
-    frameLeg(figure.id, Math.floor(useAtlas.getState().routeStep));
-    setPlaying(true);
   };
 
   return (
@@ -97,16 +82,19 @@ export default function FigureCard({ figure }: { figure: Figure }) {
       </header>
       <p className="panel-meta">
         <span>
-          {t('figure_life')} <b>{`${figure.approx ? t('year_approx') : ''}${formatRange(figure.birth, figure.death)}`}</b>
+          {t('figure_life')} <b>{formatLife(figure)}</b>
         </span>
         <span>
           {t('figure_identity')} <b>{tx(figure.title)}</b>
         </span>
       </p>
       <p className="panel-text">{tx(figure.summary)}</p>
-      {media?.credit && (
+      {media?.image && (
         <p className="figure-card__credit">
-          {t('panel_image')}: {media.credit} · {media.license}
+          {t('panel_image')}: {media.credit || t('panel_anonymous')} ·{' '}
+          <a href={media.filePage} target="_blank" rel="noreferrer">
+            {media.license}
+          </a>
         </p>
       )}
 
@@ -118,7 +106,7 @@ export default function FigureCard({ figure }: { figure: Figure }) {
         <button className="ink-button ink-button--ghost" onClick={() => jump(current - 1)} disabled={current <= 0} title={t('figure_prev')} aria-label={t('figure_prev')}>
           ‹
         </button>
-        <button className="ink-button figure-card__play" onClick={play}>
+        <button className="ink-button figure-card__play" onClick={togglePlay}>
           {playing ? t('timeline_pause') : t('figure_play')}
         </button>
         <button className="ink-button ink-button--ghost" onClick={() => jump(current + 1)} disabled={current >= last} title={t('figure_next')} aria-label={t('figure_next')}>

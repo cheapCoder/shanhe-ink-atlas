@@ -1,0 +1,55 @@
+.film__screen {
+  width: min(420px, calc((100dvh - 90px) * 0.8));
+}
+
+.film__screen canvas,
+.film__screen video {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.film__screen canvas:not(.is-rolling) {
+  visibility: hidden;
+}
+
+.film__screen p {
+  grid-area: 1 / 1;
+}
+
+.film__bar {
+  position: relative;
+  height: 36px;
+  overflow: hidden;
+  background: rgba(70, 58, 44, 0.08);
+  border-radius: 2px;
+}
+
+.film__bar i {
+  position: absolute;
+  inset: 0;
+  background: rgba(178, 58, 43, 0.22);
+  transform-origin: left;
+  transition: transform 0.3s linear;
+}
+
+.film__bar span {
+  position: relative;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .film__screen {
+    width: min(300px, 74vw, max(180px, calc((100dvh - 300px) * 0.8)));
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .film__screen {
+    width: calc((100dvh - 48px) * 0.8);
+  }
+}

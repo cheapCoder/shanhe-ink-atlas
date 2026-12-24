@@ -1,0 +1,20 @@
+name: 程序问题 · Bug
+description: 画面、播放、声音或操作不对 · Something looks, plays, sounds or behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 · What happened
+      description: 怎样操作会出现；有截图更好 · Steps to reproduce; a screenshot helps
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 当时的网址 · Address of the view
+      description: 地址栏记录了年份、模式与选中项 · The address bar records the year, mode and selection
+  - type: input
+    id: env
+    attributes:
+      label: 浏览器与设备 · Browser and device

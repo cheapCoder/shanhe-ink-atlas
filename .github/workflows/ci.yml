@@ -17,5 +17,15 @@ jobs:
       - run: npm ci
       # 内容数据：结构、双语齐备、年代与坐标、相互引用
       - run: npm run data:lint
+      # 单元测试：纪年、时间轴比例尺、检索、导览路线、链接解析、行迹弧线
+      - run: npm test
       # 类型检查 + 生产构建
       - run: npm run build
+      # 浏览器冒烟测试：在生产构建上走一遍主要玩法
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report

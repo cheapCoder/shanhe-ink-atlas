@@ -2,7 +2,7 @@
 // 战线以样条顺滑穿过所记的点，再按弧长重采样为等距的定数点，段数相同的两条战线因此可以逐点插值、平滑推移；
 // 攻势同样以样条画成弧线，并记下累计长度，供“兵锋渐进”时截取前一部分
 import type { Battle, BattlePhase, BattleSite, LonLat } from '@/types';
-import { project } from '@/modules/map_view/engine/projection';
+import { getCenter, project } from '@/modules/map_view/engine/projection';
 import { spline } from '@/modules/figure_route/geometry';
 
 export type Pt = [number, number];
@@ -76,10 +76,11 @@ function phaseGeo(phase: BattlePhase): PhaseGeo {
 const cache = new Map<string, PhaseGeo[]>();
 
 export function battleGeo(b: Battle): PhaseGeo[] {
-  let hit = cache.get(b.id);
+  const key = `${getCenter()}|${b.id}`;
+  let hit = cache.get(key);
   if (!hit) {
     hit = b.phases.map(phaseGeo);
-    cache.set(b.id, hit);
+    cache.set(key, hit);
   }
   return hit;
 }

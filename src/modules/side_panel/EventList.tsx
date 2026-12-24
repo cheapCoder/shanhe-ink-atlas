@@ -5,13 +5,14 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { formatYear } from '@/utils/year';
 import { CATEGORIES } from '@/modules/common/categories';
+import { useReveal } from '@/modules/common/useReveal';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import './sidePanel.css';
 
 // 纪事列表：关键字检索（中英文皆可）+ 类别筛选 + 只看要事，点选即飞往事件发生地
 export default function EventList() {
   const eventId = useAtlas((s) => s.eventId);
-  const setPlaying = useAtlas((s) => s.setPlaying);
+  const listRef = useReveal<HTMLUListElement>(eventId);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<EventCategory | null>(null);
   const [major, setMajor] = useState(false);
@@ -49,15 +50,12 @@ export default function EventList() {
         </button>
       </div>
       {list.length === 0 && <p className="side-list__empty">{t('events_empty')}</p>}
-      <ul className="event-list">
+      <ul className="event-list" ref={listRef}>
         {list.map((e) => (
           <li key={e.id}>
             <button
               className={`event-list__item${e.id === eventId ? ' is-active' : ''}`}
-              onClick={() => {
-                setPlaying(false);
-                presentEvent(e, false);
-              }}
+              onClick={() => presentEvent(e, false)}
             >
               <span className={`event-list__dot is-${e.importance}`} />
               <span className="event-list__year">

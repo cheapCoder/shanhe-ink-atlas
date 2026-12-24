@@ -51,7 +51,7 @@
 
 .battle-list__vs {
   margin: 0 7px;
-  color: var(--ink-4);
+  color: var(--ink-3);
 }
 
 /* 详情卡 */
@@ -60,7 +60,7 @@
 }
 
 .battle-card__phases > li > button {
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 84px 1fr;
 }
 
 .app--en .battle-card__phases > li > button {
@@ -69,6 +69,7 @@
 
 .battle-card__phases .figure-card__year {
   grid-row: auto;
+  white-space: nowrap;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -265,9 +266,7 @@
 
 .battle-site__card {
   position: absolute;
-  left: 18px;
   top: -14px;
-  width: 230px;
   padding: 8px 11px 10px;
   pointer-events: auto;
   font-size: 12.5px;
@@ -280,9 +279,8 @@
   z-index: 2;
 }
 
-.battle-site.is-card-flip .battle-site__card {
-  left: auto;
-  right: 18px;
+.battle-site__card.is-below {
+  top: 18px;
 }
 
 .battle-site__card b {

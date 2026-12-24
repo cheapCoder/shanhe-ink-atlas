@@ -1,4 +1,4 @@
-// 订阅地图引擎的 React hooks：引擎实例、当前疆域切片、视图变化（逐帧节流）
+// 订阅地图引擎的 React hooks：引擎实例、当前疆域切片、停稳后的视图
 import { useEffect, useState } from 'react';
 import type { SnapshotMeta } from '@/types';
 import type { MapEngine } from './engine/MapEngine';
@@ -18,25 +18,26 @@ export function useSnapshotMeta(): SnapshotMeta | null {
   return meta;
 }
 
-export function useMapView(): View | null {
+// 镜头停稳后的视图：移动途中不更新，供题签择位一类只需在静止时计算的排布使用
+export function useRestView(): View | null {
   const engine = useEngine();
   const [view, setView] = useState<View | null>(null);
   useEffect(() => {
     if (!engine) return;
-    let raf = 0;
-    let latest: View | null = null;
+    let timer = 0;
+    let first = true;
     const unsub = engine.subscribeView((v) => {
-      latest = v;
-      if (!raf) {
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          setView(latest);
-        });
+      if (first) {
+        first = false;
+        setView(v);
+        return;
       }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => setView(v), 90);
     });
     return () => {
       unsub();
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
     };
   }, [engine]);
   return view;

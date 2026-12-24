@@ -9,6 +9,9 @@ export interface SourceEntry {
   url: string;
 }
 
+// 本项目的仓库：报错、补条目都从这里进
+export const REPO_URL = 'https://github.com/cheapCoder/shanhe-ink-atlas';
+
 export const SOURCES: SourceEntry[] = [
   {
     group: 'borders',

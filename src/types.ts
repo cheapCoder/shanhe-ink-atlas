@@ -17,7 +17,7 @@ export type EventCategory = 'war' | 'politics' | 'culture' | 'science' | 'religi
 export type SpriteKind =
   | 'battle' | 'ship' | 'horse' | 'seal' | 'scroll' | 'fire' | 'wall' | 'temple' | 'crown' | 'pyramid'
   | 'steam' | 'rocket' | 'plague' | 'volcano' | 'printing' | 'atom' | 'flag' | 'walker' | 'camel' | 'cannon'
-  | 'mushroom' | 'wreath';
+  | 'mushroom' | 'wreath' | 'galley' | 'galleon' | 'steamer' | 'airship' | 'plane';
 
 export interface WikiRef {
   zh: string;
@@ -54,6 +54,7 @@ export interface Waypoint {
   detail?: Text;
   via?: LonLat[];
   sea?: boolean;
+  air?: boolean;
   event?: string;
   wiki?: WikiRef;
 }
@@ -72,6 +73,8 @@ export interface Figure {
   lineage?: string;
   summary: Text;
   sprite: SpriteKind;
+  // 渡海所乘的船，省略则按年代与地域推定（见 figure_route/vehicle.ts）
+  vessel?: 'ship' | 'galley' | 'galleon' | 'steamer';
   route: Waypoint[];
   wiki: WikiRef;
 }
@@ -151,6 +154,8 @@ export interface Lineage {
   id: string;
   name: Text;
   color: string;
+  // 从列表选中时先看哪一年；省略则为本体疆域最大的一年
+  showcase?: number;
   members: LineageMember[];
   note?: Text;
 }
@@ -180,12 +185,12 @@ export interface SnapshotMeta {
   source?: string;
 }
 
-// target：被处理的政权或地区；“借用”一类的校勘里是所借切片的年份
+// target：被处理的政权或地区；“借用”一类的校勘里是所借切片的年份，“单列”一类的没有这一项
 export interface Correction {
   year: number;
   op: string;
-  target: string | number;
-  result: string;
+  target?: string | number;
+  result?: string; // 删去的政权没有结果
   note: string;
   noteEn?: string;
   source: string;

@@ -5,7 +5,8 @@ import { useAtlas } from '@/store/useAtlas';
 import { FIGURES } from '@/data/figures';
 import { figureMedia, thumbUrl } from '@/data/media';
 import { formatYearShort } from '@/utils/year';
-import { getMapEngine } from '@/modules/map_view/mapBus';
+import { goFigure } from '@/modules/figure_route/goFigure';
+import { useReveal } from '@/modules/common/useReveal';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import './sidePanel.css';
 
@@ -23,7 +24,7 @@ const REGIONS: { id: Region; key: LocaleKey }[] = [
 // 历史人物列表：按地区筛选或按名字检索，选中后镜头框住其一生行迹
 export default function FigureList() {
   const figureId = useAtlas((s) => s.figureId);
-  const { openFigure, setYear } = useAtlas.getState();
+  const listRef = useReveal<HTMLUListElement>(figureId);
   const [region, setRegion] = useState<Region | null>(null);
   const [query, setQuery] = useState('');
   const regions = useMemo(() => REGIONS.filter((r) => FIGURES.some((f) => f.region === r.id)), []);
@@ -31,17 +32,6 @@ export default function FigureList() {
     const q = query.trim().toLowerCase();
     return FIGURES.filter((f) => (!region || f.region === region) && (!q || f.name.zh.toLowerCase().includes(q) || f.name.en.toLowerCase().includes(q) || f.title.zh.includes(q) || f.title.en.toLowerCase().includes(q)));
   }, [region, query]);
-
-  const choose = (id: string) => {
-    const f = FIGURES.find((x) => x.id === id)!;
-    openFigure(id);
-    setYear(f.route[0].year);
-    getMapEngine()?.flyToBounds(
-      f.route.map((w) => w.coord),
-      4.5,
-      1600,
-    );
-  };
 
   return (
     <section className="side-list">
@@ -61,12 +51,12 @@ export default function FigureList() {
         ))}
       </div>
       {list.length === 0 && <p className="side-list__empty">{t('events_empty')}</p>}
-      <ul className="figure-list">
+      <ul className="figure-list" ref={listRef}>
         {list.map((f) => {
           const img = thumbUrl(figureMedia(f.id));
           return (
             <li key={f.id}>
-              <button className={`figure-list__item${f.id === figureId ? ' is-active' : ''}`} onClick={() => choose(f.id)}>
+              <button className={`figure-list__item${f.id === figureId ? ' is-active' : ''}`} onClick={() => goFigure(f.id)}>
                 <span className="figure-list__avatar">{img ? <img src={img} alt="" loading="lazy" /> : <InkSprite kind={f.sprite} size={40} />}</span>
                 <span className="figure-list__name">{tx(f.name)}</span>
                 <span className="figure-list__meta">

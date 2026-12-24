@@ -6,6 +6,8 @@ import { FIGURES_MEDIEVAL } from './f3_medieval.ts';
 import { FIGURES_RENAISSANCE } from './f4_renaissance.ts';
 import { FIGURES_ENLIGHTENMENT } from './f5_enlightenment.ts';
 import { FIGURES_MODERN_ERA } from './f6_modern.ts';
+import { FIGURES_TRAVELLERS } from './f7_travellers.ts';
+import { FIGURES_MODERNS } from './f8_moderns.ts';
 
 export const FIGURES: Figure[] = [
   ...FIGURES_ANTIQUITY,
@@ -14,6 +16,8 @@ export const FIGURES: Figure[] = [
   ...FIGURES_RENAISSANCE,
   ...FIGURES_ENLIGHTENMENT,
   ...FIGURES_MODERN_ERA,
+  ...FIGURES_TRAVELLERS,
+  ...FIGURES_MODERNS,
 ].sort((a, b) => a.birth - b.birth);
 
 export const FIGURE_BY_ID = new Map(FIGURES.map((f) => [f.id, f]));

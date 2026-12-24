@@ -1,0 +1,319 @@
+/* 导览路线选单 */
+.tour-menu {
+  position: relative;
+}
+
+.tour-menu__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  font-family: var(--font-brush);
+  font-size: 17px;
+  white-space: nowrap;
+  color: var(--ink-1);
+  border: 1px solid rgba(70, 58, 44, 0.35);
+  border-radius: 2px;
+}
+
+.tour-menu__button:hover {
+  border-color: var(--cinnabar);
+}
+
+.tour-menu__button small {
+  font-size: 14px;
+  color: var(--cinnabar-deep);
+}
+
+.tour-menu__button i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.tour-menu__button.is-off span {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.tour-menu__sheet {
+  position: absolute;
+  left: -76px;
+  bottom: calc(100% + 18px);
+  z-index: 45;
+  width: 620px;
+  max-height: min(640px, calc(100vh - 190px));
+  overflow-y: auto;
+  padding: 14px 18px 12px;
+  background: rgba(251, 247, 238, 0.985);
+  border: 1px solid rgba(70, 58, 44, 0.28);
+  border-radius: 3px;
+  box-shadow: 0 16px 40px rgba(60, 42, 20, 0.26);
+  animation: tour-menu-in 0.26s var(--ease-ink) both;
+}
+
+@keyframes tour-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.tour-menu__sheet h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 7px;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-1);
+}
+
+.tour-menu__sheet h3:first-child {
+  margin-top: 0;
+}
+
+.tour-menu__sheet h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(70, 58, 44, 0.3), transparent);
+}
+
+.tour-menu__depths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tour-menu__themes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 8px;
+}
+
+.tour-menu__depths button,
+.tour-menu__themes button {
+  display: grid;
+  gap: 1px 9px;
+  padding: 7px 10px 8px;
+  text-align: left;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(70, 58, 44, 0.16);
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.tour-menu__themes button {
+  grid-template-columns: 30px 1fr;
+}
+
+.tour-menu__themes button i {
+  grid-row: span 3;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 17px;
+}
+
+.tour-menu__sheet button b {
+  font-family: var(--font-brush);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink-0);
+}
+
+.tour-menu__sheet button span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.tour-menu__sheet button small {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.tour-menu__depths button:hover,
+.tour-menu__themes button:hover,
+.tour-menu__nations button:hover {
+  box-shadow: inset 0 0 0 1px var(--cinnabar);
+}
+
+.tour-menu__depths button.is-active,
+.tour-menu__themes button.is-active,
+.tour-menu__nations button.is-active {
+  background: var(--cinnabar-soft);
+  box-shadow: inset 0 0 0 1px var(--cinnabar);
+}
+
+.tour-menu__nations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tour-menu__nations button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  font-size: 13px;
+  color: var(--ink-1);
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1px rgba(70, 58, 44, 0.2);
+}
+
+.tour-menu__nations button i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.tour-menu__foot {
+  position: sticky;
+  bottom: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px -18px -12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  background: rgba(244, 236, 219, 0.97);
+  border-top: 1px solid rgba(70, 58, 44, 0.16);
+}
+
+.tour-menu__foot label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.tour-menu__foot > div {
+  display: flex;
+  border: 1px solid rgba(70, 58, 44, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tour-menu__foot > div button {
+  padding: 4px 11px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.tour-menu__foot > div button:disabled {
+  opacity: 0.45;
+}
+
+.tour-menu__foot > div button.is-active {
+  background: var(--ink-1);
+  color: var(--paper-light);
+}
+
+/* 墨线开关 */
+.ink-switch {
+  appearance: none;
+  position: relative;
+  width: 30px;
+  height: 16px;
+  margin: 0;
+  border-radius: 8px;
+  background: rgba(70, 58, 44, 0.22);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.ink-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper-light);
+  transition: transform 0.25s var(--ease-ink);
+}
+
+.ink-switch:checked {
+  background: var(--cinnabar);
+}
+
+.ink-switch:checked::after {
+  transform: translateX(14px);
+}
+
+@media (max-width: 760px) {
+  .tour-menu__button {
+    max-width: 100%;
+  }
+
+  .tour-menu__button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tour-menu__sheet {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 128px;
+    width: auto;
+    max-height: calc(100dvh - 200px);
+    padding: 12px 14px;
+  }
+
+  .tour-menu__depths {
+    gap: 6px;
+  }
+
+  .tour-menu__depths button {
+    padding: 6px 7px;
+  }
+
+  .tour-menu__themes {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-menu__foot {
+    flex-wrap: wrap;
+    margin: 12px -14px -12px;
+    padding: 9px 14px;
+  }
+}
+
+/* “识年”入口：置于选单之首 */
+.tour-menu__quiz {
+  display: grid;
+  grid-template-columns: 30px auto 1fr;
+  align-items: center;
+  gap: 2px 10px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 2px;
+  background: var(--cinnabar-soft);
+  box-shadow: inset 0 0 0 1px rgba(178, 58, 43, 0.35);
+}
+
+.tour-menu__quiz:hover {
+  box-shadow: inset 0 0 0 1px var(--cinnabar);
+}
+
+.tour-menu__quiz i {
+  width: 30px;
+  height: 30px;
+  font-style: normal;
+  font-size: 17px;
+}
+
+.tour-menu__quiz span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}

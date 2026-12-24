@@ -81,8 +81,3 @@ export function washTile(hex: string, base: number): AnyCanvas {
 
 // 纹理在基准平面上的尺度：一张贴片覆盖 160 个基准单位（约为全图宽度的 8%）
 export const WASH_TILE_BASE = 160;
-
-// 预生成常用的颜料贴片，避免首次高质量绘制时集中计算造成卡顿
-export function warmWashTiles(colors: readonly string[], alphas: number[]) {
-  for (const c of colors) for (const a of alphas) washTile(c, Math.round(a * 50) / 50);
-}

@@ -27,12 +27,16 @@ const pigmentOf = (hex: string) => {
 };
 
 // 家族色：同一谱系的历代本体政权沿用同一颜料，便于在纵览中辨认延续
+// 每张切片只把谱系过一遍，此后按名字查
+const families = new Map<number, Map<string, number | null>>();
+
 export function familyColor(name: string, snapshotYear: number): number | null {
-  for (const l of LINEAGES) {
-    const m = memberAt(l, snapshotYear);
-    if (m?.names.includes(name)) return pigmentOf(l.color);
+  let colors = families.get(snapshotYear);
+  if (!colors) {
+    families.set(snapshotYear, (colors = new Map()));
+    for (const l of LINEAGES) for (const n of memberAt(l, snapshotYear)?.names ?? []) if (!colors.has(n)) colors.set(n, pigmentOf(l.color));
   }
-  return null;
+  return colors.get(name) ?? null;
 }
 
 export interface AreaPoint {
@@ -55,6 +59,13 @@ export function areaSeries(lineage: Lineage, areas: Record<string, [number, numb
   return points;
 }
 
+// 选中一国时先看哪一年：另行指定的年代，否则为本体疆域最大的一年
+export function bestYear(lineage: Lineage, areas: Record<string, [number, number][]>, snapshotYears: number[]): number | null {
+  if (lineage.showcase !== undefined) return lineage.showcase;
+  const peak = areaSeries(lineage, areas, snapshotYears).reduce<AreaPoint | null>((a, b) => (!a || b.core > a.core ? b : a), null);
+  return peak ? peak.year : null;
+}
+
 export function lineageSpan(lineage: Lineage): [number, number] {
   return [lineage.members[0].from, lineage.members[lineage.members.length - 1].to];
 }
@@ -63,3 +74,6 @@ export function lineageSpan(lineage: Lineage): [number, number] {
 export function lineagePeriods(lineage: Lineage, snapshotYears: number[]): number[] {
   return snapshotYears.filter((y) => memberAt(lineage, y));
 }
+
+// 某一年处在第几个时期；早于第一个时期时为 -1
+export const periodAt = (periods: number[], year: number): number => periods.filter((y) => y <= year).length - 1;

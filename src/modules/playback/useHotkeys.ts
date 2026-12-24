@@ -6,12 +6,16 @@ import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
 import { goToPhase } from '@/modules/battle_map/framing';
 import { getMapEngine } from '@/modules/map_view/mapBus';
-import { lineagePeriods } from '@/modules/territory/lineage';
-import { frameLeg, presentEvent } from './usePlayback';
+import { lineagePeriods, periodAt } from '@/modules/territory/lineage';
+import { useQuiz } from '@/modules/quiz/useQuiz';
+import { EMBED } from '@/modules/embed/embed';
+import { frameLeg, presentEvent, skipStop } from './usePlayback';
 
 // 按模式前后切换：大事、人物行迹站点、战局阶段或疆域时期
 function step(dir: 1 | -1) {
   const s = useAtlas.getState();
+  // 导览途中左右键跳站，不打断播放
+  if (s.mode === 'overview' && s.tour && s.playing) return skipStop(dir);
   s.setPlaying(false);
   if (s.mode === 'figure' && s.figureId) {
     const f = FIGURE_BY_ID.get(s.figureId)!;
@@ -28,9 +32,8 @@ function step(dir: 1 | -1) {
   }
   if (s.mode === 'territory' && s.lineageId) {
     const periods = lineagePeriods(LINEAGE_BY_ID.get(s.lineageId)!, getMapEngine()?.store.list.map((m) => m.year) ?? []);
-    const i = Math.min(periods.length - 1, Math.max(0, s.periodStep + dir));
-    s.setPeriodStep(i);
-    s.setYear(periods[i]);
+    const i = Math.min(periods.length - 1, Math.max(0, periodAt(periods, s.year) + dir));
+    if (periods.length) s.setYear(periods[i]);
     return;
   }
   const cur = s.eventId ? EVENTS.findIndex((e) => e.id === s.eventId) : -1;
@@ -38,24 +41,39 @@ function step(dir: 1 | -1) {
   if (next) presentEvent(next, false);
 }
 
-// 键盘：空格播放/暂停，左右方向键切换，Esc 收起详情
+// 键盘：空格播放/暂停，左右方向键切换，/ 或 Ctrl+K 检索，Esc 收起详情
 export function useHotkeys() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       const s = useAtlas.getState();
-      if (!s.started) return;
-      if (e.code === 'Space') {
+      if (!s.started || useQuiz.getState().on) return;
+      // 嵌入的小窗里没有检索
+      const finds = !EMBED;
+      // Ctrl/⌘ + K 随处可用，“/”只在没有输入框时
+      if (finds && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        // 战役推演到了最后一阶段，再按空格从头推演（与详情卡上的按钮一致）
-        const b = s.mode === 'battle' && s.battleId ? BATTLE_BY_ID.get(s.battleId) : null;
-        if (b && !s.playing && Math.round(s.battleStep) >= b.phases.length - 1) goToPhase(b, 0);
-        useAtlas.getState().togglePlay();
+        return s.setFinderOpen(!s.finderOpen);
+      }
+      const target = e.target as HTMLElement;
+      if (target.closest('input, textarea, select')) return;
+      // 对话框开着时，按键不驱动底下的地图；数据说明没有自己的按键处理，由这里代为收起
+      if (document.querySelector('[aria-modal="true"]')) {
+        if (e.key === 'Escape') s.setNotesOpen(false);
+        return;
+      }
+      if (finds && e.key === '/') {
+        e.preventDefault();
+        return s.setFinderOpen(true);
+      }
+      if (e.code === 'Space') {
+        // 用 Tab 键走到按钮、链接上时，空格是按下它
+        if (target.closest('button, a')?.matches(':focus-visible')) return;
+        e.preventDefault();
+        s.togglePlay();
       } else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'Escape') {
-        if (s.notesOpen) s.setNotesOpen(false);
-        else if (s.siteFocus !== null) s.setSiteFocus(null);
+        if (s.siteFocus !== null) s.setSiteFocus(null);
         else s.openEvent(null);
       }
     };

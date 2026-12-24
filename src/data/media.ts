@@ -1,16 +1,21 @@
-// 维基素材（由 scripts/fetch_wiki.mjs 生成）：配图、署名、许可与条目链接
-import raw from './generated/media.json';
+// 维基素材（由 scripts/fetch_wiki.mjs 生成）：配图、署名、许可与条目链接。
+// 素材表在展卷前后另行载入（见 prose.ts），到达之前各处按没有配图显示
 import type { Battle, BattlePhase, HistoryEvent, MediaInfo, Waypoint, WikiRef } from '@/types';
 import { EVENT_BY_ID } from './events';
+import { unpackMedia, type MediaTables, type PackedMedia } from './media_pack';
 
 // topics：行迹站点的配图，以英文维基条目名为键，多位人物到过同一处时共用
-const data = raw as unknown as { events: Record<string, MediaInfo>; figures: Record<string, MediaInfo>; topics?: Record<string, MediaInfo> };
+let data: MediaTables = { events: {}, figures: {}, topics: {} };
+
+export const installMedia = (raw: unknown) => {
+  data = (raw as Partial<PackedMedia>).packed ? unpackMedia(raw as PackedMedia) : (raw as MediaTables);
+};
 
 export const eventMedia = (id: string): MediaInfo | undefined => data.events[id];
 
 export const figureMedia = (id: string): MediaInfo | undefined => data.figures[id];
 
-export const topicMedia = (wiki?: WikiRef): MediaInfo | undefined => (wiki ? data.topics?.[wiki.en] : undefined);
+export const topicMedia = (wiki?: WikiRef): MediaInfo | undefined => (wiki ? data.topics[wiki.en] : undefined);
 
 export const imageUrl = (m?: MediaInfo): string | null => (m?.image ? `${import.meta.env.BASE_URL}${m.image}` : null);
 

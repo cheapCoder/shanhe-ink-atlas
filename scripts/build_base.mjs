@@ -1,10 +1,11 @@
-// 底图矢量：陆地、湖泊（含历史水域）、河流 → 各一个 TopoJSON；南海断续线与南海诸岛 → china_sea.json
+// 底图矢量：陆地、湖泊（含历史水域）、河流 → 各一个 TopoJSON；陆地掩膜 → landmask.png；南海断续线与南海诸岛 → china_sea.json
 // 用法：node scripts/build_base.mjs <naturalearth 目录> <输出目录>
 import fs from 'node:fs';
 import path from 'node:path';
 import mapshaper from 'mapshaper';
 import { geoCentroid } from 'd3-geo';
 import { areaKm2, toMulti } from './lib/geo_ops.mjs';
+import { writeLandMask } from './lib/land_mask.mjs';
 
 const [srcDir, outDir] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
@@ -63,6 +64,7 @@ for (const [file, topo] of [['land.json', landTopo], ['lakes.json', lakeTopo], [
   fs.writeFileSync(path.join(outDir, file), JSON.stringify(topo));
   console.log(file, (fs.statSync(path.join(outDir, file)).size / 1024).toFixed(0), 'KB');
 }
+await writeLandMask(landTopo, path.join(outDir, 'landmask.png'));
 console.log('lakes', lakes.features.length, 'rivers', riverFc.features.length, 'named rivers', riverFc.features.filter((f) => f.properties.n).length);
 
 // 南海断续线与南海诸岛、钓鱼岛（Natural Earth 中国视角数据）：断续线取海上界线指示，岛礁取争议地区中各岛的中心点；
@@ -76,15 +78,27 @@ const SEA_LABELS = [
   { n: '中沙群岛', at: [114.4, 15.75], k: 3 },
   { n: '南沙群岛', at: [114.0, 9.6], k: 3 },
   { n: '黄岩岛', at: [117.75, 14.75], k: 5 },
-  { n: '钓鱼岛', at: [123.5, 25.35], k: 5 },
+  { n: '曾母暗沙', at: [112.28, 4.45], k: 3 },
+  { n: '钓鱼岛', at: [123.4, 25.35], k: 5 },
+  { n: '赤尾屿', at: [124.6, 25.5], k: 7 },
+  // 历史疆界按当时实际情形绘制，日本侵占台湾期间在岛上注明
+  { n: '台湾（日本侵占）', at: [121.0, 21.35], k: 1.6, from: 1895, to: 1944 },
 ];
+// 台湾岛以东的一段（东海有关线段），Natural Earth 数据中缺；按《公开地图内容表示规范》第五条补绘，位置参照标准地图（示意）
+const EAST_OF_TAIWAN = [[122.51, 23.46], [122.79, 24.58]];
+// 曾母暗沙：北纬 3°58′、东经 112°17′
+const ZENGMU = [112.28, 3.97];
 const round = ([x, y]) => [+x.toFixed(3), +y.toFixed(3)];
 const chinaSea = {
-  dashes: read('ne_10m_admin_0_boundary_lines_maritime_indicator_chn').features
-    .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates))
-    .map((line) => line.map(round)),
+  dashes: [
+    ...read('ne_10m_admin_0_boundary_lines_maritime_indicator_chn').features
+      .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates))
+      .map((line) => line.map(round)),
+    EAST_OF_TAIWAN,
+  ],
   islands: [
     PRATAS,
+    ZENGMU,
     ...read('ne_10m_admin_0_disputed_areas').features
       .filter((f) => SEA_ISLANDS.has(f.properties.NAME))
       .flatMap((f) => toMulti(f.geometry).map((poly) => round(geoCentroid({ type: 'Polygon', coordinates: poly })))),

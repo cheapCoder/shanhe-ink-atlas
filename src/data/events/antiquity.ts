@@ -9,7 +9,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -3200, approx: true,
     place: { zh: '乌鲁克（今伊拉克瓦尔卡）', en: 'Uruk (now Warka, Iraq)' },
     coord: [45.6361, 31.3222],
-    category: 'culture', sprite: 'scroll', importance: 3,
+    category: 'culture', sprite: 'scroll', importance: 3, lineage: 'mesopotamia',
     summary: {
       zh: '约公元前3200年，苏美尔城市乌鲁克的神庙管理者开始在泥板上刻画符号，记录粮食、牲畜等物资的出入，这是目前所知最早的文字之一。这些图形符号后来演变为用芦苇笔压出的楔形笔画，先后被阿卡德语、赫梯语等多种语言采用，在西亚通行了三千余年。',
       en: 'Around 3200 BCE temple administrators in the Sumerian city of Uruk began marking clay tablets with signs to record grain, livestock and other goods, creating one of the earliest known writing systems. The pictographic signs evolved into wedge-shaped strokes pressed with a reed stylus, were adapted for Akkadian, Hittite and other languages, and remained in use across West Asia for more than three thousand years.',
@@ -77,7 +77,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -2334, approx: true,
     place: { zh: '阿卡德（遗址尚未确认，约在今伊拉克中部）', en: 'Akkad (site unidentified, central Iraq)' },
     coord: [44.1, 33.1],
-    category: 'politics', sprite: 'crown', importance: 2,
+    category: 'politics', sprite: 'crown', importance: 2, lineage: 'mesopotamia',
     summary: {
       zh: '约公元前2334年，阿卡德的萨尔贡击败乌鲁克国王卢伽尔扎吉西，征服苏美尔各城邦，建立起从波斯湾延伸至叙利亚北部的阿卡德帝国，通常被视为历史上最早的帝国。帝国在其孙纳拉姆辛时达到极盛，约公元前2150年瓦解。都城阿卡德的遗址至今尚未找到。',
       en: 'Around 2334 BCE Sargon of Akkad defeated Lugalzagesi, king of Uruk, subdued the Sumerian city-states and built an empire reaching from the Persian Gulf to northern Syria, often regarded as the first empire in history. It reached its height under his grandson Naram-Sin and broke up around 2150 BCE. The site of its capital, Akkad, has never been found.',
@@ -90,7 +90,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -1754, approx: true,
     place: { zh: '巴比伦', en: 'Babylon' },
     coord: [44.4209, 32.5364],
-    category: 'politics', sprite: 'scroll', importance: 2,
+    category: 'politics', sprite: 'scroll', importance: 2, lineage: 'mesopotamia',
     summary: {
       zh: '古巴比伦国王汉谟拉比颁布的成文法典，以楔形文字刻于玄武岩石碑，涵盖刑事、财产、商贸、婚姻等条文，“以眼还眼”的同态复仇原则即出于此。石碑1901年在苏萨出土，现藏卢浮宫。',
       en: "Hammurabi, king of Babylon, issued a written code of laws that was inscribed in cuneiform on a basalt stele. Its provisions cover crime, property, trade and marriage, and include the principle of retaliation in kind, 'an eye for an eye'. The stele was unearthed at Susa in 1901 and is now in the Louvre.",
@@ -117,7 +117,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -1200, approx: true,
     place: { zh: '圣洛伦索（今墨西哥韦拉克鲁斯州）', en: 'San Lorenzo (Veracruz, Mexico)' },
     coord: [-94.76, 17.754],
-    category: 'culture', sprite: 'pyramid', importance: 1,
+    category: 'culture', sprite: 'pyramid', importance: 1, lineage: 'mexico',
     summary: {
       zh: '约公元前1200年起，奥尔梅克人在墨西哥湾沿岸的圣洛伦索建起大型礼仪中心，这是中美洲最早的主要文明；约公元前900年后其重心转移到拉文塔。他们用玄武岩雕凿巨石头像，现已发现17尊，最高的超过3米。其宗教图像、玉器工艺与球戏传统为玛雅等后来的文明所继承，因而常被称为中美洲的“母文化”。',
       en: 'From about 1200 BCE the Olmec, the earliest major civilisation of Mesoamerica, built a great ceremonial centre at San Lorenzo on the Gulf coast of Mexico; after about 900 BCE the focus shifted to La Venta. They carved colossal heads from basalt, of which 17 are known, the tallest over 3 metres high. Their religious imagery, jade work and ritual ballgame were inherited by the Maya and other later peoples, and the Olmec are often called the mother culture of Mesoamerica.',
@@ -170,7 +170,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -900, approx: true,
     place: { zh: '汤加塔布岛（汤加）', en: 'Tongatapu (Tonga)' },
     coord: [-175.14, -21.14],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '拉皮塔人以带齿印纹饰的陶器著称，约公元前1500年出现在新几内亚以东的俾斯麦群岛。他们驾驶远洋独木舟向东航行，跨越数百公里的开阔海面到达斐济，约公元前900年抵达汤加，稍后到达萨摩亚。他们是波利尼西亚人的祖先，其后裔日后陆续定居夏威夷、复活节岛和新西兰。',
       en: 'The Lapita people, known for pottery stamped with toothed patterns, appeared in the Bismarck Archipelago east of New Guinea around 1500 BCE. Sailing east in ocean-going canoes, they crossed hundreds of kilometres of open sea to Fiji, reached Tonga around 900 BCE and Samoa soon afterwards. They were the ancestors of the Polynesians, whose descendants later settled Hawaii, Easter Island and New Zealand.',
@@ -183,7 +183,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -776,
     place: { zh: '奥林匹亚', en: 'Olympia' },
     coord: [21.63, 37.638],
-    category: 'culture', sprite: 'wreath', importance: 1,
+    category: 'culture', sprite: 'wreath', importance: 1, lineage: 'greece',
     summary: {
       zh: '据古希腊传统记载，公元前776年在奥林匹亚的宙斯圣地举行了有记录的首届奥林匹克竞技会，此后每四年一届，希腊人以“奥林匹亚德”纪年。古代奥运会一直延续到公元4世纪末。',
       en: 'According to ancient Greek tradition, the first recorded Olympic Games were held in 776 BCE at the sanctuary of Zeus at Olympia. They were celebrated every four years from then on, and the Greeks reckoned time in four-year periods called Olympiads. The ancient Games continued until the end of the 4th century CE.',
@@ -251,7 +251,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -490,
     place: { zh: '马拉松', en: 'Marathon' },
     coord: [23.97, 38.12],
-    category: 'war', sprite: 'battle', importance: 2,
+    category: 'war', sprite: 'battle', importance: 2, lineage: 'greece',
     summary: {
       zh: '波斯国王大流士一世派军渡海进攻雅典，雅典与普拉提亚联军在马拉松平原以少胜多击败波斯军队。后世流传信使跑回雅典报捷的故事，现代马拉松赛跑即以此命名。',
       en: 'Darius I of Persia sent an army across the Aegean to attack Athens. On the plain of Marathon the outnumbered Athenians and their Plataean allies defeated the Persian force. A later story tells of a messenger who ran back to Athens with news of the victory, and the modern marathon race takes its name from it.',
@@ -264,7 +264,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -480,
     place: { zh: '萨拉米斯海峡', en: 'Straits of Salamis' },
     coord: [23.53, 37.95],
-    category: 'war', sprite: 'ship', importance: 2,
+    category: 'war', sprite: 'galley', importance: 2, lineage: 'greece',
     summary: {
       zh: '波斯国王薛西斯一世大举入侵希腊，雅典将领地米斯托克利诱使波斯舰队进入狭窄的萨拉米斯海峡，希腊三列桨战船以灵活战术大败敌军，扭转了希波战争的局势。',
       en: 'When Xerxes I of Persia invaded Greece in force, the Athenian commander Themistocles lured the Persian fleet into the narrow straits of Salamis. There the more manoeuvrable Greek triremes inflicted a heavy defeat on it, turning the tide of the Greco-Persian Wars.',
@@ -277,13 +277,13 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -399,
     place: { zh: '雅典', en: 'Athens' },
     coord: [23.7222, 37.9753],
-    category: 'culture', sprite: 'scroll', importance: 1,
+    category: 'culture', sprite: 'scroll', importance: 1, lineage: 'greece',
     summary: {
       zh: '公元前399年，年约七十的哲学家苏格拉底被控不敬城邦所奉之神和败坏青年，由约五百名雅典公民组成的陪审团判处死刑。他拒绝逃亡，在狱中饮毒芹汁而死。苏格拉底本人没有留下著作，其思想与受审经过主要见于弟子柏拉图的《申辩篇》《斐多篇》等对话录，对西方哲学影响深远。',
       en: "In 399 BCE the philosopher Socrates, aged about seventy, was charged with impiety towards the city's gods and with corrupting the young, and a jury of some five hundred Athenian citizens condemned him to death. Refusing to flee, he died in prison by drinking hemlock. Socrates left no writings; his ideas and his trial are known chiefly from the dialogues of his pupil Plato, such as the Apology and the Phaedo, and they shaped the course of Western philosophy.",
     },
     zoom: 4,
-    wiki: { zh: '苏格拉底的审判', en: 'Trial of Socrates' },
+    wiki: { zh: '苏格拉底', en: 'Trial of Socrates' },
   },
   {
     id: 'shang-yang-reform',
@@ -305,7 +305,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -331, date: '-331-10-01',
     place: { zh: '高加米拉（今伊拉克埃尔比勒附近）', en: 'Gaugamela (near Erbil, Iraq)' },
     coord: [43.25, 36.57],
-    category: 'war', sprite: 'horse', importance: 3,
+    category: 'war', sprite: 'horse', importance: 3, lineage: 'greece',
     summary: {
       zh: '马其顿国王亚历山大在高加米拉击败大流士三世统率的波斯大军，波斯阿契美尼德王朝随之崩溃。此后亚历山大一路东进至印度河流域，建立起横跨欧、亚、非三洲的帝国。',
       en: 'Alexander of Macedon defeated the Persian army of Darius III at Gaugamela, and the Achaemenid Empire collapsed in its wake. Alexander pressed on as far as the Indus valley, creating an empire that spanned Europe, Asia and Africa.',
@@ -361,7 +361,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -216,
     place: { zh: '坎尼（意大利南部）', en: 'Cannae (southern Italy)' },
     coord: [16.13, 41.31],
-    category: 'war', sprite: 'battle', importance: 2,
+    category: 'war', sprite: 'battle', importance: 2, lineage: 'rome',
     summary: {
       zh: '第二次布匿战争中，迦太基名将汉尼拔在意大利南部坎尼以弱势兵力两翼包抄，围歼数万罗马军团。此战成为军事史上两翼合围、以少胜多的经典战例。',
       en: 'During the Second Punic War the Carthaginian general Hannibal, though outnumbered, enveloped a Roman army on both flanks at Cannae in southern Italy and destroyed tens of thousands of legionaries. The battle became the classic example in military history of a smaller force encircling and annihilating a larger one.',
@@ -445,7 +445,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: -31, date: '-31-09-02',
     place: { zh: '亚克兴角（希腊西海岸）', en: 'Actium (western Greece)' },
     coord: [20.7386, 38.9353],
-    category: 'war', sprite: 'ship', importance: 1,
+    category: 'war', sprite: 'galley', importance: 1,
     summary: {
       zh: '公元前31年9月2日，屋大维的舰队在部将阿格里帕指挥下，于希腊西海岸的亚克兴角外击败安东尼与埃及女王克利奥帕特拉七世的联合舰队。两人逃回亚历山大，次年屋大维攻入埃及，二人先后自杀，延续近三百年的托勒密王朝灭亡，埃及成为罗马行省。屋大维从此成为罗马世界唯一的主宰。',
       en: 'On 2 September 31 BCE the fleet of Octavian, commanded by Agrippa, defeated the combined fleet of Mark Antony and Cleopatra VII of Egypt off Actium on the west coast of Greece. The pair fled to Alexandria; when Octavian invaded Egypt the following year both took their own lives. The Ptolemaic dynasty ended after nearly three centuries, Egypt became a Roman province, and Octavian was left sole master of the Roman world.',
@@ -473,13 +473,13 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: 30, approx: true,
     place: { zh: '耶路撒冷', en: 'Jerusalem' },
     coord: [35.2296, 31.7785],
-    category: 'religion', sprite: 'temple', importance: 3,
+    category: 'religion', sprite: 'temple', importance: 3, lineage: 'rome',
     summary: {
       zh: '约公元30年（一说33年），在加利利和犹太地区传道的拿撒勒人耶稣在耶路撒冷被捕，由罗马犹太行省总督本丢·彼拉多判处钉十字架之刑。门徒相信他死后第三天复活，并在此后数十年间将其教导传遍地中海东部。基督教由此从犹太教中分立出来，日后成为世界上信徒最多的宗教。传统认定的受难地今为圣墓教堂。',
       en: "Around 30 CE (33 by another reckoning) Jesus of Nazareth, who had been preaching in Galilee and Judea, was arrested in Jerusalem and sentenced to crucifixion by Pontius Pilate, the Roman governor of Judea. His followers believed that he rose from the dead on the third day, and over the following decades they carried his teaching across the eastern Mediterranean. Christianity grew out of Judaism into a separate faith and in time became the world's largest religion. The Church of the Holy Sepulchre stands on the traditional site.",
     },
     figures: ['jesus'], zoom: 4,
-    wiki: { zh: '耶稣受难', en: 'Crucifixion of Jesus' },
+    wiki: { zh: '耶穌被釘十字架', en: 'Crucifixion of Jesus' },
   },
   {
     id: 'white-horse-temple',
@@ -501,7 +501,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: 79,
     place: { zh: '庞贝', en: 'Pompeii' },
     coord: [14.4848, 40.7489],
-    category: 'disaster', sprite: 'volcano', importance: 2,
+    category: 'disaster', sprite: 'volcano', importance: 2, lineage: 'rome',
     summary: {
       zh: '公元79年，维苏威火山猛烈喷发，火山灰与炽热的火山碎屑流将庞贝、赫库兰尼姆等城市掩埋。18世纪以来的考古发掘使庞贝成为了解古罗马日常生活的“时间胶囊”。',
       en: 'In 79 CE Mount Vesuvius erupted violently, burying Pompeii, Herculaneum and other towns under volcanic ash and scorching pyroclastic flows. Excavations carried on since the 18th century have made Pompeii a time capsule that preserves the everyday life of the ancient Roman world.',
@@ -562,7 +562,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
       en: 'In February 313 the Roman emperors Constantine I and Licinius met at Milan and agreed to grant Christians, and everyone else, freedom of worship and to restore church property confiscated during the persecutions. Known as the Edict of Milan, the settlement gave Christianity legal standing after more than two centuries of intermittent persecution. Constantine went on to favour the church and summoned the Council of Nicaea in 325; in 380 Christianity became the state religion of the Roman Empire.',
     },
     figures: ['constantine'], lineage: 'rome',
-    wiki: { zh: '米兰敕令', en: 'Edict of Milan' },
+    wiki: { zh: '米兰敕令 (君士坦丁)', en: 'Edict of Milan' },
   },
   {
     id: 'founding-of-constantinople',
@@ -584,7 +584,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: 330, approx: true,
     place: { zh: '阿克苏姆（今埃塞俄比亚提格雷州）', en: 'Aksum (Tigray, Ethiopia)' },
     coord: [38.7278, 14.1208],
-    category: 'religion', sprite: 'temple', importance: 1,
+    category: 'religion', sprite: 'temple', importance: 1, lineage: 'ethiopia',
     summary: {
       zh: '约330年前后，东非阿克苏姆王国的国王埃扎纳在来自推罗的叙利亚基督徒弗鲁门修斯影响下皈依基督教，其钱币上的日月纹饰从此改为十字架。弗鲁门修斯由亚历山大牧首亚他那修祝圣为首任主教。阿克苏姆控制着红海贸易，是当时的强国之一，由此发端的埃塞俄比亚正教会延续至今。',
       en: "Around 330 King Ezana of Aksum, in the highlands of what is now Ethiopia, converted to Christianity under the influence of Frumentius, a Syrian Christian from Tyre; the disc and crescent on his coins gave way to the cross. Frumentius was consecrated as Aksum's first bishop by Athanasius, patriarch of Alexandria. Aksum, which controlled much of the Red Sea trade, was one of the great powers of its day, and the Ethiopian Orthodox Church traces its origin to this conversion.",
@@ -625,7 +625,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     year: 450, approx: true,
     place: { zh: '特奥蒂瓦坎（今墨西哥城东北）', en: 'Teotihuacan (north-east of Mexico City)' },
     coord: [-98.8438, 19.6925],
-    category: 'culture', sprite: 'pyramid', importance: 2,
+    category: 'culture', sprite: 'pyramid', importance: 2, lineage: 'mexico',
     summary: {
       zh: '公元5世纪前后，墨西哥中部高原的特奥蒂瓦坎进入鼎盛期，城区面积约20平方公里，人口估计达10万以上，是当时世界上最大的城市之一。城市沿“亡灵大道”布局，太阳金字塔（高约65米）、月亮金字塔和羽蛇神庙依次分布其间。其影响远及玛雅地区；约6世纪中叶，城市中心遭焚毁，此后逐渐衰落。',
       en: 'In the 5th century Teotihuacan, on the central Mexican plateau, was at its height: it covered about 20 square kilometres and held an estimated 100,000 people or more, making it one of the largest cities in the world. It was laid out along the Avenue of the Dead, on which stand the Pyramid of the Sun, about 65 metres high, the Pyramid of the Moon and the Temple of the Feathered Serpent. Its influence reached the Maya region. Around the mid-6th century the city centre was burned, and Teotihuacan declined.',

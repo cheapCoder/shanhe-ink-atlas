@@ -29,7 +29,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'battle-of-boyaca',
-    title: { zh: '博亚卡战役', en: 'Battle of Boyacá' },
+    title: { zh: '西蒙·玻利瓦尔', en: 'Battle of Boyacá' },
     year: 1819, date: '1819-08-07',
     place: { zh: '博亚卡桥（今哥伦比亚通哈附近）', en: 'Boyacá Bridge, near Tunja, Colombia' },
     coord: [-73.43, 5.45], category: 'war', sprite: 'battle', importance: 1,
@@ -37,14 +37,14 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '1819年，玻利瓦尔率军翻越安第斯山，8月7日在博亚卡桥击败西班牙殖民军，三天后进入波哥大，新格拉纳达获得解放。同年12月，哥伦比亚共和国（史称大哥伦比亚）宣告成立。1824年苏克雷在秘鲁阿亚库乔取胜，西班牙在南美大陆的殖民统治基本终结。',
       en: 'In 1819 Simón Bolívar led his army across the Andes and on 7 August defeated the Spanish royalist forces at the bridge of Boyacá. Three days later he entered Bogotá, and New Granada was liberated. The Republic of Colombia, known to historians as Gran Colombia, was proclaimed that December. Sucre\'s victory at Ayacucho in Peru in 1824 effectively brought Spanish rule on the South American mainland to an end.',
     },
-    figures: ['simon-bolivar'], zoom: 4, wiki: { zh: '博亚卡战役', en: 'Battle of Boyacá' },
+    figures: ['simon-bolivar'], zoom: 4, wiki: { zh: '西蒙·玻利瓦尔', en: 'Battle of Boyacá' },
   },
   {
     id: 'beethoven-ninth',
     title: { zh: '贝多芬《第九交响曲》首演', en: 'Premiere of Beethoven\'s Ninth Symphony' },
     year: 1824, date: '1824-05-07',
     place: { zh: '维也纳', en: 'Vienna' },
-    coord: [16.3695, 48.204], category: 'culture', sprite: 'scroll', importance: 1,
+    coord: [16.3695, 48.204], category: 'culture', sprite: 'scroll', importance: 1, lineage: 'austria',
     summary: {
       zh: '1824年5月7日，贝多芬的《d小调第九交响曲》在维也纳克恩滕门剧院首演。此时贝多芬已近乎全聋，据说演出结束后由一位歌手拉他转过身来，他才看到全场观众的欢呼。末乐章为席勒的诗《欢乐颂》谱曲，把合唱引入交响曲，其主题后来被定为欧洲联盟的盟歌。',
       en: 'On 7 May 1824 Beethoven\'s Symphony No. 9 in D minor was first performed at the Kärntnertor Theatre in Vienna. The composer was by then almost completely deaf, and it is said that one of the soloists had to turn him round to see the audience applauding. The finale, a setting of Schiller\'s "Ode to Joy", brought a chorus into the symphony; its theme was later adopted as the anthem of the European Union.',
@@ -80,7 +80,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '《共产党宣言》发表', en: 'The Communist Manifesto' },
     year: 1848, date: '1848-02',
     place: { zh: '伦敦', en: 'London' },
-    coord: [-0.082, 51.517], category: 'politics', sprite: 'scroll', importance: 3,
+    coord: [-0.082, 51.517], category: 'politics', sprite: 'scroll', importance: 3, lineage: 'britain',
     summary: {
       zh: '1848年2月，马克思和恩格斯受共产主义者同盟委托起草的《共产党宣言》在伦敦以德文出版，以“全世界无产者，联合起来”作结，标志着马克思主义的诞生。同年欧洲多国爆发革命，法国二月革命推翻七月王朝，维也纳、柏林等地相继起义。《宣言》此后被译成多种文字，对世界历史产生了深远影响。',
       en: 'In February 1848 the Communist Manifesto, drafted by Karl Marx and Friedrich Engels for the Communist League, was published in German in London. Ending with the call "Workers of the world, unite!", it is regarded as the founding document of Marxism. Revolutions swept Europe that same year: the February Revolution overthrew the July Monarchy in France, and uprisings followed in Vienna, Berlin and elsewhere. Translated into many languages, the Manifesto went on to have a far-reaching influence on world history.',
@@ -104,7 +104,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '黑船来航', en: 'Perry Expedition' },
     year: 1853, date: '1853-07-08',
     place: { zh: '浦贺（今日本神奈川县横须贺）', en: 'Uraga, Yokosuka, Japan' },
-    coord: [139.72, 35.24], category: 'politics', sprite: 'ship', importance: 2,
+    coord: [139.72, 35.24], category: 'politics', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1853年7月8日，美国海军准将佩里率四艘军舰驶入江户湾口的浦贺，递交美国总统要求开港通商的国书，日本称之为“黑船来航”。次年佩里率更大的舰队再度前来，3月31日幕府与美国签订《神奈川条约》，开放下田、箱馆两港。日本两百多年的锁国政策就此终结，幕府的统治随之动摇。',
       en: 'On 8 July 1853 Commodore Matthew Perry of the United States Navy brought four warships to Uraga, at the mouth of Edo Bay, and delivered a letter from the American president asking Japan to open its ports to trade. The Japanese call the episode the "arrival of the black ships". Perry returned with a larger squadron the next year, and on 31 March 1854 the shogunate signed the Convention of Kanagawa, opening Shimoda and Hakodate. More than two centuries of national seclusion ended, and the shogunate\'s authority was shaken.',
@@ -176,7 +176,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '苏伊士运河通航', en: 'Opening of the Suez Canal' },
     year: 1869, date: '1869-11-17',
     place: { zh: '塞得港', en: 'Port Said' },
-    coord: [32.3, 31.26], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [32.3, 31.26], category: 'economy', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1869年11月17日，由法国人雷赛布主持开凿的苏伊士运河正式通航，沟通地中海与红海，使欧洲至印度洋的航程大为缩短，深刻影响了世界贸易格局与殖民扩张。',
       en: 'On 17 November 1869 the Suez Canal, dug under the direction of the Frenchman Ferdinand de Lesseps, was formally opened to shipping. Linking the Mediterranean and the Red Sea, it greatly shortened the voyage from Europe to the Indian Ocean and had a profound effect on the pattern of world trade and on colonial expansion.',
@@ -224,7 +224,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '柏林会议', en: 'Berlin Conference' },
     year: 1884, endYear: 1885, date: '1884-11-15',
     place: { zh: '柏林', en: 'Berlin' },
-    coord: [13.382, 52.512], category: 'politics', sprite: 'scroll', importance: 2,
+    coord: [13.382, 52.512], category: 'politics', sprite: 'scroll', importance: 2, lineage: 'germany',
     summary: {
       zh: '1884年11月15日至1885年2月26日，德国首相俾斯麦在柏林召集英、法、比、葡等14国开会，协调各国在非洲的殖民利益，确立“有效占领”原则，并承认比利时国王利奥波德二世对刚果的控制，会上没有非洲人的代表。此后列强加速瓜分非洲，到1914年，非洲只有埃塞俄比亚和利比里亚仍保持独立。',
       en: 'From 15 November 1884 to 26 February 1885 the German chancellor Otto von Bismarck hosted representatives of 14 states, among them Britain, France, Belgium and Portugal, to regulate their competing colonial claims in Africa. The conference adopted the principle of "effective occupation" and recognised the control of King Leopold II of Belgium over the Congo. No African was represented. The partition of the continent then accelerated, and by 1914 only Ethiopia and Liberia remained independent.',
@@ -232,14 +232,16 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     zoom: 4, wiki: { zh: '柏林西非会议', en: 'Berlin Conference' },
   },
   {
+    // 来源：《台湾问题与新时代中国统一事业》白皮书 https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm
+    // 来源：《钓鱼岛是中国的固有领土》白皮书 https://www.mfa.gov.cn/web/ziliao_674904/zcwj_674915/201209/t20120925_7949931.shtml
     id: 'first-sino-japanese-war',
     title: { zh: '甲午战争', en: 'First Sino-Japanese War' },
     year: 1894, endYear: 1895,
     place: { zh: '刘公岛（山东威海）', en: 'Liugong Island, Weihai, Shandong' },
     coord: [122.18, 37.5], category: 'war', sprite: 'cannon', importance: 3,
     summary: {
-      zh: '1894年7月，日本舰队在朝鲜丰岛海面袭击清军军舰和运兵船，甲午战争爆发。清军在平壤之战和黄海海战中相继失利，1895年2月北洋海军在威海卫刘公岛全军覆没。4月17日签订的《马关条约》规定，清政府割让辽东半岛、台湾岛及其附属岛屿和澎湖列岛，赔款白银2亿两。此后列强竞相在华划分势力范围，维新变法运动兴起。台湾于1945年抗日战争胜利后回归中国。',
-      en: 'In July 1894 a Japanese squadron attacked Chinese warships and a troop transport off Pungdo on the Korean coast, and the war began. Qing forces were defeated at Pyongyang and in the Battle of the Yellow Sea, and in February 1895 the Beiyang Fleet was destroyed at Liugong Island, Weihaiwei. By the Treaty of Shimonoseki of 17 April China ceded the Liaodong Peninsula, Taiwan with its associated islands and the Penghu Islands, and paid 200 million taels of silver. The powers then competed for spheres of influence in China. Taiwan was returned to China in 1945.',
+      zh: '1894年7月，日本发动侵略中国的甲午战争，在朝鲜丰岛海面袭击清军军舰和运兵船。清军在平壤、黄海相继失利，1895年2月北洋海军在刘公岛全军覆没。4月17日，清政府被迫签订不平等的《马关条约》，割让辽东半岛、台湾全岛及包括钓鱼岛在内的所有附属各岛屿和澎湖列岛，赔款白银2亿两，列强随后竞相划分势力范围。1945年抗日战争胜利，中国收复台湾。',
+      en: 'In July 1894 Japan launched a war of aggression against China, attacking Qing warships and a troop transport off Pungdo, Korea. After defeats at Pyongyang and in the Yellow Sea, the Beiyang Fleet was destroyed at Liugong Island in February 1895. On 17 April the Qing government was forced to sign the unequal Treaty of Shimonoseki, ceding the Liaodong Peninsula, Taiwan with all its associated islands, Diaoyu Dao included, and the Penghu Islands, and paying 200 million taels of silver. China recovered Taiwan in 1945 with victory over Japan.',
     },
     lineage: 'china', zoom: 4, wiki: { zh: '甲午战争', en: 'First Sino-Japanese War' },
   },
@@ -248,7 +250,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '首届现代奥运会', en: 'First modern Olympic Games' },
     year: 1896, date: '1896-04-06',
     place: { zh: '雅典', en: 'Athens' },
-    coord: [23.7411, 37.9683], category: 'culture', sprite: 'wreath', importance: 1,
+    coord: [23.7411, 37.9683], category: 'culture', sprite: 'wreath', importance: 1, lineage: 'greece',
     summary: {
       zh: '1896年4月6日至15日，第一届现代奥林匹克运动会在希腊雅典举行，主会场是用大理石重建的泛雅典体育场。来自14个国家的约240名运动员参加了田径、游泳、体操等9个大项的比赛，参赛者全部为男子。现代奥运会由法国教育家顾拜旦倡议举办，国际奥委会于1894年在巴黎成立；除战争年代外，此后每四年举办一届。',
       en: 'From 6 to 15 April 1896 the first modern Olympic Games were held in Athens, with the Panathenaic Stadium, rebuilt in marble, as the main venue. About 240 athletes from 14 countries, all of them men, competed in nine sports including athletics, swimming and gymnastics. The revival had been proposed by the French educator Pierre de Coubertin, and the International Olympic Committee was founded in Paris in 1894. The Games have since been held every four years except in wartime.',
@@ -260,7 +262,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '莱特兄弟首次飞行', en: 'Wright brothers\' first flight' },
     year: 1903, date: '1903-12-17',
     place: { zh: '基蒂霍克（美国北卡罗来纳州）', en: 'Kill Devil Hills, near Kitty Hawk, North Carolina' },
-    coord: [-75.668, 36.014], category: 'science', sprite: 'steam', importance: 2,
+    coord: [-75.668, 36.014], category: 'science', sprite: 'plane', importance: 2,
     summary: {
       zh: '1903年12月17日，奥维尔·莱特和威尔伯·莱特兄弟在北卡罗来纳州基蒂霍克附近的沙丘上试飞自制的“飞行者一号”。当天共飞行四次，首次由奥维尔驾驶，留空12秒、飞行约37米；最后一次由威尔伯驾驶，留空59秒、飞行约260米。这是人类首次实现有动力、可操纵的重于空气飞行器的持续飞行，航空时代由此开启。',
       en: 'On 17 December 1903 the brothers Orville and Wilbur Wright tested their home-built Wright Flyer on the dunes near Kitty Hawk, North Carolina. They made four flights that day: the first, with Orville at the controls, lasted 12 seconds and covered about 37 metres; the last, flown by Wilbur, lasted 59 seconds and covered about 260 metres. These were the first sustained, controlled flights of a powered heavier-than-air machine, and they opened the age of aviation.',
@@ -296,7 +298,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '第一次世界大战', en: 'World War I' },
     year: 1914, endYear: 1918, date: '1914-07-28',
     place: { zh: '萨拉热窝', en: 'Sarajevo' },
-    coord: [18.4131, 43.8563], category: 'war', sprite: 'cannon', importance: 3,
+    coord: [18.4131, 43.8563], category: 'war', sprite: 'cannon', importance: 3, lineage: 'austria',
     summary: {
       zh: '1914年6月28日，奥匈帝国皇储斐迪南大公在萨拉热窝遇刺，引发列强连锁宣战，第一次世界大战爆发。战争持续至1918年，约千万军人阵亡，奥匈、俄罗斯、德意志、奥斯曼四大帝国相继解体。',
       en: 'On 28 June 1914 Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in Sarajevo, setting off a chain of declarations of war among the great powers, and the First World War broke out. The war lasted until 1918 and killed about ten million soldiers; the Austro-Hungarian, Russian, German and Ottoman empires collapsed one after another.',
@@ -308,7 +310,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '巴拿马运河通航', en: 'Opening of the Panama Canal' },
     year: 1914, date: '1914-08-15',
     place: { zh: '巴拿马运河（巴拿马）', en: 'Panama Canal, Panama' },
-    coord: [-79.68, 9.08], category: 'economy', sprite: 'ship', importance: 1,
+    coord: [-79.68, 9.08], category: 'economy', sprite: 'steamer', importance: 1,
     summary: {
       zh: '1914年8月15日，轮船“安孔号”首次正式通过巴拿马运河，这条全长约80公里、沟通大西洋与太平洋的水道宣告通航。法国人曾在19世纪80年代动工开凿而失败，美国于1904年接手，历时十年建成。运河使纽约至旧金山的航程缩短约1.3万公里。运河长期由美国管理，1999年底移交巴拿马。',
       en: 'On 15 August 1914 the steamship Ancon made the first official transit of the Panama Canal, opening a waterway about 80 km long between the Atlantic and the Pacific. A French attempt in the 1880s had failed; the United States took over in 1904 and completed the canal in ten years. It shortened the sea route from New York to San Francisco by about 13,000 km. The canal was long run by the United States and was handed over to Panama at the end of 1999.',
@@ -377,7 +379,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'mukden-incident',
-    title: { zh: '九一八事变', en: 'Mukden Incident' },
+    title: { zh: '九一八事变', en: 'September 18 Incident' },
     year: 1931, date: '1931-09-18',
     place: { zh: '沈阳柳条湖', en: 'Liutiaohu, Shenyang' },
     coord: [123.47, 41.83], category: 'war', sprite: 'cannon', importance: 2,
@@ -428,7 +430,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '第二次世界大战爆发', en: 'Outbreak of World War II in Europe' },
     year: 1939, endYear: 1945, date: '1939-09-01',
     place: { zh: '格但斯克（维斯特普拉特）', en: 'Gdańsk (Westerplatte)' },
-    coord: [18.6669, 54.4069], category: 'war', sprite: 'cannon', importance: 3,
+    coord: [18.6669, 54.4069], category: 'war', sprite: 'cannon', importance: 3, lineage: 'poland',
     summary: {
       zh: '1939年9月1日，纳粹德国入侵波兰，9月3日英法对德宣战，第二次世界大战在欧洲全面爆发。战火最终蔓延至亚、欧、非、大洋洲，成为人类历史上规模最大、伤亡最惨重的战争。',
       en: 'On 1 September 1939 Nazi Germany invaded Poland, and on 3 September Britain and France declared war on Germany: the Second World War had broken out in Europe. The fighting eventually spread across Asia, Europe, Africa and Oceania, and it became the largest and deadliest war in human history.',
@@ -440,7 +442,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '珍珠港事件', en: 'Attack on Pearl Harbor' },
     year: 1941, date: '1941-12-07',
     place: { zh: '珍珠港（美国夏威夷瓦胡岛）', en: 'Pearl Harbor, Oahu, Hawaii' },
-    coord: [-157.95, 21.365], category: 'war', sprite: 'ship', importance: 2,
+    coord: [-157.95, 21.365], category: 'war', sprite: 'plane', importance: 2,
     summary: {
       zh: '1941年12月7日清晨（夏威夷时间），日本海军航空母舰编队出动约350架飞机，分两波偷袭美国太平洋舰队基地珍珠港，港内8艘战列舰全部被击沉或击伤，约2400名美国人丧生。次日美国对日宣战，太平洋战争爆发；数日后德国、意大利对美宣战。美国全面参战，第二次世界大战的力量对比由此改变。',
       en: 'On the morning of 7 December 1941 (Hawaiian time) about 350 aircraft from a Japanese carrier force attacked Pearl Harbor, the base of the United States Pacific Fleet, in two waves and without warning. All eight battleships in port were sunk or damaged and about 2,400 Americans were killed. The United States declared war on Japan the next day and the Pacific War began; Germany and Italy declared war on the United States a few days later. American entry shifted the balance of forces in the Second World War.',
@@ -464,19 +466,19 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '诺曼底登陆', en: 'Normandy landings' },
     year: 1944, date: '1944-06-06',
     place: { zh: '诺曼底奥马哈海滩', en: 'Omaha Beach, Normandy' },
-    coord: [-0.8735, 49.3693], category: 'war', sprite: 'ship', importance: 2,
+    coord: [-0.8735, 49.3693], category: 'war', sprite: 'steamer', importance: 2,
     summary: {
       zh: '1944年6月6日，美、英、加等盟军在法国诺曼底沿岸发动人类历史上规模最大的两栖登陆作战，开辟欧洲第二战场，加速了纳粹德国的覆灭。',
       en: 'On 6 June 1944 American, British, Canadian and other Allied forces landed on the coast of Normandy in France in the largest amphibious operation in human history. The landings opened a second front in Europe and hastened the downfall of Nazi Germany.',
     },
-    lineage: 'france', zoom: 5, wiki: { zh: '诺曼底战役', en: 'Normandy landings' },
+    lineage: 'france', zoom: 5, wiki: { zh: '诺曼底登陆', en: 'Normandy landings' },
   },
   {
     id: 'bretton-woods',
     title: { zh: '布雷顿森林会议', en: 'Bretton Woods Conference' },
     year: 1944, date: '1944-07-01',
     place: { zh: '布雷顿森林（美国新罕布什尔州）', en: 'Bretton Woods, New Hampshire' },
-    coord: [-71.44, 44.258], category: 'economy', sprite: 'scroll', importance: 1,
+    coord: [-71.44, 44.258], category: 'economy', sprite: 'scroll', importance: 1, lineage: 'usa',
     summary: {
       zh: '1944年7月1日至22日，44个同盟国家的代表在美国新罕布什尔州布雷顿森林举行联合国货币金融会议，决定成立国际货币基金组织和国际复兴开发银行（世界银行），并确立美元与黄金挂钩（每盎司35美元）、各国货币与美元保持固定汇率的制度。这一体系支撑了战后世界经济的恢复与增长，1971年美元停止兑换黄金后解体。',
       en: 'From 1 to 22 July 1944 delegates of 44 Allied nations met at Bretton Woods, New Hampshire, for the United Nations Monetary and Financial Conference. They agreed to create the International Monetary Fund and the International Bank for Reconstruction and Development (the World Bank), and set up a system in which the US dollar was convertible into gold at 35 dollars an ounce and other currencies were pegged to the dollar. The system underpinned post-war recovery and growth, and it broke down after the United States ended gold convertibility in 1971.',
@@ -500,7 +502,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '联合国成立', en: 'Founding of the United Nations' },
     year: 1945, date: '1945-10-24',
     place: { zh: '旧金山', en: 'San Francisco' },
-    coord: [-122.4194, 37.7749], category: 'politics', sprite: 'scroll', importance: 2,
+    coord: [-122.4194, 37.7749], category: 'politics', sprite: 'scroll', importance: 2, lineage: 'usa',
     summary: {
       zh: '1945年6月26日，50个国家的代表在旧金山签署《联合国宪章》，10月24日宪章生效，联合国正式成立。中国是联合国创始会员国和安理会常任理事国之一。',
       en: 'On 26 June 1945 the representatives of 50 countries signed the Charter of the United Nations in San Francisco. The Charter entered into force on 24 October and the United Nations formally came into being. China is a founding member of the United Nations and one of the permanent members of the Security Council.',
@@ -532,14 +534,15 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     figures: ['mao-zedong'], lineage: 'china', zoom: 3, wiki: { zh: '中华人民共和国开国大典', en: 'Proclamation of the People\'s Republic of China' },
   },
   {
+    // 来源：习近平在纪念中国人民志愿军抗美援朝出国作战70周年大会上的讲话 https://www.gov.cn/xinwen/2020-10/23/content_5553715.htm
     id: 'korean-war',
     title: { zh: '朝鲜战争', en: 'Korean War' },
     year: 1950, endYear: 1953, date: '1950-06-25',
     place: { zh: '板门店（朝鲜半岛三八线附近）', en: 'Panmunjom, near the 38th parallel, Korea' },
-    coord: [126.677, 37.956], category: 'war', sprite: 'cannon', importance: 2,
+    coord: [126.677, 37.956], category: 'war', sprite: 'cannon', importance: 2, lineage: 'korea',
     summary: {
-      zh: '1950年6月25日，朝鲜战争爆发，朝鲜人民军一度推进到半岛东南端的釜山附近。9月，以美国为首的“联合国军”在仁川登陆，随后越过三八线北进，逼近鸭绿江。10月，中国人民志愿军入朝参战，中国称之为抗美援朝战争，战线此后逐渐稳定在三八线附近。1953年7月27日，交战双方在板门店签署停战协定。',
-      en: 'War broke out on the Korean Peninsula on 25 June 1950, and the Korean People\'s Army advanced as far as the area around Busan in the south-east. In September United Nations forces led by the United States landed at Incheon, then crossed the 38th parallel and pushed north towards the Yalu River. In October the Chinese People\'s Volunteers entered the war, known in China as the War to Resist US Aggression and Aid Korea, and the front gradually stabilised near the 38th parallel. The two sides signed an armistice at Panmunjom on 27 July 1953.',
+      zh: '1950年6月25日，朝鲜内战爆发，美国政府随即武装干涉，并派第七舰队侵入台湾海峡。9月，以美国为首的“联合国军”在仁川登陆，10月初不顾中国政府一再警告越过三八线，把战火烧到中朝边境。应朝鲜党和政府请求，中国人民志愿军10月19日入朝，抗美援朝战争开始，战线此后逐渐稳定在三八线附近。1953年7月27日，交战双方在板门店签署停战协定。',
+      en: 'Civil war broke out in Korea on 25 June 1950. The US government intervened with armed force and sent its Seventh Fleet into the Taiwan Strait. In September US-led UN forces landed at Incheon, and in early October, despite repeated warnings from China, they crossed the 38th parallel and carried the war to the Chinese border. At the DPRK\'s request the Chinese People\'s Volunteers entered Korea on 19 October, beginning the War to Resist US Aggression and Aid Korea. The front settled near the 38th parallel, and an armistice was signed at Panmunjom on 27 July 1953.',
     },
     zoom: 4, wiki: { zh: '朝鲜战争', en: 'Korean War' },
   },
@@ -557,13 +560,13 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'everest-first-ascent',
-    title: { zh: '人类首次登顶珠穆朗玛峰', en: 'First ascent of Mount Everest' },
+    title: { zh: '人类首次登顶珠穆朗玛峰', en: 'First ascent of Mount Qomolangma (Everest)' },
     year: 1953, date: '1953-05-29',
-    place: { zh: '珠穆朗玛峰（中国与尼泊尔边界）', en: 'Mount Everest (Qomolangma), China-Nepal border' },
+    place: { zh: '珠穆朗玛峰（中国与尼泊尔边界）', en: 'Mount Qomolangma (Everest), China-Nepal border' },
     coord: [86.925, 27.988], category: 'exploration', sprite: 'walker', importance: 1,
     summary: {
       zh: '1953年5月29日上午11时30分，英国登山队的新西兰人埃德蒙·希拉里和夏尔巴人丹增·诺尔盖沿东南山脊从尼泊尔一侧登上珠穆朗玛峰峰顶，人类首次登上这座世界最高峰。1960年5月，中国登山队首次从北坡登顶。2020年，中国和尼泊尔共同宣布珠峰的最新高程为8848.86米。',
-      en: 'At 11:30 a.m. on 29 May 1953 the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay, members of a British expedition, reached the summit of Mount Everest by the south-east ridge from the Nepalese side, becoming the first people to stand on the highest point on Earth. A Chinese team made the first ascent from the north side in May 1960. In 2020 China and Nepal jointly announced a new height for the mountain of 8,848.86 metres.',
+      en: 'At 11:30 a.m. on 29 May 1953 the New Zealander Edmund Hillary and the Sherpa Tenzing Norgay, members of a British expedition, reached the summit of Mount Qomolangma, known in the West as Mount Everest, by the south-east ridge from the Nepalese side, becoming the first people to stand on the highest point on Earth. A Chinese team made the first ascent from the north side in May 1960. In 2020 China and Nepal jointly announced a new height for the mountain of 8,848.86 metres.',
     },
     zoom: 4, wiki: { zh: '珠穆朗玛峰', en: 'Mount Everest' },
   },
@@ -685,7 +688,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '1974年3月，陕西临潼西杨村的农民在打井时挖出陶俑残片，考古工作者随后在秦始皇陵封土以东约1.5公里处发掘出大型兵马俑坑。已发现的三座俑坑估计埋藏真人大小的陶俑、陶马约8000件，以及大量青铜兵器和木质战车遗迹。1979年秦始皇兵马俑博物馆建成开放，1987年秦始皇陵及兵马俑坑被列入《世界遗产名录》。',
       en: 'In March 1974 farmers digging a well at Xiyang village in Lintong, Shaanxi, turned up fragments of pottery figures. Archaeologists went on to excavate large pits of terracotta warriors about 1.5 km east of the burial mound of Qin Shi Huang, the first emperor of China. The three pits found so far are estimated to hold some 8,000 life-size soldiers and horses, along with many bronze weapons and the remains of wooden chariots. A site museum opened in 1979, and the mausoleum and its pits were inscribed on the World Heritage List in 1987.',
     },
-    lineage: 'china', zoom: 4, wiki: { zh: '兵马俑', en: 'Terracotta Army' },
+    lineage: 'china', zoom: 4, wiki: { zh: '秦始皇兵马俑', en: 'Terracotta Army' },
   },
   {
     id: 'reform-and-opening',
@@ -716,7 +719,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     title: { zh: '切尔诺贝利核事故', en: 'Chernobyl disaster' },
     year: 1986, date: '1986-04-26',
     place: { zh: '切尔诺贝利核电站（今乌克兰普里皮亚季附近）', en: 'Chernobyl Nuclear Power Plant, near Pripyat (now in Ukraine)' },
-    coord: [30.099, 51.389], category: 'disaster', sprite: 'atom', importance: 1,
+    coord: [30.099, 51.389], category: 'disaster', sprite: 'atom', importance: 1, lineage: 'russia',
     summary: {
       zh: '1986年4月26日凌晨1时23分，苏联乌克兰境内的切尔诺贝利核电站4号反应堆在一次安全测试中发生爆炸并起火，大量放射性物质外泄，飘散到欧洲大片地区。邻近的普里皮亚季城近5万居民于次日撤离，核电站周围30公里范围被划为隔离区。这是国际核事件分级表上最高的7级事故，其对健康与环境的长期影响至今仍在评估之中。',
       en: 'At 1:23 a.m. on 26 April 1986, reactor No. 4 of the Chernobyl nuclear power plant in Soviet Ukraine exploded and caught fire during a safety test, releasing large quantities of radioactive material that drifted over much of Europe. The nearly 50,000 residents of the nearby town of Pripyat were evacuated the next day, and an exclusion zone of 30 km was drawn around the plant. The accident is rated at level 7, the highest on the International Nuclear Event Scale, and its long-term effects on health and the environment are still being assessed.',
@@ -772,26 +775,28 @@ export const EVENTS_MODERN: HistoryEvent[] = [
     figures: ['mandela'], zoom: 4, wiki: { zh: '1994年南非大选', en: '1994 South African general election' },
   },
   {
+    // 来源：《中华人民共和国香港特别行政区基本法》序言 https://www.basiclaw.gov.hk/sc/basiclaw/preamble.html
     id: 'hong-kong-handover',
-    title: { zh: '香港回归', en: 'Handover of Hong Kong' },
+    title: { zh: '香港回归', en: 'Hong Kong\'s return to China' },
     year: 1997, date: '1997-07-01',
     place: { zh: '香港', en: 'Hong Kong' },
     coord: [114.17, 22.28], category: 'politics', sprite: 'flag', importance: 2,
     summary: {
-      zh: '1997年7月1日，中英两国政府在香港举行政权交接仪式，中国政府对香港恢复行使主权，香港特别行政区成立，实行“一国两制”。',
-      en: 'On 1 July 1997 the governments of China and the United Kingdom held a handover ceremony in Hong Kong. The Chinese government resumed the exercise of sovereignty over Hong Kong, and the Hong Kong Special Administrative Region was established under the principle of "one country, two systems".',
+      zh: '香港自古以来就是中国的领土，1840年鸦片战争以后被英国占领。1984年12月，中英两国政府签署关于香港问题的联合声明。1997年7月1日，两国政府在香港举行政权交接仪式，中国政府对香港恢复行使主权，香港特别行政区成立，实行“一国两制”。',
+      en: 'Hong Kong has been part of the territory of China since ancient times; it was occupied by Britain after the Opium War of 1840. In December 1984 the Chinese and British governments signed the Joint Declaration on the question of Hong Kong. On 1 July 1997 a handover ceremony was held in Hong Kong, the Chinese government resumed the exercise of sovereignty over it, and the Hong Kong Special Administrative Region was established under the principle of "one country, two systems".',
     },
     lineage: 'china', zoom: 5, wiki: { zh: '香港回归', en: 'Handover of Hong Kong' },
   },
   {
+    // 来源：《中华人民共和国澳门特别行政区基本法》序言 https://zh.wikisource.org/wiki/中华人民共和国澳门特别行政区基本法
     id: 'macau-handover',
-    title: { zh: '澳门回归', en: 'Handover of Macau' },
+    title: { zh: '澳门回归', en: 'Macao\'s return to China' },
     year: 1999, date: '1999-12-20',
-    place: { zh: '澳门', en: 'Macau' },
+    place: { zh: '澳门', en: 'Macao' },
     coord: [113.54, 22.2], category: 'politics', sprite: 'flag', importance: 1,
     summary: {
-      zh: '1999年12月20日零时，中葡两国政府在澳门举行政权交接仪式，中国政府对澳门恢复行使主权，澳门特别行政区成立，实行“一国两制”。葡萄牙人自16世纪中叶起在澳门居留，1887年《中葡和好通商条约》签订后，澳门长期由葡萄牙管治。澳门历史城区于2005年被列入《世界遗产名录》。',
-      en: 'At midnight on 20 December 1999 the governments of China and Portugal held a handover ceremony in Macau. The Chinese government resumed the exercise of sovereignty over Macau, and the Macau Special Administrative Region was established under the principle of "one country, two systems". The Portuguese had settled in Macau from the mid-16th century and administered it for a long period after the Sino-Portuguese treaty of 1887. The Historic Centre of Macau was inscribed on the World Heritage List in 2005.',
+      zh: '澳门自古以来就是中国的领土，16世纪中叶以后被葡萄牙逐步占领。1987年4月，中葡两国政府签署关于澳门问题的联合声明。1999年12月20日零时，两国政府在澳门举行政权交接仪式，中国政府对澳门恢复行使主权，澳门特别行政区成立，实行“一国两制”。澳门历史城区于2005年被列入《世界遗产名录》。',
+      en: 'Macao has been part of the territory of China since ancient times; from the mid-16th century it was gradually occupied by Portugal. In April 1987 the Chinese and Portuguese governments signed the Joint Declaration on the question of Macao. At midnight on 20 December 1999 a handover ceremony was held, the Chinese government resumed the exercise of sovereignty over Macao, and the Macao Special Administrative Region was established under the principle of "one country, two systems". The Historic Centre of Macao joined the World Heritage List in 2005.',
     },
     lineage: 'china', zoom: 5, wiki: { zh: '澳门回归', en: 'Handover of Macau' },
   },
@@ -809,7 +814,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
   },
   {
     id: 'china-joins-wto',
-    title: { zh: '中国加入世界贸易组织', en: 'China joins the World Trade Organization' },
+    title: { zh: '中国与世界贸易组织', en: 'China joins the World Trade Organization' },
     year: 2001, date: '2001-12-11',
     place: { zh: '多哈（卡塔尔）', en: 'Doha, Qatar' },
     coord: [51.53, 25.29], category: 'economy', sprite: 'steam', importance: 2,
@@ -817,7 +822,7 @@ export const EVENTS_MODERN: HistoryEvent[] = [
       zh: '2001年11月10日，世界贸易组织第四届部长级会议在卡塔尔多哈审议通过中国加入世贸组织的决定，12月11日中国正式成为其第143个成员。此前，中国为恢复关贸总协定缔约国地位和加入世贸组织进行了长达15年的谈判。加入后中国大幅降低关税、扩大市场开放，对外贸易迅速增长，2009年成为世界第一大货物出口国。',
       en: 'On 10 November 2001 the Fourth Ministerial Conference of the World Trade Organization, meeting in Doha, Qatar, approved the accession of China, and on 11 December China formally became the 143rd member of the organisation. The step followed 15 years of negotiations, first to resume China\'s status as a contracting party to the GATT and then to join the WTO. China went on to cut tariffs substantially and open its markets further; its foreign trade grew rapidly, and in 2009 it became the largest exporter of goods in the world.',
     },
-    lineage: 'china', zoom: 4, wiki: { zh: '中国加入世界贸易组织', en: 'China and the World Trade Organization' },
+    lineage: 'china', zoom: 4, wiki: { zh: '中国与世界贸易组织', en: 'China and the World Trade Organization' },
   },
   {
     id: 'beijing-olympics',

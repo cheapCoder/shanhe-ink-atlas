@@ -173,10 +173,94 @@
 .panel-figure img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 300px;
   object-fit: contain;
   background: #efe6d2;
   filter: sepia(0.18) saturate(0.88) contrast(1.02);
+}
+
+.panel-figure__open {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+/* 放大的配图：装裱在一张纸上 */
+.lightbox {
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: lightbox-in 0.24s var(--ease-ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(34, 28, 20, 0.72);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.lightbox__mount {
+  position: relative;
+  max-width: min(94vw, 980px);
+  padding: 14px 14px 12px;
+  background: #fbf7ee;
+  box-shadow: 0 0 0 1px rgba(70, 58, 44, 0.3), 0 24px 60px rgba(20, 14, 6, 0.45);
+}
+
+/* 小图按原尺寸的一倍半为限，不硬撑成一片模糊 */
+.lightbox img {
+  display: block;
+  width: auto;
+  min-width: min(88vw, 460px);
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 170px);
+  max-height: calc(100dvh - 170px);
+  margin: 0 auto;
+  object-fit: contain;
+  background: none;
+  filter: none;
+  cursor: zoom-out;
+}
+
+.lightbox__title {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--ink-1);
+}
+
+.lightbox figcaption {
+  font-size: 12px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-1);
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(70, 58, 44, 0.35), 0 3px 10px rgba(20, 14, 6, 0.3);
+}
+
+@media (max-width: 760px) {
+  .lightbox__close {
+    top: 6px;
+    right: 6px;
+  }
 }
 
 .panel-figure figcaption {
@@ -261,6 +345,29 @@
   color: var(--paper-light);
 }
 
+.scroll-panel__handle {
+  display: none;
+}
+
+/* 横放的手机：高度紧，挂轴上下撑满 */
+@media (min-width: 761px) and (max-height: 520px) {
+  .scroll-panel {
+    top: 56px;
+    bottom: 78px;
+  }
+
+  .scroll-panel--right {
+    right: 16px;
+    width: 340px;
+  }
+
+  .scroll-panel--left {
+    left: 64px;
+    width: 240px;
+  }
+}
+
+/* 窄屏：挂轴自底部升起，可收拢 */
 @media (max-width: 760px) {
   .scroll-panel,
   .scroll-panel--right,
@@ -269,7 +376,116 @@
     right: 10px;
     width: auto;
     top: auto;
-    bottom: 150px;
-    height: 46vh;
+    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+    height: 42dvh;
+    transition: height 0.35s var(--ease-ink);
   }
+
+  .scroll-panel.is-folded {
+    height: 58px;
+  }
+
+  /* 未选条目时的提示只在宽屏右侧显示，窄屏上会盖住列表 */
+  .scroll-panel:has(.detail-hint) {
+    display: none;
+  }
+
+  .scroll-panel__handle {
+    display: block;
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: 38px;
+  }
+
+  .scroll-panel__handle i {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 40px;
+    height: 3px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: rgba(255, 232, 196, 0.65);
+  }
+
+  .scroll-panel.is-folded .scroll-panel__handle {
+    height: 72px;
+  }
+
+  .scroll-panel__handle span {
+    position: absolute;
+    top: 32px;
+    left: 24px;
+    right: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--font-brush);
+    font-size: 18px;
+    color: var(--ink-1);
+  }
+
+  .scroll-panel.is-folded .scroll-panel__paper {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .scroll-panel.is-folded .scroll-panel__paper > *,
+  .scroll-panel.is-folded .scroll-panel__close {
+    visibility: hidden;
+  }
+
+  .scroll-panel__body {
+    padding: 7px;
+  }
+
+  .scroll-panel__paper {
+    padding: 16px 16px 20px;
+  }
+
+  .panel-title {
+    font-size: 25px;
+  }
+}
+
+/* 小屏手机横放：挂轴只占右半幅，左边留出地图 */
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) {
+  .app:not(.app--embed) .scroll-panel {
+    left: 44%;
+    top: 80px;
+    bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+    height: auto;
+  }
+
+  .app:not(.app--embed) .scroll-panel.is-folded {
+    top: auto;
+    height: 58px;
+  }
+}
+
+/* 按需下载的界面没有取到 */
+.part-failed {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 18px 20px 20px;
+  transform: translate(-50%, -50%);
+  background: var(--paper-light);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(70, 58, 44, 0.25), 0 18px 44px rgba(40, 28, 12, 0.3);
+}
+
+.part-failed p {
+  flex: 1 0 100%;
+  margin: 0 0 4px;
+  text-align: center;
 }

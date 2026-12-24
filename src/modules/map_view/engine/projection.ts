@@ -4,13 +4,30 @@ import type { LonLat } from '@/types';
 
 export const BASE_W = 2000;
 
-// 中央经线取东经 150°（国内世界地图通行的太平洋居中画法），左右边缘落在大西洋，不切开欧亚与美洲大陆
-// 须与 scripts/lib/geo_ops.mjs 一致，改动后要重跑 data:borders 与 data:relief
-const CENTER_LON = 150;
+// 世界图的两种居中方式。太平洋居中为国内世界地图通行的画法，中央经线东经 150°，左右边缘落在大西洋；
+// 大西洋居中为欧美通行的画法，中央经线东经 11°，左右边缘穿过白令海峡。两种都不切开大陆
+export type Center = 'pacific' | 'atlantic';
 
-export const projection = geoNaturalEarth1().rotate([-CENTER_LON, 0]).fitWidth(BASE_W, { type: 'Sphere' }).precision(0.25);
+const CENTER_LON: Record<Center, number> = { pacific: 150, atlantic: 11 };
+
+// 山体晕渲图烘焙时的中央经线，与 scripts/lib/geo_ops.mjs 一致
+export const RELIEF_LON = CENTER_LON.pacific;
+
+let center: Center = 'pacific';
+
+export const projection = geoNaturalEarth1().rotate([-CENTER_LON[center], 0]).fitWidth(BASE_W, { type: 'Sphere' }).precision(0.25);
 
 export const BASE_H = geoPath(projection).bounds({ type: 'Sphere' })[1][1];
+
+// 改换居中方式：只转动球面，基准平面的尺寸与外廓不变。线程各有一份投影，后台线程须各自设定
+export function setCenter(next: Center) {
+  if (next === center) return;
+  center = next;
+  projection.rotate([-CENTER_LON[next], 0]);
+}
+
+export const getCenter = (): Center => center;
+export const centerLon = (): number => CENTER_LON[center];
 
 export const project = (ll: LonLat): [number, number] => projection(ll) ?? [NaN, NaN];
 
@@ -49,6 +66,9 @@ export function viewBox(view: View, marginPx: number): Box {
   const m = marginPx / view.k;
   return [-view.x / view.k - m, -view.y / view.k - m, (view.width - view.x) / view.k + m, (view.height - view.y) / view.k + m];
 }
+
+// 两个范围合并后的外框；第一个可以还没有
+export const unite = (a: Box | null, b: Box): Box => (a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : [...b]);
 
 export const intersects = (a: Box, b: Box) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 

@@ -2,7 +2,7 @@ import { getLang, t, tx } from '@/locale';
 import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { CINNABAR } from '@/modules/map_view/engine/palette';
 import { yearToT } from '@/modules/time_line/timeScale';
-import { formatYear, formatYearShort } from '@/utils/year';
+import { formatYear, formatYearShort, thousands } from '@/utils/year';
 import type { AreaPoint } from './lineage';
 import './territory.css';
 
@@ -13,7 +13,7 @@ const PAD = { left: 40, right: 12, top: 18, bottom: 22 };
 // 纵轴单位：中文为万平方公里，英文为 million km²
 const unitOf = () => (getLang() === 'zh' ? 1e4 : 1e6);
 const wan = (km2: number) => km2 / unitOf();
-const fmt = (v: number) => (v === 0 ? '0' : v >= 100 ? Math.round(v).toLocaleString() : v >= 10 ? v.toFixed(1) : getLang() === 'zh' ? v.toFixed(1) : v.toFixed(2));
+const fmt = (v: number) => (v === 0 ? '0' : v >= 100 ? thousands(v) : v >= 10 ? v.toFixed(1) : getLang() === 'zh' ? v.toFixed(1) : v.toFixed(2));
 
 function niceMax(v: number) {
   const p = 10 ** Math.floor(Math.log10(Math.max(v, 1e-6)));

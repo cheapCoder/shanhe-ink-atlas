@@ -2,7 +2,7 @@ import InkDefs from '@/modules/common/InkDefs';
 import type { SpriteKind } from '@/types';
 import InkSprite from './InkSprite';
 
-const KINDS: SpriteKind[] = ['ship', 'horse', 'camel', 'walker', 'rocket', 'battle', 'cannon', 'fire', 'mushroom', 'plague', 'volcano', 'scroll', 'printing', 'temple', 'pyramid', 'wall', 'wreath', 'seal', 'crown', 'flag', 'steam', 'atom'];
+const KINDS: SpriteKind[] = ['ship', 'galley', 'galleon', 'steamer', 'airship', 'plane', 'horse', 'camel', 'walker', 'rocket', 'battle', 'cannon', 'fire', 'mushroom', 'plague', 'volcano', 'scroll', 'printing', 'temple', 'pyramid', 'wall', 'wreath', 'seal', 'crown', 'flag', 'steam', 'atom'];
 
 // 开发用：精灵图鉴（地址加 ?sprites 打开），逐个检查造型与动画
 export default function SpriteGallery() {

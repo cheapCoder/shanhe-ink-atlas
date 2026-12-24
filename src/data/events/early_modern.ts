@@ -20,12 +20,12 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '西斯廷教堂天顶画完成', en: 'Sistine Chapel ceiling completed' },
     year: 1512,
     place: { zh: '梵蒂冈西斯廷教堂', en: 'Sistine Chapel, Vatican' },
-    coord: [12.4545, 41.9029], category: 'culture', sprite: 'temple', importance: 1,
+    coord: [12.4545, 41.9029], category: 'culture', sprite: 'temple', importance: 1, lineage: 'italy',
     summary: {
       zh: '1508年，教宗儒略二世委托米开朗基罗为西斯廷教堂绘制天顶画。米开朗基罗在脚手架上工作四年，于1512年完成这幅约五百平方米的湿壁画，以《创世记》的九个场景为中心，绘有三百多个人物，其中《创造亚当》最为著名。它被视为文艺复兴盛期艺术的巅峰之作。',
       en: 'In 1508 Pope Julius II commissioned Michelangelo to paint the ceiling of the Sistine Chapel. Working on scaffolding for four years, he finished in 1512 a fresco of about 500 square metres centred on nine scenes from the Book of Genesis and peopled with more than 300 figures; the Creation of Adam is the best known. It is regarded as one of the supreme works of the High Renaissance.',
     },
-    zoom: 5, wiki: { zh: '西斯廷小堂', en: 'Sistine Chapel ceiling' },
+    zoom: 5, wiki: { zh: '创世纪 (壁画)', en: 'Sistine Chapel ceiling' },
   },
   {
     id: 'ninety-five-theses',
@@ -44,7 +44,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '大西洋奴隶贸易兴起', en: 'Rise of the Atlantic slave trade' },
     year: 1518,
     place: { zh: '圣多明各（伊斯帕尼奥拉岛）', en: 'Santo Domingo, Hispaniola' },
-    coord: [-69.88, 18.47], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [-69.88, 18.47], category: 'economy', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1518年，西班牙国王卡洛斯一世（即皇帝查理五世）颁发特许，准许将4000名非洲奴隶直接从非洲运往美洲殖民地，跨大西洋奴隶贸易由此成规模展开。此后三个半世纪，葡、英、法、荷等国商船从非洲运出约1250万人，其中约1070万人活着抵达美洲，被迫在种植园和矿山劳作。这一贸易深刻改变了非洲、美洲与欧洲。',
       en: 'In 1518 Charles I of Spain, the future Emperor Charles V, licensed the shipment of 4,000 enslaved Africans directly from Africa to the Spanish colonies in the Americas, and the transatlantic slave trade began to grow in scale. Over the next three and a half centuries Portuguese, British, French, Dutch and other ships carried about 12.5 million people from Africa; some 10.7 million survived the crossing to be forced to work on plantations and in mines. The trade reshaped Africa, the Americas and Europe.',
@@ -56,7 +56,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '首次环球航行', en: 'Magellan–Elcano circumnavigation' },
     year: 1519, endYear: 1522, date: '1519-09-20',
     place: { zh: '桑卢卡尔-德巴拉梅达', en: 'Sanlúcar de Barrameda, Spain' },
-    coord: [-6.35, 36.78], category: 'exploration', sprite: 'ship', importance: 3,
+    coord: [-6.35, 36.78], category: 'exploration', sprite: 'galleon', importance: 3,
     summary: {
       zh: '1519年，麦哲伦率五艘船从西班牙出发，穿过南美洲南端的海峡进入太平洋。1521年麦哲伦在菲律宾战死，埃尔卡诺率“维多利亚”号于1522年返回西班牙，完成人类首次环球航行。',
       en: 'In 1519 Ferdinand Magellan sailed from Spain with five ships, passed through the strait at the southern tip of South America and entered the Pacific. Magellan was killed in the Philippines in 1521; Juan Sebastián Elcano brought the Victoria back to Spain in 1522, completing the first voyage around the world.',
@@ -128,7 +128,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '哥白尼《天体运行论》出版', en: 'Copernicus publishes De revolutionibus' },
     year: 1543,
     place: { zh: '弗龙堡（今波兰弗龙博克）', en: 'Frombork (Frauenburg), Poland' },
-    coord: [19.68, 54.36], category: 'science', sprite: 'printing', importance: 3,
+    coord: [19.68, 54.36], category: 'science', sprite: 'printing', importance: 3, lineage: 'poland',
     summary: {
       zh: '波兰天文学家哥白尼在弗龙堡大教堂任教士期间，用数十年写成《天体运行论》，提出太阳位于中心、地球与诸行星绕日运行的日心说。此书1543年在纽伦堡印行，相传样书送到时哥白尼已在弥留之际。日心说动摇了沿用约一千四百年的托勒密地心体系，被视为近代科学革命的起点。',
       en: 'Nicolaus Copernicus, a canon of Frombork cathedral, spent decades on De revolutionibus orbium coelestium, which placed the Sun rather than the Earth at the centre and set the Earth and the planets in orbit around it. The book was printed at Nuremberg in 1543; according to tradition a copy reached him on his deathbed. Heliocentrism undermined the Ptolemaic system that had prevailed for some 1,400 years and is seen as the opening of the Scientific Revolution.',
@@ -164,7 +164,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '马尼拉大帆船贸易开通', en: 'Manila galleon trade begins' },
     year: 1565, endYear: 1815,
     place: { zh: '马尼拉（菲律宾）', en: 'Manila, Philippines' },
-    coord: [120.97, 14.59], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [120.97, 14.59], category: 'economy', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1565年，随黎牙实比远征菲律宾的修士乌尔达内塔从宿务出发，借北太平洋的西风找到东返墨西哥的航路。1571年西班牙人建马尼拉城后，大帆船几乎每年往返于马尼拉与阿卡普尔科之间，以美洲白银换取中国的丝绸、瓷器，直至1815年。这条航线首次把亚洲、美洲与欧洲的贸易连成一体。',
       en: 'In 1565 the friar and navigator Andrés de Urdaneta, sailing from Cebu with the Legazpi expedition, found the return route across the North Pacific to Mexico by riding the westerlies. After the Spanish founded Manila in 1571, galleons sailed almost every year between Manila and Acapulco until 1815, exchanging American silver for Chinese silk and porcelain. The route linked the trade of Asia, the Americas and Europe into a single system for the first time.',
@@ -181,14 +181,14 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '莫卧儿皇帝阿克巴为纪念苏非圣人萨利姆·奇什蒂，1571年起在其隐居的西克里村营建新都，以红砂岩筑成宫殿、大清真寺与高大的“胜利门”，融合波斯与印度的建筑风格。阿克巴在城中的“礼拜堂”召集伊斯兰教、印度教、耆那教、基督教等各派学者辩论，推行宗教宽容。1585年朝廷迁往拉合尔，此城遂被废弃。',
       en: 'In 1571 the Mughal emperor Akbar began a new capital at the village of Sikri, home of the Sufi saint Salim Chishti, whom he wished to honour. Its red sandstone palaces, great mosque and towering Buland Darwaza gateway blend Persian and Indian styles. In its House of Worship Akbar gathered Muslim, Hindu, Jain, Christian and other scholars to debate, part of his policy of religious tolerance. The court left for Lahore in 1585 and the city was abandoned.',
     },
-    figures: ['akbar'], lineage: 'india', zoom: 4.5, wiki: { zh: '阿克巴', en: 'Fatehpur Sikri' },
+    figures: ['akbar'], lineage: 'india', zoom: 4.5, wiki: { zh: '法塔赫布尔西格里', en: 'Fatehpur Sikri' },
   },
   {
     id: 'spanish-armada',
     title: { zh: '无敌舰队覆灭', en: 'Defeat of the Spanish Armada' },
     year: 1588,
     place: { zh: '格拉沃利讷外海', en: 'Off Gravelines, northern France' },
-    coord: [2.13, 51.02], category: 'war', sprite: 'ship', importance: 2,
+    coord: [2.13, 51.02], category: 'war', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1588年，西班牙国王腓力二世派遣“无敌舰队”远征英格兰，在英吉利海峡及格拉沃利讷海战中遭英国舰队重创，返航途中又在苏格兰、爱尔兰沿海遭风暴袭击，损失惨重。英格兰此后逐步崛起为海上强国。',
       en: 'In 1588 Philip II of Spain sent the Armada to invade England. Harried by the English fleet in the Channel and badly mauled off Gravelines, it sailed home around Scotland and Ireland, where storms wrecked many more ships. In the years that followed England gradually emerged as a major sea power.',
@@ -200,7 +200,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '汤迪比战役', en: 'Battle of Tondibi' },
     year: 1591,
     place: { zh: '汤迪比（今马里加奥以北）', en: 'Tondibi (north of Gao, Mali)' },
-    coord: [-0.22, 16.65], category: 'war', sprite: 'battle', importance: 1,
+    coord: [-0.22, 16.65], category: 'war', sprite: 'battle', importance: 1, lineage: 'mali',
     summary: {
       zh: '1591年，摩洛哥萨阿德王朝苏丹曼苏尔派出约四千人的军队，由朱达尔帕夏率领穿越撒哈拉沙漠，在尼日尔河畔的汤迪比与兵力远多于己的桑海帝国军队交战。摩洛哥军凭火绳枪和火炮击溃了桑海的骑兵与步兵，随后占领加奥和廷巴克图。继加纳、马里之后称雄西非的桑海帝国由此瓦解。',
       en: 'In 1591 Ahmad al-Mansur, the Saadi sultan of Morocco, sent an army of about 4,000 men under Judar Pasha across the Sahara. At Tondibi on the Niger it met the much larger host of the Songhai Empire. Armed with arquebuses and cannon, the Moroccans routed the Songhai cavalry and infantry and went on to occupy Gao and Timbuktu. Songhai, successor to Ghana and Mali as the great empire of West Africa, broke apart.',
@@ -212,7 +212,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '万历朝鲜战争', en: 'Imjin War' },
     year: 1592, endYear: 1598,
     place: { zh: '釜山（朝鲜半岛东南端）', en: 'Busan, Korea' },
-    coord: [129.08, 35.18], category: 'war', sprite: 'battle', importance: 2,
+    coord: [129.08, 35.18], category: 'war', sprite: 'battle', importance: 2, lineage: 'korea',
     summary: {
       zh: '1592年，统一日本的丰臣秀吉派约十五万大军在釜山登陆，入侵朝鲜，不到三周即攻陷汉城。朝鲜水军将领李舜臣屡破日本水军、切断其补给，明朝也应朝鲜之请出兵援助。战事几经和谈与再战，至1598年秀吉病死、日军撤回而结束。朝鲜遭受严重破坏，明朝国力大损，丰臣政权也随之动摇。',
       en: 'In 1592 Toyotomi Hideyoshi, who had unified Japan, landed an army of some 150,000 at Busan to invade Korea, and Seoul fell within three weeks. The Korean admiral Yi Sun-sin repeatedly defeated the Japanese fleet and cut its supply lines, and Ming China sent armies to Korea\'s aid. After truce talks and a second invasion, the war ended in 1598 when Hideyoshi died and the Japanese withdrew. Korea was devastated, the Ming treasury drained and the Toyotomi regime weakened.',
@@ -248,7 +248,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '荷兰东印度公司成立', en: 'Dutch East India Company founded' },
     year: 1602, date: '1602-03-20',
     place: { zh: '阿姆斯特丹', en: 'Amsterdam' },
-    coord: [4.9, 52.37], category: 'economy', sprite: 'ship', importance: 2,
+    coord: [4.9, 52.37], category: 'economy', sprite: 'galleon', importance: 2, lineage: 'netherlands',
     summary: {
       zh: '1602年3月20日，荷兰联省议会将多家远洋贸易公司合并为联合东印度公司（VOC），授予其好望角以东的贸易垄断权，以及缔约、筑堡、宣战等权力。公司向公众募股，股份可在阿姆斯特丹转让买卖，被视为世界上第一家公开发行股票的公司。它以巴达维亚（今雅加达）为亚洲总部，主导香料贸易近两百年，1799年解散。',
       en: 'On 20 March 1602 the States General of the Dutch Republic merged several rival trading ventures into the United East India Company (VOC), granting it a monopoly on Dutch trade east of the Cape of Good Hope together with powers to make treaties, build forts and wage war. Its shares were sold to the public and traded in Amsterdam, and it is widely regarded as the first publicly traded company. From Batavia (now Jakarta) it dominated the spice trade until it was dissolved in 1799.',
@@ -260,7 +260,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '詹姆斯敦建立', en: 'Founding of Jamestown' },
     year: 1607,
     place: { zh: '詹姆斯敦（今美国弗吉尼亚州）', en: 'Jamestown, Virginia' },
-    coord: [-76.78, 37.21], category: 'exploration', sprite: 'ship', importance: 2,
+    coord: [-76.78, 37.21], category: 'exploration', sprite: 'galleon', importance: 2,
     summary: {
       zh: '1607年5月，伦敦弗吉尼亚公司派出的一百余名移民在詹姆斯河畔建立詹姆斯敦，是英国在北美的第一个永久殖民地。殖民者起初饱受饥荒与疾病之苦，后靠种植烟草立足。1619年，殖民地召开英属北美第一个代议制议会，同年有记载的首批非洲人被运抵弗吉尼亚。1620年，“五月花”号移民又在北方建立普利茅斯殖民地。',
       en: 'In May 1607 just over a hundred settlers sent by the Virginia Company of London founded Jamestown on the James River, the first permanent English colony in North America. After early years of famine and disease the colony found its footing by growing tobacco. In 1619 it convened the first representative assembly in English America, and in the same year the first recorded Africans were brought to Virginia. In 1620 the Mayflower settlers founded Plymouth Colony further north.',
@@ -272,7 +272,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '伽利略以望远镜观天', en: 'Galileo\'s telescopic discoveries' },
     year: 1610, date: '1610-03',
     place: { zh: '帕多瓦（威尼斯共和国）', en: 'Padua, Republic of Venice' },
-    coord: [11.88, 45.41], category: 'science', sprite: 'scroll', importance: 2,
+    coord: [11.88, 45.41], category: 'science', sprite: 'scroll', importance: 2, lineage: 'italy',
     summary: {
       zh: '1609年，帕多瓦大学教授伽利略听说荷兰人发明了望远镜，便自制出放大约二十倍的望远镜并指向星空。他看到月面的山脉与环形坑、银河中的无数恒星，1610年1月又发现四颗绕木星运行的卫星。同年3月，他在威尼斯出版《星际信使》公布这些发现，为哥白尼日心说提供了有力证据，也开启了望远镜天文学的时代。',
       en: 'In 1609 Galileo Galilei, a professor at Padua, heard of the telescope invented in the Netherlands, built his own magnifying about twenty times and turned it on the sky. He saw mountains and craters on the Moon and countless stars in the Milky Way, and in January 1610 found four moons circling Jupiter. He announced the discoveries that March in Sidereus Nuncius, printed in Venice, lending strong support to Copernican heliocentrism and opening the age of telescopic astronomy.',
@@ -301,7 +301,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '德川幕府自1633年起接连颁布禁令，禁止日本人出海和海外日侨归国，严禁天主教；1637—1638年岛原之乱后，又于1639年禁止葡萄牙船来航。此后二百余年间，幕府只准荷兰与中国商船在长崎一港贸易，荷兰商馆于1641年迁至人工岛出岛。这一“锁国”体制一直延续到1853年美国佩里舰队来航。',
       en: 'From 1633 the Tokugawa shogunate issued a series of edicts forbidding Japanese to travel abroad or to return from overseas and banning Christianity. After the Shimabara Rebellion of 1637-38 it barred Portuguese ships in 1639. For more than two centuries only Dutch and Chinese vessels were allowed to trade, and only at Nagasaki, where the Dutch post was moved to the artificial island of Dejima in 1641. This policy of seclusion lasted until Commodore Perry\'s American squadron arrived in 1853.',
     },
-    lineage: 'japan', zoom: 4.5, wiki: { zh: '锁国', en: 'Sakoku' },
+    lineage: 'japan', zoom: 4.5, wiki: { zh: '锁国 (日本)', en: 'Sakoku' },
   },
   {
     id: 'fall-of-ming',
@@ -328,14 +328,15 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     lineage: 'germany', zoom: 4, wiki: { zh: '威斯特伐利亚和约', en: 'Peace of Westphalia' },
   },
   {
+    // 来源：《台湾问题与新时代中国统一事业》白皮书 https://www.gov.cn/zhengce/2022-08/10/content_5704839.htm
     id: 'koxinga-taiwan',
-    title: { zh: '郑成功收复台湾', en: 'Koxinga takes Taiwan from the Dutch' },
+    title: { zh: '郑成功收复台湾', en: 'Zheng Chenggong recovers Taiwan' },
     year: 1662, date: '1662-02-01',
     place: { zh: '热兰遮城（今台湾台南安平）', en: 'Fort Zeelandia (now Anping, Tainan, Taiwan)' },
     coord: [120.16, 23.0], category: 'war', sprite: 'ship', importance: 1,
     summary: {
-      zh: '1661年4月，南明将领郑成功率两万余人、数百艘战船自金门出发，经澎湖在今台南一带登陆，先取普罗民遮城，再围困荷兰东印度公司的主要据点热兰遮城。围城九个月后，荷兰长官揆一于1662年2月1日签约投降，荷兰在台湾38年的殖民统治结束。郑氏政权经营台湾至1683年归附清朝。',
-      en: 'In April 1661 the Ming loyalist commander Zheng Chenggong (Koxinga) sailed from Kinmen with some 25,000 men and several hundred ships, crossed by way of the Penghu islands and landed near present-day Tainan. He took Fort Provintia and then besieged Fort Zeelandia, the Dutch East India Company\'s main stronghold. After nine months the governor, Frederick Coyett, surrendered on 1 February 1662, ending 38 years of Dutch rule. The Zheng family held Taiwan until it submitted to the Qing in 1683.',
+      zh: '1661年4月，南明将领郑成功率两万余人、数百艘战船自金门出发，经澎湖在今台南一带登陆，先取普罗民遮城，再围困荷兰东印度公司的主要据点热兰遮城。围城九个月后，荷兰长官揆一于1662年2月1日签约投降，荷兰在台湾38年的殖民统治结束，台湾重归中国。1683年郑氏归附清朝，次年清廷设台湾府，隶属福建省。',
+      en: 'In April 1661 the Ming loyalist commander Zheng Chenggong (Koxinga) sailed from Kinmen with some 25,000 men and several hundred ships, crossed by way of the Penghu Islands and landed near present-day Tainan. He took Fort Provintia and besieged Fort Zeelandia, the Dutch East India Company\'s main stronghold. The governor, Frederick Coyett, surrendered on 1 February 1662, ending 38 years of Dutch colonial rule and restoring Taiwan to China. The Zheng family submitted to the Qing in 1683, and Taiwan Prefecture was set up under Fujian the next year.',
     },
     lineage: 'china', zoom: 4.5, wiki: { zh: '郑成功攻台之役', en: 'Siege of Fort Zeelandia' },
   },
@@ -383,7 +384,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     coord: [116.58, 51.98], category: 'politics', sprite: 'scroll', importance: 2,
     summary: {
       zh: '1689年，清朝与俄国在尼布楚签订边界条约，以格尔必齐河、额尔古纳河和外兴安岭为界，确认黑龙江、乌苏里江流域属于中国。这是中国与欧洲国家签订的第一个边界条约。',
-      en: 'In 1689 the Qing dynasty and Russia signed a border treaty at Nerchinsk, fixing the frontier along the Gorbitsa and Argun rivers and the Stanovoy Range and confirming the basins of the Amur and Ussuri as Chinese territory. It was the first border treaty China concluded with a European state.',
+      en: 'In 1689 the Qing dynasty and Russia signed a border treaty at Nerchinsk, fixing the frontier along the Gorbitsa and Argun rivers and the Stanovoy Range and confirming the basins of the Heilong (Amur) and Wusuli (Ussuri) rivers as Chinese territory. It was the first border treaty China concluded with a European state.',
     },
     figures: ['kangxi'], lineage: 'china', zoom: 3, wiki: { zh: '尼布楚条约', en: 'Treaty of Nerchinsk' },
   },
@@ -416,7 +417,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '里斯本大地震', en: 'Lisbon earthquake' },
     year: 1755, date: '1755-11-01',
     place: { zh: '里斯本', en: 'Lisbon' },
-    coord: [-9.14, 38.71], category: 'disaster', sprite: 'volcano', importance: 1,
+    coord: [-9.14, 38.71], category: 'disaster', sprite: 'volcano', importance: 1, lineage: 'portugal',
     summary: {
       zh: '1755年11月1日诸圣节上午，里斯本遭遇强烈地震，震级估计在8.5级以上，随后的海啸与连烧数日的大火将城市大半摧毁，遇难者数以万计，海啸还波及摩洛哥沿岸并横渡大西洋。大臣卡瓦略（后封庞巴尔侯爵）主持重建，并向各教区发放问卷调查震情。这场灾难震动了欧洲思想界，伏尔泰为之作诗，近代地震学也由此萌芽。',
       en: 'On the morning of All Saints\' Day, 1 November 1755, a great earthquake, estimated at magnitude 8.5 or more, struck Lisbon. The tsunami and the fires that burned for days afterwards destroyed most of the city and killed tens of thousands; the waves also hit the Moroccan coast and crossed the Atlantic. The minister Carvalho, later Marquis of Pombal, directed the rebuilding and sent a questionnaire about the quake to every parish. The disaster shook European thought, moving Voltaire to verse, and helped give rise to seismology.',
@@ -433,7 +434,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
       zh: '1755年，乾隆帝趁准噶尔汗国内乱，发兵两路直取伊犁，俘获其首领达瓦齐。归附清朝的阿睦尔撒纳随后反叛，至1757年被平定，立国百余年的准噶尔汗国灭亡，其部众因战争杀戮、天花流行和逃亡而人口锐减。1759年，清军又平定天山南路的大小和卓之乱。清廷于1762年设伊犁将军统辖天山南北，此地后称“新疆”。',
       en: 'In 1755 the Qianlong Emperor took advantage of a succession struggle in the Dzungar Khanate to send two armies to Ili, capturing its ruler Dawachi. Amursana, who had sided with the Qing, then rebelled; by 1757 he was defeated and the century-old khanate destroyed, its people decimated by killing, smallpox and flight. In 1759 Qing forces also put down the Khoja brothers south of the Tianshan. A General of Ili, appointed in 1762, governed both regions, which came to be called Xinjiang.',
     },
-    lineage: 'china', zoom: 3, wiki: { zh: '准噶尔汗国', en: 'Dzungar–Qing Wars' },
+    lineage: 'china', zoom: 3, wiki: { zh: '準噶爾之役', en: 'Dzungar–Qing Wars' },
   },
   {
     id: 'battle-of-plassey',
@@ -464,7 +465,7 @@ export const EVENTS_EARLY_MODERN: HistoryEvent[] = [
     title: { zh: '库克抵达澳大利亚东海岸', en: 'Cook reaches the east coast of Australia' },
     year: 1770, date: '1770-04-29',
     place: { zh: '植物学湾（今悉尼南郊）', en: 'Botany Bay (south of present-day Sydney)' },
-    coord: [151.23, -34.0], category: 'exploration', sprite: 'ship', importance: 1,
+    coord: [151.23, -34.0], category: 'exploration', sprite: 'galleon', importance: 1,
     summary: {
       zh: '英国海军军官詹姆斯·库克率“奋进”号1768年出航，先赴塔希提观测金星凌日，再环绕测绘新西兰海岸。1770年4月29日，他在澳大利亚东海岸的植物学湾登陆，随后沿岸北上测绘数千公里，8月在托雷斯海峡的占有岛宣布东海岸归英王所有。此行为1788年英国“第一舰队”在悉尼湾建立流放殖民地铺平了道路。',
       en: 'The British naval officer James Cook sailed in the Endeavour in 1768, observed the transit of Venus from Tahiti and then charted the coasts of New Zealand. On 29 April 1770 he landed at Botany Bay on the east coast of Australia, went on to survey the coast northward for several thousand kilometres, and in August claimed it for the British Crown at Possession Island in Torres Strait. His voyage opened the way for the First Fleet, which founded a penal colony at Sydney Cove in 1788.',

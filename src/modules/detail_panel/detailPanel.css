@@ -79,7 +79,7 @@
 .figure-card__credit {
   margin: 8px 0 0;
   font-size: 11px;
-  color: var(--ink-4);
+  color: var(--ink-3);
 }
 
 .figure-card__bar {
@@ -221,7 +221,7 @@
   box-shadow: 0 0 0 1.5px var(--cinnabar), 0 0 0 5px rgba(178, 58, 43, 0.15);
 }
 
-.figure-card__route button {
+.figure-card__route li > button {
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 1px 8px;
@@ -231,11 +231,11 @@
   border-radius: 2px;
 }
 
-.figure-card__route button:hover {
+.figure-card__route li > button:hover {
   background: rgba(178, 58, 43, 0.05);
 }
 
-.figure-card__route li.is-current button {
+.figure-card__route li.is-current > button {
   background: rgba(178, 58, 43, 0.08);
 }
 
@@ -267,19 +267,33 @@
 }
 
 .tour-hold {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 8px;
   margin-top: 14px;
 }
 
-.tour-hold__bar {
+.tour-hold__line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 18px;
+}
+
+.tour-hold__bar,
+.tour-hold__track {
   flex: 1;
   height: 3px;
   border-radius: 2px;
   background: var(--cinnabar);
   transform-origin: left center;
+}
+
+.tour-hold__bar {
   animation: hold-drain linear forwards;
+}
+
+.tour-hold__track {
+  opacity: 0.25;
 }
 
 .tour-hold.is-paused .tour-hold__bar {
@@ -289,6 +303,40 @@
 .tour-hold__note {
   font-size: 12px;
   color: var(--cinnabar-deep);
+  white-space: nowrap;
+}
+
+.tour-hold__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tour-hold__row .ink-button {
+  flex: 1;
+}
+
+.tour-hold__skip {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  color: var(--ink-2);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(70, 58, 44, 0.3);
+}
+
+.tour-hold__skip:hover {
+  color: var(--cinnabar);
+}
+
+.tour-hold__skip:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.tour-hold__count {
+  font-size: 14px;
+  color: var(--ink-3);
   white-space: nowrap;
 }
 
@@ -305,4 +353,64 @@
 .tour-hold .ink-button {
   height: 30px;
   font-size: 15px;
+}
+
+/* 窄屏：精灵已在地图上出现，卡片里不再重复，把地方留给文字 */
+@media (max-width: 760px) {
+  .event-card__hero {
+    display: none;
+  }
+
+  .figure-card__portrait {
+    width: 64px;
+    height: 64px;
+  }
+
+  .figure-card__head .panel-title {
+    margin-top: 4px;
+  }
+}
+
+/* 同一时期的世界 */
+.meanwhile {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meanwhile button {
+  display: grid;
+  grid-template-columns: 22px minmax(44px, auto) 1fr;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 6px;
+  text-align: left;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.meanwhile button:hover {
+  background: rgba(178, 58, 43, 0.08);
+}
+
+.meanwhile .seal {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.meanwhile b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.meanwhile span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-1);
 }

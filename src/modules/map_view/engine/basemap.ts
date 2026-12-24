@@ -3,7 +3,8 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, LineString, MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { geoArea } from 'd3-geo';
-import { BASE_H, BASE_W, project, toPath2D } from './projection';
+import { BASE_H, BASE_W, RELIEF_LON, centerLon, project, toPath2D, unproject } from './projection';
+import { DATA_ROOT, dataFile } from '@/utils/dataFile';
 import { LodPath } from './lod';
 import { ctxOf, makeCanvas, type AnyCanvas } from './surface';
 
@@ -14,17 +15,27 @@ export interface RiverLabel {
   rank: number;
 }
 
+// 南海诸岛地名：缩放达到 minK 后标注
+export interface SeaLabel {
+  name: string;
+  at: [number, number];
+  minK: number;
+  // 起止年份；不写的随断续线一起显示
+  from?: number;
+  to?: number;
+}
+
 // 南海断续线、岛礁墨点与地名，坐标均已投影到基准平面
 export interface ChinaSea {
   dashes: Path2D;
   islands: [number, number][];
-  labels: { name: string; at: [number, number]; minK: number }[];
+  labels: SeaLabel[];
 }
 
 interface ChinaSeaData {
   dashes: [number, number][][];
   islands: [number, number][];
-  labels: { n: string; at: [number, number]; k: number }[];
+  labels: { n: string; at: [number, number]; k: number; from?: number; to?: number }[];
 }
 
 export interface Basemap {
@@ -38,10 +49,10 @@ export interface Basemap {
 }
 
 // 数据目录的绝对地址：后台线程里没有页面的相对路径基准，由调用方传入
-export const dataRoot = (): string => new URL(`${import.meta.env.BASE_URL}data/`, self.location.href).href;
+export const dataRoot = (): string => new URL(DATA_ROOT, self.location.href).href;
 
 async function loadTopo<P extends GeoJsonProperties>(root: string, file: string): Promise<FeatureCollection<Geometry, P>> {
-  const topo = (await (await fetch(root + file)).json()) as Topology;
+  const topo = (await (await fetch(dataFile(file, root))).json()) as Topology;
   const key = Object.keys(topo.objects)[0];
   return feature(topo, topo.objects[key] as GeometryCollection<P>) as unknown as FeatureCollection<Geometry, P>;
 }
@@ -86,6 +97,28 @@ function largeLand(land: FeatureCollection<Geometry, GeoJsonProperties>): LodPat
   return new LodPath({ type: 'MultiPolygon', coordinates: polygons });
 }
 
+// 晕渲图按太平洋居中烘焙。这种投影同一行里横坐标与经度成正比，换一种居中方式只需把每一行循环平移
+function recenter(relief: ImageBitmap): ImageBitmap | AnyCanvas {
+  const lon = centerLon();
+  if (lon === RELIEF_LON) return relief;
+  const { width, height } = relief;
+  const c = makeCanvas(width, height);
+  const ctx = ctxOf(c);
+  const mid = width / 2;
+  for (let y = 0; y < height; y++) {
+    const lat = unproject([BASE_W / 2, ((y + 0.5) * BASE_H) / height])?.[1];
+    if (lat === undefined) continue;
+    // 这一行自中央经线到边缘的宽度
+    const half = ((project([lon + 179.99, lat])[0] - BASE_W / 2) * width) / BASE_W;
+    const shift = (((RELIEF_LON - lon) / 180) * half) % (half * 2);
+    // 移出右缘的一截补到左缘
+    const kept = half * 2 - shift;
+    ctx.drawImage(relief, mid - half, y, kept, 1, mid - half + shift, y, kept, 1);
+    ctx.drawImage(relief, mid - half + kept, y, shift, 1, mid - half, y, shift, 1);
+  }
+  return c;
+}
+
 // 陆地淡彩与山体墨色只在加载时合成一次，之后每帧只需一次贴图
 function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): AnyCanvas {
   const c = makeCanvas(width, Math.round((width * BASE_H) / BASE_W));
@@ -99,7 +132,7 @@ function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): A
     ctx.save();
     ctx.clip(land);
     ctx.globalAlpha = 0.62;
-    ctx.drawImage(relief, 0, 0, BASE_W, BASE_H);
+    ctx.drawImage(recenter(relief), 0, 0, BASE_W, BASE_H);
     ctx.restore();
   }
   return c;
@@ -107,11 +140,11 @@ function composeLand(lod: LodPath, relief: ImageBitmap | null, width: number): A
 
 async function loadChinaSea(root: string): Promise<ChinaSea | null> {
   try {
-    const data = (await (await fetch(root + 'base/china_sea.json')).json()) as ChinaSeaData;
+    const data = (await (await fetch(dataFile('base/china_sea.json', root))).json()) as ChinaSeaData;
     return {
       dashes: toPath2D({ type: 'MultiLineString', coordinates: data.dashes }),
       islands: data.islands.map(project),
-      labels: data.labels.map((l) => ({ name: l.n, at: project(l.at), minK: l.k })),
+      labels: data.labels.map((l) => ({ name: l.n, at: project(l.at), minK: l.k, from: l.from, to: l.to })),
     };
   } catch {
     return null;
@@ -124,7 +157,7 @@ export async function loadBasemap(root: string, textureWidth: number): Promise<B
     loadTopo<GeoJsonProperties>(root, 'base/land.json'),
     loadTopo<{ n: string }>(root, 'base/lakes.json'),
     loadTopo<{ n?: string; r: number }>(root, 'base/rivers.json'),
-    loadImage(root + 'base/relief.webp'),
+    loadImage(dataFile('base/relief.webp', root)),
     loadChinaSea(root),
   ]);
   const byRank = Array.from({ length: 7 }, () => [] as Feature<Geometry, { n?: string; r: number }>[]);

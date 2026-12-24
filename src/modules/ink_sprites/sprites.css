@@ -62,6 +62,15 @@
 .spr-ship__waves { animation: wave-drift 2.4s linear infinite; }
 @keyframes wave-drift { to { transform: translateX(-20px); } }
 
+.spr-galley__oars { transform-box: fill-box; transform-origin: 60% 0; animation: row 1.6s ease-in-out infinite alternate; }
+@keyframes row { from { transform: skewX(12deg); } to { transform: skewX(-16deg); } }
+
+/* 飞艇与飞机 */
+.spr-aloft { animation: aloft 3.6s ease-in-out infinite alternate; }
+@keyframes aloft { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+.spr-plane__prop { transform-box: fill-box; transform-origin: center; animation: prop 0.12s linear infinite alternate; }
+@keyframes prop { to { transform: scaleY(0.35); } }
+
 /* 奔马 */
 .spr-horse__body { animation: gallop 0.4s ease-in-out infinite alternate; }
 @keyframes gallop { to { transform: translateY(-2.5px); } }

@@ -3,7 +3,20 @@
   "private": true,
   "version": "2.0.0",
   "description": "山河墨史 —— 水墨风格的世界历史疆域与大事件交互地图 · An ink-wash atlas of world history",
-  "keywords": ["history", "atlas", "map", "ink-wash", "timeline", "canvas", "d3", "react", "i18n", "历史", "地图", "水墨"],
+  "keywords": [
+    "history",
+    "atlas",
+    "map",
+    "ink-wash",
+    "timeline",
+    "canvas",
+    "d3",
+    "react",
+    "i18n",
+    "历史",
+    "地图",
+    "水墨"
+  ],
   "license": "GPL-3.0-only",
   "homepage": "https://shanhe-ink-atlas.vercel.app",
   "repository": {
@@ -16,11 +29,16 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "bench": "node scripts/bench.mjs",
     "data:raw": "node scripts/fetch_raw.mjs data_raw",
     "data:borders": "node scripts/build_borders.mjs data_raw/basemaps public/data/borders",
+    "data:patch": "node scripts/patch_borders.mjs public/data/borders data_raw/naturalearth",
     "data:base": "node scripts/build_base.mjs data_raw/naturalearth public/data/base",
     "data:relief": "node scripts/build_relief.mjs data_raw/relief/SR_50M.tif public/data/base/relief.webp 4096",
     "data:wiki": "node scripts/fetch_wiki.mjs",
+    "wiki": "node scripts/wiki_info.mjs",
     "data:verify": "node scripts/verify_data.mjs",
     "data:lint": "node scripts/check_data.mjs",
     "data:check": "node scripts/check_borders.mjs public/data/borders"
@@ -40,9 +58,11 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "topojson-client": "3.1.0",
+    "uqr": "0.1.3",
     "zustand": "5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/d3-ease": "3.0.2",
     "@types/d3-geo": "3.1.0",
     "@types/d3-interpolate": "3.0.4",
@@ -57,12 +77,15 @@
     "@types/topojson-client": "3.1.5",
     "@types/topojson-specification": "1.0.5",
     "@vitejs/plugin-react": "6.1.2",
+    "fontverter": "2.1.0",
     "mapshaper": "0.7.72",
     "polygon-clipping": "0.15.7",
     "polylabel": "2.1.0",
     "sharp": "0.35.5",
+    "subset-font": "2.10.0",
     "topojson-server": "3.0.1",
     "typescript": "5.9.3",
-    "vite": "8.3.4"
+    "vite": "8.3.7",
+    "vitest": "5.1.2"
   }
 }

@@ -1,41 +1,36 @@
 // 数据校验：把事件年份/日期/地点与人物生卒/出生地/逝世地，同 Wikidata 的对应属性逐条比对
 // 用法：node scripts/verify_data.mjs   （需先运行 fetch_wiki.mjs 生成 media.json 以获得 QID）
 import fs from 'node:fs';
-import path from 'node:path';
 import { geoDistance } from 'd3-geo';
 import { EVENTS } from '../src/data/events/index.ts';
 import { FIGURES } from '../src/data/figures/index.ts';
+import { getJson } from './lib/wiki_api.mjs';
 
-const UA = 'ShanheMoshi/1.0 (educational offline history atlas build script)';
-const CACHE = 'data_raw/wikidata_cache';
 const REPORT = 'docs/verify_report.md';
-fs.mkdirSync(CACHE, { recursive: true });
-fs.mkdirSync(path.dirname(REPORT), { recursive: true });
 const media = JSON.parse(fs.readFileSync('src/data/generated/media.json', 'utf8'));
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function entity(qid) {
-  const file = path.join(CACHE, `${qid}.json`);
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
-  for (let i = 0; i < 6; i++) {
-    const res = await fetch(`https://www.wikidata.org/wiki/Special:EntityData/${qid}.json`, { headers: { 'User-Agent': UA } });
-    if (res.status === 429 || res.status >= 500) {
-      await sleep(2000 * 2 ** i);
-      continue;
+const PROPS = ['P585', 'P580', 'P582', 'P625', 'P276', 'P569', 'P570', 'P19', 'P20'];
+const entities = new Map();
+// 每次取五十个条目，合并到的条目按原编号登记
+async function loadEntities(ids) {
+  const todo = [...new Set(ids)].filter((id) => id && !entities.has(id));
+  for (let i = 0; i < todo.length; i += 50) {
+    const part = todo.slice(i, i + 50);
+    const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels%7Cclaims&languages=zh%7Cen&ids=${part.join('%7C')}`;
+    const { entities: got = {} } = await getJson(url);
+    for (const id of part) {
+      const ent = got[id];
+      if (!ent || 'missing' in ent) continue;
+      const claims = Object.fromEntries(PROPS.map((p) => [p, (ent.claims?.[p] ?? []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value).filter(Boolean)]));
+      entities.set(id, { id, label: ent.labels?.zh?.value ?? ent.labels?.en?.value, claims });
     }
-    if (!res.ok) return null;
-    const json = await res.json();
-    const ent = Object.values(json.entities)[0];
-    const slim = { id: qid, label: ent.labels?.zh?.value ?? ent.labels?.en?.value, claims: {} };
-    for (const p of ['P585', 'P580', 'P582', 'P625', 'P276', 'P569', 'P570', 'P19', 'P20']) {
-      slim.claims[p] = (ent.claims?.[p] ?? []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value).filter(Boolean);
-    }
-    fs.writeFileSync(file, JSON.stringify(slim));
-    await sleep(150);
-    return slim;
+    process.stdout.write(`\r取条目 ${Math.min(i + 50, todo.length)}/${todo.length}   `);
   }
-  return null;
 }
+const entity = (qid) => entities.get(qid);
+await loadEntities([...EVENTS.map((e) => media.events[e.id]?.wikidata), ...FIGURES.map((f) => media.figures[f.id]?.wikidata)]);
+await loadEntities([...entities.values()].flatMap((e) => ['P276', 'P19', 'P20'].map((p) => e.claims[p][0]?.id)));
+console.log();
 
 // Wikidata 时间：'+1453-05-29T00:00:00Z'，公元前为负数且无公元 0 年，与本项目的约定一致
 function parseTime(v) {
@@ -48,10 +43,10 @@ function parseTime(v) {
 const km = (a, b) => Math.round(geoDistance(a, b) * 6371);
 const coordOf = (v) => (v && typeof v.longitude === 'number' ? [v.longitude, v.latitude] : null);
 
-async function placeCoord(ent, prop) {
+function placeCoord(ent, prop) {
   const ref = ent?.claims?.[prop]?.[0];
   if (!ref?.id) return null;
-  const place = await entity(ref.id);
+  const place = entity(ref.id);
   const c = coordOf(place?.claims?.P625?.[0]);
   return c ? { coord: c, label: place.label } : null;
 }
@@ -61,7 +56,7 @@ const flag = (kind, id, name, field, ours, theirs, note = '') => rows.push({ kin
 
 for (const e of EVENTS) {
   const qid = media.events[e.id]?.wikidata;
-  const ent = qid && (await entity(qid));
+  const ent = qid && entity(qid);
   if (!ent) {
     flag('事件', e.id, e.title.zh, '条目', qid ?? '无', '未取得', '');
     continue;
@@ -81,7 +76,7 @@ for (const e of EVENTS) {
     }
   }
   const own = coordOf(ent.claims.P625[0]);
-  const loc = own ? { coord: own, label: '条目坐标' } : await placeCoord(ent, 'P276');
+  const loc = own ? { coord: own, label: '条目坐标' } : placeCoord(ent, 'P276');
   if (loc) {
     const d = km(e.coord, loc.coord);
     if (d > 150) flag('事件', e.id, e.title.zh, '地点', `${e.place.zh} ${e.coord.join(',')}`, `${loc.label} ${loc.coord.map((v) => v.toFixed(2)).join(',')}`, `${d} km`);
@@ -90,7 +85,7 @@ for (const e of EVENTS) {
 
 for (const f of FIGURES) {
   const qid = media.figures[f.id]?.wikidata;
-  const ent = qid && (await entity(qid));
+  const ent = qid && entity(qid);
   if (!ent) {
     flag('人物', f.id, f.name.zh, '条目', qid ?? '无', '未取得', '');
     continue;
@@ -102,8 +97,8 @@ for (const f of FIGURES) {
   }
   const first = f.route[0];
   const last = f.route[f.route.length - 1];
-  const birth = first.year === f.birth ? await placeCoord(ent, 'P19') : null;
-  const death = last.year === f.death ? await placeCoord(ent, 'P20') : null;
+  const birth = first.year === f.birth ? placeCoord(ent, 'P19') : null;
+  const death = last.year === f.death ? placeCoord(ent, 'P20') : null;
   if (birth && km(first.coord, birth.coord) > 100) flag('人物', f.id, f.name.zh, '出生地', `${first.place.zh} ${first.coord.join(',')}`, `${birth.label} ${birth.coord.map((v) => v.toFixed(2)).join(',')}`, `${km(first.coord, birth.coord)} km`);
   if (death && km(last.coord, death.coord) > 100) flag('人物', f.id, f.name.zh, '逝世地', `${last.place.zh} ${last.coord.join(',')}`, `${death.label} ${death.coord.map((v) => v.toFixed(2)).join(',')}`, `${km(last.coord, death.coord)} km`);
 }

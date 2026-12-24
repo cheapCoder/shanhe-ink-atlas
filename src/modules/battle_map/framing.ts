@@ -2,7 +2,6 @@
 import type { Battle } from '@/types';
 import { useAtlas } from '@/store/useAtlas';
 import { getMapEngine } from '@/modules/map_view/mapBus';
-import { syncPanelPadding } from '@/modules/map_view/usePanelPadding';
 import { battleBox, phaseFocus } from './geometry';
 
 // 战场往往只有几百公里见方，允许比人物路线放得更近
@@ -20,13 +19,11 @@ function widen(box: [number, number, number, number]): [number, number, number, 
 }
 
 export function framePhase(battle: Battle, index: number, duration = 1500) {
-  syncPanelPadding();
   const box = phaseFocus(battle, index);
   if (box) getMapEngine()?.flyToBox(widen(box), MAX_ZOOM, duration);
 }
 
 export function frameBattle(battle: Battle, duration = 1600) {
-  syncPanelPadding();
   const box = battleBox(battle);
   if (box) getMapEngine()?.flyToBox(widen(box), MAX_ZOOM, duration);
 }

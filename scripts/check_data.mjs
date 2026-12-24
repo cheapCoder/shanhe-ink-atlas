@@ -3,13 +3,17 @@
 //       node scripts/check_data.mjs <文件…>    只检查指定数据文件（引用不到的条目只给警告）
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
 import { geoDistance } from 'd3-geo';
+import { checkTerms } from './lib/terms.mjs';
 
-const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath']);
+const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'wall', 'temple', 'crown', 'pyramid', 'steam', 'rocket', 'plague', 'volcano', 'printing', 'atom', 'flag', 'walker', 'camel', 'cannon', 'mushroom', 'wreath', 'galley', 'galleon', 'steamer', 'airship', 'plane']);
+const VESSELS = new Set(['ship', 'galley', 'galleon', 'steamer']);
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
 const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'junction', 'treaty']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
-const LINEAGES = new Set(['china', 'rome', 'persia', 'mongol', 'russia', 'ottoman', 'arab', 'britain', 'france', 'spain', 'usa', 'japan', 'india', 'egypt', 'germany']);
+const { LINEAGES: LINEAGE_LIST, LINEAGE_GROUPS } = await import('../src/data/lineages.ts');
+const LINEAGES = new Set(LINEAGE_LIST.map((l) => l.id));
 const YEAR_MIN = -3200;
 const YEAR_MAX = 2025;
 
@@ -100,6 +104,7 @@ function checkFigure(f, known) {
   if (!REGIONS.has(f.region)) err(where, `region 无效：${f.region}`);
   if (f.lineage !== undefined && !LINEAGES.has(f.lineage)) err(where, `lineage 无效：${f.lineage}`);
   if (!SPRITES.has(f.sprite)) err(where, `sprite 无效：${f.sprite}`);
+  if (f.vessel !== undefined && !VESSELS.has(f.vessel)) err(where, `vessel 无效：${f.vessel}`);
   wiki(where, f.wiki, true);
   if (!Array.isArray(f.route) || f.route.length < 5) return err(where, `route 至少 5 个站点（现有 ${f.route?.length ?? 0}）`);
   if (f.route[0].year < f.birth - 1 || f.route[0].year > f.birth + 1) warn(where, `首个站点（${f.route[0].year}）通常应是出生（${f.birth}）`);
@@ -118,6 +123,7 @@ function checkFigure(f, known) {
     else text(at, 'detail', p.detail, { zh: [28, 150], en: [14, 85] });
     for (const v of p.via ?? []) coord(at, 'via', v);
     if (p.sea !== undefined && typeof p.sea !== 'boolean') err(at, 'sea 应为布尔值');
+    if (p.air !== undefined && (p.air !== true || p.sea || p.year < 1783)) err(at, 'air 只能写 true，不与 sea 并用，且不早于 1783 年（首次载人飞行）');
     if (p.event !== undefined && !known.events.has(p.event)) (partial ? warn : err)(at, `event 引用了不存在的大事 ${p.event}`);
     wiki(at, p.wiki, false);
     if (i > 0 && Array.isArray(p.coord) && Array.isArray(f.route[i - 1].coord)) {
@@ -269,6 +275,48 @@ dup(battles, '战役');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
 battles.forEach((b) => checkBattle(b, known));
+
+// 地名与措辞：正文之外，界面文字、谱系、年表、导览、译名与校勘说明也在内
+const terms = (kind) => (at, found, use) => err(`${kind} ${at}`, `“${found}”宜作：${use}`);
+for (const [kind, items] of [['大事', events], ['人物', figures], ['战役', battles]]) items.forEach((it) => checkTerms(it, terms(kind), it.id));
+if (!partial) {
+  const { zh } = await import('../src/locale/zh.ts');
+  const { en } = await import('../src/locale/en.ts');
+  const { CHRONOLOGIES } = await import('../src/data/chronology.ts');
+  const { TOURS } = await import('../src/data/tours.ts');
+  const { POLITY_ZH, POLITY_EN } = await import('../src/data/polityNames.ts');
+  const { RIVER_EN, SEA_LABEL_EN } = await import('../src/data/geoNames.ts');
+  for (const [kind, v] of Object.entries({ 界面: { zh, en }, 谱系: LINEAGE_LIST, 年表: CHRONOLOGIES, 导览: TOURS, 译名: { POLITY_ZH, POLITY_EN, RIVER_EN, SEA_LABEL_EN } })) checkTerms(v, terms(kind));
+  checkTerms(JSON.parse(fs.readFileSync('public/data/borders/corrections.json', 'utf8')), terms('校勘'));
+}
+
+// 国家谱系：各归一组、都有年表，首看年份落在谱系之内
+if (!partial) {
+  const { CHRONOLOGIES } = await import('../src/data/chronology.ts');
+  const grouped = LINEAGE_GROUPS.flatMap((g) => g.ids);
+  for (const id of grouped) if (!LINEAGES.has(id)) err('谱系分组', `没有这个谱系：${id}`);
+  for (const l of LINEAGE_LIST) {
+    const where = `谱系 ${l.id}`;
+    if (grouped.filter((id) => id === l.id).length !== 1) err(where, '应归入且只归入 LINEAGE_GROUPS 的一组');
+    if (!CHRONOLOGIES[l.id]?.length) err(where, 'chronology.ts 里没有年表');
+    if (l.showcase !== undefined && !l.members.some((m) => l.showcase >= m.from && l.showcase <= m.to)) err(where, `showcase ${l.showcase} 不在任何一代的年份内`);
+  }
+}
+
+// 专题导览只在全量检查时核对：引用的大事须存在、不重复，条数适中
+if (!partial) {
+  const { TOURS } = await import(pathToFileURL(path.resolve('src/data/tours.ts')).href);
+  dup(TOURS, '导览');
+  for (const r of TOURS) {
+    const where = `导览 ${r.id}`;
+    text(where, 'name', r.name, { zh: [2, 10], en: [2, 7] });
+    text(where, 'note', r.note, { zh: [6, 24], en: [4, 14] });
+    if ([...r.glyph].length !== 1) err(where, 'glyph 应为一个汉字');
+    r.events.forEach((id) => !known.events.has(id) && err(where, `引用的大事不存在：${id}`));
+    if (new Set(r.events).size !== r.events.length) err(where, '大事重复');
+    if (r.events.length < 8 || r.events.length > 30) warn(where, `共 ${r.events.length} 则，宜在 8—30 则之间`);
+  }
+}
 
 const stations = figures.reduce((n, f) => n + (f.route?.length ?? 0), 0);
 const phases = battles.reduce((n, b) => n + (b.phases?.length ?? 0), 0);

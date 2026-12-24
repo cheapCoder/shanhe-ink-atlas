@@ -113,7 +113,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "In 711 Tariq ibn Ziyad, a commander serving Musa ibn Nusayr, the Umayyad governor of North Africa, crossed the strait and landed at Gibraltar, whose name comes from the Arabic for 'mountain of Tariq'. He defeated the Visigothic king Roderic at the Guadalete, and within a few years Muslim armies held nearly all of the Iberian Peninsula, which they called al-Andalus. Their advance north was checked in 732 by the Frankish leader Charles Martel between Tours and Poitiers.",
     },
     lineage: 'arab',
-    wiki: { zh: '倭马亚王朝征服西哥特王国', en: 'Umayyad conquest of Hispania' },
+    wiki: { zh: '穆斯林征服西班牙', en: 'Umayyad conquest of Hispania' },
   },
   {
     id: 'battle-of-talas',
@@ -155,7 +155,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "In 762 al-Mansur, the second Abbasid caliph, founded a new capital on the west bank of the Tigris and named it Madinat al-Salam, the City of Peace: Baghdad. The original city was circular, with four gates and the caliph's palace and great mosque at its centre. Set between the Tigris and Euphrates where trade routes met, it soon became one of the largest cities in the world and for centuries the political, commercial and intellectual centre of the Islamic world.",
     },
     lineage: 'arab', zoom: 3.5,
-    wiki: { zh: '巴格达', en: 'Round city of Baghdad' },
+    wiki: { zh: '巴格达圆城', en: 'Round city of Baghdad' },
   },
   {
     id: 'charlemagne-coronation',
@@ -246,7 +246,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1000, approx: true,
     place: { zh: '兰塞奥兹牧草地（加拿大纽芬兰岛）', en: "L'Anse aux Meadows, Newfoundland, Canada" },
     coord: [-55.533, 51.596],
-    category: 'exploration', sprite: 'ship', importance: 1,
+    category: 'exploration', sprite: 'galley', importance: 1,
     summary: {
       zh: '约公元1000年，从格陵兰出发的诺尔斯人航抵北美洲。冰岛萨迦记述莱夫·埃里克松到达一处他称作“文兰”的土地；1960年在纽芬兰岛北端发现的兰塞奥兹牧草地遗址证实了诺尔斯人的到来，2021年的树轮研究测定遗址中的木料砍伐于1021年。这处据点存在时间很短，却是欧洲人抵达美洲的最早证据，比哥伦布早近500年。',
       en: "Around the year 1000 Norse seafarers from Greenland reached North America. The Icelandic sagas tell of Leif Erikson landing in a country he called Vinland, and the site of L'Anse aux Meadows at the northern tip of Newfoundland, found in 1960, confirmed a Norse presence; a 2021 tree-ring study showed that wood there was cut in 1021. The outpost was short-lived, but it is the earliest known evidence of Europeans in the Americas, almost five centuries before Columbus.",
@@ -358,7 +358,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1099, date: '1099-07-15',
     place: { zh: '耶路撒冷', en: 'Jerusalem' },
     coord: [35.2137, 31.7683],
-    category: 'war', sprite: 'battle', importance: 2,
+    category: 'war', sprite: 'battle', importance: 2, lineage: 'arab',
     summary: {
       zh: '1095年教宗乌尔班二世在克莱蒙宗教会议上号召东征。1099年7月15日，十字军攻陷耶路撒冷并屠城，随后建立耶路撒冷王国等十字军国家。此后近两百年间欧洲又发动了多次十字军东征。',
       en: 'At the Council of Clermont in 1095 Pope Urban II called for an armed expedition to the East. On 15 July 1099 the crusaders stormed Jerusalem and massacred many of its inhabitants, then founded the Kingdom of Jerusalem and other crusader states. Europe launched further crusades over the next two centuries.',
@@ -385,7 +385,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1150, approx: true,
     place: { zh: '吴哥', en: 'Angkor, Cambodia' },
     coord: [103.867, 13.4125],
-    category: 'culture', sprite: 'temple', importance: 1,
+    category: 'culture', sprite: 'temple', importance: 1, lineage: 'khmer',
     summary: {
       zh: '12世纪上半叶，高棉帝国国王苏利耶跋摩二世主持修建吴哥窟，原为供奉毗湿奴的印度教神庙，后转为佛教寺院。它是世界上规模最大的宗教建筑群之一，其形象今日出现在柬埔寨国旗上。',
       en: 'In the first half of the 12th century the Khmer king Suryavarman II built Angkor Wat as a Hindu temple dedicated to Vishnu; it later became a Buddhist monastery. It is one of the largest religious monuments in the world, and its silhouette appears on the flag of Cambodia today.',
@@ -510,7 +510,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1324,
     place: { zh: '廷巴克图', en: 'Timbuktu, Mali' },
     coord: [-3.0074, 16.7666],
-    category: 'economy', sprite: 'camel', importance: 1,
+    category: 'economy', sprite: 'camel', importance: 1, lineage: 'mali',
     summary: {
       zh: '1324年，马里帝国国王曼萨·穆萨率庞大队伍经开罗前往麦加朝觐，沿途大量施舍黄金，据记载致使开罗金价低迷多年。此行使马里帝国与廷巴克图闻名于伊斯兰世界与欧洲。',
       en: 'In 1324 Mansa Musa, ruler of the Mali Empire, travelled with a vast retinue through Cairo on pilgrimage to Mecca. He gave away so much gold along the way that, according to contemporary accounts, its price in Cairo stayed depressed for years. The journey made Mali and Timbuktu famous across the Islamic world and Europe.',
@@ -524,7 +524,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1325,
     place: { zh: '特诺奇蒂特兰（今墨西哥城）', en: 'Tenochtitlan (now Mexico City)' },
     coord: [-99.1314, 19.435],
-    category: 'politics', sprite: 'pyramid', importance: 1,
+    category: 'politics', sprite: 'pyramid', importance: 1, lineage: 'mexico',
     summary: {
       zh: '据阿兹特克人的传说，长期迁徙的墨西加人于1325年在特斯科科湖中的小岛上看到神谕所示的景象：一只鹰栖息在仙人掌上，遂在此建城，名为特诺奇蒂特兰；这一图案今天出现在墨西哥国旗上。城市以堤道连接湖岸，靠人工浮田耕种。1428年它与特斯科科、特拉科潘结成三城同盟，逐步建立阿兹特克帝国，到西班牙人到来时已是世界上最大的城市之一。',
       en: "According to Aztec tradition, in 1325 the wandering Mexica saw the sign promised by their god, an eagle perched on a cactus, on an island in Lake Texcoco and founded the city of Tenochtitlan there; the image appears on Mexico's flag today. Causeways linked the island city to the shore, and raised fields called chinampas fed it. In 1428 it joined Texcoco and Tlacopan in the Triple Alliance that built the Aztec Empire, and by the time the Spanish arrived it was among the largest cities in the world.",
@@ -538,7 +538,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1347, endYear: 1351,
     place: { zh: '墨西拿（西西里）', en: 'Messina, Sicily' },
     coord: [15.55, 38.19],
-    category: 'disaster', sprite: 'plague', importance: 3,
+    category: 'disaster', sprite: 'plague', importance: 3, lineage: 'italy',
     summary: {
       zh: '14世纪中叶，鼠疫经黑海沿岸传入欧洲：1347年10月，热那亚商船将瘟疫带到西西里岛墨西拿，随后席卷全欧。至1351年，欧洲约三分之一至一半的人口死亡，封建经济与社会结构遭到深刻冲击。',
       en: "In the mid-14th century plague reached Europe by way of the Black Sea coast. In October 1347 Genoese ships carried it to Messina in Sicily, and from there it swept the continent. By 1351 between a third and a half of Europe's population had died, a shock that profoundly disrupted the feudal economy and social order.",
@@ -612,7 +612,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
       en: "From 1337 England and France fought on and off for more than a century over the French succession and English lands in France, the Hundred Years' War. In 1428 the English besieged Orleans on the Loire. Joan, a peasant girl, won over the Dauphin Charles and entered the city with a relief force in late April 1429; on 8 May the English withdrew, and in July Charles was crowned at Reims. Joan was captured the next year and burned at Rouen in 1431, but the tide had turned: by 1453 England had lost nearly all its French territory.",
     },
     figures: ['joan-of-arc'], lineage: 'france', zoom: 4,
-    wiki: { zh: '奥尔良之围', en: 'Siege of Orléans' },
+    wiki: { zh: '奥尔良之围', en: 'Siege of Orléans (1428–1429)' },
   },
   {
     id: 'inca-pachacuti',
@@ -620,7 +620,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1438, approx: true,
     place: { zh: '库斯科（今秘鲁）', en: 'Cusco, Peru' },
     coord: [-71.972, -13.525],
-    category: 'politics', sprite: 'crown', importance: 2,
+    category: 'politics', sprite: 'crown', importance: 2, lineage: 'peru',
     summary: {
       zh: '据西班牙编年史家记录的印加口述传统，约1438年昌卡人进攻库斯科，王子库西·尤潘基率众击退来敌后即位，号“帕查库特克”，意为“改造世界者”。他重建库斯科，四出征服，把一个山谷小邦扩展为“塔万廷苏尤”（意为“四方之地”）帝国，马丘比丘一般认为是为他修建的王室庄园。到16世纪初，印加帝国沿安第斯山脉绵延约4000公里，是美洲古代最大的国家。',
       en: "According to Inca oral tradition recorded by Spanish chroniclers, around 1438 the Chanka attacked Cusco, and the prince Cusi Yupanqui drove them off and took the throne as Pachacuti, 'he who remakes the world'. He rebuilt Cusco and launched the conquests that turned a small valley kingdom into the empire of Tawantinsuyu, 'the four parts together'; Machu Picchu is thought to have been built as his royal estate. By the early 16th century the Inca Empire stretched some 4,000 kilometres along the Andes, the largest state in the pre-Columbian Americas.",
@@ -634,7 +634,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1446,
     place: { zh: '汉城（今韩国首尔）', en: 'Hanseong (now Seoul)' },
     coord: [126.977, 37.5796],
-    category: 'culture', sprite: 'scroll', importance: 2,
+    category: 'culture', sprite: 'scroll', importance: 2, lineage: 'korea',
     summary: {
       zh: '朝鲜王朝世宗有感于汉字难学、百姓无法用文字表达心意，主持创制了一套表音字母，1443年完成，1446年以《训民正音》之名正式颁行。这套文字最初有28个字母，辅音字形模拟发音器官的形状，简明易学。它起初受到士大夫轻视，被称为“谚文”，直到19世纪末以后才成为朝鲜半岛通行的正式文字，今称韩文或朝鲜文。',
       en: "King Sejong of Joseon, concerned that Chinese characters were hard to learn and left ordinary people unable to put their thoughts in writing, oversaw the creation of a phonetic alphabet. Completed in 1443, it was promulgated in 1446 in a text called Hunminjeongeum, 'the correct sounds for the instruction of the people'. Its original 28 letters were simple to learn, the consonants modelled on the shapes of the speech organs. Long looked down on by the scholar elite, the script, now called Hangul, became the standard writing of Korea only from the late 19th century.",
@@ -676,7 +676,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1468,
     place: { zh: '加奥（桑海都城，今马里）', en: 'Gao (Songhai capital, Mali)' },
     coord: [-0.0447, 16.2717],
-    category: 'politics', sprite: 'horse', importance: 1,
+    category: 'politics', sprite: 'horse', importance: 1, lineage: 'mali',
     summary: {
       zh: '1464年即位的桑海国王索尼·阿里以尼日尔河畔的加奥为都城，依靠骑兵和内河船队四出征战，1468年夺取廷巴克图，此后又攻下杰内，桑海取代马里成为西非的霸主。1493年夺位的阿斯基亚·穆罕默德整顿行政、前往麦加朝觐，廷巴克图的桑科雷等清真寺成为伊斯兰学术中心。桑海帝国掌握着跨撒哈拉的黄金与食盐贸易，1591年被携带火器的摩洛哥军队击溃。',
       en: 'Sunni Ali, who came to the throne of Songhai in 1464, ruled from Gao on the Niger and campaigned with cavalry and a river fleet. He took Timbuktu in 1468 and later Djenne, and Songhai replaced Mali as the dominant power of West Africa. Askia Muhammad, who seized power in 1493, reorganized the administration and made the pilgrimage to Mecca, while the mosques of Timbuktu, Sankore among them, became centres of Islamic learning. Songhai controlled the trans-Saharan trade in gold and salt until a Moroccan army with firearms shattered it in 1591.',
@@ -703,7 +703,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1492, date: '1492-10-12',
     place: { zh: '圣萨尔瓦多岛（巴哈马）', en: 'San Salvador Island, Bahamas' },
     coord: [-74.5, 24.05],
-    category: 'exploration', sprite: 'ship', importance: 3,
+    category: 'exploration', sprite: 'galleon', importance: 3,
     summary: {
       zh: '1492年10月12日，受西班牙双王资助的哥伦布船队横渡大西洋，登上巴哈马群岛中的一座岛屿并命名为圣萨尔瓦多。欧洲随之开始大规模殖民美洲，新旧大陆间的“哥伦布大交换”深刻改变了世界。',
       en: 'On 12 October 1492 the fleet of Christopher Columbus, sponsored by the Catholic Monarchs of Spain, completed its Atlantic crossing and landed on an island in the Bahamas that he named San Salvador. Large-scale European colonization of the Americas followed, and the Columbian exchange between the Old and New Worlds transformed both.',
@@ -731,7 +731,7 @@ export const EVENTS_MEDIEVAL: HistoryEvent[] = [
     year: 1498, date: '1498-05-20',
     place: { zh: '卡利卡特（今科泽科德）', en: 'Calicut (now Kozhikode), India' },
     coord: [75.78, 11.25],
-    category: 'exploration', sprite: 'ship', importance: 2,
+    category: 'exploration', sprite: 'galleon', importance: 2, lineage: 'portugal',
     summary: {
       zh: '1498年5月，葡萄牙航海家达·伽马绕过非洲南端的好望角，横渡印度洋抵达印度卡利卡特，开辟了欧洲直航亚洲的海路，葡萄牙由此在印度洋建立起海上贸易帝国。',
       en: 'In May 1498 the Portuguese navigator Vasco da Gama, having rounded the Cape of Good Hope at the southern tip of Africa, crossed the Indian Ocean and reached Calicut in India. The voyage opened a direct sea route from Europe to Asia, and Portugal went on to build a maritime trading empire in the Indian Ocean.',

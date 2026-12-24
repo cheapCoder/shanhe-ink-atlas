@@ -1,16 +1,16 @@
 // 各图层的绘制函数：所有路径都在基准平面坐标中，线宽等屏幕尺寸需除以 k。
-// 这些函数同时用于主线程的清晰图层与后台线程的整幅世界代理纹理，因此只依赖通用的二维上下文
+// 由画师（painter）调用，可能运行在后台线程，因此只依赖通用的二维上下文
 import { geoGraticule10 } from 'd3-geo';
 import { BASE_H, BASE_W, applyView, intersects, spherePath, toPath2D, viewBox, type Box, type View } from './projection';
 import type { Basemap, ChinaSea } from './basemap';
-import { CINNABAR, INK, PIGMENTS, WATER_INK, deepen, rgba } from './palette';
+import { INK, PIGMENTS, WATER_INK, deepen, rgba } from './palette';
 import { WASH_SIZE, WASH_TILE_BASE, washTile } from './wash';
 import { ctxOf, makeCanvas, type AnyCanvas, type Ctx2D } from './surface';
 
-// full：静止时的清晰画质；fast：没有代理纹理时交互中的应急画质；proxy：后台线程绘制整幅世界代理纹理
-export type Quality = 'full' | 'fast' | 'proxy';
+// full：按视图精绘的一屏；world：镜头移动时贴图用的整幅世界，省去政权的内侧晕边
+export type Quality = 'full' | 'world';
 
-// 绘制所需的政权与切片信息（主线程的 Snapshot 与后台线程的简化结构都满足）
+// 绘制所需的政权与切片信息
 export interface PolityShape {
   index: number;
   name: string;
@@ -41,15 +41,17 @@ export function clear(ctx: Ctx2D) {
 const CULTURE_RE = /(hunter|gatherer|tribes|peoples|nomad|culture|farmers|pastoral|forag|chiefdom|cultures|neolithic|aboriginal|amerindian|homo |neanderthal|bantu|khoisan|semites|dravidians|austronesians|papuans|inuit|sámi|saami|samis)/i;
 export const isCulture = (name: string) => CULTURE_RE.test(name);
 
-export function drawBase(ctx: Ctx2D, view: View, base: Basemap, quality: Quality) {
+// 归属未定的争议地区（今仅克什米尔）：只勾地区界，不着色，见《公开地图内容表示规范》第十二条
+export const isContested = (name: string) => name.endsWith('(disputed)');
+
+export function drawBase(ctx: Ctx2D, view: View, base: Basemap) {
   const k = view.k;
   clear(ctx);
   applyView(ctx, view);
 
   // 海面留白，只在近岸以花青淡淡晕开，再勾几道水纹（半分辨率绘制后放大，降低描边与模糊的开销）
 
-  // 近岸水纹较费时：交互中的快速画质省去；代理纹理在后台线程画一次，飞行时海岸也不会忽隐忽现
-  if (quality !== 'fast') drawSea(ctx, view, base);
+  drawSea(ctx, view, base);
 
   if (base.landTexture) ctx.drawImage(base.landTexture, 0, 0, BASE_W, BASE_H);
 
@@ -65,7 +67,7 @@ export function drawBase(ctx: Ctx2D, view: View, base: Basemap, quality: Quality
   ctx.save();
   ctx.strokeStyle = 'rgba(70, 58, 44, 0.1)';
   ctx.lineWidth = 10 / k;
-  if (quality !== 'fast') ctx.filter = 'blur(5px)';
+  ctx.filter = 'blur(5px)';
   ctx.stroke(getSphere());
   ctx.filter = 'none';
   ctx.strokeStyle = 'rgba(52, 44, 36, 0.38)';
@@ -142,8 +144,6 @@ function washPattern(ctx: Ctx2D, hex: string, alpha: number): CanvasPattern | st
   return p;
 }
 
-const washOf = (ctx: Ctx2D, hex: string, alpha: number, quality: Quality) => (quality === 'fast' ? rgba(hex, alpha) : washPattern(ctx, hex, alpha));
-
 // 晕边：在多边形内侧叠几道由宽到窄的描边，模拟颜料在纸上向边缘聚集
 function edgeWash(ctx: Ctx2D, path: Path2D, hex: string, k: number) {
   ctx.save();
@@ -177,15 +177,15 @@ export function drawPolities(ctx: Ctx2D, view: View, base: Basemap, snap: Snapsh
   const box = viewBox(view, 16);
   const visible = snap.polities.filter((p) => intersects(box, p.bbox));
   for (const p of visible) {
-    if (p.bbox[2] - p.bbox[0] < minScreen && p.bbox[3] - p.bbox[1] < minScreen) continue;
-    ctx.fillStyle = washOf(ctx, PIGMENTS[p.color] ?? PIGMENTS[0], isCulture(p.name) ? 0.13 : 0.3, quality);
+    if (isContested(p.name) || (p.bbox[2] - p.bbox[0] < minScreen && p.bbox[3] - p.bbox[1] < minScreen)) continue;
+    ctx.fillStyle = washPattern(ctx, PIGMENTS[p.color] ?? PIGMENTS[0], isCulture(p.name) ? 0.13 : 0.3);
     ctx.fill(p.path);
   }
   ctx.globalCompositeOperation = 'source-over';
 
   if (quality === 'full') {
     const big = visible
-      .filter((p) => (p.bbox[2] - p.bbox[0]) * k >= 14 && !isCulture(p.name))
+      .filter((p) => (p.bbox[2] - p.bbox[0]) * k >= 14 && !isCulture(p.name) && !isContested(p.name))
       .sort((a, b) => b.area - a.area)
       .slice(0, 140);
     for (const p of big) edgeWash(ctx, p.path, deepen(PIGMENTS[p.color] ?? PIGMENTS[0], 0.3), k);
@@ -217,7 +217,7 @@ export function drawHighlight(ctx: Ctx2D, view: View, base: Basemap, snap: Snaps
   const line = deepen(color, 0.25);
   const lit = [...levels].map(([i, level]) => ({ p: snap.polities[i], level })).filter(({ p }) => p && intersects(box, p.bbox));
   for (const { p, level } of lit) {
-    ctx.fillStyle = washOf(ctx, color, level === 1 ? 0.42 : 0.2, quality);
+    ctx.fillStyle = washPattern(ctx, color, level === 1 ? 0.42 : 0.2);
     ctx.fill(p.path);
   }
   if (quality === 'full') for (const { p } of lit) edgeWash(ctx, p.path, edge, k);
@@ -231,23 +231,32 @@ export function drawHighlight(ctx: Ctx2D, view: View, base: Basemap, snap: Snaps
   ctx.setLineDash([]);
   keepLand(ctx, view, base);
   ctx.restore();
+  // 看中国疆域时，断续线与南海诸岛同国界一样突出，不随其余政权退淡
+  const home = lit.some(({ p, level }) => level === 1 && p.name === PRC);
+  if (home && base.chinaSea && snap.year >= CHINA_SEA_SINCE) drawChinaSea(ctx, view, base.chinaSea, line, 1.6);
 }
 
 // 南海断续线与南海诸岛：中华人民共和国成立后的切片显示；断续线同国界线墨色，岛礁以墨点示意（地名见标注层）
 export const CHINA_SEA_SINCE = 1949;
+export const PRC = "People's Republic of China";
+// 断续线所及的西南与东北两角（经纬度）：以中国为主体取景时一并框入
+export const CHINA_SEA_CORNERS: [number, number][] = [
+  [108, 3.2],
+  [122, 21.8],
+];
 
-function drawChinaSea(ctx: Ctx2D, view: View, sea: ChinaSea) {
+function drawChinaSea(ctx: Ctx2D, view: View, sea: ChinaSea, color = INK, width = 0.9) {
   const k = view.k;
   ctx.save();
   ctx.lineCap = 'round';
-  ctx.strokeStyle = rgba(INK, 0.32);
-  ctx.lineWidth = 2.2 / k;
+  ctx.strokeStyle = rgba(color, 0.32);
+  ctx.lineWidth = (width + 1.3) / k;
   ctx.stroke(sea.dashes);
-  ctx.strokeStyle = rgba(INK, 0.7);
-  ctx.lineWidth = 0.9 / k;
+  ctx.strokeStyle = rgba(color, color === INK ? 0.7 : 0.9);
+  ctx.lineWidth = width / k;
   ctx.stroke(sea.dashes);
   const r = Math.min(1.4, 0.5 + k * 0.2) / k;
-  ctx.fillStyle = rgba(INK, 0.6);
+  ctx.fillStyle = rgba(color, color === INK ? 0.6 : 0.9);
   ctx.beginPath();
   for (const [x, y] of sea.islands) {
     ctx.moveTo(x + r, y);
@@ -300,5 +309,3 @@ export function drawHover(ctx: Ctx2D, view: View, path: Path2D | null, color = I
   ctx.stroke(path);
   ctx.restore();
 }
-
-export { CINNABAR };
