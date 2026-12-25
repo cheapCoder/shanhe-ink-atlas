@@ -530,7 +530,7 @@ export const EVENTS_ANTIQUITY: HistoryEvent[] = [
     coord: [113.67, 29.87],
     category: 'war', sprite: 'fire', importance: 3,
     summary: {
-      zh: '东汉建安十三年（208年），孙权与刘备联军在长江赤壁一带以火攻大破曹操大军，曹操被迫北还。此战奠定了魏、蜀、吴三国鼎立的格局，是中国历史上以少胜多的著名战役。',
+      zh: '东汉建安十三年（208年），孙权与刘备联军在长江赤壁一带以火攻大破曹操大军，曹操被迫北还。此战为三国鼎立奠定了基础，是中国历史上以少胜多的著名战役。',
       en: "In 208 CE, the thirteenth year of the Jian'an era of the Eastern Han, the allied forces of Sun Quan and Liu Bei used fire to destroy Cao Cao's much larger army on the Yangtze at the Red Cliffs, forcing him to withdraw to the north. The battle laid the ground for the division of China among Wei, Shu and Wu, and it is one of the most famous victories of the few over the many in Chinese history.",
     },
     figures: ['cao-cao', 'zhuge-liang'], lineage: 'china', zoom: 4.5,

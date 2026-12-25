@@ -112,10 +112,10 @@ export const WAR_OF_RESISTANCE: Battle = {
     },
     {
       year: 1945, date: '1945-10-25',
-      title: { zh: '抗战胜利，收复台湾', en: 'Victory and the recovery of Taiwan' },
+      title: { zh: '抗战胜利，台湾光复', en: 'Victory and the restoration of Taiwan' },
       detail: {
-        zh: '1945年4月至6月，中国军队在湘西会战中击退日军。8月中旬，八路军、新四军等展开大反攻；15日日本宣布无条件投降，21日侵华日军代表在湖南芷江签署投降备忘录，9月2日日本签署投降书，次日后来定为中国人民抗日战争胜利纪念日。9月9日中国战区受降仪式在南京举行，10月25日中国收复台湾，台湾重回祖国怀抱。',
-        en: 'From April to June 1945 Chinese forces drove back the Japanese in western Hunan. In mid-August the Eighth Route Army, the New Fourth Army and other forces launched a general counter-offensive; on the 15th Japan announced its unconditional surrender, and on the 21st a Japanese envoy signed a surrender memorandum at Zhijiang in Hunan. Japan signed the instrument of surrender on 2 September, and the next day became Victory Day of the War of Resistance. The China Theatre surrender ceremony was held in Nanjing on 9 September, and on 25 October China recovered Taiwan.',
+        zh: '1945年4月至6月，中国军队在湘西会战中击退日军。8月中旬，八路军、新四军等展开大反攻；15日日本宣布无条件投降，21日侵华日军代表在湖南芷江签署投降备忘录，9月2日日本签署投降书，次日后来定为中国人民抗日战争胜利纪念日。9月9日中国战区受降仪式在南京举行，10月25日台湾光复，重回祖国怀抱。',
+        en: 'From April to June 1945 Chinese forces drove back the Japanese in western Hunan. In mid-August the Eighth Route Army, the New Fourth Army and other forces launched a general counter-offensive; on the 15th Japan announced its unconditional surrender, and on the 21st a Japanese envoy signed a surrender memorandum at Zhijiang in Hunan. Japan signed the instrument of surrender on 2 September, and the next day became Victory Day of the War of Resistance. The China Theatre surrender ceremony was held in Nanjing on 9 September, and on 25 October Taiwan was restored to China.',
       },
       thrusts: [push(0, [[110.4, 27.2], [111.3, 27.35]])],
       sites: [
