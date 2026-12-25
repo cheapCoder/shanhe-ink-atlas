@@ -213,7 +213,7 @@ export const EVENTS_EARLY_MODERN_3: HistoryEvent[] = [
       en: 'At the end of 1600 a group of London merchants received a charter from Elizabeth I as the East India Company, with a monopoly of English trade east of the Cape of Good Hope. In 1612 its ships beat off a Portuguese fleet off Surat, and the emperor Jahangir then allowed the Company to open a factory at Surat, the busiest port of the Mughal Empire, which became its chief base in India. Madras, Bombay and Calcutta followed, and the Company in time raised its own armies and became the ruler of India.',
     },
     lineage: 'britain',
-    wiki: { zh: '东印度公司', en: 'East India Company' },
+    wiki: { zh: '英国东印度公司', en: 'East India Company' },
   },
   {
     id: 'thirty-years-war',
@@ -250,7 +250,7 @@ export const EVENTS_EARLY_MODERN_3: HistoryEvent[] = [
       zh: '1619年5月30日，荷兰东印度公司总督科恩率军攻占爪哇岛西北部的雅加达，焚毁旧城，在原址兴建新城，命名为巴达维亚。此后巴达维亚成为荷兰东印度公司在亚洲的总部，控制香料群岛的贸易，并与中国、日本等地往来。城中华人众多，承担了大量商业和手工业。荷兰以此为中心，逐步把殖民统治扩展到整个印度尼西亚群岛。',
       en: 'On 30 May 1619 Jan Pieterszoon Coen, governor-general of the Dutch East India Company, stormed Jayakarta in north-west Java, burned it and built a new city on the site named Batavia. It became the company\'s headquarters in Asia, controlling the spice trade of the Moluccas and trading with China and Japan. Many Chinese settled there and carried on much of its commerce and crafts. From Batavia the Dutch gradually extended their colonial rule over the whole Indonesian archipelago.',
     },
-    lineage: 'netherlands', zoom: 4.5, wiki: { zh: '巴达维亚', en: 'Batavia, Dutch East Indies' },
+    lineage: 'netherlands', zoom: 4.5, wiki: { zh: '巴达维亚城', en: 'Batavia, Dutch East Indies' },
   },
   {
     id: 'mayflower-compact',
@@ -440,7 +440,7 @@ export const EVENTS_EARLY_MODERN_3: HistoryEvent[] = [
       zh: '1747年，波斯的纳迪尔沙遇刺身亡，其麾下的普什图族将领艾哈迈德沙在坎大哈附近被部落首领大会推举为王，建立杜兰尼王朝。他多次出兵印度，1761年在第三次帕尼帕特战役中大败马拉塔军队，帝国鼎盛时东起旁遮普和克什米尔，西至呼罗珊。这一政权通常被视为现代阿富汗国家的开端，艾哈迈德沙也被阿富汗人尊为“国父”。',
       en: 'In 1747, after Nader Shah of Persia was assassinated, his Pashtun commander Ahmad Shah was chosen king by an assembly of tribal chiefs near Kandahar and founded the Durrani Empire. He invaded India repeatedly and in 1761 crushed the Marathas at the Third Battle of Panipat; at its height his empire stretched from the Punjab and Kashmir in the east to Khorasan in the west. It is generally regarded as the beginning of the modern Afghan state, and Afghans honour Ahmad Shah as the father of the nation.',
     },
-    wiki: { zh: '杜兰尼王朝', en: 'Durrani Empire' },
+    wiki: { zh: '杜兰尼帝国', en: 'Durrani Empire' },
   },
   {
     id: 'seven-years-war',

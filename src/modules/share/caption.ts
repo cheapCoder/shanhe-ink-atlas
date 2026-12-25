@@ -1,11 +1,14 @@
-// 画片的题记：随当前画面取大事、人物、战役、国家或某一年的标题与说明
-import type { Figure, HistoryEvent, Text } from '@/types';
+// 画片的题记：随当前画面取大事、人物、战役、国家、名城、古道或某一年的标题与说明
+import type { City, Corridor, Figure, HistoryEvent, Text } from '@/types';
 import { getLang, t, tx } from '@/locale';
-import { useAtlas } from '@/store/useAtlas';
+import { approxText } from '@/utils/yearText';
+import { useAtlas, YEAR_MAX } from '@/store/useAtlas';
 import { EVENTS, EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { BATTLE_BY_ID } from '@/data/battles';
 import { LINEAGE_BY_ID } from '@/data/lineages';
+import { CITY_BY_ID, cityNameAt } from '@/data/cities';
+import { CORRIDOR_BY_ID } from '@/data/corridors';
 import { eraAt, periodAt } from '@/data/chronology';
 import { TOUR_BY_ID } from '@/data/tours';
 import { project } from '@/modules/map_view/engine/projection';
@@ -17,6 +20,8 @@ import { routeLegs } from '@/modules/figure_route/geometry';
 import { makeBattlePainter } from '@/modules/battle_map/battlePainter';
 import { phaseFocus } from '@/modules/battle_map/geometry';
 import { areaSeries, lineageSpan } from '@/modules/territory/lineage';
+import { formatSpan } from '@/modules/places/goPlace';
+import { makePlacesPainter } from '@/modules/places/placesPainter';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { formatArea, formatDated, formatLife, formatRange, formatWhen, formatYear, formatYearShort } from '@/utils/year';
 import type { Link } from './urlState';
@@ -49,9 +54,17 @@ const ofEvent = (e: HistoryEvent): Caption => ({
 
 const ofFigure = (f: Figure): Caption => ({ glyph: t('find_glyph_figure'), title: tx(f.name), line: join(formatLife(f), tx(f.title)), body: text(f.summary) });
 
+const ofCity = (c: City, year: number): Caption => ({ glyph: t('city_glyph'), title: tx(cityNameAt(c, year)), line: `${t('city_founded')} ${approxText(c.approx, getLang())}${formatYear(c.founded)}`, body: text(c.summary) });
+
+const ofCorridor = (c: Corridor): Caption => ({ glyph: t(`corridor_glyph_${c.kind}`), title: tx(c.name), line: `${approxText(c.approx, getLang())}${formatSpan(c.from, c.to)}`, body: text(c.summary) });
+
 // 链接所指的条目：展卷之前先告诉读者将去往哪里
 export function captionOf(link: Readonly<Link>): Caption | null {
   if (link.quiz) return { glyph: t('quiz_glyph'), title: t('quiz_title'), line: t('quiz_line'), body: t('quiz_body') };
+  const city = link.city && CITY_BY_ID.get(link.city);
+  if (city) return ofCity(city, link.year ?? YEAR_MAX);
+  const corridor = link.corridor && CORRIDOR_BY_ID.get(link.corridor);
+  if (corridor) return ofCorridor(corridor);
   const figure = link.figure && FIGURE_BY_ID.get(link.figure);
   if (figure) return ofFigure(figure);
   const battle = link.battle && BATTLE_BY_ID.get(link.battle);
@@ -68,20 +81,29 @@ export function captionOf(link: Readonly<Link>): Caption | null {
   return null;
 }
 
+const boxOf = (pts: [number, number][]): [number, number, number, number] => {
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+};
+
 export function currentScene(): Scene {
   const s = useAtlas.getState();
   const engine = getMapEngine();
   const bare = { box: null, painters: [], mark: null };
 
+  const city = s.cityId ? CITY_BY_ID.get(s.cityId) : null;
+  if (city) return { ...bare, ...ofCity(city, Math.round(s.year)), mark: { at: project(city.coord), name: tx(cityNameAt(city, Math.round(s.year))) } };
+
+  const corridor = s.corridorId ? CORRIDOR_BY_ID.get(s.corridorId) : null;
+  if (corridor) return { ...ofCorridor(corridor), box: boxOf(corridor.paths.flat().map(project)), painters: [makePlacesPainter({ cities: false, corridors: false, zoom: () => 1 })], mark: null };
+
   const figure = s.mode === 'figure' && s.figureId ? FIGURE_BY_ID.get(s.figureId) : null;
   if (figure) {
     const pts = routeLegs(figure).flatMap((l) => l.parts.flat());
-    const all = pts.length ? pts : figure.route.map((w) => project(w.coord));
-    const xs = all.map((p) => p[0]);
-    const ys = all.map((p) => p[1]);
     return {
       ...ofFigure(figure),
-      box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+      box: boxOf(pts.length ? pts : figure.route.map((w) => project(w.coord))),
       painters: [makeRoutePainter(figure, () => figure.route.length - 1)],
       mark: null,
     };

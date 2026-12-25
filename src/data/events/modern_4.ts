@@ -74,7 +74,7 @@ export const EVENTS_MODERN_4: HistoryEvent[] = [
       zh: '1816年，沙卡成为祖鲁部落的首领。他改革军制，把青年男子编为按年龄分组的常备兵团，改用便于近身刺杀的短矛和大盾，完善“牛角阵”包抄战术，十余年间兼并周围诸部，建立起强大的祖鲁王国，随之而来的战乱与迁徙深刻改变了南部非洲。1828年沙卡被同父异母的兄弟刺杀。1879年英国入侵，祖鲁军在伊散德尔瓦纳重创英军，但最终战败，王国后被英国吞并。',
       en: 'Shaka became chief of the Zulu in 1816. He reorganized their fighting men into standing age-grade regiments armed with a short stabbing spear and a large shield, and perfected the "horns of the buffalo" encircling tactic. Within little more than a decade he had absorbed the neighbouring chiefdoms into a powerful Zulu Kingdom, while the wars and migrations that followed transformed southern Africa. Shaka was assassinated by his half-brothers in 1828. When Britain invaded in 1879 the Zulu crushed a British force at Isandlwana, but they were defeated in the end and the kingdom was later annexed.',
     },
-    wiki: { zh: '沙卡', en: 'Shaka' },
+    wiki: { zh: '恰卡', en: 'Shaka' },
   },
   {
     id: 'crossing-of-the-andes',
@@ -124,7 +124,7 @@ export const EVENTS_MODERN_4: HistoryEvent[] = [
       zh: '1652年荷兰东印度公司在好望角建立补给站，荷兰等欧洲移民的后裔逐渐形成布尔人。1806年英国占领开普殖民地，1834年废除奴隶制，布尔人与英国当局矛盾日深。1836年起，一万多名布尔人分批赶着牛车越过奥兰治河北迁，沿途与恩德贝莱人、祖鲁人等冲突，1838年在血河之战中击败祖鲁军，随后建立德兰士瓦和奥兰治自由邦两个共和国。',
       en: 'The Dutch East India Company set up a supply station at the Cape in 1652, and the descendants of its European settlers became the Boers. Britain took the Cape Colony in 1806 and abolished slavery in 1834, and Boer resentment grew. From 1836 more than ten thousand Boers trekked in ox-wagon parties across the Orange River, clashing with the Ndebele, the Zulu and others and defeating a Zulu army at Blood River in 1838. They went on to found two republics, the Transvaal and the Orange Free State.',
     },
-    wiki: { zh: '大迁徙 (南非)', en: 'Great Trek' },
+    wiki: { zh: '牛车大迁徙', en: 'Great Trek' },
   },
   {
     id: 'trail-of-tears',

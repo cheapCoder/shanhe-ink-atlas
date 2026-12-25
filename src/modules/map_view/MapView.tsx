@@ -11,6 +11,7 @@ import { liveLabelEpoch, polityLabel } from '@/data/polityNames';
 import { RIVER_EN, SEA_LABEL_EN } from '@/data/geoNames';
 import { LINEAGES, LINEAGE_BY_ID } from '@/data/lineages';
 import { levelOf } from '@/modules/territory/lineage';
+import { placeAt } from '@/modules/places/placesPainter';
 import { useHover } from '@/store/useHover';
 import { useCenter } from '@/store/useCenter';
 import { EMBED, embedAccepts } from '@/modules/embed/embed';
@@ -50,8 +51,11 @@ export default function MapView() {
           useHover.getState().setHover(
             p && meta ? { name: p.name, subj: p.subj, area: p.area, prec: p.prec, fixed: p.fixed, snapshot: meta.year, synthetic: meta.synthetic, x, y } : null,
           ),
-        onClick: (p) => {
+        overMark: (screen) => placeAt(screen) !== null,
+        onClick: (p, _at, screen) => {
           const s = useAtlas.getState();
+          const place = placeAt(screen);
+          if (place) return 'city' in place ? s.openCity(place.city) : s.openCorridor(place.corridor);
           const year = engine.snapshot?.meta.year;
           if (!p || year === undefined || s.mode !== 'territory') return;
           const hit = LINEAGES.find((l) => levelOf(l, p.name, p.subj, year) === 1);

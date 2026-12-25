@@ -217,7 +217,7 @@ export const EVENTS_MEDIEVAL_3: HistoryEvent[] = [
       en: 'In 661 Mu\'awiya, governor of Syria, founded the Umayyad Caliphate with its capital at Damascus, and the caliphate became hereditary. Expansion continued, and by the early 8th century the empire reached from the Iberian Peninsula to the Indus; Chinese sources called it the White-Robed Dashi. Caliph Abd al-Malik made Arabic the language of government, issued Islamic coinage and completed the Dome of the Rock in Jerusalem, and his son al-Walid I built the Great Mosque of Damascus. The Abbasids overthrew the dynasty in 750.',
     },
     lineage: 'arab',
-    wiki: { zh: '倭马亚王朝', en: 'Umayyad Caliphate' },
+    wiki: { zh: '倭马亚哈里发国', en: 'Umayyad Caliphate' },
   },
   {
     id: 'battle-of-baekgang',

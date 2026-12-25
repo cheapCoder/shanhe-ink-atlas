@@ -31,7 +31,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // 内容数据单独成块：改代码不改内容时，浏览器里已缓存的内容块不必重新下载
-        manualChunks: (id) => (/src\/data\/(events|figures|battles)\//.test(id) ? 'content' : undefined),
+        manualChunks: (id) => (/src\/data\/(events|figures|battles|cities|corridors)\//.test(id) ? 'content' : undefined),
       },
     },
   },

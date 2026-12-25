@@ -1,18 +1,21 @@
-// 全站检索：年份、大事、人物与其到过的地方、国家与朝代、战役、专题。中英文互相可搜，不分大小写与变音符号
+// 全站检索：年份、大事、人物与其到过的地方、名城与古道、国家与朝代、战役、专题。中英文互相可搜，不分大小写与变音符号
 import type { Text } from '@/types';
 import { t, tf, tx, type LocaleKey } from '@/locale';
 import { useAtlas, YEAR_MAX, YEAR_MIN } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURES } from '@/data/figures';
 import { BATTLES } from '@/data/battles';
+import { CITIES, cityNameAt } from '@/data/cities';
+import { CORRIDORS } from '@/data/corridors';
 import { LINEAGES } from '@/data/lineages';
 import { TOURS } from '@/data/tours';
-import { battleMedia, eventMedia, figureMedia, thumbUrl } from '@/data/media';
+import { battleMedia, eventMedia, figureMedia, thumbUrl, topicMedia } from '@/data/media';
 import { getMapEngine } from '@/modules/map_view/mapBus';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { lineagePeriods } from '@/modules/territory/lineage';
 import { openBattleAt } from '@/modules/battle_map/framing';
 import { goFigure } from '@/modules/figure_route/goFigure';
+import { formatSpan, goCity, goCorridor } from '@/modules/places/goPlace';
 import { presentEvent, startRoute } from '@/modules/playback/usePlayback';
 import { formatRange, formatYear, formatYearShort } from '@/utils/year';
 
@@ -187,6 +190,38 @@ export function search(raw: string): Hit[] {
       meta: `${formatYearShort(f.birth)}—${formatYearShort(f.death)} · ${tx(f.title)}`,
       go: () => goFigure(f.id),
     })),
+  );
+
+  // 名城：以古城名找到的，去往用这个名称的年份
+  hits.push(
+    ...byScore([
+      ...CITIES.map((c) => {
+        const n = score(q, c.names.map((x) => x.name));
+        const matched = (name: Text) => score(q, [name]) === n;
+        const now = c.names[c.names.length - 1].name;
+        const past = [...new Set(c.names.map((x) => tx(x.name)))].filter((x) => x !== tx(now));
+        return {
+          // 得分相同时大城在前
+          n: n && n + c.rank,
+          hit: {
+            key: `c:${c.id}`,
+            group: 'find_places',
+            glyph: t('city_glyph'),
+            thumb: thumbUrl(topicMedia(c.wiki)),
+            title: tx(now),
+            meta: past.join(' · ') || `${t('city_founded')} ${formatYear(c.founded)}`,
+            go: () => {
+              const { year } = useAtlas.getState();
+              goCity(c.id, matched(cityNameAt(c, year)) ? year : c.names.findLast((x) => matched(x.name))!.from);
+            },
+          } as Hit,
+        };
+      }),
+      ...CORRIDORS.map((c) => ({
+        n: score(q, [c.name]),
+        hit: { key: `way:${c.id}`, group: 'find_places', glyph: t(`corridor_glyph_${c.kind}`), thumb: thumbUrl(topicMedia(c.wiki)), title: tx(c.name), meta: formatSpan(c.from, c.to), go: () => goCorridor(c.id) } as Hit,
+      })),
+    ]).map((x) => x.hit),
   );
 
   hits.push(

@@ -100,10 +100,12 @@ export function textWidth(ctx: CanvasRenderingContext2D, text: string, font: str
     ctx.font = font;
     w = ctx.measureText(text).width;
     widths.set(key, w);
-    if (widths.size > 800) widths.delete(widths.keys().next().value as string);
+    if (widths.size > 4000) widths.delete(widths.keys().next().value as string);
   }
   return w;
 }
+
+export const forgetWidths = () => widths.clear();
 
 // 地名去掉括注：“帝丘（卫国都城）”只标“帝丘”
 const shortPlace = (s: string) => s.replace(/\s*[（(].*?[）)]/g, '').trim();

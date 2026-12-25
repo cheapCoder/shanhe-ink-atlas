@@ -47,11 +47,21 @@ export const SOURCES: SourceEntry[] = [
     group: 'content',
     name: { zh: '维基百科（中文、英文）与 Wikidata', en: 'Wikipedia (Chinese and English) and Wikidata' },
     detail: {
-      zh: '每则大事、每位人物均列出所依据的条目；年代与地点由校验脚本与 Wikidata 的时间、坐标属性逐条比对。',
-      en: 'Every event and figure lists the articles it draws on; dates and places are cross-checked against Wikidata time and coordinate properties by a verification script.',
+      zh: '每则大事、每位人物、每座名城与每条古道均列出所依据的条目；大事与人物的年代与地点由校验脚本与 Wikidata 的时间、坐标属性逐条比对。',
+      en: 'Every event, figure, city and route lists the articles it draws on; the dates and places of events and figures are cross-checked against Wikidata time and coordinate properties by a verification script.',
     },
     license: { zh: 'CC BY-SA 4.0 / CC0', en: 'CC BY-SA 4.0 / CC0' },
     url: 'https://www.wikidata.org/',
+  },
+  {
+    group: 'content',
+    name: { zh: '君主年表与年号', en: 'Rulers and era names' },
+    detail: {
+      zh: '中国历代帝王与年号依中文维基百科“中国年号列表”及各朝帝王条目，商周年代依夏商周断代工程年表；其余各国依中英文维基百科的君主列表。',
+      en: 'Chinese emperors and era names follow the "List of Chinese era names" on Chinese Wikipedia and the articles on each dynasty, with Shang and Zhou dates from the Xia-Shang-Zhou Chronology Project; other nations follow the lists of rulers on Chinese and English Wikipedia.',
+    },
+    license: { zh: 'CC BY-SA 4.0', en: 'CC BY-SA 4.0' },
+    url: 'https://zh.wikipedia.org/wiki/中国年号列表',
   },
   {
     group: 'content',

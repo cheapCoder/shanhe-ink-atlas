@@ -16,9 +16,9 @@ export function insets(): Padding {
     // “识年”的答卷在下方，矮屏在右侧
     return window.innerHeight <= SHORT ? { left: 0, right: 380, top: 10, bottom: 10 } : { left: 0, right: 0, top: 30, bottom: 290 };
   }
-  const { mode, panelOpen, eventId, sheetFolded } = useAtlas.getState();
+  const { mode, panelOpen, eventId, cityId, corridorId, sheetFolded } = useAtlas.getState();
   const list = mode !== 'overview' && panelOpen;
-  const detail = mode === 'figure' || mode === 'territory' || mode === 'battle' || eventId !== null;
+  const detail = mode === 'figure' || mode === 'territory' || mode === 'battle' || (eventId ?? cityId ?? corridorId) !== null;
   if (EMBED) {
     if (window.innerWidth <= NARROW) return { left: 0, right: 0, top: 56, bottom: 72 + (detail ? (sheetFolded ? 60 : window.innerHeight * EMBED_SHEET_RATIO) : 0) };
     return { left: 0, right: detail ? (window.innerHeight <= SHORT ? 370 : 430) : 0, top: 60, bottom: 80 };

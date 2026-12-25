@@ -23,10 +23,13 @@ interface Prefs {
   // 时间轴固定显示哪一国的年表；null 为随画面切换
   chronoPin: string | null;
   sound: boolean;
+  // 地图上是否标出名城、古道
+  showCities: boolean;
+  showCorridors: boolean;
 }
 
 const PREFS_KEY = 'shanhe.prefs';
-const DEFAULT_PREFS: Prefs = { speed: 1, tour: true, tourDepth: 1, tourManual: false, chronoPin: null, sound: !EMBED };
+const DEFAULT_PREFS: Prefs = { speed: 1, tour: true, tourDepth: 1, tourManual: false, chronoPin: null, sound: !EMBED, showCities: true, showCorridors: true };
 
 function loadPrefs(): Prefs {
   try {
@@ -38,6 +41,8 @@ function loadPrefs(): Prefs {
       tourManual: saved.tourManual === true,
       chronoPin: typeof saved.chronoPin === 'string' ? saved.chronoPin : null,
       sound: typeof saved.sound === 'boolean' && !EMBED ? saved.sound : DEFAULT_PREFS.sound,
+      showCities: typeof saved.showCities === 'boolean' ? saved.showCities : DEFAULT_PREFS.showCities,
+      showCorridors: typeof saved.showCorridors === 'boolean' ? saved.showCorridors : DEFAULT_PREFS.showCorridors,
     };
   } catch {
     return DEFAULT_PREFS;
@@ -53,6 +58,9 @@ interface AtlasState extends Prefs {
   figureId: string | null;
   lineageId: string | null;
   battleId: string | null;
+  // 大事、名城、古道的详情卡同时只开一张
+  cityId: string | null;
+  corridorId: string | null;
   // 停驻：截止时刻（0 为读者要求立即继续）、总时长（供进度线使用）与是否因读者正在阅读而暂停
   holdUntil: number | null;
   holdSpan: number;
@@ -81,11 +89,15 @@ interface AtlasState extends Prefs {
   setRouteId: (id: RouteId) => void;
   setChronoPin: (id: string | null) => void;
   setSound: (sound: boolean) => void;
+  setShowCities: (show: boolean) => void;
+  setShowCorridors: (show: boolean) => void;
   setMode: (mode: Mode) => void;
   openEvent: (id: string | null) => void;
   openFigure: (id: string | null) => void;
   openLineage: (id: string | null) => void;
   openBattle: (id: string | null) => void;
+  openCity: (id: string | null) => void;
+  openCorridor: (id: string | null) => void;
   setHold: (until: number | null) => void;
   releaseHold: () => void;
   shiftHold: (ms: number) => void;
@@ -103,6 +115,8 @@ interface AtlasState extends Prefs {
   setSheetFolded: (folded: boolean) => void;
 }
 
+const NO_PLACE = { cityId: null, corridorId: null };
+
 const clampYear = (y: number) => Math.min(YEAR_MAX, Math.max(YEAR_MIN, y));
 
 export const useAtlas = create<AtlasState>((set) => ({
@@ -115,6 +129,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   figureId: null,
   lineageId: null,
   battleId: null,
+  ...NO_PLACE,
   holdUntil: null,
   holdSpan: 0,
   holdPaused: false,
@@ -140,12 +155,16 @@ export const useAtlas = create<AtlasState>((set) => ({
   setRouteId: (routeId) => set({ routeId, tour: true }),
   setChronoPin: (chronoPin) => set({ chronoPin }),
   setSound: (sound) => set({ sound }),
-  setMode: (mode) => set((s) => ({ mode, playing: false, holdUntil: null, eventId: mode === 'overview' || mode === 'events' ? s.eventId : null })),
+  setShowCities: (showCities) => set({ showCities }),
+  setShowCorridors: (showCorridors) => set({ showCorridors }),
+  setMode: (mode) => set((s) => ({ ...NO_PLACE, mode, playing: false, holdUntil: null, eventId: mode === 'overview' || mode === 'events' ? s.eventId : null })),
   // 停驻中合上详情卡，等于请导览继续往前走
-  openEvent: (eventId) => set((s) => ({ eventId, figureId: null, holdUntil: eventId === null && s.holdUntil !== null ? 0 : s.holdUntil })),
+  openEvent: (eventId) => set((s) => ({ ...NO_PLACE, eventId, figureId: null, holdUntil: eventId === null && s.holdUntil !== null ? 0 : s.holdUntil })),
   openFigure: (figureId) => set({ figureId, routeStep: 0, eventId: null, playing: false, holdUntil: null }),
-  openLineage: (lineageId) => set({ lineageId, playing: false, holdUntil: null }),
+  openLineage: (lineageId) => set({ ...NO_PLACE, lineageId, playing: false, holdUntil: null }),
   openBattle: (battleId) => set({ battleId, battleStep: 0, siteFocus: null, eventId: null, playing: false, holdUntil: null }),
+  openCity: (cityId) => set({ cityId, corridorId: null, eventId: null, playing: false, holdUntil: null }),
+  openCorridor: (corridorId) => set({ corridorId, cityId: null, eventId: null, playing: false, holdUntil: null }),
   setHold: (holdUntil) => set({ holdUntil, holdSpan: holdUntil === null ? 0 : Math.max(0, holdUntil - performance.now()) }),
   releaseHold: () => set((s) => (s.holdUntil === null ? s : { holdUntil: 0 })),
   shiftHold: (ms) => set((s) => (s.holdUntil === null ? s : { holdUntil: s.holdUntil + ms })),
@@ -166,7 +185,7 @@ export const useAtlas = create<AtlasState>((set) => ({
 // 偏好设置变化时写入本地存储；嵌入的小窗不留偏好
 useAtlas.subscribe((s, prev) => {
   if (EMBED) return;
-  const keys: (keyof Prefs)[] = ['speed', 'tour', 'tourDepth', 'tourManual', 'chronoPin', 'sound'];
+  const keys: (keyof Prefs)[] = ['speed', 'tour', 'tourDepth', 'tourManual', 'chronoPin', 'sound', 'showCities', 'showCorridors'];
   if (keys.every((k) => s[k] === prev[k])) return;
   try {
     localStorage.setItem(PREFS_KEY, JSON.stringify(Object.fromEntries(keys.map((k) => [k, s[k]]))));

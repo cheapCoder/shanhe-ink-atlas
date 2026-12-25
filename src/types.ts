@@ -141,6 +141,63 @@ export interface Battle {
   wiki: WikiRef;
 }
 
+// 名城：names 按起用年份排列，第一个是建城时的名称；capital 为作为都城的时段；
+// rank：3 世界名城，2 区域中心，1 放大后才显示；ruined 为毁弃之年
+export interface CityName {
+  from: number;
+  name: Text;
+}
+
+export interface CapitalSpan {
+  from: number;
+  to: number;
+  of: Text;
+}
+
+export interface City {
+  id: string;
+  coord: LonLat;
+  rank: 1 | 2 | 3;
+  founded: number;
+  approx?: boolean;
+  ruined?: number;
+  names: CityName[];
+  capital?: CapitalSpan[];
+  summary: Text;
+  lineage?: string;
+  wiki: WikiRef;
+}
+
+// 在位者：eras 为年号表；epoch 为在位纪年的起算之年，与 from 不同时才写
+export interface EraName {
+  from: number;
+  name: Text;
+}
+
+export interface Reign {
+  from: number;
+  to: number;
+  epoch?: number;
+  approx?: boolean;
+  name: Text;
+  eras?: EraName[];
+}
+
+// 古道与工程线：to 省略表示沿用至今，paths 为若干条折线
+export type CorridorKind = 'road' | 'sea' | 'wall' | 'canal' | 'rail';
+
+export interface Corridor {
+  id: string;
+  name: Text;
+  kind: CorridorKind;
+  from: number;
+  to?: number;
+  approx?: boolean;
+  paths: LonLat[][];
+  summary: Text;
+  wiki: WikiRef;
+}
+
 export interface LineageMember {
   from: number;
   to: number;

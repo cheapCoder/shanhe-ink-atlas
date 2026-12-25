@@ -414,3 +414,13 @@
   line-height: 1.45;
   color: var(--ink-1);
 }
+
+.event-card__city {
+  letter-spacing: 0.04em;
+  color: var(--cinnabar-deep);
+}
+
+.event-card__city:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

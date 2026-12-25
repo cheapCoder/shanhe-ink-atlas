@@ -50,7 +50,7 @@ export async function getJson(url, { force = false } = {}) {
       } catch {
         return { wait: 3000 };
       }
-      if (res.status === 429 || res.status >= 500) return { wait: Math.min(65000, Number(res.headers.get('retry-after')) * 1000 || 4000 * 1.6 ** attempt) };
+      if (res.status === 429 || res.status >= 500) return { wait: Number(res.headers.get('retry-after')) * 1000 || 4000 * 1.6 ** attempt };
       if (!res.ok) throw new Error(`${res.status} ${url.slice(0, 200)}`);
       const data = await res.json();
       if (['maxlag', 'ratelimited', 'cirrussearch-too-busy-error'].includes(data.error?.code)) return { wait: 6000 };
@@ -75,7 +75,7 @@ export async function getBuffer(url) {
       continue;
     }
     if (res.status === 429 || res.status >= 500) {
-      await sleep(Math.min(65000, Number(res.headers.get('retry-after')) * 1000 || 3000 * (attempt + 1)) + Math.random() * 1000);
+      await sleep((Number(res.headers.get('retry-after')) * 1000 || 3000 * (attempt + 1)) + Math.random() * 1000);
       continue;
     }
     if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -160,6 +160,9 @@ const strip = (s = '') =>
     .replace(/\s+/g, ' ')
     .trim();
 
+// 维基媒体的标准缩略图宽度。直接下载原图会被限流（https://w.wiki/GHai）
+const THUMB_STEPS = [250, 330, 500, 960];
+
 const FREE = /(public domain|^pd|cc0|cc[- ]by|cc[- ]by-sa|gfdl|attribution|no restrictions|free art|ogl|kogl|gpl)/i;
 const NOT_FREE = /(fair use|non-free|nc\b|nd\b|noncommercial)/i;
 
@@ -198,5 +201,9 @@ export async function lookupFiles(names, width) {
       });
     }
   }
+  // 原图不比所求的宽时，接口给出的是原图地址：改要小一号的缩略图
+  const step = THUMB_STEPS.findLast((s) => s < width);
+  const unscaled = [...out].filter(([, info]) => info && !info.thumb.includes('/thumb/')).map(([name]) => name);
+  if (step && unscaled.length) for (const [name, info] of await lookupFiles(unscaled, step)) out.set(name, info);
   return out;
 }

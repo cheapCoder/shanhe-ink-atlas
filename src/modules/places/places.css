@@ -1,0 +1,60 @@
+/* 名城与古道详情 */
+
+.city-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.city-card__seal {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+.city-card__rows {
+  display: grid;
+  grid-template-columns: minmax(4.6em, max-content) 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-card__rows li,
+.city-card__rows button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.city-card__rows button {
+  align-items: baseline;
+  column-gap: 14px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--ink-1);
+}
+
+.city-card__rows button:hover {
+  background: var(--cinnabar-soft);
+}
+
+.city-card__rows b {
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.city-card .is-current button {
+  color: var(--cinnabar-deep);
+  font-weight: 600;
+}
+
+.city-card .ink-button {
+  margin-top: 14px;
+}

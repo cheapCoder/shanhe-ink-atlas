@@ -1,5 +1,5 @@
 // 内容数据的离线检查：结构、双语齐备、年代与坐标的合理性、相互引用。不联网。
-// 用法：node scripts/check_data.mjs            检查全部大事、人物与战役（引用关系从严）
+// 用法：node scripts/check_data.mjs            检查全部内容（引用关系从严）
 //       node scripts/check_data.mjs <文件…>    只检查指定数据文件（引用不到的条目只给警告）
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,6 +11,7 @@ const SPRITES = new Set(['battle', 'ship', 'horse', 'seal', 'scroll', 'fire', 'w
 const VESSELS = new Set(['ship', 'galley', 'galleon', 'steamer']);
 const CATEGORIES = new Set(['war', 'politics', 'culture', 'science', 'religion', 'exploration', 'disaster', 'economy']);
 const SITE_KINDS = new Set(['battle', 'siege', 'landing', 'capture', 'crossing', 'junction', 'treaty']);
+const CORRIDOR_KINDS = new Set(['road', 'sea', 'wall', 'canal', 'rail']);
 const REGIONS = new Set(['china', 'east-asia', 'south-asia', 'central-asia', 'west-asia', 'europe', 'africa', 'americas']);
 const { LINEAGES: LINEAGE_LIST, LINEAGE_GROUPS } = await import('../src/data/lineages.ts');
 const LINEAGES = new Set(LINEAGE_LIST.map((l) => l.id));
@@ -216,37 +217,99 @@ function checkBattle(b, known) {
   }
 }
 
+// 城市的始建之年可早于时间轴的起点
+const validYear = (y) => Number.isInteger(y) && y !== 0 && y >= -10000 && y <= YEAR_MAX;
+
+function span(where, field, from, to) {
+  if (!validYear(from) || (to !== undefined && (!validYear(to) || to < from))) err(where, `${field} 年代无效：${from}—${to ?? ''}`);
+}
+
+function checkCity(c) {
+  const where = `名城 ${c.id ?? '?'}`;
+  if (!kebab(c.id)) err(where, 'id 应为小写连字符形式');
+  coord(where, 'coord', c.coord);
+  if (![1, 2, 3].includes(c.rank)) err(where, 'rank 应为 1/2/3');
+  span(where, 'founded 至 ruined', c.founded, c.ruined);
+  if (c.lineage !== undefined && !LINEAGES.has(c.lineage)) err(where, `lineage 无效：${c.lineage}`);
+  if (!c.names?.length) err(where, 'names 至少一项');
+  (c.names ?? []).forEach((n, i) => {
+    const at = `${where} 名称#${i + 1}`;
+    span(at, 'from', n.from);
+    text(at, 'name', n.name);
+    if (i > 0 && n.from <= c.names[i - 1].from) err(at, `应晚于上一个名称（${c.names[i - 1].from}）`);
+  });
+  if (c.names?.[0]?.from > c.founded + 300) warn(where, `第一个名称（${c.names[0].from}）远晚于建城（${c.founded}）`);
+  (c.capital ?? []).forEach((s, i) => {
+    const at = `${where} 都城#${i + 1}`;
+    span(at, '起讫', s.from, s.to);
+    text(at, 'of', s.of);
+  });
+  text(where, 'summary', c.summary, { zh: [60, 190], en: [35, 115] });
+  wiki(where, c.wiki, true);
+}
+
+function checkCorridor(c) {
+  const where = `古道 ${c.id ?? '?'}`;
+  if (!kebab(c.id)) err(where, 'id 应为小写连字符形式');
+  text(where, 'name', c.name);
+  if (!CORRIDOR_KINDS.has(c.kind)) err(where, `kind 无效：${c.kind}`);
+  span(where, '使用', c.from, c.to);
+  if (!c.paths?.length) err(where, 'paths 至少一条');
+  (c.paths ?? []).forEach((p, i) => {
+    if (p.length < 2) err(where, `路线#${i + 1} 至少两个点`);
+    p.forEach((q) => coord(`${where} 路线#${i + 1}`, '点', q));
+  });
+  text(where, 'summary', c.summary, { zh: [55, 175], en: [35, 100] });
+  wiki(where, c.wiki, true);
+}
+
+function checkReigns(id, list) {
+  if (!LINEAGES.has(id)) err(`君主 ${id}`, '没有这个国家谱系');
+  list.forEach((r, i) => {
+    const at = `君主 ${id}#${i + 1}（${r.name?.zh ?? '?'}）`;
+    text(at, 'name', r.name);
+    span(at, '在位', r.from, r.to);
+    if (r.epoch !== undefined && (!validYear(r.epoch) || r.epoch > r.from)) err(at, `epoch 应为不晚于 from 的纪年起算之年：${r.epoch}`);
+    if (i > 0 && r.from < list[i - 1].from) err(at, `应晚于上一位（${list[i - 1].from}）`);
+    (r.eras ?? []).forEach((e, j) => {
+      text(at, `年号#${j + 1}`, e.name);
+      if (!validYear(e.from) || e.from > r.to) err(at, `年号 ${e.name?.zh} 的改元之年 ${e.from} 晚于在位结束`);
+      if (j > 0 && e.from < r.from) err(at, `只有第一个年号可以沿用即位前的年号（${e.name?.zh}）`);
+      if (j > 0 && e.from < r.eras[j - 1].from) err(at, `年号 ${e.name?.zh} 早于上一个年号`);
+    });
+  });
+}
+
 const isEvent = (x) => x && typeof x === 'object' && 'category' in x && 'importance' in x;
 const isFigure = (x) => x && typeof x === 'object' && 'route' in x && 'birth' in x;
 const isBattle = (x) => x && typeof x === 'object' && 'phases' in x && 'sides' in x;
+const isCity = (x) => x && typeof x === 'object' && 'names' in x && 'founded' in x;
+const isCorridor = (x) => x && typeof x === 'object' && 'paths' in x && 'kind' in x;
+const isReigns = (v) => Array.isArray(v) && v.length > 0 && v.every((r) => 'from' in r && 'to' in r && 'name' in r && !('id' in r));
 
 async function load(file) {
   const mod = await import(pathToFileURL(path.resolve(file)).href);
-  const events = [];
-  const figures = [];
-  const battles = [];
+  const got = { events: [], figures: [], battles: [], cities: [], corridors: [], rulers: [] };
   for (const v of Object.values(mod)) {
-    if (!Array.isArray(v)) continue;
+    if (!Array.isArray(v)) {
+      // 君主年表：以国家谱系为键
+      if (v && typeof v === 'object') got.rulers.push(...Object.entries(v).filter(([, list]) => isReigns(list)));
+      continue;
+    }
     for (const item of v) {
-      if (isEvent(item)) events.push(item);
-      else if (isFigure(item)) figures.push(item);
-      else if (isBattle(item)) battles.push(item);
+      if (isEvent(item)) got.events.push(item);
+      else if (isFigure(item)) got.figures.push(item);
+      else if (isBattle(item)) got.battles.push(item);
+      else if (isCity(item)) got.cities.push(item);
+      else if (isCorridor(item)) got.corridors.push(item);
     }
   }
-  return { events, figures, battles };
+  return got;
 }
 
-const INDEXES = ['src/data/events/index.ts', 'src/data/figures/index.ts', 'src/data/battles/index.ts'];
+const INDEXES = ['src/data/events/index.ts', 'src/data/figures/index.ts', 'src/data/battles/index.ts', 'src/data/cities/index.ts', 'src/data/corridors/index.ts', 'src/data/rulers/index.ts'];
 const targets = partial ? files : INDEXES;
-const events = [];
-const figures = [];
-const battles = [];
-for (const file of targets) {
-  const got = await load(file);
-  events.push(...got.events);
-  figures.push(...got.figures);
-  battles.push(...got.battles);
-}
+const { events, figures, battles, cities, corridors, rulers } = (await Promise.all(targets.map(load))).reduce((all, got) => Object.fromEntries(Object.entries(all).map(([k, list]) => [k, [...list, ...got[k]]])));
 
 // 引用检查的已知集合：全量检查时即数据本身；局部检查时再并入已有的全量数据（读不到则略过）
 const known = { events: new Set(events.map((e) => e.id)), figures: new Set(figures.map((f) => f.id)) };
@@ -272,13 +335,19 @@ const dup = (items, kind) => {
 dup(events, '大事');
 dup(figures, '人物');
 dup(battles, '战役');
+dup(cities, '名城');
+dup(corridors, '古道');
 events.forEach((e) => checkEvent(e, known));
 figures.forEach((f) => checkFigure(f, known));
 battles.forEach((b) => checkBattle(b, known));
+cities.forEach(checkCity);
+corridors.forEach(checkCorridor);
+rulers.forEach(([id, list]) => checkReigns(id, list));
 
 // 地名与措辞：正文之外，界面文字、谱系、年表、导览、译名与校勘说明也在内
 const terms = (kind) => (at, found, use) => err(`${kind} ${at}`, `“${found}”宜作：${use}`);
-for (const [kind, items] of [['大事', events], ['人物', figures], ['战役', battles]]) items.forEach((it) => checkTerms(it, terms(kind), it.id));
+for (const [kind, items] of [['大事', events], ['人物', figures], ['战役', battles], ['名城', cities], ['古道', corridors]]) items.forEach((it) => checkTerms(it, terms(kind), it.id));
+checkTerms(rulers, terms('君主'));
 if (!partial) {
   const { zh } = await import('../src/locale/zh.ts');
   const { en } = await import('../src/locale/en.ts');
@@ -320,7 +389,7 @@ if (!partial) {
 
 const stations = figures.reduce((n, f) => n + (f.route?.length ?? 0), 0);
 const phases = battles.reduce((n, b) => n + (b.phases?.length ?? 0), 0);
-console.log(`检查 ${events.length} 则大事、${figures.length} 位人物、${stations} 个站点、${battles.length} 场战役、${phases} 个战局阶段`);
+console.log(`检查 ${events.length} 则大事、${figures.length} 位人物、${stations} 个站点、${battles.length} 场战役、${phases} 个战局阶段、${cities.length} 座名城、${corridors.length} 条古道、${rulers.reduce((n, [, list]) => n + list.length, 0)} 位君主`);
 if (events.length) {
   const by = (k) => Object.entries(events.reduce((m, e) => ((m[e[k]] = (m[e[k]] ?? 0) + 1), m), {})).map(([a, b]) => `${a}:${b}`).join(' ');
   console.log(`  重要度 ${by('importance')}；类别 ${by('category')}`);

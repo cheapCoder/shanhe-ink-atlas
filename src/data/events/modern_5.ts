@@ -75,7 +75,7 @@ export const EVENTS_MODERN_5: HistoryEvent[] = [
       en: "When the railway from Lahore to Multan was built in the 1850s, workmen carted off baked bricks from the ancient mounds at Harappa as ballast. From 1921 Daya Ram Sahni at Harappa and R. D. Banerji at Mohenjo-daro, working for the Archaeological Survey of India, uncovered city remains and seals of the same unfamiliar style. On 20 September 1924 the Survey's director, John Marshall, announced in the Illustrated London News the discovery of a forgotten civilisation, pushing Indian history back to the 3rd millennium BCE.",
     },
     lineage: 'india',
-    wiki: { zh: '哈拉帕', en: 'Harappa' },
+    wiki: { zh: '哈拉帕 (巴基斯坦)', en: 'Harappa' },
   },
   {
     id: 'soviet-national-delimitation',

@@ -36,7 +36,9 @@ export interface EnginePolicy {
 export interface EngineEvents {
   onView?: (view: View) => void;
   onHover?: (p: Polity | null, snap: SnapshotMeta | null, screen: [number, number]) => void;
-  onClick?: (p: Polity | null, lonlat: LonLat | null) => void;
+  onClick?: (p: Polity | null, lonlat: LonLat | null, screen: [number, number]) => void;
+  // 指针所在之处有没有可点的标绘
+  overMark?: (screen: [number, number]) => boolean;
   onSnapshot?: (meta: SnapshotMeta) => void;
   // 哪些滚轮、触摸归地图所有；不接受的留给所在网页滚动
   accepts?: (e: Event) => boolean;
@@ -132,6 +134,7 @@ export class MapEngine {
   private snap: Snapshot | null = null;
   private levels: Map<number, 1 | 2> | null = null;
   private levelsKey = '';
+  private boxes: { key: string; at: View; list: Box[] } | null = null;
   private year = 0;
   private hover: Polity | null = null;
   private zoomer: ZoomBehavior<HTMLCanvasElement, unknown>;
@@ -699,7 +702,7 @@ export class MapEngine {
     const snap = this.snap;
     if (!snap) return false;
     const look = lookOf(snap.year, this.scheme());
-    const text = `${look}|${this.labelEpoch}|${this.policy.lang}|${this.labelRevision}|`;
+    const text = this.textKey(snap);
     const target = this.flight ? this.flight.dest : this.interacting ? null : this.view;
     const wanted = target && text + viewKey(target);
     const [a, b] = this.labels;
@@ -724,6 +727,27 @@ export class MapEngine {
       busy = true;
     }
     return busy;
+  }
+
+  // 标注的文字与字体随这些而变
+  private textKey(snap: Snapshot): string {
+    return `${lookOf(snap.year, this.scheme())}|${this.labelEpoch}|${this.policy.lang}|${this.labelRevision}|`;
+  }
+
+  // 眼前这一屏政权名所占的位置，供其他标注避让。飞行与拖动途中标注只随画面缩放、不重新排版，所占的位置也一样
+  nameBoxes(): Box[] {
+    const snap = this.snap;
+    if (!snap) return [];
+    const view = this.view;
+    const at = this.flight?.dest ?? (this.interacting && this.boxes ? this.boxes.at : view);
+    const key = this.textKey(snap) + viewKey(at);
+    if (this.boxes?.key !== key) {
+      const list = layoutLabels(snap, at, this.policy.lang, (n) => this.policy.nameOf(n, snap.meta.year, this.year), this.highlightLevels(snap));
+      this.boxes = { key, at, list: list.map((l) => [l.x - l.width / 2, l.y - l.height / 2, l.x + l.width / 2, l.y + l.height / 2]) };
+    }
+    const scale = view.k / at.k;
+    const [dx, dy] = [view.x - at.x * scale, view.y - at.y * scale];
+    return this.boxes.list.map(([l, t, r, b]) => [l * scale + dx, t * scale + dy, r * scale + dx, b * scale + dy]);
   }
 
   // 一屏标注的排版：河流、岛礁名在下，政权名在上
@@ -776,12 +800,13 @@ export class MapEngine {
     if (e.buttons || this.flight) return;
     const r = this.fx.getBoundingClientRect();
     const screen: [number, number] = [e.clientX - r.left, e.clientY - r.top];
+    this.fx.style.cursor = this.events.overMark?.(screen) ? 'pointer' : '';
     this.setHover(this.pick(screen), screen);
   };
 
   private handleClick = (e: MouseEvent) => {
     const r = this.fx.getBoundingClientRect();
     const screen: [number, number] = [e.clientX - r.left, e.clientY - r.top];
-    this.events.onClick?.(this.pick(screen), this.lonlatAt(screen));
+    this.events.onClick?.(this.pick(screen), this.lonlatAt(screen), screen);
   };
 }

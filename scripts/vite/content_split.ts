@@ -6,23 +6,26 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Plugin } from 'vite';
-import type { Battle, Figure, HistoryEvent, Lang, Text } from '../../src/types.ts';
+import type { Battle, City, Corridor, Figure, HistoryEvent, Lang, Text } from '../../src/types.ts';
 import type { Prose } from '../../src/data/prose.ts';
 import { packMedia } from '../../src/data/media_pack.ts';
 
 const LANGS: Lang[] = ['zh', 'en'];
-const KINDS = ['events', 'figures', 'battles'] as const;
+const KINDS = ['events', 'figures', 'battles', 'cities', 'corridors'] as const;
 const VIRTUAL = 'virtual:prose/';
 
 const isEvent = (v: object): v is HistoryEvent => 'category' in v && 'importance' in v;
 const isFigure = (v: object): v is Figure => 'route' in v && 'birth' in v;
 const isBattle = (v: object): v is Battle => 'phases' in v && 'sides' in v;
+const isCity = (v: object): v is City => 'names' in v && 'founded' in v;
+const isCorridor = (v: object): v is Corridor => 'paths' in v && 'kind' in v;
 
 export default function contentSplit(): Plugin {
   const root = resolve(import.meta.dirname, '../../src/data');
   const leaves = new Map<string, string>();
   let split = false;
-  const prose: Record<Lang, Prose> = { zh: { events: {}, figures: {}, battles: {} }, en: { events: {}, figures: {}, battles: {} } };
+  const empty = (): Prose => ({ events: {}, figures: {}, battles: {}, cities: {}, corridors: {} });
+  const prose: Record<Lang, Prose> = { zh: empty(), en: empty() };
 
   // 取走一段长文，原处留下空的双语对象，待文本包到达后填回
   const take = (texts: (Text | undefined)[]): Record<Lang, string[]> => {
@@ -36,6 +39,8 @@ export default function contentSplit(): Plugin {
     if (isEvent(item)) put('events', item.id, take([item.summary]));
     else if (isFigure(item)) put('figures', item.id, take([item.summary, ...item.route.map((w) => w.detail)]));
     else if (isBattle(item)) put('battles', item.id, take([item.summary, item.basis, ...item.phases.map((p) => p.detail)]));
+    else if (isCity(item)) put('cities', item.id, take([item.summary]));
+    else if (isCorridor(item)) put('corridors', item.id, take([item.summary]));
   };
 
   return {

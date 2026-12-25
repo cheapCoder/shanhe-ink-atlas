@@ -316,7 +316,7 @@ export const EVENTS_MODERN_6: HistoryEvent[] = [
       zh: '1991年八一九事件后，吉尔吉斯斯坦、乌兹别克斯坦、塔吉克斯坦、土库曼斯坦相继宣布独立，哈萨克斯坦于12月16日最后宣布独立。12月21日，11个原加盟共和国的领导人在阿拉木图签署议定书，宣布成立独立国家联合体，苏联随之解体。中亚五国从此作为主权国家登上国际舞台，1992年1月都与中国建立了外交关系。',
       en: 'After the failed coup of August 1991 Kyrgyzstan, Uzbekistan, Tajikistan and Turkmenistan declared independence one after another, and Kazakhstan followed last, on 16 December. On 21 December the leaders of eleven former republics met in Alma-Ata and signed a protocol founding the Commonwealth of Independent States, and the Soviet Union came to an end days later. The five Central Asian states entered the world as sovereign nations, and all established diplomatic relations with China in January 1992.',
     },
-    wiki: { zh: '阿拉木图宣言', en: 'Alma-Ata Protocol' },
+    wiki: { zh: '阿拉木图宣言 (1991年)', en: 'Alma-Ata Protocol' },
   },
   {
     id: 'maastricht-treaty',

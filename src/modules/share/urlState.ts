@@ -6,9 +6,12 @@ import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { LINEAGE_BY_ID } from '@/data/lineages';
 import { BATTLE_BY_ID } from '@/data/battles';
+import { CITY_BY_ID } from '@/data/cities';
+import { CORRIDOR_BY_ID } from '@/data/corridors';
 import { isRoute, planOf } from '@/modules/playback/tour';
 import { startRoute } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
+import { goCity, goCorridor } from '@/modules/places/goPlace';
 import type { Mode } from '@/types';
 import { getLang } from '@/locale';
 import { parsePath, pathOf, type EntryKind } from '@/utils/permalink';
@@ -27,6 +30,8 @@ export interface Link {
   step?: number;
   lineage?: string;
   battle?: string;
+  city?: string;
+  corridor?: string;
   quiz?: boolean;
 }
 
@@ -49,13 +54,17 @@ export function parse(hash: string): Link {
   if (lineage && LINEAGE_BY_ID.has(lineage)) link.lineage = lineage;
   const battle = p.get('b');
   if (battle && BATTLE_BY_ID.has(battle)) link.battle = battle;
+  const city = p.get('c');
+  if (city && CITY_BY_ID.has(city)) link.city = city;
+  const corridor = p.get('w');
+  if (corridor && CORRIDOR_BY_ID.has(corridor)) link.corridor = corridor;
   if (p.has('quiz')) link.quiz = true;
   return link;
 }
 
 // 固定网址所指的条目，写成与 # 片段相同的形式；不存在的条目按没有处理
 export function entryHash(kind: EntryKind, id: string): string {
-  const key: Record<EntryKind, string> = { event: `e=${id}`, figure: `m=figure&f=${id}`, nation: `m=territory&l=${id}`, battle: `m=battle&b=${id}`, tour: `r=t:${id}` };
+  const key: Record<EntryKind, string> = { event: `e=${id}`, figure: `m=figure&f=${id}`, nation: `m=territory&l=${id}`, battle: `m=battle&b=${id}`, tour: `r=t:${id}`, city: `c=${id}`, corridor: `w=${id}` };
   return key[kind];
 }
 
@@ -82,6 +91,9 @@ function apply(link: Link) {
   const engine = getMapEngine();
   const mode = link.mode ?? (link.figure ? 'figure' : link.battle ? 'battle' : link.lineage ? 'territory' : 'overview');
   s.setMode(mode);
+  // 没有指明年份时，名城看今天的样子（已毁弃的看最后一年），古道看开通之年
+  if (link.city) return goCity(link.city, link.year ?? YEAR_MAX);
+  if (link.corridor) return goCorridor(link.corridor, link.year ?? YEAR_MIN);
   if (mode === 'overview' && link.route) {
     // 只给了路线就从头走起；同时指明某一则大事或某一年时停在那里，由读者决定何时继续
     if (!link.event && link.year === undefined) return startRoute(link.route);
@@ -114,7 +126,9 @@ export function serialize(): string {
   const s = useAtlas.getState();
   const p = new URLSearchParams();
   if (s.mode !== 'overview') p.set('m', s.mode);
-  if (s.mode === 'figure' && s.figureId) {
+  if (s.cityId) p.set('c', s.cityId);
+  else if (s.corridorId) p.set('w', s.corridorId);
+  else if (s.mode === 'figure' && s.figureId) {
     p.set('f', s.figureId);
     const step = Math.round(s.routeStep);
     if (step > 0) p.set('s', String(step));
@@ -152,7 +166,7 @@ export function useUrlState() {
     };
     const unsub = useAtlas.subscribe((s, prev) => {
       if (s.playing && s.holdUntil === null) return;
-      if (s.mode !== prev.mode || s.routeId !== prev.routeId || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
+      if (s.mode !== prev.mode || s.routeId !== prev.routeId || s.eventId !== prev.eventId || s.figureId !== prev.figureId || s.lineageId !== prev.lineageId || s.battleId !== prev.battleId || s.cityId !== prev.cityId || s.corridorId !== prev.corridorId || Math.round(s.battleStep) !== Math.round(prev.battleStep) || Math.round(s.year) !== Math.round(prev.year) || Math.round(s.routeStep) !== Math.round(prev.routeStep) || s.playing !== prev.playing) write();
     });
     const unsubQuiz = useQuiz.subscribe((s, prev) => s.on !== prev.on && write());
     const onHash = () => apply(parse(location.hash));
@@ -171,6 +185,8 @@ export function shareUrl(): string {
   const hash = serialize();
   const link = parse(hash);
   const [kind, id] = ((): [EntryKind?, string?] => {
+    if (link.city) return ['city', link.city];
+    if (link.corridor) return ['corridor', link.corridor];
     if (link.figure) return ['figure', link.figure];
     if (link.battle) return ['battle', link.battle];
     if (link.lineage) return ['nation', link.lineage];
