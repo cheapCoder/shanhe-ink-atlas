@@ -305,6 +305,15 @@ export const CHRONOLOGIES: Record<string, Period[]> = {
     p(1932, 1939, '暹罗（君主立宪）', 'Siam (constitutional monarchy)', '立宪', 'Const. Siam'),
     p(1939, NOW, '泰国', 'Thailand'),
   ],
+  indonesia: [
+    p(650, 1293, '室利佛逝与爪哇诸国', 'Srivijaya and the Javanese kingdoms', '室利佛逝', 'Srivijaya'),
+    p(1293, 1527, '满者伯夷', 'Majapahit'),
+    p(1527, 1602, '伊斯兰诸苏丹国', 'Islamic sultanates', '苏丹国', 'Sultanates'),
+    p(1602, 1800, '荷兰东印度公司', 'Dutch East India Company', '公司', 'VOC'),
+    p(1800, 1942, '荷属东印度', 'Dutch East Indies', '荷属', 'Dutch'),
+    p(1942, 1945, '日本占领', 'Japanese occupation', '日占', 'Japanese'),
+    p(1945, NOW, '印度尼西亚共和国', 'Republic of Indonesia', '印尼', 'Indonesia'),
+  ],
   mesopotamia: [
     p(-4000, -2900, '乌鲁克与捷姆迭特-那色时期', 'Uruk and Jemdet Nasr periods', '乌鲁克', 'Uruk'),
     p(-2900, -2350, '苏美尔早王朝时期', 'Early Dynastic period', '早王朝', 'Early Dyn.'),

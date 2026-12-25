@@ -3,13 +3,21 @@
 import type { HistoryEvent } from '../../types.ts';
 import { EVENTS_ANTIQUITY } from './antiquity.ts';
 import { EVENTS_ANTIQUITY_2 } from './antiquity_2.ts';
+import { EVENTS_ANTIQUITY_3 } from './antiquity_3.ts';
+import { EVENTS_ANTIQUITY_4 } from './antiquity_4.ts';
 import { EVENTS_MEDIEVAL } from './medieval.ts';
 import { EVENTS_MEDIEVAL_2 } from './medieval_2.ts';
+import { EVENTS_MEDIEVAL_3 } from './medieval_3.ts';
+import { EVENTS_MEDIEVAL_4 } from './medieval_4.ts';
 import { EVENTS_EARLY_MODERN } from './early_modern.ts';
 import { EVENTS_EARLY_MODERN_2 } from './early_modern_2.ts';
+import { EVENTS_EARLY_MODERN_3 } from './early_modern_3.ts';
 import { EVENTS_MODERN } from './modern.ts';
 import { EVENTS_MODERN_2 } from './modern_2.ts';
 import { EVENTS_MODERN_3 } from './modern_3.ts';
+import { EVENTS_MODERN_4 } from './modern_4.ts';
+import { EVENTS_MODERN_5 } from './modern_5.ts';
+import { EVENTS_MODERN_6 } from './modern_6.ts';
 
 // 同一年内按日期先后（没有日期的排在前面，保持文件里的次序）
 const dayOf = (e: HistoryEvent): number => {
@@ -20,13 +28,21 @@ const dayOf = (e: HistoryEvent): number => {
 export const EVENTS: HistoryEvent[] = [
   ...EVENTS_ANTIQUITY,
   ...EVENTS_ANTIQUITY_2,
+  ...EVENTS_ANTIQUITY_3,
+  ...EVENTS_ANTIQUITY_4,
   ...EVENTS_MEDIEVAL,
   ...EVENTS_MEDIEVAL_2,
+  ...EVENTS_MEDIEVAL_3,
+  ...EVENTS_MEDIEVAL_4,
   ...EVENTS_EARLY_MODERN,
   ...EVENTS_EARLY_MODERN_2,
+  ...EVENTS_EARLY_MODERN_3,
   ...EVENTS_MODERN,
   ...EVENTS_MODERN_2,
   ...EVENTS_MODERN_3,
+  ...EVENTS_MODERN_4,
+  ...EVENTS_MODERN_5,
+  ...EVENTS_MODERN_6,
 ].sort((a, b) => a.year - b.year || dayOf(a) - dayOf(b));
 
 export const EVENT_BY_ID = new Map(EVENTS.map((e) => [e.id, e]));

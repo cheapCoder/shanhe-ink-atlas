@@ -397,6 +397,26 @@ export const LINEAGES: Lineage[] = [
     ],
   },
   {
+    id: 'indonesia',
+    name: { zh: '印度尼西亚', en: 'Indonesia' },
+    color: '#5c9197',
+    showcase: 1400,
+    note: { zh: '自室利佛逝、马打兰至满者伯夷，再到荷属东印度与今印度尼西亚。1492—1600 年底图把群岛诸苏丹国与马来半岛绘为一体；1815 年前后爪哇等地由英国占领，从略。', en: 'From Srivijaya and Mataram through Majapahit to the Dutch East Indies and modern Indonesia. For 1492-1600 the base map draws the sultanates of the islands together with the Malay Peninsula. Around 1815 Java and other islands were under British occupation, so that year is left out.' },
+    members: [
+      { from: 800, to: 900, names: ['Srivijaya Empire', 'Mataram'], label: { zh: '室利佛逝与马打兰', en: 'Srivijaya and Mataram' } },
+      { from: 1000, to: 1234, names: ['Srivijaya Empire', 'East Java'], label: { zh: '室利佛逝与东爪哇诸国', en: 'Srivijaya and the East Javanese kingdoms' } },
+      { from: 1279, to: 1279, names: ['Srivijaya Empire', 'Singhasari'], label: { zh: '室利佛逝与信诃沙里', en: 'Srivijaya and Singhasari' } },
+      { from: 1300, to: 1300, names: ['Srivijaya Empire', 'Majapahit'], label: { zh: '室利佛逝与满者伯夷', en: 'Srivijaya and Majapahit' } },
+      { from: 1368, to: 1400, names: ['Majapahit'], label: { zh: '满者伯夷', en: 'Majapahit' } },
+      { from: 1492, to: 1600, names: ['Malaysian Islamic states'], label: { zh: '伊斯兰诸苏丹国', en: 'Islamic sultanates' } },
+      { from: 1644, to: 1783, names: ['Dutch East Indies'], label: { zh: '荷兰东印度公司', en: 'Dutch East India Company' } },
+      { from: 1800, to: 1800, names: ['Dutch East Indies'], label: { zh: '荷属东印度', en: 'Dutch East Indies' } },
+      { from: 1878, to: 1914, names: ['Netherlands Indies'], label: { zh: '荷属东印度', en: 'Dutch East Indies' } },
+      { from: 1920, to: 1938, names: ['Dutch East Indies'], label: { zh: '荷属东印度', en: 'Dutch East Indies' } },
+      { from: 1945, to: 2010, names: ['Indonesia'], label: { zh: '印度尼西亚共和国', en: 'Republic of Indonesia' } },
+    ],
+  },
+  {
     id: 'mesopotamia',
     name: { zh: '两河流域 · 伊拉克', en: 'Mesopotamia / Iraq' },
     color: '#5b6aa8',
@@ -684,7 +704,7 @@ export const LINEAGE_BY_ID = new Map(LINEAGES.map((l) => [l.id, l]));
 // 各处国家列表的分组与次序；谱系本身的先后只决定地图上的配色优先级
 export const LINEAGE_GROUPS: { name: Text; ids: string[] }[] = [
   { name: { zh: '东亚', en: 'East Asia' }, ids: ['china', 'mongol', 'korea', 'japan'] },
-  { name: { zh: '南亚与东南亚', en: 'South and Southeast Asia' }, ids: ['india', 'vietnam', 'khmer', 'thailand'] },
+  { name: { zh: '南亚与东南亚', en: 'South and Southeast Asia' }, ids: ['india', 'vietnam', 'khmer', 'thailand', 'indonesia'] },
   { name: { zh: '西亚', en: 'West Asia' }, ids: ['mesopotamia', 'persia', 'arab', 'ottoman'] },
   { name: { zh: '欧洲', en: 'Europe' }, ids: ['greece', 'rome', 'britain', 'france', 'germany', 'italy', 'spain', 'portugal', 'netherlands', 'austria', 'poland', 'sweden', 'russia'] },
   { name: { zh: '非洲', en: 'Africa' }, ids: ['egypt', 'ethiopia', 'mali'] },
