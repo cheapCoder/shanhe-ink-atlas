@@ -4,12 +4,14 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { battlesOfEvent } from '@/data/battles';
+import { cityAt, cityNameAt } from '@/data/cities';
 import { battleMedia, eventMedia, figureMedia, imageUrl, thumbUrl } from '@/data/media';
 import { formatWhen } from '@/utils/year';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { goFigure } from '@/modules/figure_route/goFigure';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { openBattleAt } from '@/modules/battle_map/framing';
+import { goCity } from '@/modules/places/goPlace';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
 import MediaFigure from './MediaFigure';
 import Meanwhile from './Meanwhile';
@@ -27,6 +29,7 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
   const next = EVENTS[i + 1];
   const other = getLang() === 'zh' ? event.title.en : event.title.zh;
   const battles = battlesOfEvent(event.id);
+  const city = cityAt(event.coord, event.year);
 
   return (
     <article className="event-card">
@@ -54,6 +57,11 @@ export default function EventCard({ event }: { event: HistoryEvent }) {
         <span>
           {t('panel_place')} <b>{tx(event.place)}</b>
         </span>
+        {city && (
+          <button className="event-card__city" onClick={() => goCity(city.id)}>
+            {t('city_label')} · {tx(cityNameAt(city, event.year))} ›
+          </button>
+        )}
         {cat && <span>{t(cat.key)}</span>}
       </p>
       <MediaFigure media={media} alt={tx(event.title)} />

@@ -88,18 +88,20 @@ async function collect(): Promise<string[][]> {
     const code = readFileSync(join(ROOT, 'src/modules', f), 'utf8').replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, '');
     literals.push(...(code.match(/'[^'\n]*'|"[^"\n]*"|`[^`]*`|>[^<>{}\n]+</g) ?? []));
   }
-  const [zh, lineages, chronology, polities, geo, sources, tours, figures, events, battles] = await Promise.all(
-    ['locale/zh.ts', 'data/lineages.ts', 'data/chronology.ts', 'data/polityNames.ts', 'data/geoNames.ts', 'data/sources.ts', 'data/tours.ts', 'data/figures/index.ts', 'data/events/index.ts', 'data/battles/index.ts'].map(data),
+  const [zh, lineages, chronology, polities, geo, sources, tours, figures, events, battles, cities, corridors, rulers] = await Promise.all(
+    ['locale/zh.ts', 'data/lineages.ts', 'data/chronology.ts', 'data/polityNames.ts', 'data/geoNames.ts', 'data/sources.ts', 'data/tours.ts', 'data/figures/index.ts', 'data/events/index.ts', 'data/battles/index.ts', 'data/cities/index.ts', 'data/corridors/index.ts', 'data/rulers/index.ts'].map(data),
   );
   const F = figures.FIGURES as { name: unknown; title: unknown }[];
   const E = events.EVENTS as { title: unknown; place: unknown }[];
   const B = battles.BATTLES as { name: unknown; sides: unknown; phases: { title: unknown }[] }[];
+  const P = [...(cities.CITIES as { names: unknown; capital: unknown }[]).map((c) => [c.names, c.capital]), ...(corridors.CORRIDORS as { name: unknown }[]).map((c) => c.name)];
   const json = ['index', 'corrections'].map((f) => JSON.parse(readFileSync(join(ROOT, `public/data/borders/${f}.json`), 'utf8')) as unknown);
   const tiers = [
     group(zh, literals, (lineages.LINEAGES as { name: unknown }[]).map((l) => l.name)),
     group(chronology, lineages, tours, F.map((f) => [f.name, f.title])),
-    group(polities, geo, E.map((e) => [e.title, e.place]), B.map((b) => [b.name, b.sides, b.phases.map((p) => p.title)])),
-    group(sources, figures, events, battles, json),
+    group(polities, geo),
+    group(E.map((e) => [e.title, e.place]), B.map((b) => [b.name, b.sides, b.phases.map((p) => p.title)]), P, rulers),
+    group(sources, figures, events, battles, cities, corridors, json),
   ];
   const seen = new Set<string>();
   return tiers.map((s) => {

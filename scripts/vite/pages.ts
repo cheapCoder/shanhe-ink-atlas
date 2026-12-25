@@ -1,4 +1,4 @@
-// 构建时为每则大事、每位人物、每个国家、每场战役与每条专题各生成中英文两页（网址规则见 src/utils/permalink.ts）。
+// 构建时为每则大事、每位人物、每个国家、每场战役、每条专题、每座名城与每条古道各生成中英文两页（网址规则见 src/utils/permalink.ts）。
 // 它们都是同一个应用，只是各带自己的标题、简介、题图与正文：转发时有预览，搜索引擎读得到内容，应用载入前读者也先有字可看。
 // 一并生成 sitemap.xml、robots.txt。站点地址取环境变量 SITE_URL，在 Vercel 上自动取生产域名
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -27,12 +27,14 @@ interface Entry {
 const both = (fn: (l: Lang) => string): Text => ({ zh: fn('zh'), en: fn('en') });
 
 async function collect(): Promise<Entry[]> {
-  const [{ EVENTS, EVENT_BY_ID }, { FIGURES }, { BATTLES }, { LINEAGES }, { TOURS }] = await Promise.all([
+  const [{ EVENTS, EVENT_BY_ID }, { FIGURES }, { BATTLES }, { LINEAGES }, { TOURS }, { CITIES }, { CORRIDORS }] = await Promise.all([
     import('../../src/data/events/index.ts'),
     import('../../src/data/figures/index.ts'),
     import('../../src/data/battles/index.ts'),
     import('../../src/data/lineages.ts'),
     import('../../src/data/tours.ts'),
+    import('../../src/data/cities/index.ts'),
+    import('../../src/data/corridors/index.ts'),
   ]);
   const media = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/data/generated/media.json'), 'utf8')) as Record<'events' | 'figures' | 'topics', Record<string, MediaInfo>>;
   return [
@@ -47,6 +49,22 @@ async function collect(): Promise<Entry[]> {
       body: both((l) => [...new Set(n.members.map((m) => m.label[l]))].join(l === 'zh' ? '、' : ', ') + (n.note ? `${l === 'zh' ? '。' : '. '}${n.note[l]}` : '')),
     })),
     ...TOURS.map((r): Entry => ({ kind: 'tour', id: r.id, title: r.name, line: r.note, body: both((l) => r.events.map((id) => EVENT_BY_ID.get(id)?.title[l]).filter(Boolean).join(l === 'zh' ? '、' : ', ')), image: media.events[r.events[0]]?.image })),
+    ...CITIES.map((c): Entry => ({
+      kind: 'city',
+      id: c.id,
+      title: c.names[c.names.length - 1].name,
+      line: both((l) => `${UI[l].city_founded} ${approxText(c.approx, l)}${yearText(c.founded, l)} · ${[...new Set(c.names.map((n) => n.name[l]))].join(l === 'zh' ? '、' : ', ')}`),
+      body: c.summary,
+      image: media.topics[c.wiki.en]?.image,
+    })),
+    ...CORRIDORS.map((c): Entry => ({
+      kind: 'corridor',
+      id: c.id,
+      title: c.name,
+      line: both((l) => `${UI[l][`corridor_${c.kind}`]} · ${approxText(c.approx, l)}${c.to === undefined ? `${yearText(c.from, l)}${UI[l].year_since}` : rangeText(c.from, c.to, l)}`),
+      body: c.summary,
+      image: media.topics[c.wiki.en]?.image,
+    })),
   ];
 }
 

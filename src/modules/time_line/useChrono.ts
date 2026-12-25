@@ -2,6 +2,7 @@ import { useAtlas } from '@/store/useAtlas';
 import { EVENT_BY_ID } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
 import { BATTLE_BY_ID } from '@/data/battles';
+import { CITY_BY_ID } from '@/data/cities';
 import { CHRONOLOGIES } from '@/data/chronology';
 
 export interface Chrono {
@@ -16,13 +17,14 @@ export interface Chrono {
 let followed = 'china';
 
 // 时间轴第二行与顶部纪年显示哪一国的年表：
-// 疆域模式随所选国家，人物、战役模式随其所属的国家；浏览大事时随大事所在的国家，读者也可固定为某一国
+// 疆域模式随所选国家，人物、战役模式随其所属的国家；浏览大事、名城时随其所在的国家，读者也可固定为某一国
 export function useChrono(): Chrono {
   const mode = useAtlas((s) => s.mode);
   const lineageId = useAtlas((s) => s.lineageId);
   const figureId = useAtlas((s) => s.figureId);
   const battleId = useAtlas((s) => s.battleId);
   const eventId = useAtlas((s) => s.eventId);
+  const cityId = useAtlas((s) => s.cityId);
   const pin = useAtlas((s) => s.chronoPin);
   const own =
     mode === 'territory'
@@ -34,7 +36,7 @@ export function useChrono(): Chrono {
           : null;
   if (own && CHRONOLOGIES[own]) return { id: own, locked: true, pinned: false };
   if (pin && CHRONOLOGIES[pin]) return { id: pin, locked: false, pinned: true };
-  const event = eventId ? EVENT_BY_ID.get(eventId)?.lineage : undefined;
-  if (event && CHRONOLOGIES[event]) followed = event;
+  const here = (eventId && EVENT_BY_ID.get(eventId)?.lineage) || (cityId && CITY_BY_ID.get(cityId)?.lineage);
+  if (here && CHRONOLOGIES[here]) followed = here;
   return { id: followed, locked: false, pinned: false };
 }

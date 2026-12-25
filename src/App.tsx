@@ -22,6 +22,7 @@ import { usePlayback } from '@/modules/playback/usePlayback';
 import { useHotkeys } from '@/modules/playback/useHotkeys';
 import { useRoutePainter } from '@/modules/figure_route/useRoutePainter';
 import { useBattlePainter } from '@/modules/battle_map/useBattlePainter';
+import { usePlacesPainter } from '@/modules/places/usePlacesPainter';
 import { useTerritoryFraming } from '@/modules/territory/useTerritoryFraming';
 import { useUrlState } from '@/modules/share/urlState';
 import { useDocTitle } from '@/modules/share/useDocTitle';
@@ -41,6 +42,7 @@ export default function App() {
   useEffect(() => void loadProse(lang), [lang]);
   usePlayback();
   useHotkeys();
+  usePlacesPainter();
   useRoutePainter();
   useBattlePainter();
   useTerritoryFraming();

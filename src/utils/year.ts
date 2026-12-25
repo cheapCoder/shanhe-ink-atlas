@@ -1,4 +1,5 @@
-import { getLang } from '@/locale';
+import { getLang, tx } from '@/locale';
+import type { ReignAt } from '@/data/reigns';
 import { approxText, displayYear, rangeText, yearText } from './yearText';
 
 export { displayYear };
@@ -56,4 +57,25 @@ export function formatMonth(year: number, date?: string): string {
   const month = Number(m[1]);
   if (getLang() === 'en') return `${MONTHS_SHORT[month - 1]} ${formatYear(year)}`;
   return `${formatYear(year)}${month}月`;
+}
+
+const DIGITS = '〇一二三四五六七八九';
+
+// 年号纪年的年数：1 → 元，4 → 四，39 → 三十九
+function hanYear(n: number): string {
+  if (n === 1) return '元';
+  const tens = Math.floor(n / 10);
+  return `${tens > 1 ? DIGITS[tens] : ''}${tens ? '十' : ''}${n % 10 ? DIGITS[n % 10] : ''}`;
+}
+
+// 在位者与年号：唐太宗 · 贞观四年 / Emperor Taizong of Tang · Zhenguan 4；没有年号的写在位年数：周平王四十九年
+export function formatReign({ reign, era, count }: ReignAt): string {
+  const en = getLang() === 'en';
+  const name = `${approxText(reign.approx, getLang())}${tx(reign.name)}`;
+  if (!count) return name;
+  // 年号已含在国号里（中华民国 · 民国）时不重复
+  const own = era && !reign.name.zh.includes(era.name.zh);
+  if (en) return own ? `${name} · ${era.name.en} ${count}` : `${name}, year ${count}`;
+  if (era) return `${own ? `${name} · ` : ''}${era.name.zh}${hanYear(count)}年`;
+  return `${name}${hanYear(count)}年`;
 }

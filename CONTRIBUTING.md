@@ -1,15 +1,15 @@
 # Contributing · 参与贡献
 
-Thanks for your interest in Shanhe Ink Atlas! The easiest and most valuable contributions are **content**: a missing event, a richer life journey, a correction to a date or a coordinate, a better translation. No map or graphics knowledge needed.
+Thanks for your interest in Shanhe Ink Atlas! The easiest and most valuable contributions are **content**: a missing event, a richer life journey, a historic city, a ruler or era name, a correction to a date or a coordinate, a better translation. No map or graphics knowledge needed.
 
-感谢关注山河墨史！最欢迎、也最容易上手的贡献是**内容**：补一则大事、把一位人物的行迹写得更细、补一场战役的战线、订正一个年份或坐标、改进一句译文。中文的详细撰写约定见 [docs/content-guide.md](docs/content-guide.md)。
+感谢关注山河墨史！最欢迎、也最容易上手的贡献是**内容**：补一则大事、把一位人物的行迹写得更细、补一场战役的战线、补一座名城或一位君主、订正一个年份或坐标、改进一句译文。中文的详细撰写约定见 [docs/content-guide.md](docs/content-guide.md)。
 
 ## Quick start
 
 ```bash
 npm install
 npm run dev          # http://127.0.0.1:5173
-npm run data:lint    # check all events, figures and wars (offline)
+npm run data:lint    # check all content (offline)
 npm run build        # type-check + production build
 npm test             # unit tests
 npm run test:e2e     # end-to-end tests (run a build first)
@@ -26,6 +26,9 @@ Everything a reader sees is bilingual. Each text field is `{ zh, en }`, and both
 | Events | `src/data/events/`, one set of files per era (`antiquity*.ts`, `medieval*.ts`, `early_modern*.ts`, `modern*.ts`) |
 | Figures and their journeys | `src/data/figures/` (`f1_antiquity.ts` … `f8_moderns.ts`) |
 | Wars and their front lines | `src/data/battles/` (one file per war; see the content guide) |
+| Historic cities: names, capitals | `src/data/cities/` (one file per region) |
+| Rulers and era names | `src/data/rulers/` (one file per region) |
+| Roads, sea routes, walls, canals, railways | `src/data/corridors/` (`land.ts`, `water.ts`) |
 | Themed tours | `src/data/tours.ts` |
 | Per-nation chronologies (the timeline row) | `src/data/chronology.ts` |
 | Nations and civilizations | `src/data/lineages.ts` |

@@ -1,18 +1,20 @@
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import type { HistoryEvent } from '@/types';
 import { t, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { FIGURE_BY_ID } from '@/data/figures';
-import { project } from '@/modules/map_view/engine/projection';
+import { project, type Box } from '@/modules/map_view/engine/projection';
 import { insets } from '@/modules/map_view/panelInsets';
-import { useRestView } from '@/modules/map_view/useMapState';
+import { useEngine, useRestView } from '@/modules/map_view/useMapState';
 import { yearToT } from '@/modules/time_line/timeScale';
 import { CATEGORY_BY_ID } from '@/modules/common/categories';
 import { presentEvent } from '@/modules/playback/usePlayback';
 import { routeHead } from '@/modules/figure_route/routePainter';
 import { vehicleAt } from '@/modules/figure_route/vehicle';
 import { BATTLE_BY_ID } from '@/data/battles';
+import { avoidMarks } from '@/modules/places/placesPainter';
 import BattleSites from '@/modules/battle_map/BattleSites';
 import { formatYearShort } from '@/utils/year';
 import InkSprite from '@/modules/ink_sprites/InkSprite';
@@ -92,6 +94,19 @@ export default function MapOverlay() {
 
   const view = useRestView();
   const quiet = crowded(markers, view?.k ?? 1);
+
+  // 名城的题名让开这些印章与题签
+  const engine = useEngine();
+  const marks = markers.map(({ e, active }) => {
+    const [w, h] = labelBox(e, active);
+    const labelled = active || (e.importance === 3 && !quiet.has(e.id));
+    return { at: project(e.coord), box: (labelled ? [-12, -h / 2, w - 12, h / 2] : [-12, -12, 12, 12]) as Box };
+  });
+  const marksKey = marks.map((m) => [...m.at, ...m.box].join()).join('|');
+  useEffect(() => {
+    avoidMarks(marks);
+    engine?.kick();
+  }, [engine, marksKey]);
 
   const head = figure ? routeHead(figure, routeStep) : null;
   // 题注默认写在右侧；右边让挂轴或屏幕挡住、左边又更宽裕时，改写到左侧

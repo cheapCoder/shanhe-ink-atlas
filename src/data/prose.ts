@@ -1,14 +1,17 @@
-// 讲解长文与配图信息：生产构建里它们不在首屏代码之内（见 scripts/vite/content_split.ts），
-// 按当前语言取来后填回内容数据，界面随之更新。开发模式下长文本就在数据里，只需取配图信息
+// 讲解长文、配图信息与君主年表：生产构建里它们不在首屏代码之内（见 scripts/vite/content_split.ts），
+// 按当前语言取来后填回内容数据，界面随之更新。开发模式下长文本就在数据里，只需取配图信息与年表
 import { create } from 'zustand';
 import type { Lang, Text } from '@/types';
 import { EVENTS } from './events';
 import { FIGURES } from './figures';
 import { BATTLES } from './battles';
+import { CITIES } from './cities';
+import { CORRIDORS } from './corridors';
 import { installMedia } from './media';
+import { installRulers } from './reigns';
 
-// 每个条目的长文依次为：大事 [简介]；人物 [简介, 各站讲解…]；战役 [简介, 战线依据, 各阶段讲解…]
-export type Prose = Record<'events' | 'figures' | 'battles', Record<string, string[]>>;
+// 每个条目的长文依次为：大事 [简介]；人物 [简介, 各站讲解…]；战役 [简介, 战线依据, 各阶段讲解…]；名城、古道 [简介]
+export type Prose = Record<'events' | 'figures' | 'battles' | 'cities' | 'corridors', Record<string, string[]>>;
 
 const PACKS: Record<Lang, () => Promise<{ default: Prose }>> = {
   zh: () => import('virtual:prose/zh'),
@@ -23,6 +26,8 @@ function fill(lang: Lang, pack: Prose) {
   for (const e of EVENTS) put([e.summary], pack.events[e.id]);
   for (const f of FIGURES) put([f.summary, ...f.route.map((w) => w.detail)], pack.figures[f.id]);
   for (const b of BATTLES) put([b.summary, b.basis, ...b.phases.map((p) => p.detail)], pack.battles[b.id]);
+  for (const c of CITIES) put([c.summary], pack.cities[c.id]);
+  for (const c of CORRIDORS) put([c.summary], pack.corridors[c.id]);
 }
 
 const RETRY_MS = 6000;
@@ -46,8 +51,9 @@ export function loadProse(lang: Lang): Promise<unknown> {
   return Promise.all([
     import.meta.env.DEV ? undefined : once(`长文 ${lang}`, async () => fill(lang, (await PACKS[lang]()).default)),
     once('配图', async () => installMedia((await import('./generated/media.json')).default)),
+    once('年表', async () => installRulers((await import('./rulers')).RULERS)),
   ]);
 }
 
-// 订阅长文与配图的到达
+// 订阅长文、配图与年表的到达
 export const useProseVersion = () => useVersion((s) => s.version);

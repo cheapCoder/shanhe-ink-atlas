@@ -1,12 +1,12 @@
 # 内容撰写指南 · Content Guide
 
-大事（`src/data/events/`）、人物行迹（`src/data/figures/`）与战役（`src/data/battles/`）是本项目最欢迎贡献的部分。所有内容**中英双语写在同一处**，新增或修改条目时两种语言一并提供。
+大事（`src/data/events/`）、人物行迹（`src/data/figures/`）、战役（`src/data/battles/`）、名城（`src/data/cities/`）、君主年表（`src/data/rulers/`）与古道（`src/data/corridors/`）是本项目最欢迎贡献的部分。所有内容**中英双语写在同一处**，新增或修改条目时两种语言一并提供。
 
-English summary: events live in `src/data/events/*.ts`, figures and their journeys in `src/data/figures/*.ts`, wars and their shifting front lines in `src/data/battles/*.ts`. Every text field is `{ zh, en }`; add both languages together, then run `npm run data:lint`.
+English summary: events live in `src/data/events/*.ts`, figures and their journeys in `src/data/figures/*.ts`, wars and their shifting front lines in `src/data/battles/*.ts`, cities in `src/data/cities/*.ts`, rulers and era names in `src/data/rulers/*.ts`, roads, sea routes, walls, canals and railways in `src/data/corridors/*.ts`. Every text field is `{ zh, en }`; add both languages together, then run `npm run data:lint`.
 
 ## 通用约定
 
-- **年份**：整数，公元前为负数（公元前 221 年写 `-221`），没有公元 0 年。范围 `-3200`—`2025`。
+- **年份**：整数，公元前为负数（公元前 221 年写 `-221`），没有公元 0 年。范围 `-3200`—`2025`（名城的始建之年可以更早）。
 - **坐标**：`[经度, 纬度]`，东经、北纬为正，保留 2—4 位小数；古地名取遗址或今城市位置。
 - **双语文案** `{ zh, en }`：
   - `zh`：简体中文，全角标点，平实的百科语气，数字用阿拉伯数字。
@@ -69,11 +69,11 @@ English summary: events live in `src/data/events/*.ts`, figures and their journe
 
 - `summary`：zh 70—150 字，en 40—90 词。写清“发生了什么、为什么重要”，尽量带一两个具体的数字或细节。
 - `importance`：
-  - `3` 改变世界或一个大文明格局的转折点（导览“精要”档会停驻，全库约占两成）；
-  - `2` 重要的大事（约四成）；
+  - `3` 改变世界或一个大文明格局的转折点（导览“精要”档会停驻，全库约占一成）；
+  - `2` 重要的大事（约五成）；
   - `1` 值得一记的事件（约四成）。
 - `sprite`（水墨小动画，选最贴切的一个）：`battle` 交战 · `horse` 骑兵远征 · `cannon` 火炮与近代战争 · `fire` 焚毁、起义、动乱 · `mushroom` 核爆 · `ship` 中式帆船 · `galley` 古代与中世纪的桨帆船 · `galleon` 大航海以来的三桅帆船 · `steamer` 轮船 · `airship` 飞艇 · `plane` 飞机 · `camel` 商旅、沙漠 · `walker` 行脚、长征 · `rocket` 航天 · `seal` 开国、立制 · `crown` 加冕、帝国 · `flag` 独立、革命、建政 · `scroll` 典籍、条约、思想 · `printing` 印刷、出版 · `temple` 宗教与纪念性建筑 · `pyramid` 金字塔与巨石建筑 · `wall` 城墙、长城、柏林墙 · `wreath` 竞技、庆典、和平 · `steam` 工业、经济、技术 · `atom` 现代科学 · `plague` 瘟疫 · `volcano` 天灾
-- `lineage`（事件属于某国历史时填写，时间轴据此切换到该国纪年，国别导览也由此汇集）：取 `src/data/lineages.ts` 里的 id，现有 `china` `mongol` `korea` `japan` `india` `vietnam` `khmer` `thailand` `mesopotamia` `persia` `arab` `ottoman` `greece` `rome` `britain` `france` `germany` `italy` `spain` `portugal` `netherlands` `austria` `poland` `sweden` `russia` `egypt` `ethiopia` `mali` `usa` `mexico` `peru` `brazil`
+- `lineage`（事件属于某国历史时填写，时间轴据此切换到该国纪年，国别导览也由此汇集）：取 `src/data/lineages.ts` 里的 id，现有 `china` `mongol` `korea` `japan` `india` `vietnam` `khmer` `thailand` `indonesia` `mesopotamia` `persia` `arab` `ottoman` `greece` `rome` `britain` `france` `germany` `italy` `spain` `portugal` `netherlands` `austria` `poland` `sweden` `russia` `egypt` `ethiopia` `mali` `usa` `mexico` `peru` `brazil`
 
 ## 人物 `Figure`
 
@@ -160,6 +160,64 @@ export const KOREAN_WAR: Battle = {
 - **数量**：一场战役 5—9 个阶段为宜，抓住战局转折，不必面面俱到。
 - **依据**：战线、日期、兵力与伤亡数字须有出处。维基以外的依据在条目上方注释 `// 来源：…`；`basis` 写明战线是据哪些资料绘出的示意线。
 
+## 名城 `City`
+
+```ts
+{
+  id: 'istanbul',
+  coord: [28.98, 41.01],
+  rank: 3,                                       // 3 世界名城、历代大都 · 2 区域中心 · 1 地方名城，见下
+  founded: -667, approx: true,                   // 建城或有史可考的起始之年，approx 可省
+  // ruined: 1431,                               // 可省：毁弃之年，此后画作空心淡墨的遗址
+  names: [                                       // 历代正式或通行的名称，按起用之年先后
+    { from: -667, name: { zh: '拜占庭', en: 'Byzantium' } },
+    { from: 330, name: { zh: '君士坦丁堡', en: 'Constantinople' } },
+    { from: 1930, name: { zh: '伊斯坦布尔', en: 'Istanbul' } },
+  ],
+  capital: [{ from: 1453, to: 1922, of: { zh: '奥斯曼帝国', en: 'Ottoman Empire' } }],   // 可省：作为都城的时段
+  summary: { zh: '……', en: '……' },               // zh 80—160 字，en 50—100 词
+  lineage: 'ottoman',                            // 可省：所属国家谱系，看这座城时时间轴显示该国纪年
+  wiki: { zh: '伊斯坦布尔', en: 'Istanbul' },
+}
+```
+
+- `rank` 决定放大到多近才显出：纵览全图只见当年的都城里等级为 `3` 的，再放大依次见全部 `3`、`2`、`1`。
+- 详情卡里的“此地大事”“人物足迹”取 25 公里以内的大事与行迹站点（遗址取 8 公里），不用手写；附近不止一座时归当时还在的最近一座。
+
+## 君主年表 `Reign`
+
+按国家谱系 id 归集，顶部纪年处据此显示在位者与年号（如“唐玄宗 · 天宝九年”）：
+
+```ts
+import { r, ra } from './reign.ts';
+
+export const RULERS_XXX: Record<string, Reign[]> = {
+  china: [r(626, 649, '唐太宗', 'Emperor Taizong of Tang', [[627, '贞观', 'Zhenguan']])],
+  egypt: [ra(-1279, -1213, '拉美西斯二世', 'Ramesses II')],   // ra：在位年代为约数
+};
+```
+
+- **一国一条主线**：某年显示在位期覆盖该年的最后一位；同年交替时，后即位的写在后面。
+- **年号**：取改元不晚于该年的最后一个；即位后沿用前朝年号的，把沿用的年号写成第一个，改元之年可早于即位之年。
+- **没有年号的中国君主**（周王、秦、汉初）显示“周平王四十九年”。主线上晚于元年才轮到的，用 `r()` 的第 6 个参数写元年（如秦昭襄王 `-306`）；年代为约数的不显示年数。
+- 共和国写国家元首或实际最高领导人。1912—1948 年用民国纪年，1949 年起用公元纪年。
+
+## 古道与工程线 `Corridor`
+
+陆上的写在 `land.ts`（古道、长城、铁路），水上的写在 `water.ts`（海路、运河）：
+
+```ts
+{
+  id: 'silk-road',
+  name: { zh: '丝绸之路', en: 'Silk Road' },
+  kind: 'road',                                  // road 古道 · sea 海路 · wall 长城与边墙 · canal 运河 · rail 铁路
+  from: -130, to: 1450, approx: true,            // 使用年代；沿用至今的省略 to
+  paths: [[[108.94, 34.34], [103.83, 36.06], …]],  // 一条或几条折线：沿主干走向每 100—300 公里取一点，海路绕开陆地
+  summary: { zh: '……', en: '……' },               // zh 55—150 字，en 35—90 词
+  wiki: { zh: '丝绸之路', en: 'Silk Road' },
+}
+```
+
 ## 专题导览 `Tour`
 
 写在 `src/data/tours.ts`，把若干则已有的大事串成一条路线：
@@ -234,6 +292,6 @@ npm run data:lint                                   # 检查全部内容
 node scripts/check_data.mjs src/data/events/xxx.ts  # 只检查某个文件
 ```
 
-脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点与战局阶段的年份不倒序、引用的人物 / 大事 / 谱系 / 专题存在、相邻战线的记录方向一致，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
+脚本检查：字段齐全、两种语言都有且没有写反、年份与坐标在合理范围、站点与战局阶段的年份不倒序、城名与君主年号的先后次序、引用的人物 / 大事 / 谱系 / 专题存在、相邻战线的记录方向一致，并对过长或过短的文案给出警告。错误必须改掉，警告请逐条看一眼。
 
-配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片；加 `-- --only=events`、`figures` 或 `topics` 只抓某一类。条目主图不合适时，用 `npm run wiki -- --commons "关键词"` 找一张，写进 `scripts/media_overrides.mjs`），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。
+配图与维基链接由 `npm run data:wiki` 根据 `wiki` 字段抓取（只采用 Wikimedia Commons 上的自由许可图片；加 `-- --new` 只补新条目，加 `-- --only=events`、`figures` 或 `topics` 只抓某一类。条目主图不合适时，用 `npm run wiki -- --commons "关键词"` 找一张，写进 `scripts/media_overrides.mjs`），与 Wikidata 的交叉校验由 `npm run data:verify` 完成；这两步需要联网，可以由维护者代跑。

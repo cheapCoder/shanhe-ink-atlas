@@ -3,6 +3,7 @@ import { t, tf, tx } from '@/locale';
 import { useAtlas } from '@/store/useAtlas';
 import { EVENTS } from '@/data/events';
 import { BATTLES, BATTLE_BY_ID } from '@/data/battles';
+import { CITIES } from '@/data/cities';
 import { TOUR_BY_ID } from '@/data/tours';
 import { FIGURES, FIGURE_BY_ID } from '@/data/figures';
 import { useEngine } from '@/modules/map_view/useMapState';
@@ -56,7 +57,7 @@ export default function IntroScreen() {
   // 由链接而来：先写明将去往何处
   const entry = captionOf(initialEntry());
 
-  const stats = tf('app_stats', { s: engine?.store.list.length ?? '—', e: EVENTS.length, f: FIGURES.length, w: STOPS, b: BATTLES.length });
+  const stats = tf('app_stats', { s: engine?.store.list.length ?? '—', e: EVENTS.length, f: FIGURES.length, w: STOPS, b: BATTLES.length, c: CITIES.length });
 
   return (
     <div className={`intro${leaving ? ' is-leaving' : ''}`}>

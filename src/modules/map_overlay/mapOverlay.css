@@ -258,9 +258,15 @@
   }
 }
 
-.map-controls button:last-of-type {
+.map-controls button:last-of-type,
+.map-controls__layer {
   font-family: var(--font-brush);
   font-size: 16px;
+}
+
+.map-controls .map-controls__layer.is-off {
+  color: var(--ink-4);
+  background: rgba(247, 241, 228, 0.7);
 }
 
 /* 右侧挂轴展开时，缩放与分享按钮移到挂轴左边 */

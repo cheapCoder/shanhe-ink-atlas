@@ -132,6 +132,10 @@
   color: var(--cinnabar-deep);
 }
 
+.year-banner__reign {
+  color: var(--ink-1);
+}
+
 .year-banner__snap {
   color: var(--ink-3);
 }

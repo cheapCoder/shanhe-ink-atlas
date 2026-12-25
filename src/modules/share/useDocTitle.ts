@@ -6,11 +6,11 @@ import { currentScene } from './caption';
 
 export function useDocTitle() {
   const lang = useLocale((s) => s.lang);
-  const key = useAtlas((s) => (s.started ? [s.mode, s.eventId, s.figureId, s.lineageId, s.battleId].join('|') : null));
+  const key = useAtlas((s) => (s.started ? [s.mode, s.eventId, s.figureId, s.lineageId, s.battleId, s.cityId, s.corridorId].join('|') : null));
   useEffect(() => {
     if (key === null) return;
     const s = useAtlas.getState();
-    const chosen = s.mode === 'figure' ? s.figureId : s.mode === 'battle' ? s.battleId : s.mode === 'territory' ? s.lineageId : s.eventId;
+    const chosen = s.cityId ?? s.corridorId ?? (s.mode === 'figure' ? s.figureId : s.mode === 'battle' ? s.battleId : s.mode === 'territory' ? s.lineageId : s.eventId);
     document.title = chosen ? `${currentScene().title} · ${t('app_title')}` : t('app_doc_title');
   }, [key, lang]);
 }

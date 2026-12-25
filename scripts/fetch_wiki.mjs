@@ -1,18 +1,22 @@
 // 素材抓取：维基条目（规范网址、Wikidata 编号、主图）→ Commons 许可信息 → 本地 WebP
 // 只采用 Wikimedia Commons 上的自由许可图片；结果写入 src/data/generated/media.json
-// 覆盖三类条目：大事、人物，以及行迹站点、战役与战局阶段的 wiki 条目（topics，以英文条目名为键，多处引用同一条目时共用一张图）
+// 覆盖三类条目：大事、人物，以及行迹站点、战役与战局阶段、名城、古道的 wiki 条目（topics，以英文条目名为键，多处引用同一条目时共用一张图）
 // 条目与许可信息每 40—50 条合并为一次请求，图片只在缺少或来源文件变化时下载，因此可以反复运行、随时补图。
-// 用法：node scripts/fetch_wiki.mjs [--force] [--only=events,figures,topics]
+// 用法：node scripts/fetch_wiki.mjs [--new | --force] [--only=events,figures,topics]
+//   --new 只补还没有记录的条目，已有的配图与链接不动
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { EVENTS } from '../src/data/events/index.ts';
 import { FIGURES } from '../src/data/figures/index.ts';
 import { BATTLES } from '../src/data/battles/index.ts';
+import { CITIES } from '../src/data/cities/index.ts';
+import { CORRIDORS } from '../src/data/corridors/index.ts';
 import { CREDIT_OVERRIDES, IMAGE_OVERRIDES } from './media_overrides.mjs';
 import { getBuffer, lookupFiles, lookupPages, sleep } from './lib/wiki_api.mjs';
 
 const FORCE = process.argv.includes('--force');
+const NEW = process.argv.includes('--new');
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',') ?? ['events', 'figures', 'topics'];
 const OUT_JSON = 'src/data/generated/media.json';
 const IMG_DIR = 'public/images';
@@ -33,6 +37,7 @@ const addTopic = (wiki) => {
 for (const f of FIGURES) for (const p of f.route) addTopic(p.wiki);
 // 战役：题图取战役条目，各阶段取阶段条目（战地纪事的条目只作延伸阅读，不抓图）
 for (const b of BATTLES) for (const w of [b.wiki, ...b.phases.map((p) => p.wiki)]) addTopic(w);
+for (const c of [...CITIES, ...CORRIDORS]) addTopic(c.wiki);
 
 const ITEMS = { events: EVENTS, figures: FIGURES, topics: [...topicByTitle.values()] };
 
@@ -40,7 +45,7 @@ const previous = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, 
 const problems = [];
 const zhCn = (url) => url?.replace('zh.wikipedia.org/wiki/', 'zh.wikipedia.org/zh-cn/') ?? null;
 
-const all = ONLY.flatMap((kind) => ITEMS[kind].map((item) => ({ kind, item })));
+const all = ONLY.flatMap((kind) => ITEMS[kind].filter((item) => !NEW || !previous[kind]?.[item.id]).map((item) => ({ kind, item })));
 console.log(`条目 ${all.length} 条，批量查询中…`);
 const en = await lookupPages('en', all.map(({ item }) => item.wiki.en), { force: FORCE });
 const zh = await lookupPages('zh', all.map(({ item }) => item.wiki.zh), { force: FORCE });
@@ -76,7 +81,7 @@ const files = {
   topic: await lookupFiles(jobs.filter((j) => j.kind === 'topics').flatMap((j) => j.candidates), TOPIC_W),
 };
 
-const out = Object.fromEntries(['events', 'figures', 'topics'].map((k) => [k, ONLY.includes(k) ? {} : (previous[k] ?? {})]));
+const out = Object.fromEntries(['events', 'figures', 'topics'].map((k) => [k, ONLY.includes(k) && !NEW ? {} : { ...previous[k] }]));
 const save = () => {
   // 按内容的先后次序写出，结果与抓取完成的次序无关
   const ordered = Object.fromEntries(
@@ -139,6 +144,7 @@ await Promise.all(
       }
       if (++done % 40 === 0) {
         console.log(`  ${done}/${jobs.length}（新下载 ${fetched}）`);
+        save();
       }
     }
   }),
@@ -152,5 +158,5 @@ for (const dir of fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR) : []) {
 }
 
 const count = (k) => `${Object.values(out[k]).filter((m) => m.image).length}/${ITEMS[k].length}`;
-console.log(`写入 ${OUT_JSON}：大事配图 ${count('events')}，人物 ${count('figures')}，站点与战役 ${count('topics')}；新下载 ${fetched} 张`);
+console.log(`写入 ${OUT_JSON}：大事配图 ${count('events')}，人物 ${count('figures')}，站点、战役、名城与古道 ${count('topics')}；新下载 ${fetched} 张`);
 for (const p of problems) console.log('  ⚠', p);
